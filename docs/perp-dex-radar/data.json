@@ -1,7 +1,51 @@
 {
- "generated_at": 1795870553,
+ "generated_at": 1795899640,
  "name": "퍼프덱스 레이더",
  "recent_all": [
+  {
+   "detail": "Staking Terms",
+   "family": "S2",
+   "grade": "WATCH",
+   "id": "f73ce06710ff",
+   "ref": {
+    "moved": [],
+    "name": "문서 전체 목록",
+    "new": [
+     "Staking Terms — https://docs.extended.exchange/extended-resources/legal/staking-terms.md"
+    ],
+    "removed": [],
+    "url": "https://docs.extended.exchange/llms.txt"
+   },
+   "refute": "",
+   "refuted": false,
+   "signal": "index_change",
+   "title": "공식 문서 목록 변경: 새 문서 1개",
+   "ts": 1795899640,
+   "venue": "extended",
+   "venue_name": "Extended"
+  },
+  {
+   "detail": "https://t.me/extended_updates/405",
+   "family": "S2",
+   "grade": "WATCH",
+   "id": "7d74934b9ddf",
+   "ref": {
+    "label": "공식 텔레그램",
+    "text": "How XTEN Staking Works XTEN staking will go live on 29 November after the initial token distribution is complete. Things to Know - Staking opens on Sunday once the XTEN distribution is complete. - League tiers start at 500 XTEN. - Rewards are credited daily at 00:00 UTC, with the first credit on 30 November. - Unstaking takes seven days. League Benefits From 29 November, your staked balance determ.",
+    "url": "https://t.me/extended_updates/405",
+    "words": [
+     "distribution",
+     "Rewards"
+    ]
+   },
+   "refute": "",
+   "refuted": false,
+   "signal": "telegram_post",
+   "title": "Extended 공식 텔레그램: How XTEN Staking Works XTEN staking will go live on 29 November after the initial token distribution is complete. Things",
+   "ts": 1795886785,
+   "venue": "extended",
+   "venue_name": "Extended"
+  },
   {
    "detail": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNMm5ZOHhRenh3dTZ2V0lKZ3daMUFzc3RqMDZ2Y2ZxMXMwem0tUVVxWHZxeVBRM2VGXzJrcGltVWUxTWd4MFFlbkZPT0lRbS1JMW1Ndjdncm0",
    "family": "S4",
@@ -5057,45 +5101,9 @@
    "ts": 1793707709,
    "venue": "lighter-rh",
    "venue_name": "Lighter RH"
-  },
-  {
-   "detail": "",
-   "family": "S3",
-   "grade": "WATCH",
-   "id": "25d1346fe5f8",
-   "ref": {
-    "name": "DuelSpectacle"
-   },
-   "refute": "",
-   "refuted": false,
-   "signal": "fe_chunk",
-   "title": "앱에 새 화면 모듈: DuelSpectacle",
-   "ts": 1793707709,
-   "venue": "lighter-rh",
-   "venue_name": "Lighter RH"
-  },
-  {
-   "detail": "",
-   "family": "S3",
-   "grade": "WATCH",
-   "id": "d9910e5e16b1",
-   "ref": {
-    "name": "GuildConfirmModal"
-   },
-   "refute": "",
-   "refuted": false,
-   "signal": "fe_chunk",
-   "title": "앱에 새 화면 모듈: GuildConfirmModal",
-   "ts": 1793707709,
-   "venue": "lighter-rh",
-   "venue_name": "Lighter RH"
   }
  ],
  "runs": [
-  [
-   1795787295,
-   "s"
-  ],
   [
    1795817097,
    "s"
@@ -5219,6 +5227,10 @@
   [
    1795870553,
    "s"
+  ],
+  [
+   1795899640,
+   "s"
   ]
  ],
  "venues": [
@@ -5312,39 +5324,39 @@
    "site": "https://app.arcus.xyz/rewards",
    "sources": {
     "api": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "항목 19개",
      "ok": true
     },
     "blog": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "27건",
      "ok": true
     },
     "docs": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "30건",
      "ok": true
     },
     "polymarket": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "열린 시장 0개",
      "ok": true
     },
     "telegram": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "20건",
      "ok": true
     },
     "x:arcus_xyz": {
-     "at": 1795870553,
-     "note": "20건",
-     "ok": true
+     "at": 1795899640,
+     "err": "X 수집 실패: https://xcancel.com/arcus_xyz/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/arcus_xyz/statuses → HTTP 404",
+     "ok": false
     }
    },
    "sources_all": 4,
@@ -5866,41 +5878,6 @@
      "title": "같은 지갑에서 7일간 LIT 10.06M개 출금 (포인트 풀 규모)",
      "ts": 1795368240,
      "venue": "lighter-rh"
-    },
-    {
-     "detail": "0x073f5644 · 6건",
-     "family": "S1",
-     "grade": "ALERT",
-     "id": "12066c64b2f1",
-     "ref": {
-      "from": "0x073f564419b625a45d8aea3bb0de4d5647113ad7",
-      "total": 9674492.61
-     },
-     "refute": "누적분이 원래 지갑으로 돌아오면 해제",
-     "refuted": false,
-     "signal": "eth_pool_cumulative",
-     "title": "같은 지갑에서 7일간 LIT 9.67M개 출금 (포인트 풀 규모)",
-     "ts": 1795283839,
-     "venue": "lighter-rh"
-    },
-    {
-     "detail": "0xb829e684 → 0xf89d7b9c",
-     "family": "S1",
-     "grade": "WATCH",
-     "id": "113c85975f9a",
-     "ref": {
-      "amount": 1000000.0,
-      "chain": "eth",
-      "from": "0xb829e684df8e31b402a4d4aedf3bbc18a52e7589",
-      "to": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
-      "tx": "0x9e7fd709eb97cee907212b58c1792e7c6778cbfa0016c1f0f52529a71e71ca7e"
-     },
-     "refute": "72시간 안에 받은 지갑에서 보낸 지갑으로 되돌아오면 해제",
-     "refuted": false,
-     "signal": "eth_large",
-     "title": "이더리움 LIT 1.00M개 대량 이동",
-     "ts": 1795277411,
-     "venue": "lighter-rh"
     }
    ],
    "groups": [
@@ -5908,11 +5885,6 @@
    ],
    "id": "lighter-rh",
    "lb_hist": [
-    [
-     1794681961,
-     299296.252,
-     73037.17
-    ],
     [
      1794694111,
      299559.275,
@@ -7907,6 +7879,11 @@
      1795870553,
      356947.159,
      93289.14
+    ],
+    [
+     1795899640,
+     357048.803,
+     93344.625
     ]
    ],
    "level": "ALERT",
@@ -7914,14 +7891,6 @@
    "name": "Lighter RH",
    "odds": "",
    "rh_supply_hist": [
-    [
-     1794672376,
-     457216.05
-    ],
-    [
-     1794681961,
-     457476.26
-    ],
     [
      1794694111,
      470353.7
@@ -9517,64 +9486,68 @@
     [
      1795870553,
      523568.26
+    ],
+    [
+     1795899640,
+     523568.26
     ]
    ],
    "site": "https://robinhoodchain.lighter.xyz",
    "sources": {
     "ann": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "20건",
      "ok": true
     },
     "board": {
-     "at": 1795870553,
-     "note": "상위 10명 합계 356,947",
+     "at": 1795899640,
+     "note": "상위 10명 합계 357,049",
      "ok": true
     },
     "docs": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "4/4 페이지",
      "ok": true
     },
     "eth_transfers": {
-     "at": 1795870553,
-     "note": "86블록 · 대량 0건",
+     "at": 1795899640,
+     "note": "2420블록 · 대량 0건",
      "ok": true
     },
     "frontend": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "모듈 173 · API 153",
      "ok": true
     },
     "news": {
-     "at": 1795870553,
-     "note": "82건",
+     "at": 1795899640,
+     "note": "79건",
      "ok": true
     },
     "polymarket": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "열린 시장 0개",
      "ok": true
     },
     "rh_supply": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "523,568 LIT",
      "ok": true
     },
     "rh_transfers": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "대량 0건",
      "ok": true
     },
     "x:Lighter_xyz": {
-     "at": 1795870553,
-     "note": "20건",
-     "ok": true
+     "at": 1795899640,
+     "err": "X 수집 실패: https://xcancel.com/Lighter_xyz/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/Lighter_xyz/statuses → HTTP 404",
+     "ok": false
     },
     "x:vnovakovski": {
-     "at": 1795870553,
-     "note": "20건",
-     "ok": true
+     "at": 1795899640,
+     "err": "X 수집 실패: https://xcancel.com/vnovakovski/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/vnovakovski/statuses → HTTP 404",
+     "ok": false
     }
    },
    "sources_all": 7,
@@ -9886,29 +9859,29 @@
    "site": "https://www.qfex.com",
    "sources": {
     "docs": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "3/3 페이지",
      "ok": true
     },
     "feed": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "18건",
      "ok": true
     },
     "news": {
-     "at": 1795870553,
-     "note": "13건",
+     "at": 1795899640,
+     "note": "19건",
      "ok": true
     },
     "polymarket": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "열린 시장 11개",
      "ok": true
     },
     "x:QFEX": {
-     "at": 1795870553,
-     "note": "19건",
-     "ok": true
+     "at": 1795899640,
+     "err": "X 수집 실패: https://xcancel.com/QFEX/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/QFEX/statuses → HTTP 404",
+     "ok": false
     }
    },
    "sources_all": 2,
@@ -9919,6 +9892,48 @@
   {
    "api_watch": null,
    "events": [
+    {
+     "detail": "Staking Terms",
+     "family": "S2",
+     "grade": "WATCH",
+     "id": "f73ce06710ff",
+     "ref": {
+      "moved": [],
+      "name": "문서 전체 목록",
+      "new": [
+       "Staking Terms — https://docs.extended.exchange/extended-resources/legal/staking-terms.md"
+      ],
+      "removed": [],
+      "url": "https://docs.extended.exchange/llms.txt"
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "index_change",
+     "title": "공식 문서 목록 변경: 새 문서 1개",
+     "ts": 1795899640,
+     "venue": "extended"
+    },
+    {
+     "detail": "https://t.me/extended_updates/405",
+     "family": "S2",
+     "grade": "WATCH",
+     "id": "7d74934b9ddf",
+     "ref": {
+      "label": "공식 텔레그램",
+      "text": "How XTEN Staking Works XTEN staking will go live on 29 November after the initial token distribution is complete. Things to Know - Staking opens on Sunday once the XTEN distribution is complete. - League tiers start at 500 XTEN. - Rewards are credited daily at 00:00 UTC, with the first credit on 30 November. - Unstaking takes seven days. League Benefits From 29 November, your staked balance determ.",
+      "url": "https://t.me/extended_updates/405",
+      "words": [
+       "distribution",
+       "Rewards"
+      ]
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "telegram_post",
+     "title": "Extended 공식 텔레그램: How XTEN Staking Works XTEN staking will go live on 29 November after the initial token distribution is complete. Things",
+     "ts": 1795886785,
+     "venue": "extended"
+    },
     {
      "detail": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNMm5ZOHhRenh3dTZ2V0lKZ3daMUFzc3RqMDZ2Y2ZxMXMwem0tUVVxWHZxeVBRM2VGXzJrcGltVWUxTWd4MFFlbkZPT0lRbS1JMW1Ndjdncm0",
      "family": "S4",
@@ -10083,27 +10098,27 @@
    "site": "https://app.extended.exchange",
    "sources": {
     "docs": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "45건",
      "ok": true
     },
     "polymarket": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "열린 시장 17개",
      "ok": true
     },
     "telegram": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "20건",
      "ok": true
     },
     "x:extendedapp": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "20건",
      "ok": true
     }
@@ -10273,38 +10288,38 @@
    "level": "WATCH",
    "links": {},
    "name": "Variational",
-   "odds": "토큰 출시 확률 11/30까지 1% · 12/31까지 73%",
+   "odds": "토큰 출시 확률 11/30까지 1% · 12/31까지 72%",
    "rh_supply_hist": null,
    "site": "https://omni.variational.io",
    "sources": {
     "api_watch": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "15건",
      "ok": true
     },
     "polymarket": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "열린 시장 13개",
      "ok": true
     },
     "telegram": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "20건",
      "ok": true
     },
     "x:variational_io": {
-     "at": 1795870553,
-     "note": "19건",
+     "at": 1795899640,
+     "note": "18건",
      "ok": true
     }
    },
@@ -10373,34 +10388,34 @@
    "level": "WATCH",
    "links": {},
    "name": "Pacifica",
-   "odds": "토큰 출시 확률 12/31까지 6% · 27년 3/31까지 36% · 27년 6/30까지 54%",
+   "odds": "토큰 출시 확률 12/31까지 6% · 27년 3/31까지 36% · 27년 6/30까지 56%",
    "rh_supply_hist": null,
    "site": "https://app.pacifica.fi",
    "sources": {
     "ann": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "4건",
      "ok": true
     },
     "docs": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "10건",
      "ok": true
     },
     "polymarket": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "열린 시장 13개",
      "ok": true
     },
     "x:pacifica_fi": {
-     "at": 1795870553,
-     "note": "17건",
-     "ok": true
+     "at": 1795899640,
+     "err": "X 수집 실패: https://xcancel.com/pacifica_fi/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/pacifica_fi/statuses → HTTP 404",
+     "ok": false
     }
    },
    "sources_all": 2,
@@ -10474,27 +10489,27 @@
    "site": "https://app.txflow.com",
    "sources": {
     "api_watch": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1795870553,
-     "note": "10건",
+     "at": 1795899640,
+     "note": "9건",
      "ok": true
     },
     "polymarket": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:TxFlow_L1": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "20건",
      "ok": true
     }
@@ -10535,22 +10550,22 @@
    "site": "https://www.hello.trade",
    "sources": {
     "docs": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "7건",
      "ok": true
     },
     "polymarket": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:hellotradeapp": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "20건",
      "ok": true
     }
@@ -10574,19 +10589,19 @@
    "site": "https://titanx.cc",
    "sources": {
     "docs": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "3건",
      "ok": true
     },
     "x:TitanExchange_": {
-     "at": 1795870553,
-     "note": "9건",
-     "ok": true
+     "at": 1795899640,
+     "err": "X 수집 실패: https://xcancel.com/TitanExchange_/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/TitanExchange_/statuses → HTTP 404",
+     "ok": false
     }
    },
    "sources_all": 1,
@@ -10671,27 +10686,27 @@
    "level": "WATCH",
    "links": {},
    "name": "RISEx",
-   "odds": "토큰 출시 확률 12/31까지 2% · 27년 6/30까지 45% · 27년 12/31까지 56%",
+   "odds": "토큰 출시 확률 12/31까지 2% · 27년 6/30까지 43% · 27년 12/31까지 48%",
    "rh_supply_hist": null,
    "site": "https://www.rise.trade",
    "sources": {
     "docs": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1795870553,
-     "note": "18건",
+     "at": 1795899640,
+     "note": "20건",
      "ok": true
     },
     "polymarket": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "열린 시장 3개",
      "ok": true
     },
     "x:risextrade": {
-     "at": 1795870553,
+     "at": 1795899640,
      "note": "19건",
      "ok": true
     }
