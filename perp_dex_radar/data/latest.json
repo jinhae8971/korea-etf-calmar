@@ -1,10 +1,10 @@
 {
- "generated_at": 1795955904,
+ "generated_at": 1795984015,
  "levels": {
   "arcus": "WATCH",
   "extended": "WATCH",
   "hellotrade": "WATCH",
-  "lighter-rh": "ALERT",
+  "lighter-rh": "WATCH",
   "pacifica": "WATCH",
   "qfex": "WATCH",
   "risex": "WATCH",
@@ -15,14 +15,6 @@
  "outbox": null,
  "outboxes": [],
  "runs": [
-  [
-   1795869515,
-   "d"
-  ],
-  [
-   1795870553,
-   "s"
-  ],
   [
    1795899640,
    "s"
@@ -146,6 +138,10 @@
   [
    1795955904,
    "d"
+  ],
+  [
+   1795984015,
+   "s"
   ]
  ],
  "status": {
@@ -156,14 +152,14 @@
    "news": true,
    "polymarket": true,
    "telegram": true,
-   "x:arcus_xyz": true
+   "x:arcus_xyz": false
   },
   "extended": {
    "docs": true,
    "news": true,
    "polymarket": true,
    "telegram": true,
-   "x:extendedapp": true
+   "x:extendedapp": false
   },
   "hellotrade": {
    "docs": true,
@@ -182,21 +178,21 @@
    "rh_supply": true,
    "rh_transfers": true,
    "x:Lighter_xyz": true,
-   "x:vnovakovski": true
+   "x:vnovakovski": false
   },
   "pacifica": {
    "ann": true,
    "docs": true,
    "news": true,
    "polymarket": true,
-   "x:pacifica_fi": true
+   "x:pacifica_fi": false
   },
   "qfex": {
    "docs": true,
    "feed": true,
    "news": true,
    "polymarket": true,
-   "x:QFEX": true
+   "x:QFEX": false
   },
   "risex": {
    "docs": true,
@@ -210,11 +206,11 @@
    "x:TitanExchange_": true
   },
   "txflow": {
-   "api_watch": false,
-   "docs": false,
+   "api_watch": true,
+   "docs": true,
    "news": true,
    "polymarket": true,
-   "x:TxFlow_L1": true
+   "x:TxFlow_L1": false
   },
   "variational": {
    "api_watch": true,

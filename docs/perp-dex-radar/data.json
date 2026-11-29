@@ -1,5 +1,5 @@
 {
- "generated_at": 1795955904,
+ "generated_at": 1795984015,
  "name": "퍼프덱스 레이더",
  "recent_all": [
   {
@@ -5141,14 +5141,6 @@
  ],
  "runs": [
   [
-   1795869515,
-   "d"
-  ],
-  [
-   1795870553,
-   "s"
-  ],
-  [
    1795899640,
    "s"
   ],
@@ -5271,6 +5263,10 @@
   [
    1795955904,
    "d"
+  ],
+  [
+   1795984015,
+   "s"
   ]
  ],
  "venues": [
@@ -5364,39 +5360,39 @@
    "site": "https://app.arcus.xyz/rewards",
    "sources": {
     "api": {
-     "at": 1795955904,
+     "at": 1795984015,
      "note": "항목 19개",
      "ok": true
     },
     "blog": {
-     "at": 1795955904,
+     "at": 1795984015,
      "note": "27건",
      "ok": true
     },
     "docs": {
-     "at": 1795955904,
+     "at": 1795984015,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1795955904,
-     "note": "19건",
+     "at": 1795984015,
+     "note": "31건",
      "ok": true
     },
     "polymarket": {
-     "at": 1795955904,
+     "at": 1795984015,
      "note": "열린 시장 0개",
      "ok": true
     },
     "telegram": {
-     "at": 1795955904,
+     "at": 1795984015,
      "note": "20건",
      "ok": true
     },
     "x:arcus_xyz": {
-     "at": 1795955904,
-     "note": "20건",
-     "ok": true
+     "at": 1795984015,
+     "err": "X 수집 실패: https://xcancel.com/arcus_xyz/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/arcus_xyz/statuses → HTTP 404",
+     "ok": false
     }
    },
    "sources_all": 4,
@@ -5931,50 +5927,11 @@
      "title": "공식 문서 목록 변경: 새 문서 1개",
      "ts": 1795471708,
      "venue": "lighter-rh"
-    },
-    {
-     "detail": "0x91d40e48 · 6건",
-     "family": "S1",
-     "grade": "ALERT",
-     "id": "fdf26f663ba6",
-     "ref": {
-      "from": "0x91d40e4818f4d4c57b4578d9eca6afc92ac8debe",
-      "total": 10627824.629999999
-     },
-     "refute": "누적분이 원래 지갑으로 돌아오면 해제",
-     "refuted": false,
-     "signal": "eth_pool_cumulative",
-     "title": "같은 지갑에서 7일간 LIT 10.63M개 출금 (포인트 풀 규모)",
-     "ts": 1795368240,
-     "venue": "lighter-rh"
-    },
-    {
-     "detail": "0x073f5644 · 6건",
-     "family": "S1",
-     "grade": "ALERT",
-     "id": "d2d23eb3f194",
-     "ref": {
-      "from": "0x073f564419b625a45d8aea3bb0de4d5647113ad7",
-      "total": 10060813.91
-     },
-     "refute": "누적분이 원래 지갑으로 돌아오면 해제",
-     "refuted": false,
-     "signal": "eth_pool_cumulative",
-     "title": "같은 지갑에서 7일간 LIT 10.06M개 출금 (포인트 풀 규모)",
-     "ts": 1795368240,
-     "venue": "lighter-rh"
     }
    ],
-   "groups": [
-    "onchain"
-   ],
+   "groups": [],
    "id": "lighter-rh",
    "lb_hist": [
-    [
-     1794759822,
-     300643.541,
-     73524.61
-    ],
     [
      1794770669,
      300786.498,
@@ -7969,21 +7926,18 @@
      1795955904,
      357283.314,
      93488.68
+    ],
+    [
+     1795984015,
+     357417.805,
+     93568.414
     ]
    ],
-   "level": "ALERT",
+   "level": "WATCH",
    "links": {},
    "name": "Lighter RH",
    "odds": "",
    "rh_supply_hist": [
-    [
-     1794759822,
-     470353.7
-    ],
-    [
-     1794770669,
-     470353.7
-    ],
     [
      1794780502,
      470353.7
@@ -9575,64 +9529,68 @@
     [
      1795955904,
      523568.26
+    ],
+    [
+     1795984015,
+     520568.26
     ]
    ],
    "site": "https://robinhoodchain.lighter.xyz",
    "sources": {
     "ann": {
-     "at": 1795955904,
+     "at": 1795984015,
      "note": "20건",
      "ok": true
     },
     "board": {
-     "at": 1795955904,
-     "note": "상위 10명 합계 357,283",
+     "at": 1795984015,
+     "note": "상위 10명 합계 357,418",
      "ok": true
     },
     "docs": {
-     "at": 1795955904,
+     "at": 1795984015,
      "note": "4/4 페이지",
      "ok": true
     },
     "eth_transfers": {
-     "at": 1795955904,
-     "note": "242블록 · 대량 0건",
+     "at": 1795984015,
+     "note": "2337블록 · 대량 0건",
      "ok": true
     },
     "frontend": {
-     "at": 1795955904,
+     "at": 1795984015,
      "note": "모듈 173 · API 153",
      "ok": true
     },
     "news": {
-     "at": 1795955904,
-     "note": "89건",
+     "at": 1795984015,
+     "note": "79건",
      "ok": true
     },
     "polymarket": {
-     "at": 1795955904,
+     "at": 1795984015,
      "note": "열린 시장 0개",
      "ok": true
     },
     "rh_supply": {
-     "at": 1795955904,
-     "note": "523,568 LIT",
+     "at": 1795984015,
+     "note": "520,568 LIT",
      "ok": true
     },
     "rh_transfers": {
-     "at": 1795955904,
+     "at": 1795984015,
      "note": "대량 0건",
      "ok": true
     },
     "x:Lighter_xyz": {
-     "at": 1795955904,
+     "at": 1795984015,
      "note": "20건",
      "ok": true
     },
     "x:vnovakovski": {
-     "at": 1795955904,
-     "note": "20건",
-     "ok": true
+     "at": 1795984015,
+     "err": "X 수집 실패: https://xcancel.com/vnovakovski/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/vnovakovski/statuses → HTTP 404",
+     "ok": false
     }
    },
    "sources_all": 7,
@@ -9891,46 +9849,6 @@
      "title": "공식 문서 '변경 기록' 문구 변경",
      "ts": 1795398535,
      "venue": "qfex"
-    },
-    {
-     "detail": "Latest (126 pages): QFEX, API Reference, Legal.",
-     "family": "S2",
-     "grade": "WATCH",
-     "id": "fd4d3ff34f21",
-     "ref": {
-      "name": "문서 전체 목록",
-      "url": "https://docs.qfex.com/llms.txt"
-     },
-     "refute": "",
-     "refuted": false,
-     "signal": "doc_change",
-     "title": "공식 문서 '문서 전체 목록' 문구 변경",
-     "ts": 1795368240,
-     "venue": "qfex"
-    },
-    {
-     "detail": "Private-order API reference",
-     "family": "S2",
-     "grade": "WATCH",
-     "id": "d27e4a48dc91",
-     "ref": {
-      "added": [
-       "Private-order API reference",
-       "Private orders now use one optional JSON boolean, `dark`, defaulting to `false`. For `LIMIT GTC` and `ALO GTC`, `true` makes resting quantity private. For `LIMIT IOC`, `LIMIT FOK` and `MARKET IOC/FOK`, it selects only private passive liquidity. Private FOK fills completely or cancels without fills. There is no displayed-BBO comparison, quote requirement or displayed fallback.",
-       "Individual trade publication depends only on the passive order: displayed passives publish; private passives do not. A private GTC can produce public entry fills and private passive fills after resting. Funding, marks, candles, volume and authenticated execution records still include all activity.",
-       "Order responses and active-order queries return `dark: true` for private instructions and omit default `false`. Modifications preserve the flag. The earlier draft fields `visibility` and `liquidity_pool` are retired and ignored in add-order requests; migrate those requests to `dark`. Private-order entry must be enabled by the exchange before `dark: true` requests are accepted.",
-       "See [Private-order API](https://docs.qfex.com/api-reference/private-orders.md), [Add order](https://docs.qfex.com/websocket/channels/trade/add_order.md), [Order responses](https://docs.qfex.com/websocket/channels/trade/order.md#private-order-fields) and [Private flag](https://docs.qfex.com/api-reference/enums.md#darkflag)."
-      ],
-      "name": "변경 기록",
-      "removed": 0,
-      "url": "https://docs.qfex.com/websocket/changelog.md"
-     },
-     "refute": "",
-     "refuted": false,
-     "signal": "doc_change",
-     "title": "공식 문서 '변경 기록' 문구 변경",
-     "ts": 1795368240,
-     "venue": "qfex"
     }
    ],
    "groups": [],
@@ -9944,29 +9862,29 @@
    "site": "https://www.qfex.com",
    "sources": {
     "docs": {
-     "at": 1795955904,
+     "at": 1795984015,
      "note": "3/3 페이지",
      "ok": true
     },
     "feed": {
-     "at": 1795955904,
+     "at": 1795984015,
      "note": "18건",
      "ok": true
     },
     "news": {
-     "at": 1795955904,
-     "note": "13건",
+     "at": 1795984015,
+     "note": "20건",
      "ok": true
     },
     "polymarket": {
-     "at": 1795955904,
+     "at": 1795984015,
      "note": "열린 시장 11개",
      "ok": true
     },
     "x:QFEX": {
-     "at": 1795955904,
-     "note": "19건",
-     "ok": true
+     "at": 1795984015,
+     "err": "X 수집 실패: https://xcancel.com/QFEX/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/QFEX/statuses → HTTP 404",
+     "ok": false
     }
    },
    "sources_all": 2,
@@ -10259,34 +10177,34 @@
    "level": "WATCH",
    "links": {},
    "name": "Extended",
-   "odds": "토큰 출시 확률 12/31까지 99%",
+   "odds": "토큰 출시 확률 12/31까지 100%",
    "rh_supply_hist": null,
    "site": "https://app.extended.exchange",
    "sources": {
     "docs": {
-     "at": 1795955904,
+     "at": 1795984015,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1795955904,
+     "at": 1795984015,
      "note": "44건",
      "ok": true
     },
     "polymarket": {
-     "at": 1795955904,
+     "at": 1795984015,
      "note": "열린 시장 17개",
      "ok": true
     },
     "telegram": {
-     "at": 1795955904,
+     "at": 1795984015,
      "note": "20건",
      "ok": true
     },
     "x:extendedapp": {
-     "at": 1795955904,
-     "note": "20건",
-     "ok": true
+     "at": 1795984015,
+     "err": "X 수집 실패: https://xcancel.com/extendedapp/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/extendedapp/statuses → HTTP 404",
+     "ok": false
     }
    },
    "sources_all": 2,
@@ -10454,38 +10372,38 @@
    "level": "WATCH",
    "links": {},
    "name": "Variational",
-   "odds": "토큰 출시 확률 11/30까지 1% · 12/31까지 70%",
+   "odds": "토큰 출시 확률 11/30까지 0% · 12/31까지 68%",
    "rh_supply_hist": null,
    "site": "https://omni.variational.io",
    "sources": {
     "api_watch": {
-     "at": 1795955904,
+     "at": 1795984015,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1795955904,
+     "at": 1795984015,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1795955904,
-     "note": "25건",
+     "at": 1795984015,
+     "note": "24건",
      "ok": true
     },
     "polymarket": {
-     "at": 1795955904,
+     "at": 1795984015,
      "note": "열린 시장 13개",
      "ok": true
     },
     "telegram": {
-     "at": 1795955904,
+     "at": 1795984015,
      "note": "20건",
      "ok": true
     },
     "x:variational_io": {
-     "at": 1795955904,
-     "note": "18건",
+     "at": 1795984015,
+     "note": "19건",
      "ok": true
     }
    },
@@ -10554,34 +10472,34 @@
    "level": "WATCH",
    "links": {},
    "name": "Pacifica",
-   "odds": "토큰 출시 확률 12/31까지 6% · 27년 3/31까지 36% · 27년 6/30까지 54%",
+   "odds": "토큰 출시 확률 12/31까지 5% · 27년 3/31까지 36% · 27년 6/30까지 54%",
    "rh_supply_hist": null,
    "site": "https://app.pacifica.fi",
    "sources": {
     "ann": {
-     "at": 1795955904,
+     "at": 1795984015,
      "note": "4건",
      "ok": true
     },
     "docs": {
-     "at": 1795955904,
+     "at": 1795984015,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1795955904,
-     "note": "10건",
+     "at": 1795984015,
+     "note": "9건",
      "ok": true
     },
     "polymarket": {
-     "at": 1795955904,
+     "at": 1795984015,
      "note": "열린 시장 13개",
      "ok": true
     },
     "x:pacifica_fi": {
-     "at": 1795955904,
-     "note": "17건",
-     "ok": true
+     "at": 1795984015,
+     "err": "X 수집 실패: https://xcancel.com/pacifica_fi/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/pacifica_fi/statuses → HTTP 404",
+     "ok": false
     }
    },
    "sources_all": 2,
@@ -10655,33 +10573,33 @@
    "site": "https://app.txflow.com",
    "sources": {
     "api_watch": {
-     "at": 1795955904,
-     "err": "공식 문서를 읽지 못했어요",
-     "ok": false
+     "at": 1795984015,
+     "note": "아직 공개 전",
+     "ok": true
     },
     "docs": {
-     "at": 1795955904,
-     "err": "전 페이지 실패",
-     "ok": false
+     "at": 1795984015,
+     "note": "3/3 페이지",
+     "ok": true
     },
     "news": {
-     "at": 1795955904,
-     "note": "9건",
+     "at": 1795984015,
+     "note": "10건",
      "ok": true
     },
     "polymarket": {
-     "at": 1795955904,
+     "at": 1795984015,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:TxFlow_L1": {
-     "at": 1795955904,
-     "note": "20건",
-     "ok": true
+     "at": 1795984015,
+     "err": "X 수집 실패: https://xcancel.com/TxFlow_L1/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/TxFlow_L1/statuses → HTTP 404",
+     "ok": false
     }
    },
    "sources_all": 1,
-   "sources_ok": 0,
+   "sources_ok": 1,
    "status_note": "자체 L1 퍼프·예측시장 · 토큰·TGE 미발표 · **시즌1 포인트 진행 중**(10/12~, 트레이더 몫 매주 125만 pt · 월요일 마감·화요일 지급, 늦어도 2027년 1분기까지) · 공식 약관: 포인트는 향후 토큰 배분의 한 요소 · 거래 API는 빌더 화이트리스트만(개인 미공개) — 공개 감시 중",
    "upcoming": []
   },
@@ -10716,22 +10634,22 @@
    "site": "https://www.hello.trade",
    "sources": {
     "docs": {
-     "at": 1795955904,
+     "at": 1795984015,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1795955904,
+     "at": 1795984015,
      "note": "7건",
      "ok": true
     },
     "polymarket": {
-     "at": 1795955904,
+     "at": 1795984015,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:hellotradeapp": {
-     "at": 1795955904,
+     "at": 1795984015,
      "note": "20건",
      "ok": true
     }
@@ -10755,17 +10673,17 @@
    "site": "https://titanx.cc",
    "sources": {
     "docs": {
-     "at": 1795955904,
+     "at": 1795984015,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1795955904,
+     "at": 1795984015,
      "note": "3건",
      "ok": true
     },
     "x:TitanExchange_": {
-     "at": 1795955904,
+     "at": 1795984015,
      "note": "9건",
      "ok": true
     }
@@ -10842,22 +10760,22 @@
    "site": "https://www.rise.trade",
    "sources": {
     "docs": {
-     "at": 1795955904,
+     "at": 1795984015,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1795955904,
-     "note": "7건",
+     "at": 1795984015,
+     "note": "8건",
      "ok": true
     },
     "polymarket": {
-     "at": 1795955904,
+     "at": 1795984015,
      "note": "열린 시장 3개",
      "ok": true
     },
     "x:risextrade": {
-     "at": 1795955904,
+     "at": 1795984015,
      "note": "19건",
      "ok": true
     }
