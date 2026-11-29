@@ -6,7 +6,7 @@
       Σ(오늘 기준 가장 최근 타임라인 값) ÷ Σ(최대 IT 전력) — 전력 가중, 계단식.
       Rafiki research 차트와 같은 정의(2026-11-30: 68곳 · 가동 11,063 / 계획 32,136 MW · 34.4% 일치 확인).
 발송: Brief Hub on_change(08:20 이후) — state = 가동률(0.1%p) + 마지막 '일정 변화가 있던 Epoch 판'.
-      둘 중 하나가 바뀐 날만 보낸다(주간 정기 없음). 처음 보는 Epoch 판과 직전 판을 비교해 지연·앞당김·용량 변경·편입·편출을 잡는다.
+      매주 월요일 정기 1회 + 둘 중 하나가 바뀐 날 즉시(2026-11-30 월요일 정기 추가). 처음 보는 Epoch 판과 직전 판을 비교해 지연·앞당김·용량 변경·편입·편출을 잡는다.
 산출: ai_dc_power/data/latest.json(message·photos·state) · history.json(일별) · sites.json(전일 기준값) · versions.json(판별 요약)
       docs/ai-dc-power/index.html · docs/ai-dc-power/img/chart.png
 """

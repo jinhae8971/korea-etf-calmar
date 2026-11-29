@@ -100,11 +100,11 @@ jobs:
                 "path": "ai_dc_power/data/latest.json",
                 "mode": "on_change",
                 "earliest": "08:20",
-                "weekly_day": 7,
+                "weekly_day": 0,
                 "fresh_key": "as_of_kst",
                 "change_key": "state",
                 "alert_key": "alert",
-                "why": "계획 IT 전력 중 가동 비율(Epoch AI Frontier Data Centers · 미국 2026~2030 완공 사이트, 전력 가중) · 가동률(0.1%p)이 바뀌었거나 Epoch 갱신에 일정 변화(지연·앞당김·용량 변경·편입·편출)가 있는 날만, 차트 첨부 · 주간 정기 없음(weekly_day 7 = 해당 요일 없음) (2026-11-30 영길님 요청)"
+                "why": "계획 IT 전력 중 가동 비율(Epoch AI Frontier Data Centers · 미국 2026~2030 완공 사이트, 전력 가중) · 월요일 정기 + 가동률(0.1%p)이 바뀌었거나 Epoch 갱신에 일정 변화(지연·앞당김·용량 변경·편입·편출)가 있는 날 즉시, 차트 첨부 (2026-11-30 영길님 요청, 같은 날 월요일 정기 추가)"
               },
               {
                 "id": "topsignal",
