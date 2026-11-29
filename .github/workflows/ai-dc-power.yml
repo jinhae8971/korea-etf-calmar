@@ -1,0 +1,75 @@
+name: AI DC Power
+
+# 미국 AI 데이터센터 가동률 — 계획 IT 전력 중 얼마나 켜졌나. 2026-11-30 영길님 요청("이거 우리도 만들수있어?" → "응").
+# Epoch AI Frontier Data Centers(CC BY 4.0) 타임라인으로 계산해 ai_dc_power/data/latest.json(message·photos·state)과
+# docs/ai-dc-power/(대시보드·차트)를 커밋한다. 발송은 Brief Hub(on_change, 08:20 이후) — 가동률(0.1%p)이 바뀌었거나
+# Epoch 갱신에 일정 변화(지연·앞당김·용량 변경·편입·편출)가 있는 날만 보낸다.
+# 아침 실행은 Brief Conductor가 workflow_dispatch로 깨운다(이 계정 cron은 몇 시간씩 밀림). 아래 cron은 예비.
+on:
+  schedule:
+    - cron: "13 22 * * *"      # KST 07:13 (예비)
+  push:
+    branches: [main]
+    paths:
+      - "ai_dc_power/*.py"
+      - "ai_dc_power/settings.json"
+      - "ai_dc_power/requirements.txt"
+      - "ai_dc_power/tests/**"
+      - ".github/workflows/ai-dc-power.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ai-dc-power
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # 차트(PNG)만 matplotlib·한글 글꼴 필요 — 실패해도 계산·본문은 만들고, 글꼴이 없으면 차트를 영어 라벨로 그린다.
+      - name: Install deps
+        continue-on-error: true
+        run: |
+          pip install -q -r ai_dc_power/requirements.txt
+          sudo apt-get update -q >/dev/null && sudo apt-get install -y -q fonts-noto-cjk >/dev/null
+
+      - name: Test gate
+        run: python -m unittest discover -s ai_dc_power/tests
+
+      - name: Collect
+        env:
+          TZ: "Asia/Seoul"
+        run: python ai_dc_power/dcpower.py
+
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ai_dc_power/data docs/ai-dc-power
+          if git diff --cached --quiet; then
+            echo "변경 없음 — 커밋 생략"
+            exit 0
+          fi
+          AS_OF=$(python -c "import json;print(json.load(open('ai_dc_power/data/latest.json'))['as_of_kst'])" 2>/dev/null || date +%FT%T)
+          git commit -m "data(ai-dc-power): ${AS_OF} KST"
+          for i in 1 2 3; do
+            if python3 "$GITHUB_WORKSPACE/.github/scripts/verified_push.py"; then exit 0; fi
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            sleep $((i * 5))
+          done
+          echo "::error::3회 시도 후에도 푸시 실패"; exit 1

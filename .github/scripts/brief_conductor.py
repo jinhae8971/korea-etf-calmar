@@ -7,7 +7,8 @@
   → 11/26 13:10 허브가 '베어랠리 레이더 오늘 데이터가 아직 없습니다' 지연 알림을 보냄.
 
 그래서 아침 브리프의 시각은 cron 대신 이 지휘자가 잡는다. 매일 07:41 KST Claude 예약작업이 workflow_dispatch 로 깨우면
-  ① 오늘 데이터가 없는 수집기를 바로 돌리고(끝났는데도 오늘 데이터가 아니면 몇 분 뒤 재시도)
+  ① 오늘 데이터가 없는 수집기(코스피 기준점·고점신호·BTC 매크로·온체인 유동성·체인 수익·AI DC 가동률)를 바로 돌리고
+    (끝났는데도 오늘 데이터가 아니면 몇 분 뒤 재시도)
   ② 각 소스의 earliest 시각마다 Brief Hub 를 깨워 발송시키고, 늦게 들어온 데이터는 들어오는 즉시 허브를 깨우며
   ③ 09:01 에 베어랠리를 돌리고(크립토 일봉 09:00 마감 뒤)
   ④ 오늘 보낼 daily 소스가 다 나가면 끝낸다(평소 09:07 전후, 월요일 10:01, 상한 10:40).
@@ -39,6 +40,7 @@ COLLECTORS = {
     "btc_macro": {"workflow": "btc-macro.yml"},
     "onchain_liquidity": {"workflow": "onchain-liquidity.yml"},
     "hood_chainrev": {"workflow": "hood-chainrev.yml"},
+    "ai_dc_power": {"workflow": "ai-dc-power.yml"},                     # 2026-11-30 추가 (on_change, 08:20)
     "bear_rally": {"workflow": "bear-rally.yml", "at": "09:01", "attempts": 4},   # 일봉 반영이 늦으면 5분 간격 재시도
 }
 SAME_JOB = {"kospi_wave": "kospi_levels"}

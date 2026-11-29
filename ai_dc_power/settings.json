@@ -1,0 +1,16 @@
+{
+ "_comment": "미국 AI 데이터센터 가동률 — 2026-11-30 영길님 요청. 지표 정의·발송 규칙은 dcpower.py 머리말 참고.",
+ "country": "United States",
+ "cohort_years": [2026, 2030],
+ "base_date": "2026-01-01",
+ "horizon_days": 90,
+ "delay_days": 28,
+ "capacity_change_pct": 5,
+ "reach_levels": [50, 75, 100],
+ "urls": {
+  "timelines": "https://epoch.ai/data/data_centers/data_center_timelines.csv",
+  "sites": "https://epoch.ai/data/data_centers/data_centers.csv",
+  "page": "https://epoch.ai/data/frontier-data-centers"
+ },
+ "pages_url": "https://jinhae8971.github.io/korea-etf-calmar/ai-dc-power/"
+}

@@ -114,7 +114,7 @@ class ScheduleTest(unittest.TestCase):
         p = bc.build_plan(CFG, datetime(2026, 11, 26, 7, 41, tzinfo=KST))
         self.assertEqual(set(p.must_send), {"kospi_levels", "kospi_wave", "ai_credit", "topsignal", "btc_macro", "bear_rally"})
         self.assertEqual([c.strftime("%H:%M:%S") for c in p.checkpoints],
-                         ["08:00:30", "08:10:30", "08:30:30", "08:40:30", "08:50:30", "09:05:30"])
+                         ["08:00:30", "08:10:30", "08:20:30", "08:30:30", "08:40:30", "08:50:30", "09:05:30"])
         self.assertIn("hood-chainrev.yml", [j.workflow for j in p.jobs])        # 수집은 매일
         bear = next(j for j in p.jobs if j.workflow == "bear-rally.yml")
         self.assertEqual(bear.at.strftime("%H:%M"), "09:01")
@@ -131,9 +131,10 @@ class DayTest(unittest.TestCase):
         w, c = run_day(datetime(2026, 11, 26, 7, 41, tzinfo=KST), fresh={"ai_credit"})
         collects = {wf for t, wf in w.dispatches if t.startswith("07:41") and wf != bc.HUB_WORKFLOW}
         self.assertEqual(collects, {"kospi-levels.yml", "top-signal.yml", "btc-macro.yml",
-                                    "onchain-liquidity.yml", "hood-chainrev.yml"})
+                                    "onchain-liquidity.yml", "hood-chainrev.yml", "ai-dc-power.yml"})
         self.assertIn(("09:01:00", "bear-rally.yml"), w.dispatches)
-        self.assertEqual(hub_times(w), ["08:00:30", "08:10:30", "08:30:30", "08:40:30", "08:50:30", "09:05:30"])
+        self.assertEqual(hub_times(w), ["08:00:30", "08:10:30", "08:20:30", "08:30:30", "08:40:30", "08:50:30", "09:05:30"])
+        self.assertIn("ai_dc_power", w.sent)                                               # on_change 도 08:20 에 발송 기회
         self.assertTrue(set(bc.build_plan(CFG, w.now).must_send) <= set(w.sent))
         self.assertLess(w.now, datetime(2026, 11, 26, 9, 10, tzinfo=KST))           # 다 보내면 바로 끝
         self.assertLess(w.calls, 150)
