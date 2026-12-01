@@ -1,0 +1,46 @@
+{
+ "date": "2026-12-02",
+ "by": "claude-session (redo, 2026-12-02 수동 실행)",
+ "items": {
+  "hf:llamaindex/OCRia-1": {
+   "importance": 5,
+   "what": "LlamaIndex의 4B 문서 파싱 VLM(Qwen3.5-4B 기반) — 페이지 이미지를 Markdown으로, 표는 HTML로 출력",
+   "perf": "ParseBench 2 85.24로 오픈웨이트 1위·전체 61개 중 7위, olmOCR-bench 표·수식 90.5 vs Infinity-Parser2-Pro 90.2 (자체 발표)",
+   "diff": "병합 셀·대형 표, 차트를 데이터 표로 변환, 취소선·체크박스 서식 보존, 레이아웃 박스(시각적 근거) 제공",
+   "for_us": "연매출 $2M 초과 기업은 별도 상업 라이선스 필요 — 사내 도입은 계약이 전제, 당장은 비교 기준으로",
+   "drop_reason": ""
+  },
+  "hf:llamaindex/OCRia-nano-1": {
+   "importance": 3,
+   "what": "OCRia-1을 증류한 8.1M 파라미터 CPU용 OCR·레이아웃 파이프라인(LiteParse 안에서 동작)",
+   "perf": "ParseBench-2 59.2 vs Indra 55.1·Marker 52.5, 16 vCPU에서 27.8쪽/초 (자체 발표)",
+   "diff": "GPU 없이 CPU·WebAssembly로 구동, 문자 종류별(라틴·CJK·RTL 등) 인식기로 줄 단위 라우팅",
+   "for_us": "GPU 없는 대량 전처리 후보지만 OCRia-1과 같은 매출 기준 상업 라이선스 제한",
+   "drop_reason": ""
+  },
+  "hf:opendatalab/MinerU-HTML-v1.1-qwen3.5-0.8B-compact": {
+   "importance": 2,
+   "what": "웹페이지 HTML에서 본문만 뽑는 Qwen3.5-0.8B 기반 모델",
+   "perf": "공개 벤치 수치 없음",
+   "diff": "",
+   "for_us": "",
+   "drop_reason": "웹 HTML 본문 추출용"
+  },
+  "gh-rel:opendatalab/MinerU@mineru-4.3.0-released": {
+   "importance": 3,
+   "what": "MinerU 4.3.0 — 오픈소스 PDF·문서 파싱 파이프라인 정기 업데이트",
+   "perf": "공개 벤치 수치 없음",
+   "diff": "Flash 모드가 어려운 쪽(표본의 약 7%)만 레이아웃 모델로 넘김, 표 구조·셀 텍스트 복원과 작은 판형 해상도 보정 개선",
+   "for_us": "표 복원 개선은 표·KIE에 유리하나 계열사 합산 월매출 $20M 초과 시 별도 상업 라이선스 필요",
+   "drop_reason": ""
+  },
+  "gh-rel:docling-project/docling-core@v2.109.0": {
+   "importance": 2,
+   "what": "Docling 데이터 모델·직렬화 라이브러리 정기 릴리스",
+   "perf": "공개 벤치 수치 없음",
+   "diff": "",
+   "for_us": "",
+   "drop_reason": "버그 수정 위주"
+  }
+ }
+}
