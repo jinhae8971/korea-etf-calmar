@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import curate  # noqa: E402
 import radar  # noqa: E402
-from test_radar import FakeHttp, FakeLLM, brief  # noqa: E402
+from test_radar import FakeHttp, brief  # noqa: E402
 
 KST = radar.KST
 CFG = radar.load_json(radar.SETTINGS)
@@ -163,106 +163,27 @@ class VerifyTest(unittest.TestCase):
         self.assertEqual(curate.numbers("Qwen3.5-4B 와 PaddleOCR-VL-1.6"), ["4", "1.6"])   # 글자에 붙은 3.5 는 이름으로 보고 뺀다
 
 
-class FakeModelsHttp(FakeHttp):
-    """GitHub Models 응답 대본: [(코드, 페이로드, 헤더)] 를 차례로 돌려준다."""
-
-    def __init__(self, script):
-        super().__init__([])
-        self.script, self.bodies, self.slept = list(script), [], []
-        self.sleep = self.slept.append
-
-    def post_json(self, url, obj, headers=None, timeout=90):
-        self.bodies.append(obj)
-        return self.script.pop(0)
-
-
-def ok(content):
-    return 200, {"choices": [{"message": {"content": content}}]}, {}
-
-
-class GHModelsTest(unittest.TestCase):
-    def test_rate_limit_falls_back_to_next_model(self):
-        h = FakeModelsHttp([(429, {"error": {"code": "RateLimitReached", "message": "rate limit"}}, {"Retry-After": "5"}),
-                            (429, {"error": {"message": "rate limit"}}, {"Retry-After": "86400"}),
-                            ok('{"importance": 4, "what": "a"}')])
-        llm = curate.GHModels(h, "tok", ["openai/gpt-4.1", "openai/gpt-4.1-mini"], 7, out=lambda *_: None)
-        self.assertEqual(llm.chat_json("s", "u")["importance"], 4)
-        self.assertEqual(llm.used, "openai/gpt-4.1-mini")
-        self.assertEqual([b["model"] for b in h.bodies], ["openai/gpt-4.1", "openai/gpt-4.1", "openai/gpt-4.1-mini"])
-        self.assertIn(5, h.slept)                                   # Retry-After 를 지킨다
-        self.assertEqual(h.bodies[0]["response_format"], {"type": "json_object"})
-
-    def test_non_json_200_is_reported_not_crash(self):
-        bad = (200, radar.json_body(b"<html>sign in</html>", {"Content-Type": "text/html"}, "https://x"), {})
-        h = FakeModelsHttp([bad, bad, bad, bad, bad, bad])
-        log = []
-        llm = curate.GHModels(h, "t", ["m1", "m2"], 0, out=log.append)
-        with self.assertRaises(curate.LLMError) as cm:
-            llm.chat_json("s", "u")
-        self.assertIn("JSON 아닌 응답(type text/html", str(cm.exception))
-        self.assertEqual(len(h.bodies), 6)                          # 모델마다 3번까지 다시
-        self.assertEqual(radar.json_body(b"", {}), {"message": "빈 응답"})
-        self.assertEqual(radar.json_body(b'\xef\xbb\xbf{"a": 1}', {}), {"a": 1})
-
-    def test_permission_error_is_fatal_and_token_hidden(self):
-        h = FakeModelsHttp([(403, {"error": {"message": "no models permission for ghs_SECRET123456"}}, {})])
-        llm = curate.GHModels(h, "ghs_SECRET123456", ["openai/gpt-4.1"], 0, out=lambda *_: None)
-        with self.assertRaises(curate.LLMError) as cm:
-            llm.chat_json("s", "u")
-        self.assertTrue(cm.exception.fatal)
-        self.assertIn("models: read", str(cm.exception))
-        self.assertNotIn("SECRET123456", str(cm.exception))
-
-    def test_response_format_unsupported_retries_without_it(self):
-        h = FakeModelsHttp([(400, {"error": {"message": "response_format is not supported"}}, {}),
-                            ok('{"importance": 3}')])
-        llm = curate.GHModels(h, "t", ["m1"], 0, out=lambda *_: None)
-        self.assertEqual(llm.chat_json("s", "u")["importance"], 3)
-        self.assertNotIn("response_format", h.bodies[1])
-
-    def test_too_long_shrinks_evidence(self):
-        h = FakeModelsHttp([(413, {"error": {"code": "tokens_limit_reached", "message": "Request body too large"}}, {}),
-                            ok('{"importance": 5, "what": "OCRia-1", "perf": "olmOCR-bench 90.5 vs 90.2 (자체 발표)"}')])
-        llm = curate.GHModels(h, "t", ["m1"], 0, out=lambda *_: None)
-        ev = curate.focus_card(CARD, 9000) + "\n" + "filler " * 600
-        s = curate.summarize(model_item(), ev, None, OCR, llm, CFG, out=lambda *_: None)
-        self.assertEqual(s["importance"], 5)
-        self.assertEqual(s["perf"], "olmOCR-bench 90.5 vs 90.2 (자체 발표)")      # 근거에 있는 수치는 그대로
-        self.assertLess(len(h.bodies[1]["messages"][1]["content"]), len(h.bodies[0]["messages"][1]["content"]))
-
-
-class CurateTest(unittest.TestCase):
-    def test_prompt_has_focus_reference_and_rules(self):
-        llm = FakeLLM([("OCRia-1", brief(5, "LlamaIndex 의 4B 문서 VLM"))])
+class InboxTest(unittest.TestCase):
+    def test_entry_has_header_evidence_reference(self):
         h = FakeHttp([("/raw/main/README.md", CARD.encode()),
                       ("api/papers/2611.00092", {"summary": "We introduce OCRia-1, a 4B VLM for document parsing."})])
         ref = curate.parse_omnidocbench(ODB)
         ref["top"] = 10
-        res = curate.curate_topic(OCR, [model_item()], h, llm, ref, CFG, out=lambda *_: None)
-        self.assertEqual(len(res.kept), 1)
-        user = llm.prompts[0]
-        self.assertIn("[모델 카드 발췌]", user)
-        self.assertIn("OCRia-1 (4B) | 90.5 | 84", user)
-        self.assertIn("[연결된 논문 2611.00092 초록]", user)
-        self.assertIn("base_model: Qwen/Qwen3.5-4B", user)
-        self.assertIn("[기준표] OmniDocBench v1.6_full 공식 리더보드(2026-11-26 갱신)", user)
-        self.assertIn("(이 항목은 기준표에 아직 없음)", user)
-
-    def test_keep_drop_group_and_order(self):
-        items = [release_item("docling-project/docling-core", "v2.109.0", 1, "Fixed typing."),
-                 release_item("docling-project/docling-core", "v2.108.0", 3, "Added a field."),
-                 model_item(),
-                 radar.Item("arxiv:2611.1", "ocr", "paper", "A New Table Parser", "https://arxiv.org/abs/2611.1",
-                            NOW - timedelta(days=1), 9, ["12/01"], {"abstract": "We parse tables. TEDS 93.1."})]
-        llm = FakeLLM([("이름: llamaindex/OCRia-1", brief(4, "4B VLM")), ("A New Table Parser", brief(5, "표 파서", "TEDS 93.1 (자체 발표)")),
-                       ("docling-core v2.109.0", {"importance": 2, "drop_reason": "타입 수정 위주"})])
-        res = curate.curate_topic(OCR, items, FakeHttp([]), llm, None, CFG, out=lambda *_: None)
-        self.assertEqual([i.title for i, _ in res.kept], ["A New Table Parser", "llamaindex/OCRia-1"])   # 중요도 순
-        self.assertEqual([(i.title, r) for i, r in res.dropped], [("docling-project/docling-core v2.109.0", "타입 수정 위주")])
-        self.assertEqual([i.title for i in res.covered], ["docling-project/docling-core v2.108.0"])      # 같은 저장소 이전 릴리스는 묶음
-        self.assertIn("+이전 1개", res.dropped[0][0].facts)
-        self.assertIn("Added a field.", llm.prompts[-1])                                             # 묶인 릴리스 노트도 근거로
-        self.assertEqual(set(res.judged_ids()), {i.id for i in items})
+        t = curate.make_inbox_topic(OCR, [model_item()], h, ref, CFG)
+        e = t["items"][0]
+        self.assertEqual(e["item"]["id"], "hf:llamaindex/OCRia-1")
+        self.assertIn("base_model: Qwen/Qwen3.5-4B", e["header"])
+        self.assertIn("[모델 카드 발췌]", e["evidence"])
+        self.assertIn("OCRia-1 (4B) | 90.5 | 84", e["evidence"])
+        self.assertIn("[연결된 논문 2611.00092 초록]", e["evidence"])
+        self.assertIn("[기준표] OmniDocBench v1.6_full 공식 리더보드(2026-11-26 갱신)", e["reference"])
+        self.assertIn("(이 항목은 기준표에 아직 없음)", e["reference"])
+        self.assertIn("OCR·문서 파싱 신기술", t["rules"])
+        self.assertIn("공개 벤치 수치 없음", t["rules"])
+        self.assertEqual(t["reference_headline"], "기준표: OmniDocBench v1.6_full 1위 Sangfor-OCR Overall 97.12 (11/26 갱신)")
+        self.assertIn("문서 OCR 내재화", t["focus"])
+        import json
+        json.dumps(t, ensure_ascii=False)                              # 파일로 저장할 수 있어야 한다
 
     def test_release_evidence_has_custom_license(self):
         import base64
@@ -276,33 +197,58 @@ class CurateTest(unittest.TestCase):
         ev = curate.gather_evidence(release_item("docling-project/docling-core", "v2.109.0", 1), h, 9000)
         self.assertIn("[저장소 라이선스] MIT", ev)
 
-    def test_cap_and_fatal_error(self):
-        items = [model_item(f"org/ocr-{i}", likes=100 - i) for i in range(4)]
-        cfg = dict(CFG, brief=dict(CFG["brief"], max_llm_calls_per_topic=2))
-        res = curate.curate_topic(OCR, items, FakeHttp([]), FakeLLM([("ocr-", brief(3, "x"))]), None, cfg, out=lambda *_: None)
-        self.assertEqual(len(res.kept), 2)
-        self.assertEqual(len(res.skipped), 2)                      # 상한 밖은 다음 실행으로
-        res = curate.curate_topic(OCR, items, FakeHttp([]), FakeLLM(fail_all="x"), None, CFG, out=lambda *_: None)
-        self.assertEqual(len(res.failed), 4)
+    def test_group_cap_and_roundtrip(self):
+        items = [release_item("docling-project/docling-core", "v2.109.0", 1, "Fixed typing."),
+                 release_item("docling-project/docling-core", "v2.108.0", 3, "Added a field.")] + \
+                [model_item(f"org/ocr-{i}", likes=100 - i) for i in range(3)]
+        cfg = dict(CFG, brief=dict(CFG["brief"], max_items_per_topic=3))
+        t = curate.make_inbox_topic(OCR, items, FakeHttp([]), None, cfg)
+        self.assertEqual([e["item"]["title"] for e in t["items"]], ["org/ocr-0", "org/ocr-1", "org/ocr-2"])
+        self.assertEqual([d["title"] for d in t["over_cap"]], ["docling-project/docling-core v2.109.0"])   # 상한 밖은 다음 날
+        self.assertEqual([d["title"] for d in t["covered"]], ["docling-project/docling-core v2.108.0"])     # 이전 릴리스는 묶음
+        t = curate.make_inbox_topic(OCR, items[:2], FakeHttp([]), None, CFG)
+        self.assertIn("+이전 1개", t["items"][0]["item"]["facts"])
+        self.assertIn("Added a field.", t["items"][0]["evidence"])                                          # 묶인 노트도 근거로
+        back = curate.item_from_dict(curate.item_to_dict(model_item()))
+        self.assertEqual((back.id, back.kind, back.extra["arxiv"], back.facts[1]), ("hf:llamaindex/OCRia-1", "model", ["2611.00092"], "5.17B"))
 
-        class Fatal(FakeLLM):
-            def chat_json(self, system, user, max_tokens=900):
-                self.calls += 1
-                raise curate.LLMError("권한 없음", fatal=True)
-        f = Fatal()
-        res = curate.curate_topic(OCR, items, FakeHttp([]), f, None, CFG, out=lambda *_: None)
-        self.assertEqual((f.calls, len(res.failed)), (1, 4))        # 권한 문제는 한 번만 부딪히고 멈춘다
-        res = curate.curate_topic(OCR, items, FakeHttp([]), None, None, CFG, out=lambda *_: None)
-        self.assertEqual(len(res.failed), 4)
 
-    def test_unverified_number_removed_in_summary(self):
-        llm = FakeLLM([("OCRia-1", brief(5, "4B VLM", "OmniDocBench 98.9 로 1위 (자체 발표)", "차트를 표로"))])
+class BriefsTest(unittest.TestCase):
+    def topic(self):
+        items = [model_item(), release_item("docling-project/docling-core", "v2.109.0", 1, "Fixed typing."),
+                 radar.Item("arxiv:2611.1", "ocr", "paper", "A New Table Parser", "https://arxiv.org/abs/2611.1",
+                            NOW - timedelta(days=1), 9, ["12/01"], {"abstract": "We parse tables. TEDS 93.1."})]
+        h = FakeHttp([("/raw/main/README.md", CARD.encode())])
+        return curate.make_inbox_topic(OCR, items, h, None, CFG)
+
+    def test_apply_keep_drop_missing_and_verify(self):
+        t = self.topic()
         log = []
-        res = curate.curate_topic(OCR, [model_item()], FakeHttp([("/raw/main/README.md", CARD.encode())]), llm, None, CFG, log.append)
-        s = res.kept[0][1]
-        self.assertEqual(s["perf"], curate.NO_BENCH)                  # 카드에 없는 98.9 → 지움
-        self.assertEqual(s["diff"], "차트를 표로")
+        br = curate.apply_briefs(t, {
+            "hf:llamaindex/OCRia-1": brief(4, "4B VLM", "OmniDocBench 98.9 로 1위 (자체 발표)", "차트를 표로"),
+            "arxiv:2611.1": brief(5, "표 파서", "TEDS 93.1 (자체 발표)"),
+            "gh-rel:docling-project/docling-core@v2.109.0": {"importance": 2, "drop_reason": "타입 수정 위주"},
+        }, CFG, log.append)
+        self.assertEqual([i.title for i, _ in br.kept], ["A New Table Parser", "llamaindex/OCRia-1"])   # 중요도 순
+        self.assertEqual(br.kept[1][1]["perf"], curate.NO_BENCH)                                       # 카드에 없는 98.9 → 지움
+        self.assertEqual(br.kept[0][1]["perf"], "TEDS 93.1 (자체 발표)")                                  # 근거에 있으면 그대로
+        self.assertEqual([(i.title, r) for i, r in br.dropped], [("docling-project/docling-core v2.109.0", "타입 수정 위주")])
         self.assertTrue(any("[검증]" in x and "98.9" in x for x in log))
+        br = curate.apply_briefs(t, {"arxiv:2611.1": brief(3, "표 파서")}, CFG, log.append)
+        self.assertEqual(len(br.failed), 2)                            # 요약이 빠진 항목은 보내지 않고 보류
+
+    def test_check_briefs(self):
+        t = self.topic()
+        inbox = {"date": "2026-12-02", "topics": [t]}
+        good = {"date": "2026-12-02", "items": {
+            "hf:llamaindex/OCRia-1": brief(5, "4B VLM", "olmOCR-bench 90.5 vs 90.2 (자체 발표)"),
+            "arxiv:2611.1": brief(4, "표 파서", "TEDS 93.1 (자체 발표)"),
+            "gh-rel:docling-project/docling-core@v2.109.0": {"importance": 2, "drop_reason": "타입 수정 위주"}}}
+        self.assertEqual(curate.check_briefs(inbox, good), [])
+        bad = {"date": "2026-12-01", "items": {"hf:llamaindex/OCRia-1": brief(9, "", "")}}
+        probs = "\n".join(curate.check_briefs(inbox, bad))
+        for frag in ("date(2026-12-01)", "importance 는 1~5", "arxiv:2611.1: 요약 없음"):
+            self.assertIn(frag, probs)
 
 
 class MessageTest(unittest.TestCase):

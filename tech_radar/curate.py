@@ -2,15 +2,15 @@
 
 "새로운 게 올라왔다고만 주면 안 돼 — 기존 SOTA 대비 성능 차이·핵심 기능 차이를 요약해서 같이 보여줘야지."
 
-흐름
-  1. 원문 모으기 — 모델 카드의 소개·벤치·라이선스 부분, 연결된 논문 초록, 논문 초록, 릴리스 노트, PR 본문,
-     리더보드 README 변경분.
-  2. 기준표 — 주제별 공식 리더보드를 매번 새로 읽는다(값을 코드에 적어 두지 않는다).
-     OCR: OmniDocBench README 의 end-to-end 표, L2: RouterArena README 의 리더보드.
-  3. 요약 — GitHub Models(워크플로 기본 토큰 + permissions: models: read, 새 시크릿 없음)로 항목마다
-     무엇·SOTA 대비·핵심 차이·우리 과제 와 중요도(1~5)를 JSON 으로 받는다.
-  4. 검증 — 근거(원문·기준표)에 없는 숫자가 들어간 문장은 지운다. 반올림만 허용.
-  5. 선별 — 중요도가 기준(기본 3) 이상인 것만 보내고, 나머지는 사유와 함께 한 줄로 '제외'에 적는다.
+두 단계로 나눈다 — 판단은 Claude, 수집·검증·발송은 Actions.
+  1. 수집(Actions, 07:41) — 새 항목마다 원문(모델 카드의 소개·벤치·라이선스 절, 연결 논문 초록, 논문 초록, 릴리스 노트
+     +저장소 라이선스, PR 본문, 리더보드 README 변경분)과 주제별 공식 리더보드 기준표(OCR: OmniDocBench, L2: RouterArena —
+     매번 새로 읽음)를 모아 data/inbox.json 에 올린다.
+  2. 요약(예약 Claude 작업, 07:52) — BRIEF_RULES.md 대로 항목마다 무엇·SOTA 대비·핵심 차이·우리 과제 + 중요도(1~5)를
+     data/briefs.json 에 쓰고 `radar.py --mode check` 로 점검한 뒤 tech_radar/.run 을 "send" 로 바꿔 push 한다.
+  3. 발송(Actions, send) — 근거에 없는 숫자가 든 문장은 지우고(반올림만 허용), 중요도 3 이상만 보낸다(5 는 [주목]).
+     나머지는 '제외 N건: 이름(사유)' 한 줄. 요약이 없는 항목은 나열해서 보내지 않고 다음 날 다시 다룬다.
+(처음엔 GitHub Models 로 요약하려 했으나 2026-07-30 서비스가 종료돼 이 구조로 바꿈 — 새 시크릿 없음.)
 """
 from __future__ import annotations
 
@@ -21,7 +21,6 @@ import re
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
 
-MODELS_URL = "https://models.github.ai/inference/chat/completions"
 HF = "https://huggingface.co"
 GH_API = "https://api.github.com"
 
@@ -39,16 +38,6 @@ NO_BENCH = "공개 벤치 수치 없음"
 STOP_TOKENS = {"model", "models", "release", "released", "router", "routing", "semantic", "project", "labs", "document",
                "documents", "parse", "parsing", "parser", "core", "base", "large", "small", "mini", "nano", "compact",
                "github", "readme", "llm", "llms", "vision", "language", "technical", "report", "with", "from", "for"}
-
-
-class LLMError(Exception):
-    def __init__(self, msg: str, fatal: bool = False):
-        super().__init__(msg)
-        self.fatal = fatal
-
-
-class TooLong(LLMError):
-    pass
 
 
 # ---------------- 텍스트 다듬기 ----------------
@@ -440,95 +429,17 @@ def repo_license(http, repo: str) -> str:
         return ""
 
 
-# ---------------- GitHub Models ----------------
-class GHModels:
-    """GitHub Models(OpenAI 호환 chat/completions). Actions 기본 토큰에 permissions: models: read 가 있으면 된다.
-    무료 한도(분당 10~15회, 요청당 입력 8천 토큰)를 넘지 않게 호출 사이를 띄우고, 한도에 걸리면 다음 모델로 넘어간다."""
-
-    def __init__(self, http, token: str, models: list, gap_sec: float = 7.0, out=print):
-        self.http, self.token, self.models, self.gap, self.out = http, token, list(models), gap_sec, out
-        self.calls, self.used, self.dead = 0, None, set()
-
-    def chat_json(self, system: str, user: str, max_tokens: int = 900) -> dict:
-        last = "사용할 모델 없음"
-        for m in self.models:
-            if m in self.dead:
-                continue
-            use_format = True
-            for attempt in range(3):
-                if self.calls:
-                    self.http.sleep(self.gap)
-                self.calls += 1
-                body = {"model": m, "temperature": 0.1, "max_tokens": max_tokens,
-                        "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
-                if use_format:
-                    body["response_format"] = {"type": "json_object"}
-                code, payload, hdr = self.http.post_json(
-                    MODELS_URL, body, {"Authorization": f"Bearer {self.token}", "Accept": "application/vnd.github+json",
-                                       "X-GitHub-Api-Version": "2022-11-28"})
-                if code == 200:
-                    try:
-                        obj = parse_json_obj(payload["choices"][0]["message"]["content"])
-                        self.used = m
-                        return obj
-                    except (KeyError, IndexError, TypeError, ValueError) as e:
-                        detail = payload.get("message") if isinstance(payload, dict) else None
-                        last = f"{m}: 응답 해석 실패({detail or type(e).__name__ + ' ' + str(e)[:60]})"
-                        self.out(f"[요약] {last}")
-                        continue
-                err = payload.get("error") if isinstance(payload, dict) else None
-                msg = (err.get("message") if isinstance(err, dict) else None) or (payload or {}).get("message") or ""
-                code_s = (err.get("code") if isinstance(err, dict) else "") or ""
-                msg = str(msg)[:200]
-                if self.token and len(self.token) >= 8:
-                    msg = msg.replace(self.token, "***")
-                if code == 413 or "tokens_limit" in str(code_s) or "too large" in msg.lower():
-                    raise TooLong(f"{m}: 입력이 큼({msg[:80]})")
-                if code in (401, 403):
-                    raise LLMError(f"GitHub Models 권한 없음(HTTP {code}) — 워크플로 permissions 에 models: read 필요. {msg[:80]}",
-                                   fatal=True)
-                if code == 400 and use_format and "response_format" in msg:
-                    use_format = False
-                    continue
-                if code == 429:
-                    ra = (hdr or {}).get("Retry-After") or (hdr or {}).get("retry-after") or ""
-                    wait = int(ra) if str(ra).isdigit() else 20
-                    if attempt == 0 and wait <= 60:
-                        self.out(f"[요약] {m} 호출 한도 — {wait}초 뒤 다시")
-                        self.http.sleep(wait)
-                        continue
-                    self.dead.add(m)
-                    last = f"{m}: 호출 한도(429) {msg[:80]}"
-                    break
-                if code in (400, 404) and ("model" in msg.lower() or "unknown" in msg.lower()):
-                    self.dead.add(m)
-                last = f"{m}: HTTP {code} {msg[:120]}"
-                break
-        raise LLMError(last)
-
-
-def make_llm(http, env: dict, cfg: dict, out=print):
-    token = env.get("MODELS_TOKEN") or env.get("GH_TOKEN") or env.get("GITHUB_TOKEN") or ""
-    if not token:
-        return None
-    b = cfg.get("brief", {})
-    return GHModels(http, token, b.get("models", ["openai/gpt-4.1", "openai/gpt-4.1-mini"]), b.get("call_gap_sec", 7), out)
-
-
-# ---------------- 요약 ----------------
-SYSTEM = """너는 매일 아침 {topic} 신기술 소식을 골라 정리하는 기술 레이더 편집자다. 독자는 이 분야를 잘 아는 그룹장이고 휴대폰으로 항목당 10초 안에 읽는다.
-규칙
-1. 숫자는 [근거]와 [기준표]에 적힌 것만 그대로 옮긴다. 근거에 없는 숫자를 만들거나 차이·비율을 계산하지 않는다. 비교는 "A 85.24 vs B 78.50"처럼 두 값을 나란히 쓴다.
-2. 원문(모델 카드·논문·릴리스 노트)이 스스로 밝힌 수치 뒤에는 "(자체 발표)", [기준표]에서 가져온 수치 뒤에는 "(공식 리더보드)"를 붙인다.
-3. perf: 같은 벤치가 [기준표]에 있으면 기준표 1위·상위권과 비교한다. 다른 벤치뿐이면 원문이 비교한 가장 강한 상대와의 수치를 쓴다. 벤치 수치가 없으면 "{no_bench}"이라고만 쓴다.
+# ---------------- 요약 규칙 ----------------
+RULES = """너는 매일 아침 {topic} 신기술 소식을 골라 정리하는 기술 레이더 편집자다. 독자는 이 분야를 잘 아는 그룹장이고 휴대폰으로 항목당 10초 안에 읽는다.
+1. 숫자는 그 항목의 evidence 와 reference 에 적힌 것만 그대로 옮긴다. 근거에 없는 숫자를 만들거나 차이·비율을 계산하지 않는다. 비교는 "A 85.24 vs B 78.50"처럼 두 값을 나란히 쓴다.
+2. 원문(모델 카드·논문·릴리스 노트)이 스스로 밝힌 수치 뒤에는 "(자체 발표)", reference(공식 리더보드)에서 가져온 수치 뒤에는 "(공식 리더보드)"를 붙인다.
+3. perf: 같은 벤치가 reference 에 있으면 기준표 1위·상위권과 비교한다. 다른 벤치뿐이면 원문이 비교한 가장 강한 상대와의 수치를 쓴다. 벤치 수치가 없으면 "{no_bench}"이라고만 쓴다.
 4. 릴리스·PR이면 perf에 이전 버전 대비 정확도·속도 변화(수치가 있으면), diff에 새로 지원하는 모델·기능을 쓴다. 리더보드 갱신이면 perf에 새로 오른 모델과 순위·점수를 쓴다.
 5. what: 무엇인지(누가 만든, 어떤 구조·크기, 입력→출력). diff: 기존 대표 모델·도구와 다른 핵심 기능 1~2개.
-6. for_us: [우리 과제] 관점의 시사점 한 문장(라이선스·한국어·서빙 방식 같은 실제 제약 포함). 관련이 없으면 빈 문자열.
+6. for_us: 우리 과제(아래 focus) 관점의 시사점 한 문장 — 라이선스(매출·규모 제한이 있으면 대기업은 쓸 수 없다고 본다)·한국어·서빙 방식 같은 실제 제약을 포함. 관련이 없으면 빈 문자열.
 7. 각 필드는 한국어 한 문장, 90자 이내. 모델·벤치·기술 이름은 영어 그대로 쓰고 홍보성 표현은 뺀다.
 8. importance: 5=SOTA 경신·근접(기준표 상위 3위권 또는 그에 준하는 자체 발표)이거나 우리 과제에 바로 쓸 수 있음 / 4=의미 있는 성능 향상·새 모델 지원·큰 속도 개선 / 3=참고할 만한 새 기능·방법 / 2=소규모 개선·버그 수정·문서·의존성 변경 / 1=주제와 무관·파생본·중복.
-9. drop_reason: importance가 2 이하일 때 제외 사유를 15자 이내로(예: "버그 수정 위주", "웹 HTML 추출용").
-[우리 과제] {focus}
-JSON 객체 하나만 출력한다: {{"importance": 정수, "what": "", "perf": "", "diff": "", "for_us": "", "drop_reason": ""}}"""
+9. drop_reason: importance가 2 이하일 때 제외 사유를 15자 이내로(예: "버그 수정 위주", "웹 HTML 추출용"). 3 이상이면 빈 문자열."""
 
 
 def item_header(it) -> str:
@@ -540,26 +451,49 @@ def item_header(it) -> str:
             extra = f" | base_model: {base[0]}"
         if it.extra.get("pipeline"):
             extra += f" | pipeline: {it.extra['pipeline']}"
-    return f"[항목] 종류: {KIND_KO.get(it.kind, it.kind)} | 이름: {it.title} | 정보: {facts}{extra} | 링크: {it.url}"
+    return f"종류: {KIND_KO.get(it.kind, it.kind)} | 이름: {it.title} | 정보: {facts}{extra} | 링크: {it.url}"
 
 
-def summarize(it, evidence: str, ref: dict | None, topic: dict, llm, cfg: dict, out=print) -> dict:
+# ---------------- 받은편지함(inbox) ↔ 항목 ----------------
+KEEP_EXTRA = ("repo", "arxiv", "tags", "pipeline", "sha")
+
+
+def item_to_dict(it) -> dict:
+    return {"id": it.id, "topic": it.topic, "kind": it.kind, "title": it.title, "url": it.url,
+            "when": it.when.isoformat(), "score": it.score, "facts": list(it.facts),
+            "extra": {k: v for k, v in (it.extra or {}).items() if k in KEEP_EXTRA}}
+
+
+def item_from_dict(d: dict):
+    from datetime import datetime
+    from types import SimpleNamespace
+    return SimpleNamespace(id=d["id"], topic=d["topic"], kind=d["kind"], title=d["title"], url=d["url"],
+                           when=datetime.fromisoformat(d["when"]), score=d.get("score", 0), facts=list(d.get("facts", [])),
+                           extra=dict(d.get("extra", {})))
+
+
+def make_inbox_topic(topic: dict, items: list, http, ref: dict | None, cfg: dict) -> dict:
+    """주제 하나의 요약 재료. 같은 저장소 잇단 릴리스는 최신 하나로 묶고(이전 노트는 근거에 덧붙임), 상한 밖은 다음 날로."""
     b = cfg.get("brief", {})
-    system = SYSTEM.format(topic=topic["title"], focus=topic.get("focus", ""), no_bench=NO_BENCH)
-    refb = reference_block(ref, it.title)
-    ev = evidence
-    for _ in range(3):
-        user = "\n".join(x for x in (item_header(it), "[근거]\n" + ev, refb) if x)
-        try:
-            raw = llm.chat_json(system, user, b.get("max_tokens", 900))
-            break
-        except TooLong:
-            if len(ev) < 1500:
-                raise
-            ev = ev[: len(ev) // 2]
-            out(f"[요약] 입력이 커서 근거를 {len(ev)}자로 줄여 다시: {it.title}")
-    else:
-        raise LLMError("입력 축소 후에도 실패")
+    heads, covered = group_releases(items)
+    cands = sorted(heads, key=lambda i: (KIND_ORDER.get(i.kind, 9), -i.score, -i.when.timestamp()))
+    cap = int(b.get("max_items_per_topic", 12))
+    entries = []
+    for it in cands[:cap]:
+        entries.append({"item": item_to_dict(it), "header": item_header(it),
+                        "evidence": gather_evidence(it, http, int(b.get("evidence_chars", 9000))),
+                        "reference": reference_block(ref, it.title)})
+    return {"id": topic["id"], "title": topic["title"], "focus": topic.get("focus", ""),
+            "rules": RULES.format(topic=topic["title"], no_bench=NO_BENCH),
+            "reference_headline": ref_headline(ref), "n_candidates": len(items), "items": entries,
+            "covered": [item_to_dict(i) for i in covered], "over_cap": [item_to_dict(i) for i in cands[cap:]]}
+
+
+def entry_pool(e: dict) -> set:
+    return number_pool(e.get("evidence", ""), e.get("reference", ""), e.get("header", ""))
+
+
+def normalize(raw: dict) -> dict:
     try:
         imp = int(raw.get("importance", 0))
     except (TypeError, ValueError):
@@ -568,12 +502,72 @@ def summarize(it, evidence: str, ref: dict | None, topic: dict, llm, cfg: dict, 
     for k in FIELDS + ("drop_reason",):
         v = raw.get(k, "")
         s[k] = re.sub(r"\s+", " ", str(v if v is not None else "")).strip()[:160]
-    pool = number_pool(evidence, refb, item_header(it))
-    removed = verify(s, pool)
-    for k, bad in removed:
-        out(f"[검증] 근거에 없는 수치 {bad} → '{k}' 지움: {it.title}")
-    s["removed"] = [k for k, _ in removed]
     return s
+
+
+def check_briefs(inbox: dict, briefs: dict, max_len: int = 110) -> list[str]:
+    """예약 Claude 작업이 push 하기 전에 돌리는 점검. 문제가 없으면 빈 목록."""
+    probs = []
+    if not inbox:
+        return ["inbox.json 없음"]
+    if not briefs or briefs.get("date") != inbox.get("date"):
+        probs.append(f"briefs.json 의 date({(briefs or {}).get('date')})가 inbox 날짜({inbox.get('date')})와 다름")
+    got = (briefs or {}).get("items") or {}
+    known = set()
+    for t in inbox.get("topics", []):
+        for e in t.get("items", []):
+            iid = e["item"]["id"]
+            known.add(iid)
+            raw = got.get(iid)
+            if raw is None:
+                probs.append(f"{iid}: 요약 없음")
+                continue
+            try:
+                imp = int(raw.get("importance"))
+            except (TypeError, ValueError):
+                imp = 0
+            if not 1 <= imp <= 5:
+                probs.append(f"{iid}: importance 는 1~5 정수")
+            if imp >= 3 and not str(raw.get("what") or "").strip():
+                probs.append(f"{iid}: what 비어 있음")
+            if imp >= 3 and not str(raw.get("perf") or "").strip():
+                probs.append(f"{iid}: perf 비어 있음(수치가 없으면 '{NO_BENCH}')")
+            if 1 <= imp <= 2 and not str(raw.get("drop_reason") or "").strip():
+                probs.append(f"{iid}: importance {imp} 인데 drop_reason 없음")
+            pool = entry_pool(e)
+            for k in FIELDS:
+                v = str(raw.get(k) or "")
+                if len(v) > max_len:
+                    probs.append(f"{iid}: {k} {len(v)}자 — {max_len}자 이내로")
+                bad = [n for n in numbers(v) if not supported(n, pool)]
+                if bad:
+                    probs.append(f"{iid}: {k} 의 숫자 {bad} 가 근거에 없음")
+    for iid in got:
+        if iid not in known:
+            probs.append(f"{iid}: inbox 에 없는 항목")
+    return probs
+
+
+def apply_briefs(inbox_topic: dict, brief_items: dict, cfg: dict, out=print) -> "Brief":
+    """inbox 의 한 주제 + 요약 → 선별 결과. 근거에 없는 숫자가 든 필드는 여기서도 다시 지운다."""
+    min_imp = int(cfg.get("brief", {}).get("min_importance", 3))
+    res = Brief(covered=[item_from_dict(d) for d in inbox_topic.get("covered", [])],
+                skipped=[item_from_dict(d) for d in inbox_topic.get("over_cap", [])])
+    for e in inbox_topic.get("items", []):
+        it = item_from_dict(e["item"])
+        raw = (brief_items or {}).get(it.id)
+        if raw is None:
+            res.failed.append(it)
+            continue
+        s = normalize(raw)
+        for k, bad in verify(s, entry_pool(e)):
+            out(f"[검증] 근거에 없는 수치 {bad} → '{k}' 지움: {it.title}")
+        if s["importance"] >= min_imp:
+            res.kept.append((it, s))
+        else:
+            res.dropped.append((it, s.get("drop_reason") or "중요도 낮음"))
+    res.kept.sort(key=lambda x: (-x[1]["importance"], KIND_ORDER.get(x[0].kind, 9), -x[0].score))
+    return res
 
 
 # ---------------- 선별 ----------------
@@ -609,42 +603,6 @@ def group_releases(items: list) -> tuple[list, list]:
         heads.append(top)
         covered += rows[1:]
     return heads, covered
-
-
-def curate_topic(topic: dict, items: list, http, llm, ref: dict | None, cfg: dict, out=print) -> Brief:
-    b = cfg.get("brief", {})
-    heads, covered = group_releases(items)
-    cands = sorted(heads, key=lambda i: (KIND_ORDER.get(i.kind, 9), -i.score, -i.when.timestamp()))
-    res = Brief(covered=covered)
-    if llm is None:
-        res.failed = cands
-        res.errors.append("요약 엔진 없음(MODELS_TOKEN 없음)")
-        return res
-    budget = int(b.get("max_llm_calls_per_topic", 12))
-    min_imp = int(b.get("min_importance", 3))
-    for n, it in enumerate(cands):
-        if budget <= 0:
-            res.skipped.append(it)
-            continue
-        ev = gather_evidence(it, http, int(b.get("evidence_chars", 9000)))
-        try:
-            s = summarize(it, ev, ref, topic, llm, cfg, out)
-        except LLMError as e:
-            res.failed.append(it)
-            res.errors.append(str(e)[:200])
-            out(f"[요약 실패] {it.title}: {e}")
-            if e.fatal:
-                res.failed += cands[n + 1:]
-                break
-            continue
-        finally:
-            budget -= 1
-        if s["importance"] >= min_imp:
-            res.kept.append((it, s))
-        else:
-            res.dropped.append((it, s.get("drop_reason") or "중요도 낮음"))
-    res.kept.sort(key=lambda x: (-x[1]["importance"], KIND_ORDER.get(x[0].kind, 9), -x[0].score))
-    return res
 
 
 # ---------------- 메시지 ----------------
@@ -701,7 +659,7 @@ def build_brief(topic: dict, br: Brief, n_cand: int, ref: dict | None, now, note
         if first:
             lines.append("첫 알림이에요 — 최근 며칠 치 소식으로 연결을 확인해요.")
         lines.append(f"후보 {n_cand}건 중 {len(kept)}건 선별")
-        hl = ref_headline(ref)
+        hl = ref if isinstance(ref, str) else ref_headline(ref)      # 발송 단계는 inbox 에 남긴 기준표 한 줄을 쓴다
         if hl:
             lines.append(esc(hl))
         for n, (it, s) in enumerate(kept, 1):

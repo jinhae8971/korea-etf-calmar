@@ -6,17 +6,19 @@
                    arXiv 가 막히면(HTTP 403 등) Hugging Face 논문 검색으로 보완한다.
   · Hugging Face — 지켜보는 조직의 새 모델 + 키워드 인기순 검색(커뮤니티 양자화·재배포본 제외)
   · GitHub       — 핵심 저장소 릴리스, transformers·vLLM 의 모델 지원 PR, OmniDocBench 리더보드(README) 갱신
-선별·정제(curate.py, 2026-12-02 지적 반영): 새 항목을 그대로 나열하지 않는다. 원문과 공식 리더보드에 비춰
-      '무엇·SOTA 대비·핵심 차이·우리 과제'를 요약하고 중요도 3 이상만 보낸다. 요약이 안 되면 보내지 않고 다음 실행에서 다시.
-규칙: 발송 창 KST 07:00~12:00 의 첫 실행만 처리(하루 1회), 보낼 항목이 없으면 보내지 않음,
-      매월 첫 월요일에 보낸 것이 없으면 생존 신고 1회, 수집이 이틀 연속 전부 실패하면 그때만 경보,
-      요약 단계가 이틀 연속 전부 실패해도 경보 1회.
+선별·정제(curate.py, 2026-12-02 지적 반영): 새 항목을 그대로 나열하지 않는다. 두 단계로 나눈다.
+  ① 수집(이 스크립트, normal): 새 항목·원문·공식 리더보드 기준표를 data/inbox.json 에 올린다(이 단계는 발송하지 않음).
+  ② 요약(예약 Claude 작업 07:52): BRIEF_RULES.md 대로 data/briefs.json 을 쓰고 tech_radar/.run 을 "send" 로 push.
+  ③ 발송(이 스크립트, send): 근거에 없는 숫자는 지우고 중요도 3 이상만 '무엇·SOTA 대비·핵심 차이·우리 과제'로 보낸다.
+     요약이 없는 항목은 보내지 않고 다음 날 다시. 요약 단계가 이틀 연속 비면 경보 1회.
+규칙: 발송 창 KST 07:00~12:00 의 첫 실행만 수집(하루 1회), 보낼 항목이 없으면 보내지 않음,
+      매월 첫 월요일에 보낸 것이 없으면 생존 신고 1회, 수집이 이틀 연속 전부 실패하면 그때만 경보.
 아침 실행은 Brief Conductor 가 07:41 에 workflow_dispatch 로 깨운다(이 계정 cron 은 몇 시간씩 밀림 — cron 은 예비).
 
-모드: normal(기본, 상태 파일이 없으면 bootstrap) · dry_run(발송·저장 없이 미리보기) ·
-      bootstrap(첫 알림 — 최근 며칠 치를 보내고 지금 보이는 항목을 전부 '본 것'으로 기록) · force(창·하루 1회 무시) ·
-      redo(force + 오늘 이미 본 항목도 다시 골라 보냄 — 형식을 바꾼 뒤 오늘 치를 다시 받을 때) ·
-      redo_dry(redo 를 발송·저장 없이 미리보기 — 요약 단계 점검용)
+모드: normal(기본 — 수집해 inbox 저장, 상태 파일이 없으면 bootstrap) · dry_run(수집 미리보기, 저장 없음) ·
+      bootstrap(첫 알림 — 최근 며칠 치를 모으고, 발송 때 지금 보이는 항목을 전부 '본 것'으로 기록) ·
+      force(창·하루 1회 무시하고 수집) · redo(force + 오늘 이미 본 항목도 다시 모음 — 오늘 치를 다시 받을 때) ·
+      redo_dry(redo 미리보기) · send(inbox+briefs → 검증·선별·발송) · check(briefs 점검만, 네트워크 없음)
 """
 from __future__ import annotations
 
@@ -42,7 +44,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SETTINGS = os.path.join(HERE, "settings.json")
 STATE = os.path.join(HERE, "data", "state.json")
 LATEST = os.path.join(HERE, "data", "latest.json")
-MODES = ("normal", "dry_run", "bootstrap", "force", "redo", "redo_dry")
+INBOX = os.path.join(HERE, "data", "inbox.json")
+BRIEFS = os.path.join(HERE, "data", "briefs.json")
+MODES = ("normal", "dry_run", "bootstrap", "force", "redo", "redo_dry", "send", "check")
 UA = "tech-radar/1.0 (+https://github.com/jinhae8971/korea-etf-calmar)"
 ATOM = "{http://www.w3.org/2005/Atom}"
 ARX = "{http://arxiv.org/schemas/atom}"
@@ -560,11 +564,22 @@ def record_seen(seen: dict, ids, today: str) -> None:
 
 
 def run(mode: str, http: Http, env: dict, now: datetime, cfg: dict | None = None,
-        state_path: str = STATE, latest_path: str = LATEST, out=print, llm=None) -> int:
+        state_path: str = STATE, latest_path: str = LATEST, out=print,
+        inbox_path: str = INBOX, briefs_path: str = BRIEFS) -> int:
     if mode not in MODES:
         out(f"알 수 없는 모드: {mode}")
         return 2
     cfg = cfg or load_json(SETTINGS)
+    if mode == "check":
+        return run_check(inbox_path, briefs_path, out)
+    if mode == "send":
+        return run_send(http, env, now, cfg, state_path, latest_path, out, inbox_path, briefs_path)
+    return run_collect(mode, http, env, now, cfg, state_path, latest_path, out, inbox_path)
+
+
+def run_collect(mode: str, http: Http, env: dict, now: datetime, cfg: dict, state_path: str, latest_path: str, out,
+                inbox_path: str) -> int:
+    """① 수집 — 새 항목과 근거를 inbox 에 올린다. 이 단계는 소식을 보내지 않는다(경보·생존 신고만)."""
     prev = load_json(state_path, None)
     if mode == "normal" and prev is None:
         mode = "bootstrap"
@@ -572,20 +587,38 @@ def run(mode: str, http: Http, env: dict, now: datetime, cfg: dict | None = None
     st = prev or {"version": 1, "seen": {}, "sent_log": [], "consecutive_fail": 0}
     st.setdefault("seen", {})
     today = now.strftime("%Y-%m-%d")
+    dry = mode in ("dry_run", "redo_dry")
     if mode == "normal":
         if st.get("processed_date") == today:
-            out(f"오늘({today}) 이미 처리함 — 종료")
+            out(f"오늘({today}) 이미 수집함 — 종료")
             return 0
         if not in_window(now, cfg["send_window_kst"]):
             out(f"발송 창 {cfg['send_window_kst'][0]}~{cfg['send_window_kst'][1]} 밖({now:%H:%M}) — 다음 아침으로 넘김")
             return 0
-    dry = mode in ("dry_run", "redo_dry")
+    token = env.get("WORK_BOT_TOKEN") or ""
+    chat = env.get("WORK_CHAT_ID") or env.get("TELEGRAM_CHAT_ID") or ""
+    b = cfg.get("brief", {})
+
+    # 지난 inbox 가 요약·발송되지 않았으면(예약 Claude 작업 실패) 날짜 단위로 센다 — 이틀 연속이면 경보 1회
+    last = st.get("inbox") or {}
+    if not dry and last.get("date") and last.get("date") != today and last.get("n", 0) > 0 \
+            and st.get("sent_inbox_date") != last.get("date"):
+        if st.get("brief_fail_day") != last["date"]:
+            st["brief_fail_days"] = int(st.get("brief_fail_days", 0)) + 1
+            st["brief_fail_day"] = last["date"]
+        out(f"::warning::{last['date']} inbox({last['n']}건)가 요약·발송되지 않음 — {st['brief_fail_days']}일째")
+        if st["brief_fail_days"] >= int(b.get("fail_alert_days", 2)) and token and chat and not st.get("brief_alerted"):
+            try:
+                send_telegram(http, token, chat, f"<b>기술 레이더</b> · 선별·요약 단계 {st['brief_fail_days']}일 연속 비어 있음\n"
+                              "수집은 되고 있지만 요약(예약 작업)이 올라오지 않아 소식을 보내지 못했어요. "
+                              "밀린 항목은 다음 요약 때 함께 다뤄요.")
+                st["brief_alerted"] = True
+            except SendError as e:
+                out(f"경보 발송 실패: {e}")
+
     windows = cfg["bootstrap_days"] if mode == "bootstrap" else cfg["lookback_days"]
     items, status = collect(cfg, http, now, windows, out=out)
     out("수집 " + " · ".join(f"{k} 성공 {v['ok']}/실패 {v['fail']}" for k, v in status.items()) + f" · 후보 {len(items)}건")
-
-    token = env.get("WORK_BOT_TOKEN") or ""
-    chat = env.get("WORK_CHAT_ID") or env.get("TELEGRAM_CHAT_ID") or ""
 
     # 전 원천 실패: 1회는 기록만, 2회 연속부터 경보 1번 + 실패 종료(멱등하게 다음 실행에서 다시 시도)
     if not any(v["ok"] for v in status.values()):
@@ -604,100 +637,117 @@ def run(mode: str, http: Http, env: dict, now: datetime, cfg: dict | None = None
         return 1 if st["consecutive_fail"] >= 2 else 0
 
     seen_for_select = st["seen"]
-    if mode in ("redo", "redo_dry"):                     # 오늘 본 항목도 다시 고른다(형식 변경 뒤 재발송용)
+    if mode in ("redo", "redo_dry"):                     # 오늘 본 항목도 다시 모은다(형식 변경 뒤 오늘 치 재발송용)
         seen_for_select = {k: v for k, v in st["seen"].items() if v != today}
     new = select_new(items, seen_for_select, now, windows)
-    note = failure_note(status)
-    b = cfg.get("brief", {})
-    if llm is None:
-        llm = curate.make_llm(http, env, cfg, out)
-    if llm is None:
-        out("::warning::요약 엔진 토큰(MODELS_TOKEN/GH_TOKEN)이 없어 선별·요약을 할 수 없음")
-
-    briefs: dict = {}
-    msgs = []                                    # (topic_id, Brief, text)
+    topics = []
     for topic in cfg["topics"]:
         its = [i for i in new if i.topic == topic["id"]]
         if not its:
             continue
-        enrich_sizes(its, http, b.get("max_llm_calls_per_topic", 12), cfg.get("min_param_show", 50_000_000))
+        enrich_sizes(its, http, int(b.get("max_items_per_topic", 12)), cfg.get("min_param_show", 50_000_000))
         ref = curate.load_reference(topic, http, out)
-        br = curate.curate_topic(topic, its, http, llm, ref, cfg, out)
-        briefs[topic["id"]] = (br, len(its), ref)
-        out(f"[선별] {topic['id']}: 후보 {len(its)} → 선별 {len(br.kept)} · 제외 {len(br.dropped)} · "
-            f"묶음 {len(br.covered)} · 보류 {len(br.failed) + len(br.skipped)}")
-    with_msg = [t for t in cfg["topics"] if t["id"] in briefs and briefs[t["id"]][0].kept]
-    for n, topic in enumerate(with_msg):
-        br, n_cand, ref = briefs[topic["id"]]
-        last = n == len(with_msg) - 1
-        msgs.append((topic["id"], br, curate.build_brief(topic, br, n_cand, ref, now, note=note if last else "",
-                                                         first=(mode == "bootstrap"), limit=MSG_LIMIT)))
-
-    # 새 항목이 있는데 요약이 하나도 안 됐으면: 보내지 않고 다음 실행에서 다시(이틀 연속이면 경보 1회)
-    summarized = any(br.kept or br.dropped for br, _, _ in briefs.values())
-    pending = sum(len(br.failed) + len(br.skipped) for br, _, _ in briefs.values())
-    brief_failed = bool(briefs) and not summarized and pending > 0
-    if mode == "bootstrap" and not msgs and not brief_failed:
-        msgs.append(("info", None, f"<b>기술 레이더</b> · {now:%m/%d}({WD[now.weekday()]})\n"
-                                   "첫 알림이에요 — 연결 확인. 최근 며칠 사이 새 소식 중 보낼 만한 것은 없어요."))
-    month = now.strftime("%Y-%m")
-    heartbeat = False
-    if not msgs and not brief_failed and mode in ("normal", "force") and first_monday(now) \
-            and st.get("heartbeat_month") != month:
-        recent = [x for x in st.get("sent_log", []) if x.get("date", "") >= (now - timedelta(days=30)).strftime("%Y-%m-%d")]
-        cnt = {t["id"]: sum(x.get("count", 0) for x in recent if x.get("topic") == t["id"]) for t in cfg["topics"]}
-        msgs.append(("heartbeat", None, f"<b>기술 레이더</b> · {now:%m/%d}({WD[now.weekday()]})\n정상 동작 중이에요. "
-                                        f"지난 30일 알림 OCR {cnt.get('ocr', 0)}건 · L2 {cnt.get('l2', 0)}건"))
-        heartbeat = True
-
-    latest = {"as_of_kst": now.strftime("%Y-%m-%d %H:%M"), "mode": mode, "status": status,
-              "candidates": len(items), "new": {t["id"]: sum(1 for i in new if i.topic == t["id"]) for t in cfg["topics"]},
-              "brief": {tid: {"kept": [[i.id, s["importance"]] for i, s in br.kept],
-                              "dropped": [[i.id, r] for i, r in br.dropped],
-                              "pending": [i.id for i in br.failed + br.skipped], "errors": br.errors[:5]}
-                        for tid, (br, _, _) in briefs.items()},
-              "llm_model": getattr(llm, "used", None), "llm_calls": getattr(llm, "calls", 0),
-              "messages": [m[2] for m in msgs]}
-    for _, _, text in msgs:
-        out("----- 메시지 -----\n" + text)
+        topics.append(curate.make_inbox_topic(topic, its, http, ref, cfg))
+    inbox = {"date": today, "made_at_kst": now.strftime("%Y-%m-%d %H:%M"), "mode": mode,
+             "note": failure_note(status), "first": mode == "bootstrap",
+             "bootstrap_seen": [i.id for i in items] if mode == "bootstrap" else [], "topics": topics}
+    n = sum(len(t["items"]) for t in topics)
+    for t in topics:
+        out(f"[inbox] {t['id']}: 후보 {t['n_candidates']} → 요약 대상 {len(t['items'])} · 묶음 {len(t['covered'])} · "
+            f"다음 날로 {len(t['over_cap'])}")
+        for e in t["items"]:
+            out(f"   - {e['item']['id']} (근거 {len(e['evidence'])}자)")
     if dry:
-        out(f"DRY RUN — 발송·저장 없음 (새 항목 {len(new)}건, 메시지 {len(msgs)}개, 요약 호출 {getattr(llm, 'calls', 0)}회)")
+        out(f"DRY RUN — 저장 없음 (새 항목 {len(new)}건, 요약 대상 {n}건)")
         return 0
 
-    if brief_failed:
-        errs = sorted({e for br, _, _ in briefs.values() for e in br.errors})
-        if st.get("brief_fail_day") != today:
-            st["brief_fail_days"] = int(st.get("brief_fail_days", 0)) + 1
-            st["brief_fail_day"] = today
-        out(f"::warning::선별·요약 단계 실패({st['brief_fail_days']}일째) — 새 항목 {pending}건 보류: {'; '.join(errs)[:300]}")
-        if st["brief_fail_days"] >= int(b.get("fail_alert_days", 2)) and token and chat and not st.get("brief_alerted"):
-            try:
-                send_telegram(http, token, chat, f"<b>기술 레이더</b> · 선별·요약 단계 {st['brief_fail_days']}일 연속 실패\n"
-                              f"새 항목 {pending}건을 보내지 않고 보류 중이에요.\n" + esc(clip("; ".join(errs), 300)))
-                st["brief_alerted"] = True
-            except SendError as e:
-                out(f"경보 발송 실패: {e}")
-        st["consecutive_fail"] = 0
-        save_json(state_path, st)
-        save_json(latest_path, latest)
-        return 1
+    month = now.strftime("%Y-%m")
+    if n == 0 and mode in ("normal", "force") and first_monday(now) and st.get("heartbeat_month") != month and token and chat:
+        recent = [x for x in st.get("sent_log", []) if x.get("date", "") >= (now - timedelta(days=30)).strftime("%Y-%m-%d")]
+        cnt = {t["id"]: sum(x.get("count", 0) for x in recent if x.get("topic") == t["id"]) for t in cfg["topics"]}
+        try:
+            send_telegram(http, token, chat, f"<b>기술 레이더</b> · {now:%m/%d}({WD[now.weekday()]})\n정상 동작 중이에요. "
+                                             f"지난 30일 알림 OCR {cnt.get('ocr', 0)}건 · L2 {cnt.get('l2', 0)}건")
+            st["heartbeat_month"] = month
+        except SendError as e:
+            out(f"생존 신고 발송 실패: {e}")
 
+    save_json(inbox_path, inbox)
+    if mode in ("redo", "force") and st.get("sent_inbox_date") == today:
+        st.pop("sent_inbox_date")                        # 오늘 치를 다시 모았으면 다시 보낼 수 있게
+    st.update({"inbox": {"date": today, "n": n, "made_at_kst": inbox["made_at_kst"]}, "processed_date": today,
+               "consecutive_fail": 0, "fail_alerted": False})
+    save_json(state_path, st)
+    save_json(latest_path, {"as_of_kst": inbox["made_at_kst"], "stage": "collect", "mode": mode, "status": status,
+                            "candidates": len(items), "inbox": {t["id"]: [e["item"]["id"] for e in t["items"]] for t in topics}})
+    out(f"[inbox] 저장 — 요약 대상 {n}건. 예약 Claude 작업이 briefs.json 을 올리면 send 로 발송")
+    return 0
+
+
+def run_check(inbox_path: str, briefs_path: str, out) -> int:
+    """요약 파일 점검(예약 Claude 작업이 push 전에 돌림). 네트워크·상태 변경 없음."""
+    inbox, briefs = load_json(inbox_path), load_json(briefs_path)
+    probs = curate.check_briefs(inbox, briefs)
+    n = sum(len(t.get("items", [])) for t in (inbox or {}).get("topics", []))
+    for p in probs:
+        out("문제: " + p)
+    out(f"점검 결과: 항목 {n}건 · 문제 {len(probs)}개" + (" — 그대로 push 하면 됩니다" if not probs else ""))
+    return 1 if probs else 0
+
+
+def run_send(http: Http, env: dict, now: datetime, cfg: dict, state_path: str, latest_path: str, out,
+             inbox_path: str, briefs_path: str) -> int:
+    """③ 발송 — inbox 와 briefs 로 메시지를 만들어 보낸다. 요약이 하나도 없으면 아무것도 보내지 않는다."""
+    st = load_json(state_path, None) or {"version": 1, "seen": {}, "sent_log": [], "consecutive_fail": 0}
+    st.setdefault("seen", {})
+    inbox, briefs = load_json(inbox_path), load_json(briefs_path)
+    today = now.strftime("%Y-%m-%d")
+    if not inbox or inbox.get("date", "") < (now - timedelta(days=1)).strftime("%Y-%m-%d"):
+        out(f"::error::보낼 inbox 가 없거나 오래됨({(inbox or {}).get('date')}) — 발송 안 함")
+        return 1
+    day = inbox["date"]
+    if st.get("sent_inbox_date") == day:
+        out(f"{day} inbox 는 이미 발송함 — 종료")
+        return 0
+    if not briefs or briefs.get("date") != day:
+        out(f"::error::{day} 요약(briefs.json)이 없음 — 나열해서 보내지 않고 종료")
+        return 1
+    b = cfg.get("brief", {})
+    topics_cfg = {t["id"]: t for t in cfg["topics"]}
+    results = []                                          # (topic_cfg, inbox_topic, Brief)
+    for t in inbox.get("topics", []):
+        br = curate.apply_briefs(t, briefs.get("items") or {}, cfg, out)
+        results.append((topics_cfg.get(t["id"], {"id": t["id"], "title": t["title"]}), t, br))
+        out(f"[선별] {t['id']}: 후보 {t['n_candidates']} → 선별 {len(br.kept)} · 제외 {len(br.dropped)} · "
+            f"묶음 {len(br.covered)} · 보류 {len(br.failed) + len(br.skipped)}")
+    summarized = any(br.kept or br.dropped for _, _, br in results)
+    if results and not summarized:
+        out(f"::error::{day} inbox 항목에 맞는 요약이 하나도 없음 — 발송 안 함")
+        return 1
+    with_msg = [r for r in results if r[2].kept]
+    msgs = []
+    for n, (tc, t, br) in enumerate(with_msg):
+        note = inbox.get("note", "") if n == len(with_msg) - 1 else ""
+        msgs.append((t["id"], br, curate.build_brief(tc, br, t["n_candidates"], t.get("reference_headline", ""), now,
+                                                     note=note, first=bool(inbox.get("first")), limit=MSG_LIMIT)))
+    for _, _, text in msgs:
+        out("----- 메시지 -----\n" + text)
+    token = env.get("WORK_BOT_TOKEN") or ""
+    chat = env.get("WORK_CHAT_ID") or env.get("TELEGRAM_CHAT_ID") or ""
     if msgs and not (token and chat):
-        out("::warning::WORK_BOT_TOKEN 또는 TELEGRAM_CHAT_ID 시크릿이 없어 발송을 건너뜀 — 항목은 다음 실행으로 넘김")
+        out("::warning::WORK_BOT_TOKEN 또는 TELEGRAM_CHAT_ID 시크릿이 없어 발송을 건너뜀 — 다시 send 하면 보냄")
         return 0
 
     code = 0
+    sent, sent_topics = [], set()
     sent_log = st.get("sent_log", [])
-    sent_topics = set()
-    latest["sent"] = []
     for tid, br, text in msgs:
         try:
             mid = send_telegram(http, token, chat, text)
             out(f"[telegram] 발송 완료 ({tid}, message_id {mid})")
-            latest["sent"].append({"topic": tid, "message_id": mid, "at_kst": datetime.now(KST).strftime("%H:%M:%S")})
+            sent.append({"topic": tid, "message_id": mid, "at_kst": datetime.now(KST).strftime("%H:%M:%S")})
             sent_topics.add(tid)
-            if br is not None:
-                sent_log.append({"date": today, "topic": tid, "count": len(br.kept)})
+            sent_log.append({"date": today, "topic": tid, "count": len(br.kept)})
         except SendError as e:
             out(f"::error::[telegram] 발송 실패 ({tid}): {e}")
             code = 1
@@ -705,27 +755,28 @@ def run(mode: str, http: Http, env: dict, now: datetime, cfg: dict | None = None
     keep_after = (now - timedelta(days=cfg["seen_keep_days"])).strftime("%Y-%m-%d")
     seen = {k: v for k, v in st["seen"].items() if v >= keep_after}
     retry = {k: v for k, v in st.get("retry", {}).items() if k not in seen}
-    for tid, (br, _, _) in briefs.items():
-        if br.kept and tid not in sent_topics:
-            continue                                     # 발송 실패한 주제는 다음 실행에서 통째로 다시
+    for _, t, br in results:
+        if br.kept and t["id"] not in sent_topics:
+            continue                                      # 발송 실패한 주제는 다음에 통째로 다시
         record_seen(seen, br.judged_ids(), today)
-        for it in br.failed + br.skipped:                # 요약 못 한 항목은 이틀까지 다시 시도, 그 뒤엔 접는다
+        for it in br.failed + br.skipped:                 # 요약이 빠진 항목은 이틀까지 다시 다루고 그 뒤엔 접는다
             retry[it.id] = int(retry.get(it.id, 0)) + 1
             if retry[it.id] >= int(b.get("pending_max_days", 2)):
-                out(f"[보류 종료] {it.title} — {retry[it.id]}회 요약 실패로 접음")
+                out(f"[보류 종료] {it.title} — {retry[it.id]}회 요약 없이 지나가 접음")
                 seen.setdefault(it.id, today)
                 retry.pop(it.id, None)
-    if mode == "bootstrap" and code == 0:
-        record_seen(seen, [i.id for i in items if i.id not in retry], today)
-    st.update({"seen": seen, "retry": retry, "consecutive_fail": 0, "fail_alerted": False,
-               "brief_fail_days": 0, "brief_alerted": False,
-               "sent_log": [x for x in sent_log if x.get("date", "") >= (now - timedelta(days=60)).strftime("%Y-%m-%d")]})
     if code == 0:
-        st["processed_date"] = today
-        if heartbeat:
-            st["heartbeat_month"] = month
+        record_seen(seen, [i for i in inbox.get("bootstrap_seen", []) if i not in retry], today)
+        st.update({"sent_inbox_date": day, "brief_fail_days": 0, "brief_alerted": False})
+    st.update({"seen": seen, "retry": retry,
+               "sent_log": [x for x in sent_log if x.get("date", "") >= (now - timedelta(days=60)).strftime("%Y-%m-%d")]})
     save_json(state_path, st)
-    save_json(latest_path, latest)
+    save_json(latest_path, {
+        "as_of_kst": now.strftime("%Y-%m-%d %H:%M"), "stage": "send", "inbox_date": day, "briefs_by": briefs.get("by"),
+        "brief": {t["id"]: {"kept": [[i.id, s["importance"]] for i, s in br.kept],
+                            "dropped": [[i.id, r] for i, r in br.dropped],
+                            "pending": [i.id for i in br.failed + br.skipped]} for _, t, br in results},
+        "sent": sent, "messages": [m[2] for m in msgs]})
     return code
 
 

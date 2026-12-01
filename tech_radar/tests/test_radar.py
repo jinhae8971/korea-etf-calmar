@@ -78,39 +78,30 @@ class FakeHttp(radar.Http):
         return 200, {"ok": True, "result": {"message_id": 100 + len(self.sent)}}
 
 
-class FakeLLM:
-    """프롬프트에 들어 있는 문자열 → 요약 JSON. 맞는 게 없으면 중요도 2(제외)."""
-
-    def __init__(self, table=(), fail_on=(), fail_all=None):
-        self.table, self.fail_on, self.fail_all = list(table), list(fail_on), fail_all
-        self.calls, self.used, self.prompts = 0, "fake", []
-
-    def chat_json(self, system, user, max_tokens=900):
-        self.calls += 1
-        self.prompts.append(user)
-        if self.fail_all:
-            raise radar.curate.LLMError(self.fail_all)
-        for key in self.fail_on:
-            if key in user:
-                raise radar.curate.LLMError("HTTP 500 일시 오류")
-        for key, resp in self.table:
-            if key in user:
-                return dict(resp)
-        return {"importance": 2, "what": "기타 항목", "perf": "공개 벤치 수치 없음", "diff": "", "for_us": "",
-                "drop_reason": "소규모 변경"}
-
-
 def brief(imp, what, perf="공개 벤치 수치 없음", diff="", for_us=""):
     return {"importance": imp, "what": what, "perf": perf, "diff": diff, "for_us": for_us, "drop_reason": ""}
 
 
-LLM_DAY = [
-    ("이름: ibm-granite/granite-docling-v2-2b", brief(5, "IBM 의 2B 문서 변환 VLM", diff="DocLang 출력")),
+DROP = {"importance": 2, "what": "기타 항목", "perf": "공개 벤치 수치 없음", "diff": "", "for_us": "", "drop_reason": "소규모 변경"}
+BRIEFS_DAY = [
+    ("ibm-granite/granite-docling-v2-2b", brief(5, "IBM 의 2B 문서 변환 VLM", diff="DocLang 출력")),
     ("Granite Docling V2: Technical Report", brief(4, "Granite Docling V2 기술보고서")),
     ("Intent-Aware Semantic Routing", brief(4, "의도 인식 시맨틱 라우터 논문")),
     ("semantic-router v0.4.0", brief(3, "vLLM Semantic Router 새 버전")),
     ("datalab-to/indra-ocr-2", brief(4, "Datalab 의 새 OCR 모델")),
 ]
+
+
+def make_briefs(inbox, table=BRIEFS_DAY, skip=()):
+    """예약 Claude 작업 대신 — inbox 항목 제목으로 요약을 고른다. 표에 없으면 중요도 2(제외)."""
+    items = {}
+    for t in inbox["topics"]:
+        for e in t["items"]:
+            title = e["item"]["title"]
+            if any(k in title for k in skip):
+                continue
+            items[e["item"]["id"]] = dict(next((r for k, r in table if k in title), DROP))
+    return {"date": inbox["date"], "by": "test", "items": items}
 
 
 def routes_day1():
@@ -241,18 +232,43 @@ class RunTest(unittest.TestCase):
         self.tmp = tempfile.mkdtemp()
         self.state = os.path.join(self.tmp, "state.json")
         self.latest = os.path.join(self.tmp, "latest.json")
+        self.inbox = os.path.join(self.tmp, "inbox.json")
+        self.briefs = os.path.join(self.tmp, "briefs.json")
         self.log = []
 
-    def go(self, mode, http, now, env=None, llm=None):
+    def go(self, mode, http, now, env=None):
         return radar.run(mode, http, env if env is not None else self.ENV, now, CFG, self.state, self.latest,
-                         out=self.log.append, llm=llm if llm is not None else FakeLLM(LLM_DAY))
+                         out=self.log.append, inbox_path=self.inbox, briefs_path=self.briefs)
+
+    def summarize(self, table=BRIEFS_DAY, skip=()):
+        radar.save_json(self.briefs, make_briefs(radar.load_json(self.inbox), table, skip))
+
+    def day(self, now, routes=None, table=BRIEFS_DAY, skip=()):
+        """하루 흐름: 수집(normal) → 요약 → 발송(send). 발송 단계의 FakeHttp 를 돌려준다."""
+        self.assertEqual(self.go("normal", FakeHttp(routes or routes_day1()), now), 0)
+        self.summarize(table, skip)
+        h = FakeHttp([])
+        self.go("send", h, now + timedelta(minutes=15))
+        return h
 
     def test_bootstrap_then_daily(self):
         d1 = datetime(2026, 12, 1, 11, 40, tzinfo=KST)
         h = FakeHttp(routes_day1())
-        self.assertEqual(self.go("normal", h, d1), 0)                 # 상태 없음 → bootstrap
-        self.assertEqual(len(h.sent), 2)                               # OCR·L2 주제별 별도 메시지
-        ocr, l2 = h.sent
+        self.assertEqual(self.go("normal", h, d1), 0)                 # 상태 없음 → bootstrap 수집
+        self.assertEqual(h.sent, [])                                   # 수집 단계는 소식을 보내지 않는다
+        inbox = radar.load_json(self.inbox)
+        self.assertEqual([t["id"] for t in inbox["topics"]], ["ocr", "l2"])
+        ocr_ids = [e["item"]["id"] for e in inbox["topics"][0]["items"]]
+        self.assertEqual(ocr_ids, ["hf:ibm-granite/granite-docling-v2-2b", "hf:davanstrien/ocr-decision-0.8b",
+                                   "arxiv:2611.37727"])                # 모델 → 논문 순, 좋아요 순
+        self.assertIn("[모델 카드 발췌]", inbox["topics"][0]["items"][0]["evidence"])
+        self.assertTrue(inbox["first"])
+        self.assertEqual(self.go("send", FakeHttp([]), d1), 1)          # 요약 전에는 발송 안 함
+        self.summarize()
+        hs = FakeHttp([])
+        self.assertEqual(self.go("send", hs, d1 + timedelta(minutes=12)), 0)
+        self.assertEqual(len(hs.sent), 2)                              # OCR·L2 주제별 별도 메시지
+        ocr, l2 = hs.sent
         self.assertIn("첫 알림", ocr)
         self.assertIn("후보 3건 중 2건 선별", ocr)
         self.assertIn("<b>1. [주목] ibm-granite/granite-docling-v2-2b</b>", ocr)   # 중요도 순, 5 는 '주목'
@@ -272,24 +288,25 @@ class RunTest(unittest.TestCase):
         self.assertNotIn("v0.3.0", l2)                                 # 창 밖 릴리스
         st = radar.load_json(self.state)
         self.assertEqual(st["processed_date"], "2026-12-01")
-        self.assertIn("hf:ibm-granite/granite-docling-v2-2b", st["seen"])   # bootstrap 은 보이는 후보 전부 기록
+        self.assertEqual(st["sent_inbox_date"], "2026-12-01")
+        self.assertIn("hf:ibm-granite/granite-docling-v2-2b", st["seen"])
         self.assertIn("arxiv:2611.37727", st["seen"])
         self.assertIn("hf:davanstrien/ocr-decision-0.8b", st["seen"])       # 제외한 것도 다시 안 본다
         latest = radar.load_json(self.latest)
         self.assertEqual([x["message_id"] for x in latest["sent"]], [101, 102])  # 발송 확인용 message_id 기록
         self.assertEqual(latest["brief"]["ocr"]["dropped"], [["hf:davanstrien/ocr-decision-0.8b", "소규모 변경"]])
-        # 같은 날 다시 → 아무것도 안 함
+        # 같은 날 다시 → 수집도 발송도 안 함
         h2 = FakeHttp(routes_day1())
         self.assertEqual(self.go("normal", h2, d1 + timedelta(hours=1)), 0)
-        self.assertEqual(h2.sent, [])
         self.assertEqual(h2.calls, 0)
-        # 다음 날 07:45 — 새 모델 1개만 나간다
-        d2 = datetime(2026, 12, 2, 7, 45, tzinfo=KST)
+        h2 = FakeHttp([])
+        self.assertEqual(self.go("send", h2, d1 + timedelta(hours=1)), 0)
+        self.assertEqual(h2.sent, [])
+        # 다음 날 07:45 — 새 모델 1개만
         r2 = routes_day1()
         r2.insert(0, ("author=datalab-to", [hf_row("datalab-to/indra-ocr-2", "2026-12-01T20:00:00Z", likes=40,
                                                     tags=["license:openrail", "vllm"])]))
-        h3 = FakeHttp(r2)
-        self.assertEqual(self.go("normal", h3, d2), 0)
+        h3 = self.day(datetime(2026, 12, 2, 7, 45, tzinfo=KST), r2)
         self.assertEqual(len(h3.sent), 1)
         self.assertIn("indra-ocr-2", h3.sent[0])
         self.assertIn("후보 1건 중 1건 선별", h3.sent[0])
@@ -306,20 +323,27 @@ class RunTest(unittest.TestCase):
         self.assertEqual(self.go("dry_run", h, datetime(2026, 12, 1, 13, 5, tzinfo=KST)), 0)
         self.assertEqual(h.sent, [])
         self.assertEqual(radar.load_json(self.state), prev)            # 저장 없음
-        self.assertFalse(os.path.exists(self.latest))
+        self.assertFalse(os.path.exists(self.inbox))
+        self.assertTrue(any(x.startswith("   - hf:ibm-granite") for x in self.log))   # 미리보기는 요약 대상 목록
 
     def test_missing_secret_keeps_items(self):
-        h = FakeHttp(routes_day1())
-        self.assertEqual(self.go("normal", h, datetime(2026, 12, 1, 7, 45, tzinfo=KST), env={}), 0)
+        d = datetime(2026, 12, 1, 7, 45, tzinfo=KST)
+        self.go("normal", FakeHttp(routes_day1()), d, env={})
+        self.summarize()
+        h = FakeHttp([])
+        self.assertEqual(self.go("send", h, d, env={}), 0)
         self.assertEqual(h.sent, [])
-        self.assertFalse(os.path.exists(self.state))                   # 다음 실행에서 첫 알림 그대로
+        self.assertNotIn("sent_inbox_date", radar.load_json(self.state))   # 시크릿이 생기면 send 로 다시
         self.assertTrue(any("WORK_BOT_TOKEN" in x for x in self.log))
 
     def test_send_failure_not_marked_processed(self):
-        h = FakeHttp(routes_day1(), send_fail=(403, {"description": "Forbidden: bot can't initiate conversation"}))
-        self.assertEqual(self.go("normal", h, datetime(2026, 12, 1, 7, 45, tzinfo=KST)), 1)
+        d = datetime(2026, 12, 1, 7, 45, tzinfo=KST)
+        self.go("normal", FakeHttp(routes_day1()), d)
+        self.summarize()
+        h = FakeHttp([], send_fail=(403, {"description": "Forbidden: bot can't initiate conversation"}))
+        self.assertEqual(self.go("send", h, d), 1)
         st = radar.load_json(self.state)
-        self.assertNotIn("processed_date", st)
+        self.assertNotIn("sent_inbox_date", st)
         self.assertEqual(st["seen"], {})
 
     def test_all_sources_fail_alerts_on_second_day(self):
@@ -346,80 +370,82 @@ class RunTest(unittest.TestCase):
         self.assertEqual(len(h.sent), 1)
         self.assertIn("정상 동작 중", h.sent[0])
         self.assertIn("OCR 3건", h.sent[0])
+        self.assertEqual(radar.load_json(self.inbox)["topics"], [])     # 빈 inbox — 요약 작업은 할 일 없음
         h = FakeHttp(quiet)
         self.go("normal", h, datetime(2026, 12, 8, 7, 45, tzinfo=KST))
         self.assertEqual(h.sent, [])                                   # 화요일·평일엔 조용히
 
-    def test_summary_failure_holds_items_and_alerts_on_second_day(self):
+    def test_missing_summary_two_days_alerts_once(self):
         radar.save_json(self.state, {"version": 1, "seen": {}, "sent_log": [], "consecutive_fail": 0})
-        down = FakeLLM(fail_all="GitHub Models 권한 없음(HTTP 403)")
-        h = FakeHttp(routes_day1())
-        self.assertEqual(self.go("normal", h, datetime(2026, 12, 1, 7, 45, tzinfo=KST), llm=down), 1)
-        self.assertEqual(h.sent, [])                                   # 요약 없이 나열해서 보내지 않는다
-        st = radar.load_json(self.state)
-        self.assertNotIn("processed_date", st)                         # 같은 아침 다음 실행에서 다시
-        self.assertEqual(st["seen"], {})
-        self.assertEqual(st["brief_fail_days"], 1)
-        h = FakeHttp(routes_day1())                                    # 같은 날 재실행은 일수에 안 셈
-        self.go("normal", h, datetime(2026, 12, 1, 9, 0, tzinfo=KST), llm=FakeLLM(fail_all="x"))
+        for d in (1, 2):                                               # 요약 작업이 이틀 안 옴
+            h = FakeHttp(routes_day1())
+            self.go("normal", h, datetime(2026, 12, d, 7, 45, tzinfo=KST))
+            self.assertEqual(h.sent, [])
         self.assertEqual(radar.load_json(self.state)["brief_fail_days"], 1)
-        self.assertEqual(h.sent, [])
         h = FakeHttp(routes_day1())
-        self.go("normal", h, datetime(2026, 12, 2, 7, 45, tzinfo=KST), llm=FakeLLM(fail_all="x"))
+        self.go("normal", h, datetime(2026, 12, 3, 7, 45, tzinfo=KST))
         self.assertEqual(len(h.sent), 1)
-        self.assertIn("선별·요약 단계 2일 연속 실패", h.sent[0])
+        self.assertIn("선별·요약 단계 2일 연속 비어 있음", h.sent[0])
+        self.summarize()                                               # 회복 — 밀린 항목을 골라 보낸다
+        hs = FakeHttp([])
+        self.assertEqual(self.go("send", hs, datetime(2026, 12, 3, 8, 0, tzinfo=KST)), 0)
+        self.assertEqual(len(hs.sent), 2)
         h = FakeHttp(routes_day1())
-        self.go("normal", h, datetime(2026, 12, 3, 7, 45, tzinfo=KST), llm=FakeLLM(fail_all="x"))
-        self.assertEqual(h.sent, [])                                   # 경보는 회복 전까지 한 번만
-        h = FakeHttp(routes_day1())                                    # 회복되면 밀린 항목을 골라 보낸다
-        self.assertEqual(self.go("normal", h, datetime(2026, 12, 4, 7, 45, tzinfo=KST)), 0)
-        self.assertEqual(len(h.sent), 2)
+        self.go("normal", h, datetime(2026, 12, 4, 7, 45, tzinfo=KST))
+        self.assertEqual(h.sent, [])
         self.assertEqual(radar.load_json(self.state)["brief_fail_days"], 0)
 
-    def test_partial_failure_retries_next_day_then_gives_up(self):
+    def test_partial_summary_retries_then_gives_up(self):
         radar.save_json(self.state, {"version": 1, "seen": {}, "sent_log": [], "consecutive_fail": 0})
-        flaky = FakeLLM(LLM_DAY, fail_on=["Granite Docling V2: Technical Report"])
-        h = FakeHttp(routes_day1())
-        self.assertEqual(self.go("normal", h, datetime(2026, 12, 1, 7, 45, tzinfo=KST), llm=flaky), 0)
+        h = self.day(datetime(2026, 12, 1, 7, 45, tzinfo=KST), skip=["Granite Docling V2: Technical Report"])
         self.assertIn("요약 보류 1건", h.sent[0])
         st = radar.load_json(self.state)
         self.assertNotIn("arxiv:2611.37727", st["seen"])
         self.assertEqual(st["retry"], {"arxiv:2611.37727": 1})
         r2 = routes_day1()
         r2.insert(0, ("author=datalab-to", [hf_row("datalab-to/indra-ocr-2", "2026-12-01T20:00:00Z", likes=40)]))
-        h = FakeHttp(r2)
-        self.go("normal", h, datetime(2026, 12, 2, 7, 45, tzinfo=KST), llm=FakeLLM(LLM_DAY, fail_on=["Granite Docling V2"]))
+        h = self.day(datetime(2026, 12, 2, 7, 45, tzinfo=KST), r2, skip=["Granite Docling V2"])
         self.assertIn("indra-ocr-2", h.sent[0])
         st = radar.load_json(self.state)
-        self.assertIn("arxiv:2611.37727", st["seen"])                  # 이틀 실패하면 접는다
+        self.assertIn("arxiv:2611.37727", st["seen"])                  # 이틀 요약이 없으면 접는다
         self.assertEqual(st["retry"], {})
 
-    def test_redo_resends_today(self):
+    def test_redo_rebuilds_today_and_allows_resend(self):
         radar.save_json(self.state, {"version": 1, "seen": {}, "sent_log": [], "consecutive_fail": 0})
         d1 = datetime(2026, 12, 1, 7, 45, tzinfo=KST)
-        h = FakeHttp(routes_day1())
-        self.go("normal", h, d1)
+        self.assertEqual(len(self.day(d1).sent), 2)
+        self.assertEqual(self.go("redo", FakeHttp(routes_day1()), datetime(2026, 12, 1, 15, 0, tzinfo=KST)), 0)  # 창 밖이어도
+        ids = [e["item"]["id"] for t in radar.load_json(self.inbox)["topics"] for e in t["items"]]
+        self.assertIn("hf:ibm-granite/granite-docling-v2-2b", ids)      # 오늘 본 것도 다시 모은다
+        self.summarize()
+        h = FakeHttp([])
+        self.assertEqual(self.go("send", h, datetime(2026, 12, 1, 15, 10, tzinfo=KST)), 0)
         self.assertEqual(len(h.sent), 2)
         h = FakeHttp(routes_day1())
-        self.go("normal", h, d1 + timedelta(hours=1))
+        self.assertEqual(self.go("redo_dry", h, datetime(2026, 12, 1, 15, 20, tzinfo=KST)), 0)
         self.assertEqual(h.sent, [])
-        h = FakeHttp(routes_day1())
-        self.assertEqual(self.go("redo", h, datetime(2026, 12, 1, 15, 0, tzinfo=KST)), 0)   # 창 밖이어도
-        self.assertEqual(len(h.sent), 2)
-        self.assertIn("granite-docling-v2-2b", h.sent[0])
 
-    def test_redo_dry_previews_today_without_saving(self):
-        radar.save_json(self.state, {"version": 1, "seen": {}, "sent_log": [], "consecutive_fail": 0})
-        d1 = datetime(2026, 12, 1, 7, 45, tzinfo=KST)
-        self.go("normal", FakeHttp(routes_day1()), d1)
-        before = radar.load_json(self.state)
-        h = FakeHttp(routes_day1())
-        llm = FakeLLM(LLM_DAY)
-        self.assertEqual(self.go("redo_dry", h, datetime(2026, 12, 1, 15, 0, tzinfo=KST), llm=llm), 0)
-        self.assertEqual(h.sent, [])
-        self.assertGreater(llm.calls, 0)                                # 요약 단계는 실제로 돈다
-        self.assertTrue(any("granite-docling-v2-2b" in x for x in self.log if x.startswith("----- 메시지")))
-        self.assertEqual(radar.load_json(self.state), before)          # 저장 없음
+    def test_check_mode(self):
+        d = datetime(2026, 12, 1, 7, 45, tzinfo=KST)
+        self.go("normal", FakeHttp(routes_day1()), d)
+        inbox = radar.load_json(self.inbox)
+        b = make_briefs(inbox)
+        self.assertEqual(self.go("check", FakeHttp([]), d), 1)          # briefs.json 없음
+        radar.save_json(self.briefs, b)
+        self.assertEqual(self.go("check", FakeHttp([]), d), 0)
+        self.assertTrue(any("문제 0개" in x for x in self.log))
+        gid = "hf:ibm-granite/granite-docling-v2-2b"
+        b["items"][gid]["perf"] = "OmniDocBench 99.9 로 1위"           # 근거에 없는 숫자
+        b["items"]["hf:davanstrien/ocr-decision-0.8b"]["drop_reason"] = ""
+        b["items"]["hf:nope/ghost"] = brief(3, "x")
+        del b["items"]["arxiv:2611.37727"]
+        b["items"]["arxiv:2611.40002"]["what"] = "가" * 130
+        radar.save_json(self.briefs, b)
+        self.log.clear()
+        self.assertEqual(self.go("check", FakeHttp([]), d), 1)
+        joined = "\n".join(self.log)
+        for frag in ("99.9", "drop_reason 없음", "hf:nope/ghost: inbox 에 없는 항목", "arxiv:2611.37727: 요약 없음", "130자"):
+            self.assertIn(frag, joined)
 
     def test_arxiv_blocked_uses_hf_papers(self):
         radar.save_json(self.state, {"version": 1, "seen": {}, "sent_log": [], "consecutive_fail": 0})
@@ -428,8 +454,7 @@ class RunTest(unittest.TestCase):
                {"paper": {"id": "2508.21141", "title": "Adaptive LLM Routing under Budget Constraints",
                           "summary": "LLM routing with a learned router.", "publishedAt": "2025-08-28T18:18:19.000Z"}}]
         r = [("export.arxiv.org", RuntimeError("HTTP 403")), ("api/papers/search?q=LLM", hfp)] + routes_day1()
-        h = FakeHttp(r)
-        self.assertEqual(self.go("normal", h, datetime(2026, 12, 1, 7, 45, tzinfo=KST)), 0)
+        h = self.day(datetime(2026, 12, 1, 7, 45, tzinfo=KST), r)
         l2 = h.sent[-1]
         self.assertIn("Semantic Routing", l2)                          # 막힌 arXiv 대신 HF 논문 검색으로
         self.assertNotIn("Budget Constraints", l2)                     # 창 밖(2025) 논문은 안 나옴
