@@ -408,6 +408,19 @@ class RunTest(unittest.TestCase):
         self.assertEqual(len(h.sent), 2)
         self.assertIn("granite-docling-v2-2b", h.sent[0])
 
+    def test_redo_dry_previews_today_without_saving(self):
+        radar.save_json(self.state, {"version": 1, "seen": {}, "sent_log": [], "consecutive_fail": 0})
+        d1 = datetime(2026, 12, 1, 7, 45, tzinfo=KST)
+        self.go("normal", FakeHttp(routes_day1()), d1)
+        before = radar.load_json(self.state)
+        h = FakeHttp(routes_day1())
+        llm = FakeLLM(LLM_DAY)
+        self.assertEqual(self.go("redo_dry", h, datetime(2026, 12, 1, 15, 0, tzinfo=KST), llm=llm), 0)
+        self.assertEqual(h.sent, [])
+        self.assertGreater(llm.calls, 0)                                # 요약 단계는 실제로 돈다
+        self.assertTrue(any("granite-docling-v2-2b" in x for x in self.log if x.startswith("----- 메시지")))
+        self.assertEqual(radar.load_json(self.state), before)          # 저장 없음
+
     def test_arxiv_blocked_uses_hf_papers(self):
         radar.save_json(self.state, {"version": 1, "seen": {}, "sent_log": [], "consecutive_fail": 0})
         hfp = [{"paper": {"id": "2611.40002", "title": SEM_ROUTER["title"], "summary": SEM_ROUTER["abstract"],

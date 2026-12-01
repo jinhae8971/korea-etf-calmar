@@ -17,13 +17,13 @@ on:
       - "tech_radar/settings.json"
       - "tech_radar/tests/**"
       - ".github/workflows/tech-radar.yml"
-      - "tech_radar/.run"     # 원격 세션용 실행 경로 — 이 파일 첫 단어(normal·force·redo·dry_run)로 1회 실행
+      - "tech_radar/.run"     # 원격 세션용 실행 경로 — 이 파일 첫 단어(normal·force·redo·redo_dry·dry_run)로 1회 실행
   workflow_dispatch:
     inputs:
       mode:
-        description: "normal(기본) · dry_run(발송·저장 없이 미리보기) · bootstrap(첫 알림) · force(발송 창·하루 1회 무시) · redo(오늘 치를 다시 골라 보냄)"
+        description: "normal(기본) · dry_run(발송·저장 없이 미리보기) · bootstrap(첫 알림) · force(발송 창·하루 1회 무시) · redo(오늘 치를 다시 골라 보냄) · redo_dry(redo 미리보기)"
         type: choice
-        options: [normal, dry_run, bootstrap, force, redo]
+        options: [normal, dry_run, bootstrap, force, redo, redo_dry]
         default: normal
 
 permissions:
@@ -58,7 +58,7 @@ jobs:
           if git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -qx "tech_radar/.run"; then
             m="$(head -c 64 tech_radar/.run | awk 'NR==1{print $1}')"
             case "$m" in
-              normal|force|redo|dry_run) echo "MODE=$m" >> "$GITHUB_ENV"; echo "실행 파일 → 모드 $m" ;;
+              normal|force|redo|redo_dry|dry_run) echo "MODE=$m" >> "$GITHUB_ENV"; echo "실행 파일 → 모드 $m" ;;
               *) echo "::warning::tech_radar/.run 의 모드 '$m' 는 허용되지 않음 — dry_run 으로" ;;
             esac
           fi
@@ -79,7 +79,7 @@ jobs:
         run: python tech_radar/radar.py --mode "$MODE"
 
       - name: Commit
-        if: ${{ always() && env.MODE != 'dry_run' }}
+        if: ${{ always() && env.MODE != 'dry_run' && env.MODE != 'redo_dry' }}
         run: |
           set -euo pipefail
           [ -d tech_radar/data ] || { echo "상태 파일 없음 — 커밋 생략"; exit 0; }

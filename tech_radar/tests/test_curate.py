@@ -192,6 +192,18 @@ class GHModelsTest(unittest.TestCase):
         self.assertIn(5, h.slept)                                   # Retry-After 를 지킨다
         self.assertEqual(h.bodies[0]["response_format"], {"type": "json_object"})
 
+    def test_non_json_200_is_reported_not_crash(self):
+        bad = (200, radar.json_body(b"<html>sign in</html>", {"Content-Type": "text/html"}, "https://x"), {})
+        h = FakeModelsHttp([bad, bad, bad, bad, bad, bad])
+        log = []
+        llm = curate.GHModels(h, "t", ["m1", "m2"], 0, out=log.append)
+        with self.assertRaises(curate.LLMError) as cm:
+            llm.chat_json("s", "u")
+        self.assertIn("JSON 아닌 응답(type text/html", str(cm.exception))
+        self.assertEqual(len(h.bodies), 6)                          # 모델마다 3번까지 다시
+        self.assertEqual(radar.json_body(b"", {}), {"message": "빈 응답"})
+        self.assertEqual(radar.json_body(b'\xef\xbb\xbf{"a": 1}', {}), {"a": 1})
+
     def test_permission_error_is_fatal_and_token_hidden(self):
         h = FakeModelsHttp([(403, {"error": {"message": "no models permission for ghs_SECRET123456"}}, {})])
         llm = curate.GHModels(h, "ghs_SECRET123456", ["openai/gpt-4.1"], 0, out=lambda *_: None)

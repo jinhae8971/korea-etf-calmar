@@ -472,7 +472,9 @@ class GHModels:
                         self.used = m
                         return obj
                     except (KeyError, IndexError, TypeError, ValueError) as e:
-                        last = f"{m}: 응답 해석 실패({e})"
+                        detail = payload.get("message") if isinstance(payload, dict) else None
+                        last = f"{m}: 응답 해석 실패({detail or type(e).__name__ + ' ' + str(e)[:60]})"
+                        self.out(f"[요약] {last}")
                         continue
                 err = payload.get("error") if isinstance(payload, dict) else None
                 msg = (err.get("message") if isinstance(err, dict) else None) or (payload or {}).get("message") or ""

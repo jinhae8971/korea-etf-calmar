@@ -15,7 +15,8 @@
 
 모드: normal(기본, 상태 파일이 없으면 bootstrap) · dry_run(발송·저장 없이 미리보기) ·
       bootstrap(첫 알림 — 최근 며칠 치를 보내고 지금 보이는 항목을 전부 '본 것'으로 기록) · force(창·하루 1회 무시) ·
-      redo(force + 오늘 이미 본 항목도 다시 골라 보냄 — 형식을 바꾼 뒤 오늘 치를 다시 받을 때)
+      redo(force + 오늘 이미 본 항목도 다시 골라 보냄 — 형식을 바꾼 뒤 오늘 치를 다시 받을 때) ·
+      redo_dry(redo 를 발송·저장 없이 미리보기 — 요약 단계 점검용)
 """
 from __future__ import annotations
 
@@ -41,7 +42,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SETTINGS = os.path.join(HERE, "settings.json")
 STATE = os.path.join(HERE, "data", "state.json")
 LATEST = os.path.join(HERE, "data", "latest.json")
-MODES = ("normal", "dry_run", "bootstrap", "force", "redo")
+MODES = ("normal", "dry_run", "bootstrap", "force", "redo", "redo_dry")
 UA = "tech-radar/1.0 (+https://github.com/jinhae8971/korea-etf-calmar)"
 ATOM = "{http://www.w3.org/2005/Atom}"
 ARX = "{http://arxiv.org/schemas/atom}"
@@ -125,23 +126,36 @@ class Http:
             return 0, {"description": type(e).__name__}
 
     def post_json(self, url: str, obj: dict, headers: dict | None = None, timeout: int = 90) -> tuple[int, dict, dict]:
-        h = {"User-Agent": UA, "Content-Type": "application/json", **(headers or {})}
+        """JSON POST. 응답이 JSON 이 아니면(빈 본문·HTML·스트림 등) 내용 앞부분을 message 에 담아 돌려준다."""
+        h = {"User-Agent": UA, "Content-Type": "application/json", "Accept-Encoding": "identity", **(headers or {})}
         req = urllib.request.Request(url, data=json.dumps(obj).encode(), headers=h, method="POST")
         self.calls += 1
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                return r.status, json.loads(r.read().decode() or "{}"), dict(r.headers)
+                return r.status, json_body(r.read(), r.headers, r.geturl()), dict(r.headers)
         except urllib.error.HTTPError as e:
             try:
-                body = json.loads(e.read().decode() or "{}")
-            except (ValueError, OSError):
-                body = {}
-            return e.code, body if isinstance(body, dict) else {"message": str(body)}, dict(e.headers or {})
+                raw = e.read()
+            except OSError:
+                raw = b""
+            return e.code, json_body(raw, e.headers, url), dict(e.headers or {})
         except (urllib.error.URLError, TimeoutError, OSError) as e:
-            return 0, {"message": type(e).__name__}, {}
+            return 0, {"message": f"{type(e).__name__} {str(e)[:120]}"}, {}
 
 
 # ---------------- 공통 ----------------
+def json_body(raw: bytes, headers, final_url: str = "") -> dict:
+    text = (raw or b"").decode("utf-8", "replace").strip().lstrip("\ufeff")
+    if not text:
+        return {"message": "빈 응답"}
+    try:
+        obj = json.loads(text)
+        return obj if isinstance(obj, dict) else {"message": str(obj)[:200]}
+    except ValueError:
+        ct = (headers or {}).get("Content-Type", "") if headers else ""
+        return {"message": f"JSON 아닌 응답(type {ct or '?'}, url {final_url[:80]}): {text[:160]!r}"}
+
+
 def load_json(path: str, default=None):
     try:
         with open(path, encoding="utf-8") as f:
@@ -565,6 +579,7 @@ def run(mode: str, http: Http, env: dict, now: datetime, cfg: dict | None = None
         if not in_window(now, cfg["send_window_kst"]):
             out(f"발송 창 {cfg['send_window_kst'][0]}~{cfg['send_window_kst'][1]} 밖({now:%H:%M}) — 다음 아침으로 넘김")
             return 0
+    dry = mode in ("dry_run", "redo_dry")
     windows = cfg["bootstrap_days"] if mode == "bootstrap" else cfg["lookback_days"]
     items, status = collect(cfg, http, now, windows, out=out)
     out("수집 " + " · ".join(f"{k} 성공 {v['ok']}/실패 {v['fail']}" for k, v in status.items()) + f" · 후보 {len(items)}건")
@@ -574,7 +589,7 @@ def run(mode: str, http: Http, env: dict, now: datetime, cfg: dict | None = None
 
     # 전 원천 실패: 1회는 기록만, 2회 연속부터 경보 1번 + 실패 종료(멱등하게 다음 실행에서 다시 시도)
     if not any(v["ok"] for v in status.values()):
-        if mode == "dry_run":
+        if dry:
             return 1
         st["consecutive_fail"] = int(st.get("consecutive_fail", 0)) + 1
         out(f"::warning::모든 원천 수집 실패 ({st['consecutive_fail']}회 연속)")
@@ -589,7 +604,7 @@ def run(mode: str, http: Http, env: dict, now: datetime, cfg: dict | None = None
         return 1 if st["consecutive_fail"] >= 2 else 0
 
     seen_for_select = st["seen"]
-    if mode == "redo":                                   # 오늘 본 항목도 다시 고른다(형식 변경 뒤 재발송용)
+    if mode in ("redo", "redo_dry"):                     # 오늘 본 항목도 다시 고른다(형식 변경 뒤 재발송용)
         seen_for_select = {k: v for k, v in st["seen"].items() if v != today}
     new = select_new(items, seen_for_select, now, windows)
     note = failure_note(status)
@@ -645,8 +660,8 @@ def run(mode: str, http: Http, env: dict, now: datetime, cfg: dict | None = None
               "messages": [m[2] for m in msgs]}
     for _, _, text in msgs:
         out("----- 메시지 -----\n" + text)
-    if mode == "dry_run":
-        out(f"DRY RUN — 발송·저장 없음 (새 항목 {len(new)}건, 메시지 {len(msgs)}개)")
+    if dry:
+        out(f"DRY RUN — 발송·저장 없음 (새 항목 {len(new)}건, 메시지 {len(msgs)}개, 요약 호출 {getattr(llm, 'calls', 0)}회)")
         return 0
 
     if brief_failed:
