@@ -2,6 +2,8 @@ name: Tech Radar
 
 # OCR·L2(시맨틱) 라우팅 신기술 아침 알림 — 2026-12-01 영길님 요청("여기로 보내줘" → 텔레그램 @work_assi_my_bot).
 # arXiv·Hugging Face·GitHub(릴리스·모델 지원 PR·OmniDocBench README)를 하루 한 번 확인해 새 항목만 주제별 메시지로 보낸다.
+# 2026-12-02: 새 항목을 그대로 나열하지 않고 선별·정제한다 — 원문·공식 리더보드(OmniDocBench·RouterArena)에 비춰
+#   'SOTA 대비 성능·핵심 차이'를 GitHub Models(기본 토큰 + models: read, 새 시크릿 없음)로 요약하고 중요도 3 이상만 보낸다.
 # 아침 실행은 Brief Conductor 가 07:41 에 workflow_dispatch 로 깨운다(이 계정 cron 은 몇 시간씩 밀림 — 아래 cron 은 예비).
 # 규칙: 발송 창 KST 07:00~12:00 의 첫 실행만 처리(하루 1회) · 새 항목 없으면 안 보냄 · 매월 첫 월요일 생존 신고 1회.
 # 시크릿: WORK_BOT_TOKEN(@work_assi_my_bot) + 기존 TELEGRAM_CHAT_ID. 공개 레포라 실행 비용 없음.
@@ -15,16 +17,18 @@ on:
       - "tech_radar/settings.json"
       - "tech_radar/tests/**"
       - ".github/workflows/tech-radar.yml"
+      - "tech_radar/.run"     # 원격 세션용 실행 경로 — 이 파일 첫 단어(normal·force·redo·dry_run)로 1회 실행
   workflow_dispatch:
     inputs:
       mode:
-        description: "normal(기본) · dry_run(발송·저장 없이 미리보기) · bootstrap(첫 알림) · force(발송 창·하루 1회 무시)"
+        description: "normal(기본) · dry_run(발송·저장 없이 미리보기) · bootstrap(첫 알림) · force(발송 창·하루 1회 무시) · redo(오늘 치를 다시 골라 보냄)"
         type: choice
-        options: [normal, dry_run, bootstrap, force]
+        options: [normal, dry_run, bootstrap, force, redo]
         default: normal
 
 permissions:
   contents: write
+  models: read          # GitHub Models 요약(선별·정제 단계)
 
 concurrency:
   group: tech-radar
@@ -37,13 +41,27 @@ defaults:
 jobs:
   radar:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     env:
-      # 코드 push 로 도는 실행은 미리보기만 한다(발송·커밋 없음)
+      # 코드 push 로 도는 실행은 미리보기만 한다(발송·커밋 없음). 단 마지막 커밋이 tech_radar/.run 을 바꿨으면 그 모드로.
       MODE: ${{ github.event_name == 'push' && 'dry_run' || inputs.mode || 'normal' }}
       TZ: "Asia/Seoul"
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Resolve mode
+        if: ${{ github.event_name == 'push' }}
+        run: |
+          set -euo pipefail
+          if git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -qx "tech_radar/.run"; then
+            m="$(head -c 64 tech_radar/.run | awk 'NR==1{print $1}')"
+            case "$m" in
+              normal|force|redo|dry_run) echo "MODE=$m" >> "$GITHUB_ENV"; echo "실행 파일 → 모드 $m" ;;
+              *) echo "::warning::tech_radar/.run 의 모드 '$m' 는 허용되지 않음 — dry_run 으로" ;;
+            esac
+          fi
 
       - uses: actions/setup-python@v5
         with:
@@ -55,6 +73,7 @@ jobs:
       - name: Radar
         env:
           GH_TOKEN: ${{ github.token }}
+          MODELS_TOKEN: ${{ github.token }}
           WORK_BOT_TOKEN: ${{ secrets.WORK_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python tech_radar/radar.py --mode "$MODE"

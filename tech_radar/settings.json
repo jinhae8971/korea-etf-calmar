@@ -7,7 +7,16 @@
   "min_likes_watched": 3,
   "min_param_show": 50000000,
   "seen_keep_days": 120,
-  "caps": {"model": 6, "paper": 5, "release": 4, "pr": 4, "readme": 2},
+  "brief": {
+    "models": ["openai/gpt-4.1", "openai/gpt-4.1-mini"],
+    "min_importance": 3,
+    "max_llm_calls_per_topic": 12,
+    "evidence_chars": 9000,
+    "max_tokens": 900,
+    "call_gap_sec": 7,
+    "fail_alert_days": 2,
+    "pending_max_days": 2
+  },
   "derivative_re": "(gguf|awq|gptq|mlx|onnx|exl2|bnb|nvfp4|fp8|fp4|int4|int8|w4a16|w8a8|4bit|8bit|bf16|fp16|q4_k_m|q8_0|autoround|llm-compressor|quantized|abliterat|torch)",
   "topics": [
     {
@@ -36,7 +45,14 @@
         "pr_terms": ["OCR", "Docling", "document parsing"],
         "pr_exclude_re": "^\\[CI\\]|\\btests?\\b|typo|\\bdocs?\\b|refactor|clean ?up|lint|typing|kwargs|deprecat",
         "readme": ["opendatalab/OmniDocBench"]
-      }
+      },
+      "focus": "에이전트 개발용 문서 OCR 내재화 — 사내 GPU에 올릴 오픈 VLM·OCR로 상용 OCR API를 대체·축소한다. 중요: 한국어·스캔 문서 정확도, 표 구조(TEDS)·KIE 필드 정확도, 처리량(초당 페이지), vLLM 서빙 가능 여부, 상업적 이용이 가능한 라이선스(매출·규모 제한이 있는 라이선스는 대기업 사용 불가로 본다).",
+      "reference": {
+        "kind": "omnidocbench",
+        "url": "https://raw.githubusercontent.com/opendatalab/OmniDocBench/main/README.md",
+        "top": 10
+      },
+      "papers_fallback": ["document parsing", "OCR model", "OmniDocBench", "table recognition", "document layout analysis"]
     },
     {
       "id": "l2",
@@ -65,7 +81,14 @@
         "pr_repos": [],
         "pr_terms": [],
         "readme": []
-      }
+      },
+      "focus": "LLM 라우팅의 L2(시맨틱) 계층 — 질의의 의미(임베딩·분류기·의도)로 처리할 모델을 고르는 라우터를 사내에 구축한다. 중요: 비용 대비 품질(APGR·CPT·Acc-Cost), 라우팅 정확도, 라우터 지연, 오픈소스·자체 호스팅 가능 여부, vLLM 연동.",
+      "reference": {
+        "kind": "routerarena",
+        "url": "https://raw.githubusercontent.com/RouteWorks/RouterArena/main/README.md",
+        "top": 10
+      },
+      "papers_fallback": ["LLM routing", "LLM router", "semantic router", "model routing", "query routing"]
     }
   ]
 }

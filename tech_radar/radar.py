@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
 """Tech Radar — OCR·L2(시맨틱) 라우팅 신기술 아침 알림 (2026-12-01 영길님 요청).
 
-원천을 하루 한 번 확인해 새 항목만 @work_assi_my_bot(시크릿 WORK_BOT_TOKEN)으로 보낸다.
-  · arXiv        — 기술보고서가 모델 공개보다 먼저 나오는 경우가 많다(Granite Docling V2: 논문 11/27 → 모델 11/30)
+원천을 하루 한 번 확인해 새 항목을 골라 @work_assi_my_bot(시크릿 WORK_BOT_TOKEN)으로 보낸다.
+  · arXiv        — 기술보고서가 모델 공개보다 먼저 나오는 경우가 많다(Granite Docling V2: 논문 11/27 → 모델 11/30).
+                   arXiv 가 막히면(HTTP 403 등) Hugging Face 논문 검색으로 보완한다.
   · Hugging Face — 지켜보는 조직의 새 모델 + 키워드 인기순 검색(커뮤니티 양자화·재배포본 제외)
   · GitHub       — 핵심 저장소 릴리스, transformers·vLLM 의 모델 지원 PR, OmniDocBench 리더보드(README) 갱신
-규칙: 발송 창 KST 07:00~12:00 의 첫 실행만 처리(하루 1회), 새 항목이 없으면 보내지 않음,
-      매월 첫 월요일에 보낸 것이 없으면 생존 신고 1회, 수집이 이틀 연속 전부 실패하면 그때만 경보.
+선별·정제(curate.py, 2026-12-02 지적 반영): 새 항목을 그대로 나열하지 않는다. 원문과 공식 리더보드에 비춰
+      '무엇·SOTA 대비·핵심 차이·우리 과제'를 요약하고 중요도 3 이상만 보낸다. 요약이 안 되면 보내지 않고 다음 실행에서 다시.
+규칙: 발송 창 KST 07:00~12:00 의 첫 실행만 처리(하루 1회), 보낼 항목이 없으면 보내지 않음,
+      매월 첫 월요일에 보낸 것이 없으면 생존 신고 1회, 수집이 이틀 연속 전부 실패하면 그때만 경보,
+      요약 단계가 이틀 연속 전부 실패해도 경보 1회.
 아침 실행은 Brief Conductor 가 07:41 에 workflow_dispatch 로 깨운다(이 계정 cron 은 몇 시간씩 밀림 — cron 은 예비).
 
 모드: normal(기본, 상태 파일이 없으면 bootstrap) · dry_run(발송·저장 없이 미리보기) ·
-      bootstrap(첫 알림 — 최근 며칠 치를 보내고 지금 보이는 항목을 전부 '본 것'으로 기록) · force(창·하루 1회 무시)
+      bootstrap(첫 알림 — 최근 며칠 치를 보내고 지금 보이는 항목을 전부 '본 것'으로 기록) · force(창·하루 1회 무시) ·
+      redo(force + 오늘 이미 본 항목도 다시 골라 보냄 — 형식을 바꾼 뒤 오늘 치를 다시 받을 때)
 """
 from __future__ import annotations
 
@@ -25,15 +30,18 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import curate  # noqa: E402
 
 KST = timezone(timedelta(hours=9))
 HERE = os.path.dirname(os.path.abspath(__file__))
 SETTINGS = os.path.join(HERE, "settings.json")
 STATE = os.path.join(HERE, "data", "state.json")
 LATEST = os.path.join(HERE, "data", "latest.json")
-MODES = ("normal", "dry_run", "bootstrap", "force")
+MODES = ("normal", "dry_run", "bootstrap", "force", "redo")
 UA = "tech-radar/1.0 (+https://github.com/jinhae8971/korea-etf-calmar)"
 ATOM = "{http://www.w3.org/2005/Atom}"
 ARX = "{http://arxiv.org/schemas/atom}"
@@ -115,6 +123,22 @@ class Http:
                 return e.code, {}
         except (urllib.error.URLError, TimeoutError, OSError) as e:
             return 0, {"description": type(e).__name__}
+
+    def post_json(self, url: str, obj: dict, headers: dict | None = None, timeout: int = 90) -> tuple[int, dict, dict]:
+        h = {"User-Agent": UA, "Content-Type": "application/json", **(headers or {})}
+        req = urllib.request.Request(url, data=json.dumps(obj).encode(), headers=h, method="POST")
+        self.calls += 1
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.status, json.loads(r.read().decode() or "{}"), dict(r.headers)
+        except urllib.error.HTTPError as e:
+            try:
+                body = json.loads(e.read().decode() or "{}")
+            except (ValueError, OSError):
+                body = {}
+            return e.code, body if isinstance(body, dict) else {"message": str(body)}, dict(e.headers or {})
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            return 0, {"message": type(e).__name__}, {}
 
 
 # ---------------- 공통 ----------------
@@ -207,8 +231,23 @@ def arxiv_items(topic: dict, entries: list[dict]) -> list[Item]:
         if rules.get("semantic_terms") and any(term_hit(t, p["title"] + " " + p["abstract"]) for t in rules["semantic_terms"]):
             facts.append("시맨틱")
         items.append(Item(f"arxiv:{p['aid']}", topic["id"], "paper", clip(p["title"], 110),
-                          f"https://arxiv.org/abs/{p['aid']}", p["published"], s, [f for f in facts if f]))
+                          f"https://arxiv.org/abs/{p['aid']}", p["published"], s, [f for f in facts if f],
+                          {"abstract": p["abstract"][:3000]}))
     return items
+
+
+def parse_hf_papers(rows: list) -> list[dict]:
+    """Hugging Face 논문 검색 결과 → parse_arxiv 와 같은 모양(arXiv 가 막혔을 때 보완용)."""
+    out = []
+    for x in rows or []:
+        p = x.get("paper") or x
+        aid = str(p.get("id") or "")
+        if not re.match(r"^\d{4}\.\d{4,5}$", aid):
+            continue
+        out.append({"aid": aid, "title": clip(p.get("title") or x.get("title") or "", 300),
+                    "abstract": re.sub(r"\s+", " ", p.get("summary") or x.get("summary") or "").strip(),
+                    "published": parse_ts(p.get("publishedAt") or x.get("publishedAt")), "cat": ""})
+    return out
 
 
 # ---------------- Hugging Face ----------------
@@ -303,8 +342,11 @@ def hf_items(topic: dict, by_author: dict, by_search: dict, now: datetime, cfg: 
         if arx:
             facts.append(f"논문 {arx}")
         when = max(tt for _, tt in rows)
+        tags = r.get("tags") or []
         it = Item(f"hf:{r['id']}", topic["id"], "model", r["id"], f"https://huggingface.co/{r['id']}", when,
-                  float(r.get("likes") or 0), facts, {"variants": [x[0]["id"] for x in rows]})
+                  float(r.get("likes") or 0), facts,
+                  {"variants": [x[0]["id"] for x in rows], "tags": [t for t in tags if ":" in t][:20],
+                   "pipeline": r.get("pipeline_tag"), "arxiv": [t.split(":", 1)[1] for t in tags if t.startswith("arxiv:")]})
         items.append(it)
     return items
 
@@ -329,7 +371,8 @@ def release_items(topic: dict, repo: str, rows: list) -> list[Item]:
         shown = m.group(1) if m else repo                 # 이름이 바뀐 저장소는 실제 이름으로(예: archgw → plano)
         facts = [t.astimezone(KST).strftime("%m/%d")] + (["프리릴리스"] if r.get("prerelease") else [])
         out.append(Item(f"gh-rel:{repo}@{tag}", topic["id"], "release", f"{shown} {tag}",
-                        r.get("html_url") or f"https://github.com/{repo}/releases", t, 0, facts, {"repo": shown}))
+                        r.get("html_url") or f"https://github.com/{repo}/releases", t, 0, facts,
+                        {"repo": shown, "body": (r.get("body") or "")[:8000], "name": r.get("name") or ""}))
     return out
 
 
@@ -349,7 +392,8 @@ def pr_items(topic: dict, rows: list) -> list[Item]:
         state = "병합" if merged else ("열림" if r.get("state") == "open" else "닫힘")
         out.append(Item(f"gh-pr:{repo}#{r.get('number')}", topic["id"], "pr",
                         clip(f"{repo.split('/')[1]} #{r.get('number')} {r.get('title', '')}", 110),
-                        r.get("html_url") or "", t, 0, [t.astimezone(KST).strftime("%m/%d"), state]))
+                        r.get("html_url") or "", t, 0, [t.astimezone(KST).strftime("%m/%d"), state],
+                        {"body": (r.get("body") or "")[:4000]}))
     return out
 
 
@@ -362,14 +406,14 @@ def readme_items(topic: dict, repo: str, rows: list) -> list[Item]:
             continue
         out.append(Item(f"gh-readme:{repo}@{(c.get('sha') or '')[:12]}", topic["id"], "readme",
                         clip(f"{repo.split('/')[1]} README 갱신 — {msg}", 110), c.get("html_url") or "", t, 0,
-                        [t.astimezone(KST).strftime("%m/%d"), "리더보드 변경 가능성"]))
+                        [t.astimezone(KST).strftime("%m/%d")], {"repo": repo, "sha": c.get("sha") or ""}))
     return out
 
 
 # ---------------- 수집 ----------------
 def collect(cfg: dict, http: Http, now: datetime, windows: dict, out=print) -> tuple[list, dict]:
     """모든 원천을 돈다. 원천 하나가 실패해도 나머지는 계속한다. status[원천] = {ok, fail, errors}."""
-    status = {k: {"ok": 0, "fail": 0, "errors": []} for k in ("arxiv", "hf", "github")}
+    status = {k: {"ok": 0, "fail": 0, "errors": []} for k in ("arxiv", "papers", "hf", "github")}
     items: list[Item] = []
 
     def guard(kind: str, label: str, fn):
@@ -394,6 +438,16 @@ def collect(cfg: dict, http: Http, now: datetime, windows: dict, out=print) -> t
             entries = guard("arxiv", f"arXiv {topic['id']}", lambda u=url: parse_arxiv(http.get(u)))
             if entries is not None:
                 items += arxiv_items(topic, entries)
+            elif topic.get("papers_fallback"):          # arXiv 가 막힌 날(12/02 HTTP 403)은 HF 논문 검색으로 보완
+                found: dict = {}
+                for q in topic["papers_fallback"]:
+                    rows = guard("papers", f"HF 논문 {q}", lambda q=q: http.get_json(
+                        "https://huggingface.co/api/papers/search?" + urllib.parse.urlencode({"q": q})))
+                    since = now - timedelta(days=windows["paper"])
+                    for p in parse_hf_papers(rows or []):
+                        if p["published"] and p["published"] >= since:     # 검색 결과엔 오래된 논문이 많다
+                            found.setdefault(p["aid"], p)
+                items += arxiv_items(topic, list(found.values()))
         h = topic.get("hf")
         if h:
             by_author, by_search = {}, {}
@@ -455,52 +509,18 @@ def enrich_sizes(items: list, http: Http, cap: int, min_show: int = 50_000_000) 
 
 
 # ---------------- 메시지 ----------------
-def sort_kind(kind: str, group: list) -> list:
-    if kind in ("model", "paper"):
-        return sorted(group, key=lambda i: (-i.score, -i.when.timestamp()))
-    return sorted(group, key=lambda i: -i.when.timestamp())
-
-
-def build_message(topic: dict, items: list, now: datetime, caps: dict, first: bool = False, note: str = "") -> str:
-    caps = dict(caps)
-    while True:
-        lines = [f"<b>{esc(topic['title'])} 신기술</b> · {now:%m/%d}({WD[now.weekday()]})"]
-        if first:
-            lines.append("첫 알림이에요 — 최근 며칠 치 소식으로 연결을 확인해요.")
-        lines.append(f"새 소식 {len(items)}건")
-        for kind, label in KINDS:
-            group = sort_kind(kind, [i for i in items if i.kind == kind])
-            if not group:
-                continue
-            if kind == "release":                      # 같은 저장소의 잇단 릴리스는 최신 하나로(Docling 은 거의 매일 냄)
-                heads: dict = {}
-                for it in group:
-                    heads.setdefault(it.extra.get("repo", it.title.split(" ")[0]), []).append(it)
-                group = [replace(v[0], facts=v[0].facts + [f"+이전 {len(v) - 1}개"]) if len(v) > 1 else v[0]
-                         for v in heads.values()]
-            cap = max(1, caps.get(kind, 5))
-            lines += ["", f"<b>{label}</b>"]
-            for it in group[:cap]:
-                lines.append(f'• <a href="{esc(it.url)}">{esc(it.title)}</a>')
-                if it.facts:
-                    lines.append("   " + esc(" · ".join(str(f) for f in it.facts)))
-            if len(group) > cap:
-                lines.append(f"   외 {len(group) - cap}건")
-        if note:
-            lines += ["", esc(note)]
-        text = "\n".join(lines)
-        visible = len(re.sub(r"<[^>]+>", "", text))
-        if visible <= MSG_LIMIT or all(v <= 1 for v in caps.values()):
-            return text
-        caps = {k: max(1, v - 1) for k, v in caps.items()}
-
-
 def failure_note(status: dict) -> str:
     bad = [k for k, v in status.items() if v["fail"]]
     if not bad:
         return ""
-    names = {"arxiv": "arXiv", "hf": "Hugging Face", "github": "GitHub"}
-    return "일부 수집 실패: " + ", ".join(f"{names[k]} {status[k]['fail']}건" for k in bad)
+    names = {"arxiv": "arXiv", "papers": "HF 논문 검색", "hf": "Hugging Face", "github": "GitHub"}
+    parts = []
+    for k in bad:
+        s = f"{names.get(k, k)} {status[k]['fail']}건"
+        if k == "arxiv" and status.get("papers", {}).get("ok"):
+            s += "(HF 논문 검색으로 보완)"
+        parts.append(s)
+    return "일부 수집 실패: " + ", ".join(parts)
 
 
 def first_monday(now: datetime) -> bool:
@@ -520,8 +540,13 @@ def send_telegram(http: Http, token: str, chat_id: str, text: str) -> int:
 
 
 # ---------------- 실행 ----------------
+def record_seen(seen: dict, ids, today: str) -> None:
+    for i in ids:
+        seen.setdefault(i, today)
+
+
 def run(mode: str, http: Http, env: dict, now: datetime, cfg: dict | None = None,
-        state_path: str = STATE, latest_path: str = LATEST, out=print) -> int:
+        state_path: str = STATE, latest_path: str = LATEST, out=print, llm=None) -> int:
     if mode not in MODES:
         out(f"알 수 없는 모드: {mode}")
         return 2
@@ -531,6 +556,7 @@ def run(mode: str, http: Http, env: dict, now: datetime, cfg: dict | None = None
         mode = "bootstrap"
         out("상태 파일이 없어 첫 알림(bootstrap)으로 실행")
     st = prev or {"version": 1, "seen": {}, "sent_log": [], "consecutive_fail": 0}
+    st.setdefault("seen", {})
     today = now.strftime("%Y-%m-%d")
     if mode == "normal":
         if st.get("processed_date") == today:
@@ -562,66 +588,122 @@ def run(mode: str, http: Http, env: dict, now: datetime, cfg: dict | None = None
         save_json(state_path, st)
         return 1 if st["consecutive_fail"] >= 2 else 0
 
-    new = select_new(items, st["seen"], now, windows)
-    caps = cfg["caps"]
+    seen_for_select = st["seen"]
+    if mode == "redo":                                   # 오늘 본 항목도 다시 고른다(형식 변경 뒤 재발송용)
+        seen_for_select = {k: v for k, v in st["seen"].items() if v != today}
+    new = select_new(items, seen_for_select, now, windows)
     note = failure_note(status)
-    msgs = []                                    # (topic_id, [items], text)
+    b = cfg.get("brief", {})
+    if llm is None:
+        llm = curate.make_llm(http, env, cfg, out)
+    if llm is None:
+        out("::warning::요약 엔진 토큰(MODELS_TOKEN/GH_TOKEN)이 없어 선별·요약을 할 수 없음")
+
+    briefs: dict = {}
+    msgs = []                                    # (topic_id, Brief, text)
     for topic in cfg["topics"]:
         its = [i for i in new if i.topic == topic["id"]]
         if not its:
             continue
-        enrich_sizes(its, http, caps.get("model", 6), cfg.get("min_param_show", 50_000_000))
-        msgs.append((topic["id"], its, build_message(topic, its, now, caps, first=(mode == "bootstrap"))))
-    if note and msgs:
-        tid, its, _ = msgs[-1]
-        topic = next(t for t in cfg["topics"] if t["id"] == tid)
-        msgs[-1] = (tid, its, build_message(topic, its, now, caps, first=(mode == "bootstrap"), note=note))
-    if mode == "bootstrap" and not msgs:
-        msgs.append(("info", [], f"<b>기술 레이더</b> · {now:%m/%d}({WD[now.weekday()]})\n"
-                                 "첫 알림이에요 — 연결 확인. 최근 며칠 사이 새 소식은 없어요."))
+        enrich_sizes(its, http, b.get("max_llm_calls_per_topic", 12), cfg.get("min_param_show", 50_000_000))
+        ref = curate.load_reference(topic, http, out)
+        br = curate.curate_topic(topic, its, http, llm, ref, cfg, out)
+        briefs[topic["id"]] = (br, len(its), ref)
+        out(f"[선별] {topic['id']}: 후보 {len(its)} → 선별 {len(br.kept)} · 제외 {len(br.dropped)} · "
+            f"묶음 {len(br.covered)} · 보류 {len(br.failed) + len(br.skipped)}")
+    with_msg = [t for t in cfg["topics"] if t["id"] in briefs and briefs[t["id"]][0].kept]
+    for n, topic in enumerate(with_msg):
+        br, n_cand, ref = briefs[topic["id"]]
+        last = n == len(with_msg) - 1
+        msgs.append((topic["id"], br, curate.build_brief(topic, br, n_cand, ref, now, note=note if last else "",
+                                                         first=(mode == "bootstrap"), limit=MSG_LIMIT)))
+
+    # 새 항목이 있는데 요약이 하나도 안 됐으면: 보내지 않고 다음 실행에서 다시(이틀 연속이면 경보 1회)
+    summarized = any(br.kept or br.dropped for br, _, _ in briefs.values())
+    pending = sum(len(br.failed) + len(br.skipped) for br, _, _ in briefs.values())
+    brief_failed = bool(briefs) and not summarized and pending > 0
+    if mode == "bootstrap" and not msgs and not brief_failed:
+        msgs.append(("info", None, f"<b>기술 레이더</b> · {now:%m/%d}({WD[now.weekday()]})\n"
+                                   "첫 알림이에요 — 연결 확인. 최근 며칠 사이 새 소식 중 보낼 만한 것은 없어요."))
     month = now.strftime("%Y-%m")
     heartbeat = False
-    if not msgs and mode in ("normal", "force") and first_monday(now) and st.get("heartbeat_month") != month:
+    if not msgs and not brief_failed and mode in ("normal", "force") and first_monday(now) \
+            and st.get("heartbeat_month") != month:
         recent = [x for x in st.get("sent_log", []) if x.get("date", "") >= (now - timedelta(days=30)).strftime("%Y-%m-%d")]
         cnt = {t["id"]: sum(x.get("count", 0) for x in recent if x.get("topic") == t["id"]) for t in cfg["topics"]}
-        msgs.append(("heartbeat", [], f"<b>기술 레이더</b> · {now:%m/%d}({WD[now.weekday()]})\n정상 동작 중이에요. "
-                                      f"지난 30일 알림 OCR {cnt.get('ocr', 0)}건 · L2 {cnt.get('l2', 0)}건"))
+        msgs.append(("heartbeat", None, f"<b>기술 레이더</b> · {now:%m/%d}({WD[now.weekday()]})\n정상 동작 중이에요. "
+                                        f"지난 30일 알림 OCR {cnt.get('ocr', 0)}건 · L2 {cnt.get('l2', 0)}건"))
         heartbeat = True
 
     latest = {"as_of_kst": now.strftime("%Y-%m-%d %H:%M"), "mode": mode, "status": status,
               "candidates": len(items), "new": {t["id"]: sum(1 for i in new if i.topic == t["id"]) for t in cfg["topics"]},
+              "brief": {tid: {"kept": [[i.id, s["importance"]] for i, s in br.kept],
+                              "dropped": [[i.id, r] for i, r in br.dropped],
+                              "pending": [i.id for i in br.failed + br.skipped], "errors": br.errors[:5]}
+                        for tid, (br, _, _) in briefs.items()},
+              "llm_model": getattr(llm, "used", None), "llm_calls": getattr(llm, "calls", 0),
               "messages": [m[2] for m in msgs]}
     for _, _, text in msgs:
         out("----- 메시지 -----\n" + text)
     if mode == "dry_run":
         out(f"DRY RUN — 발송·저장 없음 (새 항목 {len(new)}건, 메시지 {len(msgs)}개)")
         return 0
+
+    if brief_failed:
+        errs = sorted({e for br, _, _ in briefs.values() for e in br.errors})
+        if st.get("brief_fail_day") != today:
+            st["brief_fail_days"] = int(st.get("brief_fail_days", 0)) + 1
+            st["brief_fail_day"] = today
+        out(f"::warning::선별·요약 단계 실패({st['brief_fail_days']}일째) — 새 항목 {pending}건 보류: {'; '.join(errs)[:300]}")
+        if st["brief_fail_days"] >= int(b.get("fail_alert_days", 2)) and token and chat and not st.get("brief_alerted"):
+            try:
+                send_telegram(http, token, chat, f"<b>기술 레이더</b> · 선별·요약 단계 {st['brief_fail_days']}일 연속 실패\n"
+                              f"새 항목 {pending}건을 보내지 않고 보류 중이에요.\n" + esc(clip("; ".join(errs), 300)))
+                st["brief_alerted"] = True
+            except SendError as e:
+                out(f"경보 발송 실패: {e}")
+        st["consecutive_fail"] = 0
+        save_json(state_path, st)
+        save_json(latest_path, latest)
+        return 1
+
     if msgs and not (token and chat):
         out("::warning::WORK_BOT_TOKEN 또는 TELEGRAM_CHAT_ID 시크릿이 없어 발송을 건너뜀 — 항목은 다음 실행으로 넘김")
         return 0
 
     code = 0
-    sent_ids: list[str] = []
     sent_log = st.get("sent_log", [])
-    for tid, its, text in msgs:
+    sent_topics = set()
+    latest["sent"] = []
+    for tid, br, text in msgs:
         try:
             mid = send_telegram(http, token, chat, text)
             out(f"[telegram] 발송 완료 ({tid}, message_id {mid})")
-            sent_ids += [i.id for i in its]
-            if tid in {t["id"] for t in cfg["topics"]}:
-                sent_log.append({"date": today, "topic": tid, "count": len(its)})
+            latest["sent"].append({"topic": tid, "message_id": mid, "at_kst": datetime.now(KST).strftime("%H:%M:%S")})
+            sent_topics.add(tid)
+            if br is not None:
+                sent_log.append({"date": today, "topic": tid, "count": len(br.kept)})
         except SendError as e:
             out(f"::error::[telegram] 발송 실패 ({tid}): {e}")
             code = 1
             break
     keep_after = (now - timedelta(days=cfg["seen_keep_days"])).strftime("%Y-%m-%d")
     seen = {k: v for k, v in st["seen"].items() if v >= keep_after}
-    record = [i.id for i in items] if (mode == "bootstrap" and code == 0) else sent_ids
-    if code == 0:
-        record += [i.id for i in new]            # 새로 본 것은 표시 상한 밖이어도 다시 알리지 않는다
-    for i in record:
-        seen.setdefault(i, today)
-    st.update({"seen": seen, "consecutive_fail": 0, "fail_alerted": False,
+    retry = {k: v for k, v in st.get("retry", {}).items() if k not in seen}
+    for tid, (br, _, _) in briefs.items():
+        if br.kept and tid not in sent_topics:
+            continue                                     # 발송 실패한 주제는 다음 실행에서 통째로 다시
+        record_seen(seen, br.judged_ids(), today)
+        for it in br.failed + br.skipped:                # 요약 못 한 항목은 이틀까지 다시 시도, 그 뒤엔 접는다
+            retry[it.id] = int(retry.get(it.id, 0)) + 1
+            if retry[it.id] >= int(b.get("pending_max_days", 2)):
+                out(f"[보류 종료] {it.title} — {retry[it.id]}회 요약 실패로 접음")
+                seen.setdefault(it.id, today)
+                retry.pop(it.id, None)
+    if mode == "bootstrap" and code == 0:
+        record_seen(seen, [i.id for i in items if i.id not in retry], today)
+    st.update({"seen": seen, "retry": retry, "consecutive_fail": 0, "fail_alerted": False,
+               "brief_fail_days": 0, "brief_alerted": False,
                "sent_log": [x for x in sent_log if x.get("date", "") >= (now - timedelta(days=60)).strftime("%Y-%m-%d")]})
     if code == 0:
         st["processed_date"] = today
