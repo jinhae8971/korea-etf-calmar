@@ -176,6 +176,20 @@ class UnitTest(unittest.TestCase):
                 hf_row("opendatalab/MinerU-4_models_onnx", "2026-11-23T00:00:00Z", likes=1)]
         self.assertEqual(radar.hf_items(OCR, {"llamaindex": rows[:1], "opendatalab": rows[1:]}, {}, now, CFG, 10), [])
 
+    def test_release_grouping_and_rename(self):
+        now = datetime(2026, 12, 1, 7, 45, tzinfo=KST)
+        rows = [{"tag_name": f"v2.15{i}.0", "published_at": f"2026-11-2{i}T00:00:00Z",
+                 "html_url": f"https://github.com/docling-project/docling/releases/tag/v2.15{i}.0"} for i in range(3, 6)]
+        items = radar.release_items(OCR, "docling-project/docling", rows)
+        items += radar.release_items(L2, "katanemo/archgw", [{"tag_name": "0.4.40", "published_at": "2026-11-30T00:00:00Z",
+                                                             "html_url": "https://github.com/katanemo/plano/releases/tag/0.4.40"}])
+        msg = radar.build_message(OCR, [i for i in items if i.topic == "ocr"], now, CFG["caps"])
+        self.assertEqual(msg.count("docling-project/docling v2.15"), 1)
+        self.assertIn("v2.155.0", msg)
+        self.assertIn("+이전 2개", msg)
+        self.assertEqual(items[-1].title, "katanemo/plano 0.4.40")
+        self.assertEqual(items[-1].id, "gh-rel:katanemo/archgw@0.4.40")
+
     def test_select_new(self):
         now = datetime(2026, 12, 1, 7, 45, tzinfo=KST)
         fresh = radar.Item("a", "ocr", "paper", "t", "u", now - timedelta(days=2))

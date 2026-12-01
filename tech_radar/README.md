@@ -9,7 +9,7 @@
     `ocr`·`docling` 인기순 검색. 커뮤니티 양자화·재배포본, 좋아요가 적은 것, 오래된 인기작의 README 수정은 뺀다.
     비공개로 만들어 두었다가 공개한 모델(최근 수정 + 30일 내려받기 2,000 미만)도 잡는다. 같은 계열(-mlx 등)은 한 줄로.
   - GitHub — Docling·MinerU·PaddleOCR·olmOCR·marker·chandra / vLLM Semantic Router·RouteLLM·aurelio semantic-router·
-    archgw·NVIDIA llm-router 릴리스, transformers·vLLM 의 OCR·Docling 모델 지원 PR, OmniDocBench README(리더보드) 갱신.
+    plano(구 archgw)·NVIDIA llm-router 릴리스(같은 저장소의 잇단 릴리스는 최신 하나로), transformers·vLLM 의 OCR·Docling 모델 지원 PR, OmniDocBench README(리더보드) 갱신.
 - **규칙**: 발송 창 KST 07:00~12:00 의 첫 실행만 처리(하루 1회) · 주제별 별도 메시지 · 새 항목 없으면 안 보냄 ·
   매월 첫 월요일에 보낸 것이 없으면 생존 신고 1회 · 수집이 2회 연속 전부 실패할 때만 경보.
 - **실행**: `.github/workflows/tech-radar.yml`. 아침에는 Brief Conductor 가 07:41 에 깨운다(cron 07:53 은 예비).

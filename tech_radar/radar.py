@@ -25,7 +25,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta, timezone
 
 KST = timezone(timedelta(hours=9))
@@ -325,9 +325,11 @@ def release_items(topic: dict, repo: str, rows: list) -> list[Item]:
         if not t:
             continue
         tag = r.get("tag_name") or ""
+        m = re.search(r"github\.com/([^/]+/[^/]+)/releases", r.get("html_url") or "")
+        shown = m.group(1) if m else repo                 # 이름이 바뀐 저장소는 실제 이름으로(예: archgw → plano)
         facts = [t.astimezone(KST).strftime("%m/%d")] + (["프리릴리스"] if r.get("prerelease") else [])
-        out.append(Item(f"gh-rel:{repo}@{tag}", topic["id"], "release", f"{repo} {tag}",
-                        r.get("html_url") or f"https://github.com/{repo}/releases", t, 0, facts))
+        out.append(Item(f"gh-rel:{repo}@{tag}", topic["id"], "release", f"{shown} {tag}",
+                        r.get("html_url") or f"https://github.com/{repo}/releases", t, 0, facts, {"repo": shown}))
     return out
 
 
@@ -470,6 +472,12 @@ def build_message(topic: dict, items: list, now: datetime, caps: dict, first: bo
             group = sort_kind(kind, [i for i in items if i.kind == kind])
             if not group:
                 continue
+            if kind == "release":                      # 같은 저장소의 잇단 릴리스는 최신 하나로(Docling 은 거의 매일 냄)
+                heads: dict = {}
+                for it in group:
+                    heads.setdefault(it.extra.get("repo", it.title.split(" ")[0]), []).append(it)
+                group = [replace(v[0], facts=v[0].facts + [f"+이전 {len(v) - 1}개"]) if len(v) > 1 else v[0]
+                         for v in heads.values()]
             cap = max(1, caps.get(kind, 5))
             lines += ["", f"<b>{label}</b>"]
             for it in group[:cap]:
