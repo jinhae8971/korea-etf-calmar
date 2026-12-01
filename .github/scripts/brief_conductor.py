@@ -46,6 +46,8 @@ COLLECTORS = {
 SAME_JOB = {"kospi_wave": "kospi_levels"}
 # 다른 레포에서 수집하고 허브가 실행마다 받아 가는 소스 — 여기선 신선도만 본다(수집 깨우기는 Claude 예약작업 몫).
 REMOTE = {"ai_credit": "repos/jinhae8971/ai-credit-radar/contents/docs/hub/latest.json?ref=main"}
+# 허브를 거치지 않고 자기 봇으로 직접 보내는 잡 — 지휘 중 이 시각(KST) 뒤에 한 번만 깨운다. 하루 1회·발송 창은 잡이 지킨다.
+STANDALONE = {"tech-radar.yml": "07:41"}       # 2026-12-01 OCR·L2 라우팅 레이더 → @work_assi_my_bot
 
 DEADLINE = "10:40"        # 여기까지 못 끝낸 건 허브의 지연 알림과 기존 cron 에 맡긴다
 LATE_GRACE = timedelta(minutes=25)   # 상한 뒤에 시작하면(수동 복구) 시작 후 이만큼만 따라잡기
@@ -189,8 +191,9 @@ class GhApi:
 # ---------- 지휘 ----------
 class Conductor:
     def __init__(self, cfg: dict, api, now_fn=lambda: datetime.now(KST), sleep_fn=time.sleep, dry: bool = False,
-                 out=print):
+                 out=print, standalone: dict | None = None):
         self.cfg, self.api, self.now_fn, self.sleep, self.dry, self.out = cfg, api, now_fn, sleep_fn, dry, out
+        self.standalone = dict(standalone or {})
         self.events: list[str] = []
 
     def log(self, msg: str) -> None:
@@ -223,9 +226,20 @@ class Conductor:
         pending_cps = list(p.checkpoints)
         for j in p.jobs:
             j.done = all(fresh[s] for s in j.sources)
+        solo = dict(self.standalone)
 
         while True:
             now = self.now_fn()
+            # ⓪ 독립 잡: 시각이 되면 한 번만 깨운다. 실패해도 아침 브리프 지휘는 계속한다.
+            for wf, at in list(solo.items()):
+                if now < at_time(start, at):
+                    continue
+                del solo[wf]
+                try:
+                    self.api.dispatch(wf)
+                    self.log(f"독립 잡 실행 {wf}")
+                except Exception as e:  # noqa: BLE001
+                    self.log(f"독립 잡 실행 실패 {wf}: {str(e)[:120]}")
             # ① 수집기: 오늘 데이터가 없고 돌고 있지 않으면 깨운다. 끝났는데도 그대로면 RETRY_GAP 뒤 재시도.
             for j in p.jobs:
                 if j.done or now < j.at or j.attempts >= j.max_attempts:
@@ -307,7 +321,7 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true", help="디스패치 없이 지금 시각 기준 판단만 출력")
     a = ap.parse_args()
     api = GhApi(dry=a.dry_run)
-    c = Conductor(load_schedule(), api, dry=a.dry_run)
+    c = Conductor(load_schedule(), api, dry=a.dry_run, standalone=STANDALONE)
     try:
         return c.run()
     finally:

@@ -45,7 +45,7 @@ class World:
             if wf == bc.HUB_WORKFLOW:
                 self._hub(t)
                 continue
-            for sid in WF_SOURCES[wf]:
+            for sid in WF_SOURCES.get(wf, []):       # 독립 잡(tech-radar 등)은 허브 소스가 없다
                 if sid in self.broken:
                     continue
                 if sid == "bear_rally" and t < self.bear_ready:
@@ -183,6 +183,27 @@ class DayTest(unittest.TestCase):
         self.assertEqual(w.now.strftime("%H:%M"), "10:40")                             # 상한에서 멈춤
         self.assertLess(w.calls, 400)
 
+
+    def test_standalone_dispatched_once(self):
+        w = World(datetime(2026, 11, 26, 7, 41, tzinfo=KST), fresh={"ai_credit"})
+        c = bc.Conductor(CFG, w, now_fn=w.clock, sleep_fn=w.sleep, out=lambda *_: None, standalone=bc.STANDALONE)
+        c.run()
+        self.assertEqual([t for t, wf in w.dispatches if wf == "tech-radar.yml"], ["07:41:00"])
+        self.assertEqual(hub_times(w), ["08:00:30", "08:10:30", "08:20:30", "08:30:30", "08:40:30", "08:50:30", "09:05:30"])
+
+    def test_standalone_failure_does_not_stop_briefs(self):
+        w = World(datetime(2026, 11, 26, 7, 41, tzinfo=KST), fresh={"ai_credit"})
+        orig = w.dispatch
+
+        def dispatch(wf):
+            if wf == "tech-radar.yml":
+                raise RuntimeError("gh api 실패")
+            orig(wf)
+        w.dispatch = dispatch
+        c = bc.Conductor(CFG, w, now_fn=w.clock, sleep_fn=w.sleep, out=lambda *_: None, standalone=bc.STANDALONE)
+        c.run()
+        self.assertTrue(any("독립 잡 실행 실패" in e for e in c.events))
+        self.assertTrue(set(bc.build_plan(CFG, w.now).must_send) <= set(w.sent))
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)

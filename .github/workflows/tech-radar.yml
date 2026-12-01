@@ -1,0 +1,80 @@
+name: Tech Radar
+
+# OCR·L2(시맨틱) 라우팅 신기술 아침 알림 — 2026-12-01 영길님 요청("여기로 보내줘" → 텔레그램 @work_assi_my_bot).
+# arXiv·Hugging Face·GitHub(릴리스·모델 지원 PR·OmniDocBench README)를 하루 한 번 확인해 새 항목만 주제별 메시지로 보낸다.
+# 아침 실행은 Brief Conductor 가 07:41 에 workflow_dispatch 로 깨운다(이 계정 cron 은 몇 시간씩 밀림 — 아래 cron 은 예비).
+# 규칙: 발송 창 KST 07:00~12:00 의 첫 실행만 처리(하루 1회) · 새 항목 없으면 안 보냄 · 매월 첫 월요일 생존 신고 1회.
+# 시크릿: WORK_BOT_TOKEN(@work_assi_my_bot) + 기존 TELEGRAM_CHAT_ID. 공개 레포라 실행 비용 없음.
+on:
+  schedule:
+    - cron: "53 22 * * *"      # KST 07:53 (예비)
+  push:
+    branches: [main]
+    paths:
+      - "tech_radar/*.py"
+      - "tech_radar/settings.json"
+      - "tech_radar/tests/**"
+      - ".github/workflows/tech-radar.yml"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "normal(기본) · dry_run(발송·저장 없이 미리보기) · bootstrap(첫 알림) · force(발송 창·하루 1회 무시)"
+        type: choice
+        options: [normal, dry_run, bootstrap, force]
+        default: normal
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tech-radar
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      # 코드 push 로 도는 실행은 미리보기만 한다(발송·커밋 없음)
+      MODE: ${{ github.event_name == 'push' && 'dry_run' || inputs.mode || 'normal' }}
+      TZ: "Asia/Seoul"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Test gate
+        run: python -m unittest discover -s tech_radar/tests
+
+      - name: Radar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WORK_BOT_TOKEN: ${{ secrets.WORK_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python tech_radar/radar.py --mode "$MODE"
+
+      - name: Commit
+        if: ${{ always() && env.MODE != 'dry_run' }}
+        run: |
+          set -euo pipefail
+          [ -d tech_radar/data ] || { echo "상태 파일 없음 — 커밋 생략"; exit 0; }
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tech_radar/data
+          if git diff --cached --quiet; then
+            echo "변경 없음 — 커밋 생략"
+            exit 0
+          fi
+          git commit -m "data(tech-radar): $(date +'%Y-%m-%d %H:%M') KST"
+          for i in 1 2 3; do
+            if python3 "$GITHUB_WORKSPACE/.github/scripts/verified_push.py"; then exit 0; fi
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            sleep $((i * 5))
+          done
+          echo "::error::3회 시도 후에도 푸시 실패"; exit 1

@@ -1,0 +1,71 @@
+{
+  "send_window_kst": ["07:00", "12:00"],
+  "lookback_days": {"paper": 7, "model": 30, "release": 14, "pr": 4, "readme": 14},
+  "bootstrap_days": {"paper": 7, "model": 10, "release": 10, "pr": 4, "readme": 10},
+  "model_created_within_days": 180,
+  "new_public_max_downloads": 2000,
+  "min_likes_watched": 3,
+  "min_param_show": 50000000,
+  "seen_keep_days": 120,
+  "caps": {"model": 6, "paper": 5, "release": 4, "pr": 4, "readme": 2},
+  "derivative_re": "(gguf|awq|gptq|mlx|onnx|exl2|bnb|nvfp4|fp8|fp4|int4|int8|w4a16|w8a8|4bit|8bit|bf16|fp16|q4_k_m|q8_0|autoround|llm-compressor|quantized|abliterat|torch)",
+  "topics": [
+    {
+      "id": "ocr",
+      "title": "OCR·문서 파싱",
+      "arxiv": {
+        "query": "(abs:\"document parsing\" OR abs:\"document conversion\" OR abs:OCR OR abs:OmniDocBench OR abs:\"page image\" OR abs:\"table recognition\" OR abs:\"layout analysis\" OR ti:document) AND (cat:cs.CV OR cat:cs.CL OR cat:cs.AI OR cat:cs.IR OR cat:cs.LG)",
+        "max_results": 100,
+        "strong": ["document parsing", "document conversion", "OmniDocBench", "olmOCR-Bench", "ParseBench", "end-to-end OCR", "OCR model", "page image", "page-level", "reading order", "table structure", "TEDS", "layout detection", "DocLang", "DocTags", "Docling", "markdown", "cross-page", "key information extraction"],
+        "weak": ["OCR", "document", "table", "layout", "formula", "handwrit", "scanned", "OCRBench", "PDF", "text recognition"],
+        "negative": ["scene text editing", "image generation", "text-to-image"],
+        "min_score": 5,
+        "min_strong": 1
+      },
+      "hf": {
+        "authors": ["ibm-granite", "docling-project", "ATH-MaaS", "AIDC-AI", "PaddlePaddle", "zai-org", "opendatalab", "nvidia", "rednote-hilab", "datalab-to", "lightonai", "deepseek-ai", "allenai", "tencent", "baidu", "xiaomi-research", "echo840", "llamaindex", "openbmb", "Qwen"],
+        "author_name_re": "ocr|docling|doclang|parse|parsing|mineru|chandra|indra|surya|layout|table|nougat|document",
+        "search": ["ocr", "docling"],
+        "search_name_re": "ocr|docling|pars",
+        "pipelines": ["image-text-to-text", "image-to-text", "document-question-answering", null],
+        "min_likes_other": 10
+      },
+      "github": {
+        "releases": ["docling-project/docling", "docling-project/docling-core", "opendatalab/MinerU", "PaddlePaddle/PaddleOCR", "allenai/olmocr", "datalab-to/marker", "datalab-to/chandra"],
+        "pr_repos": ["huggingface/transformers", "vllm-project/vllm"],
+        "pr_terms": ["OCR", "Docling", "document parsing"],
+        "pr_exclude_re": "^\\[CI\\]|\\btests?\\b|typo|\\bdocs?\\b|refactor|clean ?up|lint|typing|kwargs|deprecat",
+        "readme": ["opendatalab/OmniDocBench"]
+      }
+    },
+    {
+      "id": "l2",
+      "title": "L2 시맨틱 라우팅",
+      "arxiv": {
+        "query": "(abs:\"LLM routing\" OR abs:\"model routing\" OR abs:\"semantic routing\" OR abs:\"semantic router\" OR abs:\"query routing\" OR abs:\"LLM router\" OR abs:RouterBench OR abs:RouterArena OR ti:router OR ti:routing) AND (cat:cs.CL OR cat:cs.LG OR cat:cs.AI OR cat:cs.IR OR cat:cs.DC OR cat:cs.NI OR cat:cs.SE)",
+        "max_results": 100,
+        "strong": ["LLM routing", "model routing", "semantic routing", "semantic router", "query routing", "LLM router", "router model", "RouterBench", "RouterArena", "RouteLLM", "mixture-of-models", "Mixture-of-Models", "model selection", "multi-LLM", "cost-quality", "LLM cascade", "model cascade", "route queries", "routes queries", "routing queries", "query router", "LLM selection", "budget-aware routing"],
+        "weak": ["router", "routing", "cascade", "intent", "embedding", "classifier", "cost", "latency"],
+        "negative": ["mixture-of-experts", "Mixture-of-Experts", "MoE", "expert routing", "token routing", "vehicle routing", "network routing", "routing protocol", "packet", "wireless", "placement and routing", "traffic"],
+        "semantic_terms": ["semantic", "intent", "embedding", "classif"],
+        "min_score": 5,
+        "min_strong": 1
+      },
+      "hf": {
+        "authors": ["llm-semantic-router", "routellm", "notdiamond", "katanemo"],
+        "author_name_re": "rout|orchestrat",
+        "search": ["router", "routing"],
+        "search_name_re": "rout",
+        "exclude_re": "moe|expert",
+        "pipelines": null,
+        "min_likes_other": 20
+      },
+      "github": {
+        "releases": ["vllm-project/semantic-router", "lm-sys/RouteLLM", "aurelio-labs/semantic-router", "katanemo/archgw", "NVIDIA-AI-Blueprints/llm-router"],
+        "pr_repos": [],
+        "pr_terms": [],
+        "readme": []
+      }
+    }
+  ]
+}
