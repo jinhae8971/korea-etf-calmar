@@ -1,14 +1,17 @@
 {
- "as_of_kst": "2026-12-02 07:42",
+ "as_of_kst": "2026-12-02 08:29",
  "candidates": 73,
- "messages": [
-  "<b>OCR·문서 파싱 신기술</b> · 12/02(수)\n새 소식 5건\n\n<b>모델</b>\n• <a href=\"https://huggingface.co/llamaindex/OCRia-nano-1\">llamaindex/OCRia-nano-1</a>\n   라이선스 별도 확인 · 좋아요 548 · 논문 2611.38018\n• <a href=\"https://huggingface.co/llamaindex/OCRia-1\">llamaindex/OCRia-1</a>\n   라이선스 별도 확인 · 5.17B · 좋아요 286 · +변형 1 · 논문 2611.00092\n• <a href=\"https://huggingface.co/opendatalab/MinerU-HTML-v1.1-qwen3.5-0.8B-compact\">opendatalab/MinerU-HTML-v1.1-qwen3.5-0.8B-compact</a>\n   좋아요 4 · 853M · 논문 2511.23119\n\n<b>릴리스</b>\n• <a href=\"https://github.com/opendatalab/MinerU/releases/tag/mineru-4.3.0-released\">opendatalab/MinerU mineru-4.3.0-released</a>\n   12/01\n• <a href=\"https://github.com/docling-project/docling-core/releases/tag/v2.109.0\">docling-project/docling-core v2.109.0</a>\n   12/01\n\n일부 수집 실패: arXiv 2건"
- ],
- "mode": "normal",
- "new": {
-  "l2": 0,
-  "ocr": 5
+ "inbox": {
+  "ocr": [
+   "hf:llamaindex/OCRia-nano-1",
+   "hf:llamaindex/OCRia-1",
+   "hf:opendatalab/MinerU-HTML-v1.1-qwen3.5-0.8B-compact",
+   "gh-rel:opendatalab/MinerU@mineru-4.3.0-released",
+   "gh-rel:docling-project/docling-core@v2.109.0"
+  ]
  },
+ "mode": "redo",
+ "stage": "collect",
  "status": {
   "arxiv": {
    "errors": [
@@ -27,6 +30,11 @@
    "errors": [],
    "fail": 0,
    "ok": 28
+  },
+  "papers": {
+   "errors": [],
+   "fail": 0,
+   "ok": 10
   }
  }
 }
