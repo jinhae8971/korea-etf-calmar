@@ -1,7 +1,135 @@
 {
- "generated_at": 1796215109,
+ "generated_at": 1796249329,
  "name": "퍼프덱스 레이더",
  "recent_all": [
+  {
+   "detail": "",
+   "family": "S3",
+   "grade": "WATCH",
+   "id": "a7aba583454f",
+   "ref": {
+    "name": "apiKeyPermissions"
+   },
+   "refute": "",
+   "refuted": false,
+   "signal": "fe_chunk",
+   "title": "앱에 새 화면 모듈: apiKeyPermissions",
+   "ts": 1796249329,
+   "venue": "lighter-rh",
+   "venue_name": "Lighter RH"
+  },
+  {
+   "detail": "",
+   "family": "S3",
+   "grade": "WATCH",
+   "id": "8b71a5aa9f25",
+   "ref": {
+    "name": "restrictionForm"
+   },
+   "refute": "",
+   "refuted": false,
+   "signal": "fe_chunk",
+   "title": "앱에 새 화면 모듈: restrictionForm",
+   "ts": 1796249329,
+   "venue": "lighter-rh",
+   "venue_name": "Lighter RH"
+  },
+  {
+   "detail": "",
+   "family": "S3",
+   "grade": "WATCH",
+   "id": "1ddc4034f5b7",
+   "ref": {
+    "name": "useResetPlaceOrder"
+   },
+   "refute": "",
+   "refuted": false,
+   "signal": "fe_chunk",
+   "title": "앱에 새 화면 모듈: useResetPlaceOrder",
+   "ts": 1796249329,
+   "venue": "lighter-rh",
+   "venue_name": "Lighter RH"
+  },
+  {
+   "detail": "Market and limit order speed bump",
+   "family": "S2",
+   "grade": "WATCH",
+   "id": "f991ce341348",
+   "ref": {
+    "added": [
+     "Market and limit order speed bump",
+     "Market orders now pass through the same 500 ms speed bump as non-ALO limit orders. The delay applies to new submissions and modifications. Among `MARKET`, `LIMIT` and `ALO` orders, only new and modified `ALO` (Add Liquidity Only / post-only) orders bypass it. Cancel and cancel-all requests continue to bypass the delay.",
+     "Non-ALO limit orders remain subject to the delay even if they would rest without immediately trading. For `IOC` and `FOK` market/limit orders, execution is evaluated at the matching engine after the delay. These rules apply equally to displayed and private orders.",
+     "See [Speed bump implementation](https://docs.qfex.com/qfex/architecture.md#speed-bump-implementation), [Order types](https://docs.qfex.com/qfex/order-types.md), [Add order](https://docs.qfex.com/websocket/channels/trade/add_order.md#speed-bump) and [Modify order](https://docs.qfex.com/websocket/channels/trade/modify_order.md#speed-bump).",
+     "**2nd December 2026**"
+    ],
+    "name": "변경 기록",
+    "removed": 0,
+    "url": "https://docs.qfex.com/websocket/changelog.md"
+   },
+   "refute": "",
+   "refuted": false,
+   "signal": "doc_change",
+   "title": "공식 문서 '변경 기록' 문구 변경",
+   "ts": 1796249329,
+   "venue": "qfex",
+   "venue_name": "QFEX"
+  },
+  {
+   "detail": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1OVU95Zm5uMjViX1ZBZjNiSzM4cTBFQS1IM19DMlhGODdlcVF4QlZNWGlyNFJHczJUNGx2NTlScHpGOThDcnF5V1NtLXFDUFpBVVZVY0hPejZ",
+   "family": "S4",
+   "grade": "WATCH",
+   "id": "3d78afcd896e",
+   "ref": {
+    "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1OVU95Zm5uMjViX1ZBZjNiSzM4cTBFQS1IM19DMlhGODdlcVF4QlZNWGlyNFJHczJUNGx2NTlScHpGOThDcnF5V1NtLXFDUFpBVVZVY0hPejZmYWNhZlRJY29zamFtVjJBU0k4SGtWZURqdWNQQlE?oc=5",
+    "words": [
+     "Airdrop"
+    ]
+   },
+   "refute": "",
+   "refuted": false,
+   "signal": "news",
+   "title": "뉴스: Variational Opens VAR Airdrop Sign-Up, Locking In 32% of Supply for Traders - BigGo Finance",
+   "ts": 1796249329,
+   "venue": "variational",
+   "venue_name": "Variational"
+  },
+  {
+   "detail": "will-risex-launch-a-token-by-december-31-2027-20260708174012706",
+   "family": "S4",
+   "grade": "WATCH",
+   "id": "8031b1375b4e",
+   "ref": {
+    "url": "https://polymarket.com/market/will-risex-launch-a-token-by-december-31-2027-20260708174012706"
+   },
+   "refute": "",
+   "refuted": false,
+   "signal": "polymarket",
+   "title": "Polymarket: Will RISEx launch a token by December 31, 2027? 43% → 62%",
+   "ts": 1796249329,
+   "venue": "risex",
+   "venue_name": "RISEx"
+  },
+  {
+   "detail": "0x073f5644 → 0x91d40e48",
+   "family": "S1",
+   "grade": "WATCH",
+   "id": "c71c9fab6105",
+   "ref": {
+    "amount": 1852934.08,
+    "chain": "eth",
+    "from": "0x073f564419b625a45d8aea3bb0de4d5647113ad7",
+    "to": "0x91d40e4818f4d4c57b4578d9eca6afc92ac8debe",
+    "tx": "0x693376084260b2c3d224aee289c9f01fe59a920d981dc0727a6c5b0ef371f671"
+   },
+   "refute": "72시간 안에 받은 지갑에서 보낸 지갑으로 되돌아오면 해제",
+   "refuted": false,
+   "signal": "eth_large",
+   "title": "이더리움 LIT 1.85M개 대량 이동",
+   "ts": 1796217575,
+   "venue": "lighter-rh",
+   "venue_name": "Lighter RH"
+  },
   {
    "detail": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBMc1QyeEQ4UmdUTC14MWg3QXdrYk5lSnhYelZlMjhGVHFoSlA5Um9OYndXT29zSVAtUjAwUnVRbXRzb2x0WHoyZENLRDBUY0Y0WTRRVDFDTDB",
    "family": "S4",
@@ -187,7 +315,10 @@
     "tx": "0xdc0591373199770acb349fa9c60ef35b6fcbdedfbfb3a1407f08d1fb889d7f43"
    },
    "refute": "72시간 안에 받은 지갑에서 보낸 지갑으로 되돌아오면 해제",
-   "refuted": false,
+   "refute_kind": "data",
+   "refute_reason": "이동한 LIT가 72시간 안에 원래 지갑으로 돌아왔어요",
+   "refuted": true,
+   "refuted_at": 1796249329,
    "signal": "eth_large",
    "title": "이더리움 LIT 2.01M개 대량 이동",
    "ts": 1796180339,
@@ -523,7 +654,10 @@
     "tx": "0xc1cb1ca760f974601ad4f67f1cbabbc0ae9bfa59d5ec7549c68708a8159329d3"
    },
    "refute": "72시간 안에 받은 지갑에서 보낸 지갑으로 되돌아오면 해제",
-   "refuted": false,
+   "refute_kind": "data",
+   "refute_reason": "이동한 LIT가 72시간 안에 원래 지갑으로 돌아왔어요",
+   "refuted": true,
+   "refuted_at": 1796249329,
    "signal": "eth_large",
    "title": "이더리움 LIT 2.01M개 대량 이동",
    "ts": 1796093975,
@@ -1028,7 +1162,10 @@
     "tx": "0xac935156ada59cfae094146d3564c3377dc4f813880001b120857559dd82260d"
    },
    "refute": "72시간 안에 받은 지갑에서 보낸 지갑으로 되돌아오면 해제",
-   "refuted": false,
+   "refute_kind": "data",
+   "refute_reason": "이동한 LIT가 72시간 안에 원래 지갑으로 돌아왔어요",
+   "refuted": true,
+   "refuted_at": 1796249329,
    "signal": "eth_large",
    "title": "이더리움 LIT 2.05M개 대량 이동",
    "ts": 1796007467,
@@ -4951,155 +5088,9 @@
    "ts": 1794415772,
    "venue": "extended",
    "venue_name": "Extended"
-  },
-  {
-   "detail": "https://x.com/extendedapp/status/2120559559513129130",
-   "family": "S2",
-   "grade": "ALERT",
-   "id": "6490d5117372",
-   "ref": {
-    "label": "공식 X",
-    "text": "The XTEN allocation checker and T&Cs are now live.\n\nEligible Xpoints holders can sign the Terms in the Extended app to see their XTEN allocation.\n\nSigning window: 11 November 2026 to 31 December 2026, 23:59 UTC.\n\nStarknet accounts must nominate a self-custodial EVM wallet with an active Extended account to receive XTEN. The TGE date will be announced separately.\n\nSign only in the Extended app: htt.",
-    "url": "https://x.com/extendedapp/status/2120559559513129130",
-    "words": [
-     "TGE"
-    ]
-   },
-   "refute": "토큰·에어드랍과 무관한 이벤트 안내로 확인되면 해제",
-   "refuted": false,
-   "signal": "x_post",
-   "title": "Extended 공식 X: The XTEN allocation checker and T&Cs are now live. Eligible Xpoints holders can sign the Terms in the Extended app to se",
-   "ts": 1794415771,
-   "venue": "extended",
-   "venue_name": "Extended"
-  },
-  {
-   "detail": "0x96381b9f → 0x260b364f",
-   "family": "S1",
-   "grade": "WATCH",
-   "id": "ef80fbef6e80",
-   "ref": {
-    "amount": 1649875.0,
-    "chain": "eth",
-    "from": "0x96381b9f1e73cba58ffdf5c4d9754e32d0d9d343",
-    "to": "0x260b364fe0d3d37e6fd3cda0fa50926a06c54cea",
-    "tx": "0xf4c5efbaaf0955609f73b4058037db8024918021dd2dfec3c909c7608d367abc"
-   },
-   "refute": "72시간 안에 받은 지갑에서 보낸 지갑으로 되돌아오면 해제",
-   "refuted": false,
-   "signal": "eth_large",
-   "title": "이더리움 LIT 1.65M개 대량 이동",
-   "ts": 1794409583,
-   "venue": "lighter-rh",
-   "venue_name": "Lighter RH"
-  },
-  {
-   "detail": "0x7fdafde5 → 0x96381b9f",
-   "family": "S1",
-   "grade": "WATCH",
-   "id": "ebc8b9b8546d",
-   "ref": {
-    "amount": 1649875.0,
-    "chain": "eth",
-    "from": "0x7fdafde5cfb5465924316eced2d3715494c517d1",
-    "to": "0x96381b9f1e73cba58ffdf5c4d9754e32d0d9d343",
-    "tx": "0xe5065c5851628e146b5190601c46eaff27be3ef9082e327f4bdbe45ada09cad1"
-   },
-   "refute": "72시간 안에 받은 지갑에서 보낸 지갑으로 되돌아오면 해제",
-   "refuted": false,
-   "signal": "eth_large",
-   "title": "이더리움 LIT 1.65M개 대량 이동",
-   "ts": 1794408539,
-   "venue": "lighter-rh",
-   "venue_name": "Lighter RH"
-  },
-  {
-   "detail": "Quantitative Managed Account: The invite-only Quantitative Managed Account offers systematic market-neutral trading for eligible high-volume QFEX traders.",
-   "family": "S2",
-   "grade": "WATCH",
-   "id": "c88e1bfb310c",
-   "ref": {
-    "name": "문서 전체 목록",
-    "url": "https://docs.qfex.com/llms.txt"
-   },
-   "refute": "",
-   "refuted": false,
-   "signal": "doc_change",
-   "title": "공식 문서 '문서 전체 목록' 문구 변경",
-   "ts": 1794398912,
-   "venue": "qfex",
-   "venue_name": "QFEX"
-  },
-  {
-   "detail": "Manage Guilds and Guild Duels",
-   "family": "S2",
-   "grade": "WATCH",
-   "id": "779f382437e9",
-   "ref": {
-    "moved": [],
-    "name": "문서 전체 목록",
-    "new": [
-     "Manage Guilds and Guild Duels — https://docs.lighter.xyz/developers/integration-guides/manage-guilds.md"
-    ],
-    "removed": [],
-    "url": "https://docs.lighter.xyz/llms.txt"
-   },
-   "refute": "",
-   "refuted": false,
-   "signal": "index_change",
-   "title": "공식 문서 목록 변경: 새 문서 1개",
-   "ts": 1794340820,
-   "venue": "lighter-rh",
-   "venue_name": "Lighter RH"
-  },
-  {
-   "detail": "Chinese (165 pages): Latest, 2026-10-29.",
-   "family": "S2",
-   "grade": "WATCH",
-   "id": "a6110dfc7bab",
-   "ref": {
-    "name": "문서 전체 목록",
-    "url": "https://docs.qfex.com/llms.txt"
-   },
-   "refute": "",
-   "refuted": false,
-   "signal": "doc_change",
-   "title": "공식 문서 '문서 전체 목록' 문구 변경",
-   "ts": 1794340820,
-   "venue": "qfex",
-   "venue_name": "QFEX"
-  },
-  {
-   "detail": "Vaults: Pooled USDC accounts that trade a strategy and share the result with depositors: the Protocol Vault, User Vaults, lock-ups, profit share and withdrawals.",
-   "family": "S2",
-   "grade": "WATCH",
-   "id": "6e24ba6e7185",
-   "ref": {
-    "name": "문서 전체 목록",
-    "url": "https://docs.txflow.com/llms.txt"
-   },
-   "refute": "",
-   "refuted": false,
-   "signal": "doc_change",
-   "title": "공식 문서 '문서 전체 목록' 문구 변경",
-   "ts": 1794340820,
-   "venue": "txflow",
-   "venue_name": "TxFlow"
   }
  ],
  "runs": [
-  [
-   1796128713,
-   "d"
-  ],
-  [
-   1796129083,
-   "d"
-  ],
-  [
-   1796162912,
-   "d"
-  ],
   [
    1796164706,
    "d"
@@ -5215,6 +5206,10 @@
   [
    1796215109,
    "d"
+  ],
+  [
+   1796249329,
+   "d"
   ]
  ],
  "venues": [
@@ -5241,30 +5236,6 @@
      "title": "공식 문서 목록 변경: 새 문서 1개",
      "ts": 1795646191,
      "venue": "arcus"
-    },
-    {
-     "detail": "How do take-profit and stop-loss orders work?, What are stop market and stop limit orders?, What is a scale order?",
-     "family": "S2",
-     "grade": "WATCH",
-     "id": "b652f6778999",
-     "ref": {
-      "moved": [],
-      "name": "도움말 전체 목록",
-      "new": [
-       "How do take-profit and stop-loss orders work? — https://help.arcus.xyz/how-do-take-profit-and-stop-loss-orders-work.md",
-       "What are stop market and stop limit orders? — https://help.arcus.xyz/what-are-stop-market-and-stop-limit-orders.md",
-       "What is a scale order? — https://help.arcus.xyz/what-is-a-scale-order.md",
-       "What is a chase order? — https://help.arcus.xyz/what-is-a-chase-order.md"
-      ],
-      "removed": [],
-      "url": "https://help.arcus.xyz/llms.txt"
-     },
-     "refute": "",
-     "refuted": false,
-     "signal": "index_change",
-     "title": "공식 문서 목록 변경: 새 문서 4개",
-     "ts": 1795644515,
-     "venue": "arcus"
     }
    ],
    "groups": [],
@@ -5278,37 +5249,37 @@
    "site": "https://app.arcus.xyz/rewards",
    "sources": {
     "api": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "항목 19개",
      "ok": true
     },
     "blog": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "27건",
      "ok": true
     },
     "docs": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796215109,
-     "note": "20건",
+     "at": 1796249329,
+     "note": "31건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "열린 시장 0개",
      "ok": true
     },
     "telegram": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "20건",
      "ok": true
     },
     "x:arcus_xyz": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "19건",
      "ok": true
     }
@@ -5322,22 +5293,67 @@
    "api_watch": null,
    "events": [
     {
-     "detail": "0x91d40e48 → 0x073f5644",
+     "detail": "",
+     "family": "S3",
+     "grade": "WATCH",
+     "id": "a7aba583454f",
+     "ref": {
+      "name": "apiKeyPermissions"
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "fe_chunk",
+     "title": "앱에 새 화면 모듈: apiKeyPermissions",
+     "ts": 1796249329,
+     "venue": "lighter-rh"
+    },
+    {
+     "detail": "",
+     "family": "S3",
+     "grade": "WATCH",
+     "id": "8b71a5aa9f25",
+     "ref": {
+      "name": "restrictionForm"
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "fe_chunk",
+     "title": "앱에 새 화면 모듈: restrictionForm",
+     "ts": 1796249329,
+     "venue": "lighter-rh"
+    },
+    {
+     "detail": "",
+     "family": "S3",
+     "grade": "WATCH",
+     "id": "1ddc4034f5b7",
+     "ref": {
+      "name": "useResetPlaceOrder"
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "fe_chunk",
+     "title": "앱에 새 화면 모듈: useResetPlaceOrder",
+     "ts": 1796249329,
+     "venue": "lighter-rh"
+    },
+    {
+     "detail": "0x073f5644 → 0x91d40e48",
      "family": "S1",
      "grade": "WATCH",
-     "id": "30d1501a143e",
+     "id": "c71c9fab6105",
      "ref": {
-      "amount": 2008044.71,
+      "amount": 1852934.08,
       "chain": "eth",
-      "from": "0x91d40e4818f4d4c57b4578d9eca6afc92ac8debe",
-      "to": "0x073f564419b625a45d8aea3bb0de4d5647113ad7",
-      "tx": "0xdc0591373199770acb349fa9c60ef35b6fcbdedfbfb3a1407f08d1fb889d7f43"
+      "from": "0x073f564419b625a45d8aea3bb0de4d5647113ad7",
+      "to": "0x91d40e4818f4d4c57b4578d9eca6afc92ac8debe",
+      "tx": "0x693376084260b2c3d224aee289c9f01fe59a920d981dc0727a6c5b0ef371f671"
      },
      "refute": "72시간 안에 받은 지갑에서 보낸 지갑으로 되돌아오면 해제",
      "refuted": false,
      "signal": "eth_large",
-     "title": "이더리움 LIT 2.01M개 대량 이동",
-     "ts": 1796180339,
+     "title": "이더리움 LIT 1.85M개 대량 이동",
+     "ts": 1796217575,
      "venue": "lighter-rh"
     },
     {
@@ -5361,25 +5377,6 @@
      "signal": "index_change",
      "title": "공식 문서 목록 변경: 새 문서 3개",
      "ts": 1796162912,
-     "venue": "lighter-rh"
-    },
-    {
-     "detail": "0x91d40e48 → 0x073f5644",
-     "family": "S1",
-     "grade": "WATCH",
-     "id": "f212a757ba26",
-     "ref": {
-      "amount": 2014133.47,
-      "chain": "eth",
-      "from": "0x91d40e4818f4d4c57b4578d9eca6afc92ac8debe",
-      "to": "0x073f564419b625a45d8aea3bb0de4d5647113ad7",
-      "tx": "0xc1cb1ca760f974601ad4f67f1cbabbc0ae9bfa59d5ec7549c68708a8159329d3"
-     },
-     "refute": "72시간 안에 받은 지갑에서 보낸 지갑으로 되돌아오면 해제",
-     "refuted": false,
-     "signal": "eth_large",
-     "title": "이더리움 LIT 2.01M개 대량 이동",
-     "ts": 1796093975,
      "venue": "lighter-rh"
     },
     {
@@ -5508,25 +5505,6 @@
      "signal": "fe_path",
      "title": "앱에 새 API 경로: /api/v1/notification/history",
      "ts": 1796042311,
-     "venue": "lighter-rh"
-    },
-    {
-     "detail": "0x91d40e48 → 0x073f5644",
-     "family": "S1",
-     "grade": "WATCH",
-     "id": "f1d2970e9e76",
-     "ref": {
-      "amount": 2048641.83,
-      "chain": "eth",
-      "from": "0x91d40e4818f4d4c57b4578d9eca6afc92ac8debe",
-      "to": "0x073f564419b625a45d8aea3bb0de4d5647113ad7",
-      "tx": "0xac935156ada59cfae094146d3564c3377dc4f813880001b120857559dd82260d"
-     },
-     "refute": "72시간 안에 받은 지갑에서 보낸 지갑으로 되돌아오면 해제",
-     "refuted": false,
-     "signal": "eth_large",
-     "title": "이더리움 LIT 2.05M개 대량 이동",
-     "ts": 1796007467,
      "venue": "lighter-rh"
     },
     {
@@ -5692,37 +5670,11 @@
      "title": "이더리움 LIT 1.90M개 대량 이동",
      "ts": 1795661843,
      "venue": "lighter-rh"
-    },
-    {
-     "detail": "Changelog",
-     "family": "S2",
-     "grade": "WATCH",
-     "id": "17e3d08d2d5a",
-     "ref": {
-      "moved": [],
-      "name": "문서 전체 목록",
-      "new": [
-       "Changelog — https://docs.lighter.xyz/evm/changelog.md"
-      ],
-      "removed": [],
-      "url": "https://docs.lighter.xyz/llms.txt"
-     },
-     "refute": "",
-     "refuted": false,
-     "signal": "index_change",
-     "title": "공식 문서 목록 변경: 새 문서 1개",
-     "ts": 1795644515,
-     "venue": "lighter-rh"
     }
    ],
    "groups": [],
    "id": "lighter-rh",
    "lb_hist": [
-    [
-     1795033792,
-     304604.943,
-     75157.6
-    ],
     [
      1795037274,
      304650.973,
@@ -7717,6 +7669,11 @@
      1796215109,
      359046.997,
      94534.266
+    ],
+    [
+     1796249329,
+     359281.065,
+     94653.54
     ]
    ],
    "level": "WATCH",
@@ -7724,18 +7681,6 @@
    "name": "Lighter RH",
    "odds": "",
    "rh_supply_hist": [
-    [
-     1795033792,
-     485694.96
-    ],
-    [
-     1795037274,
-     485694.96
-    ],
-    [
-     1795039715,
-     481863.97
-    ],
     [
      1795041500,
      481863.97
@@ -9323,62 +9268,66 @@
     [
      1796215109,
      514568.26
+    ],
+    [
+     1796249329,
+     513368.26
     ]
    ],
    "site": "https://robinhoodchain.lighter.xyz",
    "sources": {
     "ann": {
-     "at": 1796215109,
-     "note": "20건",
+     "at": 1796249329,
+     "note": "21건",
      "ok": true
     },
     "board": {
-     "at": 1796215109,
-     "note": "상위 10명 합계 359,047",
+     "at": 1796249329,
+     "note": "상위 10명 합계 359,281",
      "ok": true
     },
     "docs": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "4/4 페이지",
      "ok": true
     },
     "eth_transfers": {
-     "at": 1796215109,
-     "note": "230블록 · 대량 0건",
+     "at": 1796249329,
+     "note": "2842블록 · 대량 1건",
      "ok": true
     },
     "frontend": {
-     "at": 1796215109,
-     "note": "모듈 178 · API 154",
+     "at": 1796249329,
+     "note": "모듈 180 · API 154",
      "ok": true
     },
     "news": {
-     "at": 1796215109,
-     "note": "79건",
+     "at": 1796249329,
+     "note": "125건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "열린 시장 0개",
      "ok": true
     },
     "rh_supply": {
-     "at": 1796215109,
-     "note": "514,568 LIT",
+     "at": 1796249329,
+     "note": "513,368 LIT",
      "ok": true
     },
     "rh_transfers": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "대량 0건",
      "ok": true
     },
     "x:Lighter_xyz": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "20건",
      "ok": true
     },
     "x:vnovakovski": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "20건",
      "ok": true
     }
@@ -9391,6 +9340,30 @@
   {
    "api_watch": null,
    "events": [
+    {
+     "detail": "Market and limit order speed bump",
+     "family": "S2",
+     "grade": "WATCH",
+     "id": "f991ce341348",
+     "ref": {
+      "added": [
+       "Market and limit order speed bump",
+       "Market orders now pass through the same 500 ms speed bump as non-ALO limit orders. The delay applies to new submissions and modifications. Among `MARKET`, `LIMIT` and `ALO` orders, only new and modified `ALO` (Add Liquidity Only / post-only) orders bypass it. Cancel and cancel-all requests continue to bypass the delay.",
+       "Non-ALO limit orders remain subject to the delay even if they would rest without immediately trading. For `IOC` and `FOK` market/limit orders, execution is evaluated at the matching engine after the delay. These rules apply equally to displayed and private orders.",
+       "See [Speed bump implementation](https://docs.qfex.com/qfex/architecture.md#speed-bump-implementation), [Order types](https://docs.qfex.com/qfex/order-types.md), [Add order](https://docs.qfex.com/websocket/channels/trade/add_order.md#speed-bump) and [Modify order](https://docs.qfex.com/websocket/channels/trade/modify_order.md#speed-bump).",
+       "**2nd December 2026**"
+      ],
+      "name": "변경 기록",
+      "removed": 0,
+      "url": "https://docs.qfex.com/websocket/changelog.md"
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "doc_change",
+     "title": "공식 문서 '변경 기록' 문구 변경",
+     "ts": 1796249329,
+     "venue": "qfex"
+    },
     {
      "detail": "2nd December 2026",
      "family": "S2",
@@ -9482,52 +9455,6 @@
      "title": "공식 문서 '변경 기록' 문구 변경",
      "ts": 1795730921,
      "venue": "qfex"
-    },
-    {
-     "detail": "Builder Fills, Builder User Volume",
-     "family": "S2",
-     "grade": "WATCH",
-     "id": "e02ad920ab69",
-     "ref": {
-      "moved": [],
-      "name": "문서 전체 목록",
-      "new": [
-       "Builder Fills — https://docs.qfex.com/api-reference/rest/2026-10-29/builder/builder-fills.md",
-       "Builder User Volume — https://docs.qfex.com/api-reference/rest/2026-10-29/builder/builder-user-volume.md"
-      ],
-      "removed": [],
-      "url": "https://docs.qfex.com/llms.txt"
-     },
-     "refute": "",
-     "refuted": false,
-     "signal": "index_change",
-     "title": "공식 문서 목록 변경: 새 문서 2개",
-     "ts": 1795644515,
-     "venue": "qfex"
-    },
-    {
-     "detail": "New Endpoint",
-     "family": "S2",
-     "grade": "WATCH",
-     "id": "42d65d07dc78",
-     "ref": {
-      "added": [
-       "New Endpoint",
-       "**Builders can read their attributed volume by user and inspect individual fills.**",
-       "Endpoints: `GET /builder/user-volume`, `GET /builder/fills`.",
-       "Authenticate with a builder primary-account API key with view\\_balance. Both endpoints report recorded builder-owner attribution. Volume and fill notional are exact USD decimal strings, and pagination uses a fixed snapshot.",
-       "**25th November 2026**"
-      ],
-      "name": "변경 기록",
-      "removed": 0,
-      "url": "https://docs.qfex.com/websocket/changelog.md"
-     },
-     "refute": "",
-     "refuted": false,
-     "signal": "doc_change",
-     "title": "공식 문서 '변경 기록' 문구 변경",
-     "ts": 1795644515,
-     "venue": "qfex"
     }
    ],
    "groups": [],
@@ -9536,33 +9463,33 @@
    "level": "WATCH",
    "links": {},
    "name": "QFEX",
-   "odds": "토큰 출시 확률 12/31까지 2% · 27년 3/31까지 8% · 27년 6/30까지 24%",
+   "odds": "토큰 출시 확률 12/31까지 2% · 27년 3/31까지 8% · 27년 6/30까지 25%",
    "rh_supply_hist": null,
    "site": "https://www.qfex.com",
    "sources": {
     "docs": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "3/3 페이지",
      "ok": true
     },
     "feed": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "18건",
      "ok": true
     },
     "news": {
-     "at": 1796215109,
-     "note": "12건",
+     "at": 1796249329,
+     "note": "13건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "열린 시장 11개",
      "ok": true
     },
     "x:QFEX": {
-     "at": 1796215109,
-     "note": "18건",
+     "at": 1796249329,
+     "note": "20건",
      "ok": true
     }
    },
@@ -10223,27 +10150,27 @@
    "site": "https://app.extended.exchange",
    "sources": {
     "docs": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796215109,
-     "note": "32건",
+     "at": 1796249329,
+     "note": "56건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "열린 시장 6개",
      "ok": true
     },
     "telegram": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "20건",
      "ok": true
     },
     "x:extendedapp": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "19건",
      "ok": true
     }
@@ -10256,6 +10183,24 @@
   {
    "api_watch": "closed",
    "events": [
+    {
+     "detail": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1OVU95Zm5uMjViX1ZBZjNiSzM4cTBFQS1IM19DMlhGODdlcVF4QlZNWGlyNFJHczJUNGx2NTlScHpGOThDcnF5V1NtLXFDUFpBVVZVY0hPejZ",
+     "family": "S4",
+     "grade": "WATCH",
+     "id": "3d78afcd896e",
+     "ref": {
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1OVU95Zm5uMjViX1ZBZjNiSzM4cTBFQS1IM19DMlhGODdlcVF4QlZNWGlyNFJHczJUNGx2NTlScHpGOThDcnF5V1NtLXFDUFpBVVZVY0hPejZmYWNhZlRJY29zamFtVjJBU0k4SGtWZURqdWNQQlE?oc=5",
+      "words": [
+       "Airdrop"
+      ]
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "news",
+     "title": "뉴스: Variational Opens VAR Airdrop Sign-Up, Locking In 32% of Supply for Traders - BigGo Finance",
+     "ts": 1796249329,
+     "venue": "variational"
+    },
     {
      "detail": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBMc1QyeEQ4UmdUTC14MWg3QXdrYk5lSnhYelZlMjhGVHFoSlA5Um9OYndXT29zSVAtUjAwUnVRbXRzb2x0WHoyZENLRDBUY0Y0WTRRVDFDTDB",
      "family": "S4",
@@ -10494,27 +10439,6 @@
      "title": "Polymarket: Will Variational launch a token by December 31, 2026? 51% → 71%",
      "ts": 1795673316,
      "venue": "variational"
-    },
-    {
-     "detail": "variational-fdv-above-1pt5b-one-day-after-launch · Yes 36.5%",
-     "family": "S4",
-     "grade": "WATCH",
-     "id": "5249c5513498",
-     "ref": {
-      "end": "2028-01-01T05:00:00Z",
-      "event": "variational-fdv-above-one-day-after-launch",
-      "slug": "variational-fdv-above-1pt5b-one-day-after-launch",
-      "title": "Variational FDV above $1.5B one day after launch?",
-      "url": "https://polymarket.com/event/variational-fdv-above-1pt5b-one-day-after-launch",
-      "volume": 20.02,
-      "yes_pct": 36.5
-     },
-     "refute": "",
-     "refuted": false,
-     "signal": "polymarket",
-     "title": "Polymarket 새 시장: Variational FDV above $1.5B one day after launch?",
-     "ts": 1795644515,
-     "venue": "variational"
     }
    ],
    "groups": [
@@ -10526,38 +10450,38 @@
    "level": "IMMINENT",
    "links": {},
    "name": "Variational",
-   "odds": "토큰 출시 확률 12/31까지 78%",
+   "odds": "토큰 출시 확률 12/31까지 76%",
    "rh_supply_hist": null,
    "site": "https://omni.variational.io",
    "sources": {
     "api_watch": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "25건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "열린 시장 12개",
      "ok": true
     },
     "telegram": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "20건",
      "ok": true
     },
     "x:variational_io": {
-     "at": 1796215109,
-     "note": "20건",
+     "at": 1796249329,
+     "note": "18건",
      "ok": true
     }
    },
@@ -10626,32 +10550,32 @@
    "level": "WATCH",
    "links": {},
    "name": "Pacifica",
-   "odds": "토큰 출시 확률 12/31까지 4% · 27년 3/31까지 38% · 27년 6/30까지 48%",
+   "odds": "토큰 출시 확률 12/31까지 3% · 27년 3/31까지 35% · 27년 6/30까지 54%",
    "rh_supply_hist": null,
    "site": "https://app.pacifica.fi",
    "sources": {
     "ann": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "3건",
      "ok": true
     },
     "docs": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "26건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "열린 시장 13개",
      "ok": true
     },
     "x:pacifica_fi": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "19건",
      "ok": true
     }
@@ -10708,27 +10632,27 @@
    "site": "https://app.txflow.com",
    "sources": {
     "api_watch": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796215109,
-     "note": "10건",
+     "at": 1796249329,
+     "note": "15건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:TxFlow_L1": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "20건",
      "ok": true
     }
@@ -10752,22 +10676,22 @@
    "site": "https://www.hello.trade",
    "sources": {
     "docs": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "7건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:hellotradeapp": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "20건",
      "ok": true
     }
@@ -10791,17 +10715,17 @@
    "site": "https://titanx.cc",
    "sources": {
     "docs": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "3건",
      "ok": true
     },
     "x:TitanExchange_": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "9건",
      "ok": true
     }
@@ -10814,6 +10738,21 @@
   {
    "api_watch": null,
    "events": [
+    {
+     "detail": "will-risex-launch-a-token-by-december-31-2027-20260708174012706",
+     "family": "S4",
+     "grade": "WATCH",
+     "id": "8031b1375b4e",
+     "ref": {
+      "url": "https://polymarket.com/market/will-risex-launch-a-token-by-december-31-2027-20260708174012706"
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "polymarket",
+     "title": "Polymarket: Will RISEx launch a token by December 31, 2027? 43% → 62%",
+     "ts": 1796249329,
+     "venue": "risex"
+    },
     {
      "detail": "/docs/cookbook/deploy-erc20-token",
      "family": "S2",
@@ -10925,23 +10864,23 @@
    "site": "https://www.rise.trade",
    "sources": {
     "docs": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796215109,
-     "note": "22건",
+     "at": 1796249329,
+     "note": "19건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796215109,
+     "at": 1796249329,
      "note": "열린 시장 3개",
      "ok": true
     },
     "x:risextrade": {
-     "at": 1796215109,
-     "note": "20건",
+     "at": 1796249329,
+     "note": "19건",
      "ok": true
     }
    },
