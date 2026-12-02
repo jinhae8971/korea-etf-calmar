@@ -1,39 +1,57 @@
 {
- "as_of_kst": "2026-12-03 07:42",
- "candidates": 109,
- "inbox": {
-  "l2": [
-   "arxiv:2612.02027",
-   "arxiv:2611.39813",
-   "arxiv:2611.40631",
-   "gh-rel:vllm-project/semantic-router@v0.5.0"
-  ],
-  "ocr": [
-   "gh-rel:docling-project/docling@v2.156.0"
-  ]
- },
- "mode": "normal",
- "stage": "collect",
- "status": {
-  "arxiv": {
-   "errors": [],
-   "fail": 0,
-   "ok": 2
+ "as_of_kst": "2026-12-03 08:03",
+ "brief": {
+  "l2": {
+   "dropped": [
+    [
+     "arxiv:2611.40631",
+     "멀티에이전트 구조 최적화"
+    ]
+   ],
+   "kept": [
+    [
+     "gh-rel:vllm-project/semantic-router@v0.5.0",
+     4
+    ],
+    [
+     "arxiv:2612.02027",
+     3
+    ],
+    [
+     "arxiv:2611.39813",
+     3
+    ]
+   ],
+   "pending": []
   },
-  "github": {
-   "errors": [],
-   "fail": 0,
-   "ok": 16
-  },
-  "hf": {
-   "errors": [],
-   "fail": 0,
-   "ok": 28
-  },
-  "papers": {
-   "errors": [],
-   "fail": 0,
-   "ok": 0
+  "ocr": {
+   "dropped": [],
+   "kept": [
+    [
+     "gh-rel:docling-project/docling@v2.156.0",
+     3
+    ]
+   ],
+   "pending": []
   }
- }
+ },
+ "briefs_by": "claude-scheduled",
+ "inbox_date": "2026-12-03",
+ "messages": [
+  "<b>OCR·문서 파싱 신기술</b> · 12/03(목)\n후보 1건 중 1건 선별\n기준표: OmniDocBench v1.6_full 1위 Sangfor-OCR Overall 97.12 (11/26 갱신)\n\n<b>1. docling v2.156.0</b> · 12/02\n무엇 — IBM 주도 오픈소스 문서 변환 툴킷(PDF·Office·이미지 → Markdown·HTML·JSON, MIT 라이선스) 정기 릴리스\n성능 변화 — 공개 벤치 수치 없음\n핵심 변경 — VLM 기본 프리셋을 Granite Docling V2 500m으로 교체, Apple MLX에서도 모델 자체 MTP 헤드로 디코딩해 속도 개선\n우리 과제 — Docling(MIT)과 새 기본 모델(Apache·한국어 지원 명시)은 매출 제한 없는 조합, 단 vLLM 서빙은 아직 nightly 빌드 필요\n<a href=\"https://github.com/docling-project/docling/releases/tag/v2.156.0\">릴리스 노트</a>",
+  "<b>L2 시맨틱 라우팅 신기술</b> · 12/03(목)\n후보 4건 중 3건 선별\n기준표: RouterArena 1위 Divyam Acc-Cost Arena 77.19\n\n<b>1. semantic-router v0.5.0</b> · 12/03\n무엇 — vLLM 프로젝트의 오픈소스 시맨틱 라우터(vLLM-SR) — 요청을 신호(도메인·의도·PII 등)로 분류해 처리할 모델을 고르는 게이트웨이\n성능 변화 — 새 버전 수치 없음, 기존 vLLM-SR은 RouterArena Acc-Cost 74.24(33개 중 10위) vs 1위 Divyam 77.19 (공식 리더보드)\n핵심 변경 — Envoy 없이 단독 실행되는 standalone 모드, 라우팅 판단용 decision model을 vllm-sr 안에서 서빙하는 내장 런타임 추가\n우리 과제 — Apache-2.0·vLLM 연동에 Envoy 없이도 돌아 사내 자체 호스팅 L2 PoC 기반으로 적합, 한국어 분류 정확도는 자체 검증 필요\n<a href=\"https://github.com/vllm-project/semantic-router/releases/tag/v0.5.0\">릴리스 노트</a>\n\n<b>2. Trajectory-Cost Optimization for Multi-Stage LLM Routing with Finite-Sample Deployment Guarantees</b> · 12/02 · cs.AI · LLM routing\n무엇 — BABR — 다단계 LLM 라우팅에서 매 호출 뒤 답 확정·다음 모델 호출·사람 이관을 고르는 제약 제어 프레임워크\nSOTA 대비 — 공개 벤치 수치 없음\n핵심 차이 — 선택적 위험·최소 자동화 커버리지 두 제약을 유한 표본으로 보증하면서 호출 경로(trajectory) 비용을 직접 최소화\n우리 과제 — 사전 L2 라우팅 뒤 에스컬레이션·사람 이관 단계 설계에 참고, 코드는 공개됐으나 라이선스 미표기라 재사용 전 확인 필요\n<a href=\"https://arxiv.org/abs/2612.02027\">논문</a>\n\n<b>3. PaSM: Parsimonious Certified Routing for Trustworthy Serving of Merged Language Models</b> · 11/30 · cs.LG · query routing\n무엇 — 같은 모델 쌍을 가중치 병합(merge)한 체크포인트들 중 질의별로 고르는 라우팅에 인증 fallback을 씌운 방법\nSOTA 대비 — 모델 쌍 4개·라우터 계열 6종에서 질의별 라우팅은 고정 merge에 졌고, 인증 fallback을 씌우면 라우터 4종 모두 5점 넘게 상승 (자체 발표)\n핵심 차이 — held-out 근거로 이득이 인증될 때만 고정 merge를 벗어나, 대부분 질의를 상주 체크포인트 하나로 처리\n우리 과제 — 기본 모델을 두고 이득이 확실할 때만 다른 모델로 보내는 보수적 L2 설계의 근거, 단 merge 간 실험이라 이종 LLM엔 재검증 필요\n<a href=\"https://arxiv.org/abs/2611.39813\">논문</a>\n\n제외 1건: MASA: Multi-Agent Asynchronous Struct…(멀티에이전트 구조 최적화)"
+ ],
+ "sent": [
+  {
+   "at_kst": "08:03:41",
+   "message_id": 7,
+   "topic": "ocr"
+  },
+  {
+   "at_kst": "08:03:42",
+   "message_id": 8,
+   "topic": "l2"
+  }
+ ],
+ "stage": "send"
 }
