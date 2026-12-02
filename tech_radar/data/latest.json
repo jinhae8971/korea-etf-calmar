@@ -1,45 +1,39 @@
 {
- "as_of_kst": "2026-12-02 08:30",
- "brief": {
-  "ocr": {
-   "dropped": [
-    [
-     "hf:opendatalab/MinerU-HTML-v1.1-qwen3.5-0.8B-compact",
-     "웹 HTML 본문 추출용"
-    ],
-    [
-     "gh-rel:docling-project/docling-core@v2.109.0",
-     "버그 수정 위주"
-    ]
-   ],
-   "kept": [
-    [
-     "hf:llamaindex/OCRia-1",
-     5
-    ],
-    [
-     "hf:llamaindex/OCRia-nano-1",
-     3
-    ],
-    [
-     "gh-rel:opendatalab/MinerU@mineru-4.3.0-released",
-     3
-    ]
-   ],
-   "pending": []
-  }
+ "as_of_kst": "2026-12-03 07:42",
+ "candidates": 109,
+ "inbox": {
+  "l2": [
+   "arxiv:2612.02027",
+   "arxiv:2611.39813",
+   "arxiv:2611.40631",
+   "gh-rel:vllm-project/semantic-router@v0.5.0"
+  ],
+  "ocr": [
+   "gh-rel:docling-project/docling@v2.156.0"
+  ]
  },
- "briefs_by": "claude-session (redo, 2026-12-02 수동 실행)",
- "inbox_date": "2026-12-02",
- "messages": [
-  "<b>OCR·문서 파싱 신기술</b> · 12/02(수)\n후보 5건 중 3건 선별\n기준표: OmniDocBench v1.6_full 1위 Sangfor-OCR Overall 97.12 (11/26 갱신)\n\n<b>1. [주목] llamaindex/OCRia-1</b> · 라이선스 별도 확인 · 5.17B · 좋아요 286 · +변형 1\n무엇 — LlamaIndex의 4B 문서 파싱 VLM(Qwen3.5-4B 기반) — 페이지 이미지를 Markdown으로, 표는 HTML로 출력\nSOTA 대비 — ParseBench 2 85.24로 오픈웨이트 1위·전체 61개 중 7위, olmOCR-bench 표·수식 90.5 vs Infinity-Parser2-Pro 90.2 (자체 발표)\n핵심 차이 — 병합 셀·대형 표, 차트를 데이터 표로 변환, 취소선·체크박스 서식 보존, 레이아웃 박스(시각적 근거) 제공\n우리 과제 — 연매출 $2M 초과 기업은 별도 상업 라이선스 필요 — 사내 도입은 계약이 전제, 당장은 비교 기준으로\n<a href=\"https://huggingface.co/llamaindex/OCRia-1\">모델</a> · <a href=\"https://arxiv.org/abs/2611.00092\">논문</a>\n\n<b>2. llamaindex/OCRia-nano-1</b> · 라이선스 별도 확인 · 좋아요 548\n무엇 — OCRia-1을 증류한 8.1M 파라미터 CPU용 OCR·레이아웃 파이프라인(LiteParse 안에서 동작)\nSOTA 대비 — ParseBench-2 59.2 vs Indra 55.1·Marker 52.5, 16 vCPU에서 27.8쪽/초 (자체 발표)\n핵심 차이 — GPU 없이 CPU·WebAssembly로 구동, 문자 종류별(라틴·CJK·RTL 등) 인식기로 줄 단위 라우팅\n우리 과제 — GPU 없는 대량 전처리 후보지만 OCRia-1과 같은 매출 기준 상업 라이선스 제한\n<a href=\"https://huggingface.co/llamaindex/OCRia-nano-1\">모델</a> · <a href=\"https://arxiv.org/abs/2611.38018\">논문</a>\n\n<b>3. MinerU mineru-4.3.0-released</b> · 12/01\n무엇 — MinerU 4.3.0 — 오픈소스 PDF·문서 파싱 파이프라인 정기 업데이트\n성능 변화 — 공개 벤치 수치 없음\n핵심 변경 — Flash 모드가 어려운 쪽(표본의 약 7%)만 레이아웃 모델로 넘김, 표 구조·셀 텍스트 복원과 작은 판형 해상도 보정 개선\n우리 과제 — 표 복원 개선은 표·KIE에 유리하나 계열사 합산 월매출 $20M 초과 시 별도 상업 라이선스 필요\n<a href=\"https://github.com/opendatalab/MinerU/releases/tag/mineru-4.3.0-released\">릴리스 노트</a>\n\n제외 2건: MinerU-HTML-v1.1-qwen3.5-0.8B-compact(웹 HTML 본문 추출용) · docling-core v2.109.0(버그 수정 위주)\n일부 수집 실패: arXiv 2건(HF 논문 검색으로 보완)"
- ],
- "sent": [
-  {
-   "at_kst": "08:30:54",
-   "message_id": 6,
-   "topic": "ocr"
+ "mode": "normal",
+ "stage": "collect",
+ "status": {
+  "arxiv": {
+   "errors": [],
+   "fail": 0,
+   "ok": 2
+  },
+  "github": {
+   "errors": [],
+   "fail": 0,
+   "ok": 16
+  },
+  "hf": {
+   "errors": [],
+   "fail": 0,
+   "ok": 28
+  },
+  "papers": {
+   "errors": [],
+   "fail": 0,
+   "ok": 0
   }
- ],
- "stage": "send"
+ }
 }
