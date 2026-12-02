@@ -1,46 +1,46 @@
 {
- "date": "2026-12-02",
- "by": "claude-session (redo, 2026-12-02 수동 실행)",
+ "date": "2026-12-03",
+ "by": "claude-scheduled",
  "items": {
-  "hf:llamaindex/OCRia-1": {
-   "importance": 5,
-   "what": "LlamaIndex의 4B 문서 파싱 VLM(Qwen3.5-4B 기반) — 페이지 이미지를 Markdown으로, 표는 HTML로 출력",
-   "perf": "ParseBench 2 85.24로 오픈웨이트 1위·전체 61개 중 7위, olmOCR-bench 표·수식 90.5 vs Infinity-Parser2-Pro 90.2 (자체 발표)",
-   "diff": "병합 셀·대형 표, 차트를 데이터 표로 변환, 취소선·체크박스 서식 보존, 레이아웃 박스(시각적 근거) 제공",
-   "for_us": "연매출 $2M 초과 기업은 별도 상업 라이선스 필요 — 사내 도입은 계약이 전제, 당장은 비교 기준으로",
-   "drop_reason": ""
-  },
-  "hf:llamaindex/OCRia-nano-1": {
+  "gh-rel:docling-project/docling@v2.156.0": {
    "importance": 3,
-   "what": "OCRia-1을 증류한 8.1M 파라미터 CPU용 OCR·레이아웃 파이프라인(LiteParse 안에서 동작)",
-   "perf": "ParseBench-2 59.2 vs Indra 55.1·Marker 52.5, 16 vCPU에서 27.8쪽/초 (자체 발표)",
-   "diff": "GPU 없이 CPU·WebAssembly로 구동, 문자 종류별(라틴·CJK·RTL 등) 인식기로 줄 단위 라우팅",
-   "for_us": "GPU 없는 대량 전처리 후보지만 OCRia-1과 같은 매출 기준 상업 라이선스 제한",
+   "what": "IBM 주도 오픈소스 문서 변환 툴킷(PDF·Office·이미지 → Markdown·HTML·JSON, MIT 라이선스) 정기 릴리스",
+   "perf": "공개 벤치 수치 없음",
+   "diff": "VLM 기본 프리셋을 Granite Docling V2 500m으로 교체, Apple MLX에서도 모델 자체 MTP 헤드로 디코딩해 속도 개선",
+   "for_us": "Docling(MIT)과 새 기본 모델(Apache·한국어 지원 명시)은 매출 제한 없는 조합, 단 vLLM 서빙은 아직 nightly 빌드 필요",
    "drop_reason": ""
   },
-  "hf:opendatalab/MinerU-HTML-v1.1-qwen3.5-0.8B-compact": {
+  "arxiv:2612.02027": {
+   "importance": 3,
+   "what": "BABR — 다단계 LLM 라우팅에서 매 호출 뒤 답 확정·다음 모델 호출·사람 이관을 고르는 제약 제어 프레임워크",
+   "perf": "공개 벤치 수치 없음",
+   "diff": "선택적 위험·최소 자동화 커버리지 두 제약을 유한 표본으로 보증하면서 호출 경로(trajectory) 비용을 직접 최소화",
+   "for_us": "사전 L2 라우팅 뒤 에스컬레이션·사람 이관 단계 설계에 참고, 코드는 공개됐으나 라이선스 미표기라 재사용 전 확인 필요",
+   "drop_reason": ""
+  },
+  "arxiv:2611.39813": {
+   "importance": 3,
+   "what": "같은 모델 쌍을 가중치 병합(merge)한 체크포인트들 중 질의별로 고르는 라우팅에 인증 fallback을 씌운 방법",
+   "perf": "모델 쌍 4개·라우터 계열 6종에서 질의별 라우팅은 고정 merge에 졌고, 인증 fallback을 씌우면 라우터 4종 모두 5점 넘게 상승 (자체 발표)",
+   "diff": "held-out 근거로 이득이 인증될 때만 고정 merge를 벗어나, 대부분 질의를 상주 체크포인트 하나로 처리",
+   "for_us": "기본 모델을 두고 이득이 확실할 때만 다른 모델로 보내는 보수적 L2 설계의 근거, 단 merge 간 실험이라 이종 LLM엔 재검증 필요",
+   "drop_reason": ""
+  },
+  "arxiv:2611.40631": {
    "importance": 2,
-   "what": "웹페이지 HTML에서 본문만 뽑는 Qwen3.5-0.8B 기반 모델",
+   "what": "MASA — 멀티에이전트 시스템의 토폴로지와 에이전트별 백본 모델 선택을 Stream-MCTS로 온라인 공동 최적화(학습 불필요)",
    "perf": "공개 벤치 수치 없음",
    "diff": "",
    "for_us": "",
-   "drop_reason": "웹 HTML 본문 추출용"
+   "drop_reason": "멀티에이전트 구조 최적화"
   },
-  "gh-rel:opendatalab/MinerU@mineru-4.3.0-released": {
-   "importance": 3,
-   "what": "MinerU 4.3.0 — 오픈소스 PDF·문서 파싱 파이프라인 정기 업데이트",
-   "perf": "공개 벤치 수치 없음",
-   "diff": "Flash 모드가 어려운 쪽(표본의 약 7%)만 레이아웃 모델로 넘김, 표 구조·셀 텍스트 복원과 작은 판형 해상도 보정 개선",
-   "for_us": "표 복원 개선은 표·KIE에 유리하나 계열사 합산 월매출 $20M 초과 시 별도 상업 라이선스 필요",
+  "gh-rel:vllm-project/semantic-router@v0.5.0": {
+   "importance": 4,
+   "what": "vLLM 프로젝트의 오픈소스 시맨틱 라우터(vLLM-SR) — 요청을 신호(도메인·의도·PII 등)로 분류해 처리할 모델을 고르는 게이트웨이",
+   "perf": "새 버전 수치 없음, 기존 vLLM-SR은 RouterArena Acc-Cost 74.24(33개 중 10위) vs 1위 Divyam 77.19 (공식 리더보드)",
+   "diff": "Envoy 없이 단독 실행되는 standalone 모드, 라우팅 판단용 decision model을 vllm-sr 안에서 서빙하는 내장 런타임 추가",
+   "for_us": "Apache-2.0·vLLM 연동에 Envoy 없이도 돌아 사내 자체 호스팅 L2 PoC 기반으로 적합, 한국어 분류 정확도는 자체 검증 필요",
    "drop_reason": ""
-  },
-  "gh-rel:docling-project/docling-core@v2.109.0": {
-   "importance": 2,
-   "what": "Docling 데이터 모델·직렬화 라이브러리 정기 릴리스",
-   "perf": "공개 벤치 수치 없음",
-   "diff": "",
-   "for_us": "",
-   "drop_reason": "버그 수정 위주"
   }
  }
 }
