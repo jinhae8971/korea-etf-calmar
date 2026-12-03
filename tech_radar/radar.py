@@ -19,6 +19,7 @@
       bootstrap(첫 알림 — 최근 며칠 치를 모으고, 발송 때 지금 보이는 항목을 전부 '본 것'으로 기록) ·
       force(창·하루 1회 무시하고 수집) · redo(force + 오늘 이미 본 항목도 다시 모음 — 오늘 치를 다시 받을 때) ·
       redo_dry(redo 미리보기) · send(inbox+briefs → 검증·선별·발송) · check(briefs 점검만, 네트워크 없음)
+메시지 머리줄: 항목마다 '발표 MM/DD'(KST)를 맨 앞에 붙인다(2026-12-04 영길님 지적 "발표날짜를 꼭 표시해줘").
 """
 from __future__ import annotations
 
@@ -345,7 +346,7 @@ def hf_items(topic: dict, by_author: dict, by_search: dict, now: datetime, cfg: 
                 continue
             fams.setdefault((author.lower(), name.lower()), []).append((r, c))
     items = []
-    for (_, fam), rows in fams.items():
+    for (who, fam), rows in fams.items():
         uniq = {r["id"]: (r, t) for r, t in rows}
         rows = list(uniq.values())
         if all(deriv.search(x[0]["id"].split("/", 1)[-1]) for x in rows):
@@ -360,11 +361,17 @@ def hf_items(topic: dict, by_author: dict, by_search: dict, now: datetime, cfg: 
         if arx:
             facts.append(f"논문 {arx}")
         when = max(tt for _, tt in rows)
+        # 메시지의 '발표 MM/DD'(2026-12-04 지적). HF 에는 공개 시각이 없어 본 모델 기준으로 고른다 — 지켜보는 조직은
+        # 비공개로 먼저 만들고 나중에 공개하는 일이 많아(Granite Docling V2: 11/23 생성 → 11/30 공개) 마지막 수정 시각,
+        # 그 밖은 만들 때 공개하는 경우가 많고 좋아요가 쌓인 뒤 늦게 잡히기도 해 생성 시각.
+        created, modified = parse_ts(r.get("createdAt")), parse_ts(r.get("lastModified"))
+        published = (modified if who in watched and modified else created) or t
         tags = r.get("tags") or []
         it = Item(f"hf:{r['id']}", topic["id"], "model", r["id"], f"https://huggingface.co/{r['id']}", when,
                   float(r.get("likes") or 0), facts,
                   {"variants": [x[0]["id"] for x in rows], "tags": [t for t in tags if ":" in t][:20],
-                   "pipeline": r.get("pipeline_tag"), "arxiv": [t.split(":", 1)[1] for t in tags if t.startswith("arxiv:")]})
+                   "pipeline": r.get("pipeline_tag"), "arxiv": [t.split(":", 1)[1] for t in tags if t.startswith("arxiv:")],
+                   "published": published.isoformat()})
         items.append(it)
     return items
 

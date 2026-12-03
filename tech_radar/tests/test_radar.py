@@ -170,6 +170,13 @@ class UnitTest(unittest.TestCase):
         self.assertIn("논문 2611.37727", g.facts)
         # 258M(생성 180일 초과, README 만 최근 수정)·이름이 안 맞는 임베딩·양자화본·좋아요 부족은 후보에서 빠진다
         self.assertEqual(g.when.isoformat(), "2026-11-26T13:23:52+00:00")       # 창 안에서 만든 것 → 계열 중 가장 늦은 생성일
+        self.assertEqual(g.extra["published"], "2026-11-30T16:53:44+00:00")     # 발표일: 지켜보는 조직은 수정 시각(11/23 비공개 생성 아님)
+
+    def test_hf_published_other_org_uses_created(self):
+        now = datetime(2026, 12, 1, 7, 45, tzinfo=KST)
+        rows = [hf_row("someone/ocr-parser-1b", "2026-11-28T00:00:00Z", "2026-11-30T12:00:00Z", 40)]
+        items = radar.hf_items(OCR, {}, {"ocr": rows}, now, CFG, 30)
+        self.assertEqual([i.extra["published"] for i in items], ["2026-11-28T00:00:00+00:00"])
 
     def test_hf_newly_public_vs_old_popular(self):
         now = datetime(2026, 12, 1, 7, 45, tzinfo=KST)

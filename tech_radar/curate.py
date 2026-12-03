@@ -19,8 +19,10 @@ import html
 import json
 import re
 from dataclasses import dataclass, field
+from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 
+KST = timezone(timedelta(hours=9))
 HF = "https://huggingface.co"
 GH_API = "https://api.github.com"
 
@@ -455,7 +457,7 @@ def item_header(it) -> str:
 
 
 # ---------------- 받은편지함(inbox) ↔ 항목 ----------------
-KEEP_EXTRA = ("repo", "arxiv", "tags", "pipeline", "sha")
+KEEP_EXTRA = ("repo", "arxiv", "tags", "pipeline", "sha", "published")
 
 
 def item_to_dict(it) -> dict:
@@ -635,12 +637,28 @@ def links(it) -> list[tuple[str, str]]:
     return out
 
 
+DATE_FACT = re.compile(r"^\d{1,2}/\d{1,2}$")
+
+
+def pub_date(it) -> str:
+    """발표일(KST, MM/DD) — 2026-12-04 영길님 지적 "발표날짜를 꼭 표시해줘". 모든 항목 머리줄 맨 앞에 붙인다.
+    논문=arXiv 게재 · 릴리스=공개 · PR=등록 · 리더보드=커밋 시각(모두 when). 모델은 본 모델이 공개된 시각
+    (extra.published — 변형이 늦게 올라온 계열도 본 모델 날짜로), 없으면 when."""
+    t = it.when
+    p = (it.extra or {}).get("published")
+    if p:
+        try:
+            t = datetime.fromisoformat(str(p))
+        except ValueError:
+            pass
+    return t.astimezone(KST).strftime("%m/%d")
+
+
 def item_block(n: int, it, s: dict) -> list[str]:
-    facts = [str(f) for f in it.facts if not str(f).startswith("논문 ")]
+    facts = [f"발표 {pub_date(it)}"] + [str(f) for f in it.facts
+                                       if not str(f).startswith("논문 ") and not DATE_FACT.match(str(f))]
     mark = "[주목] " if s["importance"] >= 5 else ""
-    head = f"<b>{n}. {esc(mark)}{esc(display_name(it))}</b>"
-    if facts:
-        head += " · " + esc(" · ".join(facts))
+    head = f"<b>{n}. {esc(mark)}{esc(display_name(it))}</b> · " + esc(" · ".join(facts))
     lines = [head]
     for k, lab in zip(FIELDS, LABELS.get(it.kind, LABELS["model"])):
         if s.get(k):

@@ -3,7 +3,7 @@ import os
 import re
 import sys
 import unittest
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -267,17 +267,33 @@ class MessageTest(unittest.TestCase):
         msg = curate.build_brief(OCR, self.brief_of(), 3, ref, NOW, note="일부 수집 실패: arXiv 2건")
         self.assertTrue(msg.startswith("<b>OCR·문서 파싱 신기술</b> · 12/02(수)\n후보 3건 중 2건 선별\n"
                                        "기준표: OmniDocBench v1.6_full 1위 Sangfor-OCR Overall 97.12 (11/26 갱신)"))
-        self.assertIn("<b>1. [주목] llamaindex/OCRia-1</b> · 라이선스 별도 확인 · 5.17B · 좋아요 286", msg)
+        self.assertIn("<b>1. [주목] llamaindex/OCRia-1</b> · 발표 11/30 · 라이선스 별도 확인 · 5.17B · 좋아요 286", msg)
         self.assertNotIn("논문 2611.00092 ·", msg)                      # 논문은 링크로
         self.assertIn("무엇 — LlamaIndex 의 4B 문서 VLM &lt;b&gt;", msg)
         self.assertIn("SOTA 대비 — olmOCR-bench 90.5 vs 90.2 (자체 발표)", msg)
         self.assertIn("우리 과제 — 라이선스 확인 필요 &amp; 상업 제한", msg)
         self.assertIn('<a href="https://huggingface.co/llamaindex/OCRia-1">모델</a> · <a href="https://arxiv.org/abs/2611.00092">논문</a>', msg)
-        self.assertIn("<b>2. MinerU mineru-4.0.0-released</b>", msg)
+        self.assertIn("<b>2. MinerU mineru-4.0.0-released</b> · 발표 12/01\n", msg)   # 날짜만 있던 사실은 겹치지 않게
         self.assertIn("핵심 변경 — 새 백엔드", msg)                       # 릴리스는 변경 이름표
         self.assertIn("성능 변화 — 공개 벤치 수치 없음", msg)
         self.assertIn("제외 1건: MinerU-HTML-v1.1-qwen3.5-0.8B-compact(웹 HTML 본문 추출용)", msg)
         self.assertTrue(msg.endswith("일부 수집 실패: arXiv 2건"))
+
+    def test_pub_date_on_every_item(self):
+        """2026-12-04 지적 "발표날짜를 꼭 표시해줘" — 모든 항목 머리줄 맨 앞에 '발표 MM/DD'(KST)."""
+        m = model_item()
+        m.extra["published"] = "2026-11-27T16:30:00+00:00"              # KST 11/28 01:30 — 본 모델 공개 시각이 우선
+        p = radar.Item("arxiv:2612.00001", "ocr", "paper", "Some Paper", "https://arxiv.org/abs/2612.00001",
+                       datetime(2026, 12, 1, 18, 0, tzinfo=timezone.utc), 7, ["12/02", "cs.CV"])
+        b = curate.Brief()
+        b.kept = [(m, dict(brief(5, "모델"), removed=[])), (p, dict(brief(3, "논문"), removed=[]))]
+        msg = curate.build_brief(OCR, b, 2, None, NOW)
+        self.assertIn("llamaindex/OCRia-1</b> · 발표 11/28 · 라이선스 별도 확인", msg)
+        self.assertIn("Some Paper</b> · 발표 12/02 · cs.CV\n", msg)       # UTC 12/01 18:00 → KST 12/02
+        back = curate.item_from_dict(curate.item_to_dict(m))               # inbox 를 거쳐도 남는다
+        self.assertEqual(curate.pub_date(back), "11/28")
+        del m.extra["published"]
+        self.assertEqual(curate.pub_date(m), "11/30")                      # 없으면 when
 
     def test_length_limit_moves_low_items_to_excluded(self):
         b = self.brief_of(14)
