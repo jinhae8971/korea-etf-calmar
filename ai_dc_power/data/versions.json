@@ -1,6 +1,6 @@
 {
- "latest": "db29e9d75d00",
- "chg_ver": "",
+ "latest": "ca39047b5793",
+ "chg_ver": "ca39047b5793",
  "log": [
   {
    "hash": "b68613dc872c",
@@ -41,10 +41,32 @@
    "n": 68,
    "plan_mw": 32136.0,
    "changes": []
+  },
+  {
+   "hash": "ca39047b5793",
+   "first_seen": "2026-12-04",
+   "epoch_updated": "2026-12-02",
+   "n": 68,
+   "plan_mw": 32457.0,
+   "changes": [
+    {
+     "kind": "delay",
+     "name": "Google Cedar Rapids",
+     "from": "2027-05-23",
+     "to": "2029-03-23",
+     "days": 670
+    },
+    {
+     "kind": "capacity",
+     "name": "Google Cedar Rapids",
+     "from_mw": 261.0,
+     "to_mw": 582.0
+    }
+   ]
   }
  ],
  "summaries": {
-  "55b719985dc2": {
+  "db29e9d75d00": {
    "Colossus 2": [
     1776.0,
     "2027-03-05",
@@ -441,7 +463,7 @@
     true
    ]
   },
-  "db29e9d75d00": {
+  "ca39047b5793": {
    "Colossus 2": [
     1776.0,
     "2027-03-05",
@@ -783,8 +805,8 @@
     true
    ],
    "Google Cedar Rapids": [
-    261.0,
-    "2027-05-23",
+    582.0,
+    "2029-03-23",
     true
    ],
    "Meta Bowling Green": [
