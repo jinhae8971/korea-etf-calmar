@@ -5,14 +5,6 @@
  "outbox_log": [],
  "runs": [
   [
-   1796128713,
-   "d"
-  ],
-  [
-   1796129083,
-   "d"
-  ],
-  [
    1796162912,
    "d"
   ],
@@ -251,6 +243,10 @@
   [
    1796301505,
    "d"
+  ],
+  [
+   1796313360,
+   "s"
   ]
  ],
  "scope": [
@@ -825,37 +821,37 @@
    },
    "status": {
     "api": {
-     "at": 1796301505,
+     "at": 1796313360,
      "note": "항목 19개",
      "ok": true
     },
     "blog": {
-     "at": 1796301505,
+     "at": 1796313360,
      "note": "27건",
      "ok": true
     },
     "docs": {
-     "at": 1796301505,
+     "at": 1796313360,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796301505,
+     "at": 1796313360,
      "note": "32건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796301505,
+     "at": 1796313360,
      "note": "열린 시장 0개",
      "ok": true
     },
     "telegram": {
-     "at": 1796301505,
+     "at": 1796313360,
      "note": "20건",
      "ok": true
     },
     "x:arcus_xyz": {
-     "at": 1796301505,
+     "at": 1796313360,
      "note": "19건",
      "ok": true
     }
@@ -2340,6 +2336,7 @@
     "ede3153fb750",
     "ee9b3c143556",
     "f20a74346b08",
+    "f49ccaa6eaa1",
     "f5369de9ec79",
     "f818546a0037",
     "f828c8cdade3",
@@ -2678,6 +2675,10 @@
      [
       1796296118,
       4.2
+     ],
+     [
+      1796313360,
+      3.8
      ]
     ],
     "extended-listed-on-bybit-within-30-days-of-tge": [
@@ -4278,6 +4279,10 @@
      [
       1796296118,
       42.0
+     ],
+     [
+      1796313360,
+      36.5
      ]
     ],
     "extended-listed-on-okx-within-30-days-of-tge": [
@@ -4840,6 +4845,10 @@
      [
       1796288908,
       14.5
+     ],
+     [
+      1796313360,
+      20.5
      ]
     ],
     "extended-listed-on-revolut-within-30-days-of-tge": [
@@ -5386,6 +5395,10 @@
      [
       1796301505,
       21.1
+     ],
+     [
+      1796313360,
+      21.6
      ]
     ],
     "extended-listed-on-upbit-within-30-days-of-tge": [
@@ -6122,7 +6135,8 @@
      "001b213e9936",
      "f1a0ecfc5d66",
      "6eec4a742620",
-     "58fca673c388"
+     "58fca673c388",
+     "03e150d91426"
     ],
     "x:extendedapp": [
      "201b3f784cc4",
@@ -6230,29 +6244,29 @@
    },
    "status": {
     "docs": {
-     "at": 1796301505,
+     "at": 1796313360,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796301505,
-     "note": "28건",
+     "at": 1796313360,
+     "note": "56건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796301505,
+     "at": 1796313360,
      "note": "열린 시장 6개",
      "ok": true
     },
     "telegram": {
-     "at": 1796301505,
+     "at": 1796313360,
      "note": "20건",
      "ok": true
     },
     "x:extendedapp": {
-     "at": 1796301505,
-     "note": "19건",
-     "ok": true
+     "at": 1796313360,
+     "err": "X 수집 실패: https://xcancel.com/extendedapp/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/extendedapp/statuses → HTTP 404",
+     "ok": false
     }
    }
   },
@@ -6392,27 +6406,28 @@
      "9a5fbb47a509",
      "ff5bc5147809",
      "3056ec4811db",
-     "4e37cbedbc60"
+     "4e37cbedbc60",
+     "d0c9681ead92"
     ]
    },
    "status": {
     "docs": {
-     "at": 1796301505,
+     "at": 1796313360,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796301505,
+     "at": 1796313360,
      "note": "7건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796301505,
+     "at": 1796313360,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:hellotradeapp": {
-     "at": 1796301505,
+     "at": 1796313360,
      "note": "20건",
      "ok": true
     }
@@ -6817,8 +6832,8 @@
    "api_flat": null,
    "calm_since": null,
    "cursors": {
-    "eth": 26549661,
-    "rh": 128987633
+    "eth": 26550645,
+    "rh": 129105603
    },
    "doc_moves": {
     "https://docs.lighter.xyz/points-program.md": {
@@ -6848,9 +6863,9 @@
      "url": "https://docs.lighter.xyz/llms.txt"
     },
     "https://docs.lighter.xyz/programs/lighter-on-robinhood-chain-points.md": {
-     "changed": 1795730921,
-     "hash": "22d88cab92be3f3a",
-     "text": "# Lighter on Robinhood Chain Points\n\nThe Lighter Points Program on the Robinhood Chain is a way to recognize eligible users for participating in the trading platform and reward them for the value they bring.\n\nPoints are calculated and awarded in real time based on eligible activity, with an additional weekly points drop every Friday (first weekly drop on Fri Aug 21). The way points are calculated may change over time as we continue improving the program and rewarding meaningful participation while keeping things fair for everyone.\n\n### Live & Weekly Points\n\nThe live points are distributed in real time based on factors like volume, positions held, fees paid, using assets other than USDG as collateral and margin, and others. Most markets have the same weight.\n\nWeekly points are based on the activity from the previous Friday (incl.) to Thursday (incl.), are distributed every Friday, and are fine-tuned depending on the week’s activity.\n\nFor both point types, standard-to-standard activity is not rewarded.\n\n### Boosts\n\nThere are several ways for a user to boost their points. Some apply to both live and weekly points; others apply only to weekly points.\n\n#### Robinhood Wallet Mobile boost\n\nThe mobile boost is linear and ranges from 1x for a user with only non-RH wallet mobile app volume to 2x for a user with only RH wallet volume. The volume is considered coming from the plaftorm that the order was placed from.\n\nThe boost influences both live and weekly points.\n\n#### Referral boost\n\nIf you refer a trader, you get 10% of their points (live + weekly).\n\nReferred traders get a 10% boost for their weekly points.\n\n#### Market boosts\n\nSome markets generate more points than others. Some do so for live points, some for the weekly, some for both.\n\nA notable current boost is the earnings boost for weekly points: if an RWA market is tied to a company that does its earnings call in the interval the weekly points are calculated for, that market is boosted.\n\nPre IPO markets and new listings may also get boosts.\n\n#### Hedge boost\n\nThe hedge boost allows traders to hedge (some of) their Lighter RH positions on Lighter Core and get more points for it.\n\nFor each market present on both venues, the 2.5x boost only applies to one pair of directions (e.g. long Core, short RH) out of the two.\n\nA partial hedge also counts: if your position on Lighter RH is $100, but you're only hedged for $50 on Lighter Core, you will get a 1.75x boost. Otherwise, if the (opposing) position on Core is the same or larger, you get the complete boost.\n\nThe hedge boost only applies to weekly points and can be updated weekly. We consider the following categories for the boost, with directions specified below.\n\n**W15 (Nov 20 - Nov 26)**\n\n| Category                     | (Lighter) Core | (Lighter) RH | Boost |\n| ---------------------------- | -------------- | ------------ | ----- |\n| **Crypto**                   | Short          | Long         | 2.5x  |\n| **RWA (Commodities, ETFs)**  | Long           | Short        | 2.5x  |\n| **RWA (Pre IPOs, Equities)** | Long           | Short        | 2.5x  |\n\n**W16 (Nov 27 - Dec 3)**\n\n| Category                     | (Lighter) Core | (Lighter) RH | Boost |\n| ---------------------------- | -------------- | ------------ | ----- |\n| **Crypto**                   | Long           | Short        | 2.5x  |\n| **RWA (Commodities, ETFs)**  | Long           | Short        | 2.5x  |\n| **RWA (Pre IPOs, Equities)** | Long           | Short        | 2.5x  |\n\n### Support\n\nIf you have any questions about this program, please open a ticket in the Lighter Discord server.\n\nLighter Discord server: <https://discord.gg/lighterxyz>\n\n### Terms and Conditions\n\n<details>\n\n<summary>You can read the Terms and Conditions of this points program here.</summary>\n\nEffective Date: Monday, Aug 10th 2026\n\nThese Terms govern eligibility for the Lighter on the Robinhood Chain Points Program (the \"Program\"). By participating in the Program, you agree to these Terms.\n\nThe purpose of the Program is to reward genuine participation on Lighter on the Robinhood Chain. Points are intended to recognize authentic trading activity and meaningful participation in the ecosystem—not activity designed to manipulate or exploit the Program.\n\n### 1. General Eligibility\n\nLighter on the Robinhood Chain determines, in its sole discretion, whether activity is eligible to earn points.\n\n### 2. Ineligible Activity\n\nThe following activities are not eligible to receive points and may result in point adjustments, disqualification, or removal from the Program.\n\n#### A. Market Manipulation\n\nThis includes, but is not limited to:\n\n* Wash trading.\n* Self-trading or trading between commonly controlled accounts.\n* Artificially inflating trading volume or liquidity.\n* Coordinated trading intended to manipulate markets or Program metrics.\n* Spoofing, layering, quote stuffing, or other deceptive trading practices.\n* Any activity intended to create artificial or misleading market activity.\n\n#### B. Sybil Activity\n\nThis includes, but is not limited to:\n\n* Operating or controlling multiple accounts to earn additional points.\n* Splitting activity across multiple accounts to increase rewards.\n* Creating, purchasing, renting, borrowing, or otherwise controlling accounts for the purpose of farming points.\n* Any attempt to disguise common ownership or coordinated control of accounts.\n\n#### C. Referral Abuse\n\nThis includes, but is not limited to:\n\n* Self-referrals.\n* Circular or reciprocal referral schemes.\n* Creating accounts solely to generate referral rewards.\n* Artificially inflating referral activity or referral-based rewards.\n\n#### D. Automated or Artificial Participation\n\nThis includes, but is not limited to:\n\n* Activity primarily intended to farm points rather than participate in markets.\n* Using bots, scripts, or automated systems to manipulate Program metrics.\n* Coordinated behavior designed to exploit the Program or its scoring methodology.\n\n#### E. Abuse of Program Mechanics\n\nThis includes, but is not limited to:\n\n* Exploiting bugs, vulnerabilities, or unintended behavior.\n* Circumventing Program rules or safeguards.\n* Manipulating snapshots, scoring methodologies, or eligibility calculations.\n* Any activity intended to obtain points in a manner inconsistent with the purpose of the Program.\n\n#### F. Fraudulent or Unlawful Conduct\n\nThis includes, but is not limited to:\n\n* Fraud, deception, impersonation, or identity abuse.\n* Providing false, misleading, or inaccurate information.\n* Using stolen, compromised, or unauthorized accounts.\n* Activity that violates applicable law or the Terms of Service of Lighter on the Robinhood Chain.\n\n### 3. Ongoing Integrity Reviews\n\nTo protect the integrity of the Program, \\*\\*Lighter \\*\\* continuously performs automated and manual reviews, including Sybil detection, fraud detection, behavioral analysis, and other integrity checks.\n\nThese reviews may occur at any time during the Program or after it has concluded.\n\nThe fact that points have been awarded or remain visible in an account does not mean they have been permanently approved or are no longer subject to review.\n\n### 4. Point Adjustments and Enforcement\n\nIf Lighter determines that an account has engaged in fraudulent, abusive, manipulative, or otherwise ineligible activity, Lighter may, at any time and in its sole discretion:\n\n* Remove or reduce points.\n* Reverse previously awarded points.\n* Disqualify specific transactions or activity from earning points.\n* Suspend or permanently remove an account from the Program.\n* Exclude an account from future rewards, distributions, or Program benefits.\n\nThese actions may be taken before, during, or after points have been awarded, including after the conclusion of the Program if subsequent reviews identify activity that is determined to be fraudulent, abusive, manipulative, or otherwise ineligible.\n\n### 5. Final Determination\n\nLighter on the Robinhood Chain reserves the right to interpret these Terms and determine Program eligibility in its sole discretion.\n\nThe examples listed in these Terms are illustrative and not exhaustive. Any activity that Lighter on the Robinhood Chain reasonably believes undermines the fairness, integrity, or intended purpose of the Program may be deemed ineligible, even if not specifically described above.\n\nParticipation in the Program constitutes acceptance of these Terms and any updates or modifications published by Lighter on the Robinhood Chain.\n\n### 6. Restricted Regions\n\nFor both the Points Program and perpetual futures trading on Lighter on Robinhood Chain, the following countries and regions are restricted:\n\n* Belarus (BY)\n* Canada (CA)\n* China (CN)\n* Cuba (CU)\n* Iran (IR)\n* Myanmar (MM)\n* North Korea (KP)\n* Russia (RU)\n* Singapore (SG)\n* South Sudan (SS)\n* Sudan (SD)\n* Switzerland (CH)\n* Syria (SY)\n* Ukraine (UA)\n* United Arab Emirates (AE)\n* United Kingdom (GB)\n* United States (US)\n* Venezuela (VE)\n\n</details>",
+     "changed": 1796313360,
+     "hash": "996e120804adce17",
+     "text": "# Lighter on Robinhood Chain Points\n\nThe Lighter Points Program on the Robinhood Chain is a way to recognize eligible users for participating in the trading platform and reward them for the value they bring.\n\nPoints are calculated and awarded in real time based on eligible activity, with an additional weekly points drop every Friday (first weekly drop on Fri Aug 21). The way points are calculated may change over time as we continue improving the program and rewarding meaningful participation while keeping things fair for everyone.\n\n### Live & Weekly Points\n\nThe live points are distributed in real time based on factors like volume, positions held, fees paid, using assets other than USDG as collateral and margin, and others. Most markets have the same weight.\n\nWeekly points are based on the activity from the previous Friday (incl.) to Thursday (incl.), are distributed every Friday, and are fine-tuned depending on the week’s activity.\n\nFor both point types, standard-to-standard activity is not rewarded.\n\n### Boosts\n\nThere are several ways for a user to boost their points. Some apply to both live and weekly points; others apply only to weekly points.\n\n#### Robinhood Wallet Mobile boost\n\nThe mobile boost is linear and ranges from 1x for a user with only non-RH wallet mobile app volume to 2x for a user with only RH wallet volume. The volume is considered coming from the plaftorm that the order was placed from.\n\nThe boost influences both live and weekly points.\n\n#### Referral boost\n\nIf you refer a trader, you get 10% of their points (live + weekly).\n\nReferred traders get a 10% boost for their weekly points.\n\n#### Market boosts\n\nSome markets generate more points than others. Some do so for live points, some for the weekly, some for both.\n\nA notable current boost is the earnings boost for weekly points: if an RWA market is tied to a company that does its earnings call in the interval the weekly points are calculated for, that market is boosted.\n\nPre IPO markets and new listings may also get boosts.\n\n#### Hedge boost\n\nThe hedge boost allows traders to hedge (some of) their Lighter RH positions on Lighter Core and get more points for it.\n\nFor each market present on both venues, the 2.5x boost only applies to one pair of directions (e.g. long Core, short RH) out of the two.\n\nA partial hedge also counts: if your position on Lighter RH is $100, but you're only hedged for $50 on Lighter Core, you will get a 1.75x boost. Otherwise, if the (opposing) position on Core is the same or larger, you get the complete boost.\n\nThe hedge boost only applies to weekly points and can be updated weekly. We consider the following categories for the boost, with directions specified below.\n\n**W16 (Nov 27 - Dec 3)**\n\n| Category                     | (Lighter) Core | (Lighter) RH | Boost |\n| ---------------------------- | -------------- | ------------ | ----- |\n| **Crypto**                   | Long           | Short        | 2.5x  |\n| **RWA (Commodities, ETFs)**  | Long           | Short        | 2.5x  |\n| **RWA (Pre IPOs, Equities)** | Long           | Short        | 2.5x  |\n\n**W17 (Dec 4 - Dec 10)**\n\n| Category                     | (Lighter) Core | (Lighter) RH | Boost |\n| ---------------------------- | -------------- | ------------ | ----- |\n| **Crypto**                   | Long           | Short        | 2.5x  |\n| **RWA (Commodities, ETFs)**  | Short          | Long         | 2.5x  |\n| **RWA (Pre IPOs, Equities)** | Short          | Long         | 2.5x  |\n\n### Support\n\nIf you have any questions about this program, please open a ticket in the Lighter Discord server.\n\nLighter Discord server: <https://discord.gg/lighterxyz>\n\n### Terms and Conditions\n\n<details>\n\n<summary>You can read the Terms and Conditions of this points program here.</summary>\n\nEffective Date: Monday, Aug 10th 2026\n\nThese Terms govern eligibility for the Lighter on the Robinhood Chain Points Program (the \"Program\"). By participating in the Program, you agree to these Terms.\n\nThe purpose of the Program is to reward genuine participation on Lighter on the Robinhood Chain. Points are intended to recognize authentic trading activity and meaningful participation in the ecosystem—not activity designed to manipulate or exploit the Program.\n\n### 1. General Eligibility\n\nLighter on the Robinhood Chain determines, in its sole discretion, whether activity is eligible to earn points.\n\n### 2. Ineligible Activity\n\nThe following activities are not eligible to receive points and may result in point adjustments, disqualification, or removal from the Program.\n\n#### A. Market Manipulation\n\nThis includes, but is not limited to:\n\n* Wash trading.\n* Self-trading or trading between commonly controlled accounts.\n* Artificially inflating trading volume or liquidity.\n* Coordinated trading intended to manipulate markets or Program metrics.\n* Spoofing, layering, quote stuffing, or other deceptive trading practices.\n* Any activity intended to create artificial or misleading market activity.\n\n#### B. Sybil Activity\n\nThis includes, but is not limited to:\n\n* Operating or controlling multiple accounts to earn additional points.\n* Splitting activity across multiple accounts to increase rewards.\n* Creating, purchasing, renting, borrowing, or otherwise controlling accounts for the purpose of farming points.\n* Any attempt to disguise common ownership or coordinated control of accounts.\n\n#### C. Referral Abuse\n\nThis includes, but is not limited to:\n\n* Self-referrals.\n* Circular or reciprocal referral schemes.\n* Creating accounts solely to generate referral rewards.\n* Artificially inflating referral activity or referral-based rewards.\n\n#### D. Automated or Artificial Participation\n\nThis includes, but is not limited to:\n\n* Activity primarily intended to farm points rather than participate in markets.\n* Using bots, scripts, or automated systems to manipulate Program metrics.\n* Coordinated behavior designed to exploit the Program or its scoring methodology.\n\n#### E. Abuse of Program Mechanics\n\nThis includes, but is not limited to:\n\n* Exploiting bugs, vulnerabilities, or unintended behavior.\n* Circumventing Program rules or safeguards.\n* Manipulating snapshots, scoring methodologies, or eligibility calculations.\n* Any activity intended to obtain points in a manner inconsistent with the purpose of the Program.\n\n#### F. Fraudulent or Unlawful Conduct\n\nThis includes, but is not limited to:\n\n* Fraud, deception, impersonation, or identity abuse.\n* Providing false, misleading, or inaccurate information.\n* Using stolen, compromised, or unauthorized accounts.\n* Activity that violates applicable law or the Terms of Service of Lighter on the Robinhood Chain.\n\n### 3. Ongoing Integrity Reviews\n\nTo protect the integrity of the Program, \\*\\*Lighter \\*\\* continuously performs automated and manual reviews, including Sybil detection, fraud detection, behavioral analysis, and other integrity checks.\n\nThese reviews may occur at any time during the Program or after it has concluded.\n\nThe fact that points have been awarded or remain visible in an account does not mean they have been permanently approved or are no longer subject to review.\n\n### 4. Point Adjustments and Enforcement\n\nIf Lighter determines that an account has engaged in fraudulent, abusive, manipulative, or otherwise ineligible activity, Lighter may, at any time and in its sole discretion:\n\n* Remove or reduce points.\n* Reverse previously awarded points.\n* Disqualify specific transactions or activity from earning points.\n* Suspend or permanently remove an account from the Program.\n* Exclude an account from future rewards, distributions, or Program benefits.\n\nThese actions may be taken before, during, or after points have been awarded, including after the conclusion of the Program if subsequent reviews identify activity that is determined to be fraudulent, abusive, manipulative, or otherwise ineligible.\n\n### 5. Final Determination\n\nLighter on the Robinhood Chain reserves the right to interpret these Terms and determine Program eligibility in its sole discretion.\n\nThe examples listed in these Terms are illustrative and not exhaustive. Any activity that Lighter on the Robinhood Chain reasonably believes undermines the fairness, integrity, or intended purpose of the Program may be deemed ineligible, even if not specifically described above.\n\nParticipation in the Program constitutes acceptance of these Terms and any updates or modifications published by Lighter on the Robinhood Chain.\n\n### 6. Restricted Regions\n\nFor both the Points Program and perpetual futures trading on Lighter on Robinhood Chain, the following countries and regions are restricted:\n\n* Belarus (BY)\n* Canada (CA)\n* China (CN)\n* Cuba (CU)\n* Iran (IR)\n* Myanmar (MM)\n* North Korea (KP)\n* Russia (RU)\n* Singapore (SG)\n* South Sudan (SS)\n* Sudan (SD)\n* Switzerland (CH)\n* Syria (SY)\n* Ukraine (UA)\n* United Arab Emirates (AE)\n* United Kingdom (GB)\n* United States (US)\n* Venezuela (VE)\n\n</details>",
      "url": "https://docs.lighter.xyz/programs/lighter-on-robinhood-chain-points.md"
     },
     "https://docs.lighter.xyz/programs/readme.md": {
@@ -9631,6 +9646,49 @@
      "title": "뉴스: Bitwise launches first Lighter ETP as LIT extends 580% rebound - Cryptonews.net",
      "ts": 1796290716,
      "venue": "lighter-rh"
+    },
+    {
+     "detail": "0x073f5644 → 0x91d40e48",
+     "family": "S1",
+     "grade": "WATCH",
+     "id": "5ae85b238d4a",
+     "ref": {
+      "amount": 1462249.6,
+      "chain": "eth",
+      "from": "0x073f564419b625a45d8aea3bb0de4d5647113ad7",
+      "to": "0x91d40e4818f4d4c57b4578d9eca6afc92ac8debe",
+      "tx": "0xee299766fe83592a1e639c1f162aabc01c9a0767a5b0b1d949828271d89c1c09"
+     },
+     "refute": "72시간 안에 받은 지갑에서 보낸 지갑으로 되돌아오면 해제",
+     "refuted": false,
+     "signal": "eth_large",
+     "title": "이더리움 LIT 1.46M개 대량 이동",
+     "ts": 1796304011,
+     "venue": "lighter-rh"
+    },
+    {
+     "detail": "W17 (Dec 4 - Dec 10)",
+     "family": "S2",
+     "grade": "WATCH",
+     "id": "042f723ff049",
+     "ref": {
+      "added": [
+       "**W17 (Dec 4 - Dec 10)**",
+       "| Category                     | (Lighter) Core | (Lighter) RH | Boost |",
+       "| ---------------------------- | -------------- | ------------ | ----- |",
+       "| **Crypto**                   | Long           | Short        | 2.5x  |",
+       "| **RWA (Commodities, ETFs)**  | Short          | Long         | 2.5x  |"
+      ],
+      "name": "로빈후드 체인 포인트 안내",
+      "removed": 6,
+      "url": "https://docs.lighter.xyz/programs/lighter-on-robinhood-chain-points.md"
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "doc_change",
+     "title": "공식 문서 '로빈후드 체인 포인트 안내' 문구 변경",
+     "ts": 1796313360,
+     "venue": "lighter-rh"
     }
    ],
    "frontend": {
@@ -10101,14 +10159,17 @@
      "to": "0x073f564419b625a45d8aea3bb0de4d5647113ad7",
      "ts": 1796266763,
      "tx": "0xeec42801e73802f3ba3799fc45ab8402c259f7974296974dd45484375b9e5413"
+    },
+    {
+     "amount": 1462249.6,
+     "block": 26549873,
+     "from": "0x073f564419b625a45d8aea3bb0de4d5647113ad7",
+     "to": "0x91d40e4818f4d4c57b4578d9eca6afc92ac8debe",
+     "ts": 1796304011,
+     "tx": "0xee299766fe83592a1e639c1f162aabc01c9a0767a5b0b1d949828271d89c1c09"
     }
    ],
    "lb_hist": [
-    [
-     1794020899,
-     271184.59,
-     65109.934
-    ],
     [
      1794022593,
      271202.597,
@@ -14103,6 +14164,11 @@
      1796301505,
      359729.231,
      94938.44
+    ],
+    [
+     1796313360,
+     359944.015,
+     95065.88
     ]
    ],
    "level": "WATCH",
@@ -14436,10 +14502,6 @@
    "odds_titles": {},
    "pm_seen": [],
    "rh_supply_hist": [
-    [
-     1795091924,
-     485574.56
-    ],
     [
      1795120206,
      482074.56
@@ -16027,6 +16089,10 @@
     [
      1796301505,
      526566.09
+    ],
+    [
+     1796313360,
+     529116.09
     ]
    ],
    "seeded": true,
@@ -16195,57 +16261,57 @@
    },
    "status": {
     "ann": {
-     "at": 1796301505,
+     "at": 1796313360,
      "note": "21건",
      "ok": true
     },
     "board": {
-     "at": 1796301505,
-     "note": "상위 10명 합계 359,729",
+     "at": 1796313360,
+     "note": "상위 10명 합계 359,944",
      "ok": true
     },
     "docs": {
-     "at": 1796301505,
+     "at": 1796313360,
      "note": "4/4 페이지",
      "ok": true
     },
     "eth_transfers": {
-     "at": 1796301505,
-     "note": "150블록 · 대량 0건",
+     "at": 1796313360,
+     "note": "984블록 · 대량 1건",
      "ok": true
     },
     "frontend": {
-     "at": 1796301505,
+     "at": 1796313360,
      "note": "모듈 180 · API 154",
      "ok": true
     },
     "news": {
-     "at": 1796301505,
-     "note": "129건",
+     "at": 1796313360,
+     "note": "116건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796301505,
+     "at": 1796313360,
      "note": "열린 시장 0개",
      "ok": true
     },
     "rh_supply": {
-     "at": 1796301505,
-     "note": "526,566 LIT",
+     "at": 1796313360,
+     "note": "529,116 LIT",
      "ok": true
     },
     "rh_transfers": {
-     "at": 1796301505,
+     "at": 1796313360,
      "note": "대량 0건",
      "ok": true
     },
     "x:Lighter_xyz": {
-     "at": 1796301505,
+     "at": 1796313360,
      "note": "20건",
      "ok": true
     },
     "x:vnovakovski": {
-     "at": 1796301505,
+     "at": 1796313360,
      "note": "20건",
      "ok": true
     }
@@ -16260,15 +16326,15 @@
    "doc_moves": {},
    "docs": {
     "https://docs.pacifica.fi/llms.txt": {
-     "changed": 1795657104,
-     "hash": "ce0d5a2e1c767707",
-     "text": "# Pacifica\n\n- [About Us](https://docs.pacifica.fi/pacifica/readme.md)\n- [Close Beta Guide](https://docs.pacifica.fi/pacifica/close-beta-guide.md)\n- [Testnet Guide](https://docs.pacifica.fi/pacifica/testnet-guide.md)\n- [Overview](https://docs.pacifica.fi/trading-on-pacifica/overview.md)\n- [Fund Security](https://docs.pacifica.fi/trading-on-pacifica/fund-security.md)\n- [Contract Specifications](https://docs.pacifica.fi/trading-on-pacifica/contract-specifications.md)\n- [Market Specifications](https://docs.pacifica.fi/trading-on-pacifica/contract-specifications/market-specifications.md): Per-market trading parameters for every Pacifica market\n- [Oracle Price & Mark Price](https://docs.pacifica.fi/trading-on-pacifica/contract-specifications/oracle-price-and-mark-price.md)\n- [Pre-Markets](https://docs.pacifica.fi/trading-on-pacifica/contract-specifications/pre-markets.md)\n- [Margin & Leverage](https://docs.pacifica.fi/trading-on-pacifica/margin-and-leverage.md)\n- [Unified Margin](https://docs.pacifica.fi/trading-on-pacifica/unified-margin.md)\n- [Spot Collateral](https://docs.pacifica.fi/trading-on-pacifica/spot-collateral.md)\n- [Money Market](https://docs.pacifica.fi/trading-on-pacifica/money-market.md)\n- [Liquidations](https://docs.pacifica.fi/trading-on-pacifica/liquidations.md)\n- [Order Types](https://docs.pacifica.fi/trading-on-pacifica/order-types.md): Choose from classic order types and strategies based on how you want to trade.\n- [Classic](https://docs.pacifica.fi/trading-on-pacifica/order-types/classic.md): Choose a market, limit, stop, RFQ, TWAP or Scale order to control price and timing.\n- [Market](https://docs.pacifica.fi/trading-on-pacifica/order-types/classic/market.md): Execute at available market prices when you want to enter or exit promptly.\n- [Limit](https://docs.pacifica.fi/trading-on-pacifica/order-types/classic/limit.md): Set the price you are willing to trade at and choose how unfilled orders are handled.\n- [Stop Market](https://docs.pacifica.fi/trading-on-pacifica/order-types/classic/stop-market.md): Place a market order when a trigger price is reached, for a stop loss, take profit or entry.\n- [Stop Limit](https://docs.pacifica.fi/trading-on-pacifica/order-types/classic/stop-limit.md): Combine a price trigger with a limit price for the order placed when it triggers.\n- [RFQ](https://docs.pacifica.fi/trading-on-pacifica/order-types/classic/rfq.md): Request liquidity and review an estimate before submitting a market order.\n- [TWAP](https://docs.pacifica.fi/trading-on-pacifica/order-types/classic/twap.md): Spread an order over 1 minute to 24 hours using smaller market orders placed over time.\n- [Scale](https://docs.pacifica.fi/trading-on-pacifica/order-types/classic/scale.md): Place up to 100 limit orders across a price range from one form, with control over how prices and sizes are distributed.\n- [Strategies](https://docs.pacifica.fi/trading-on-pacifica/order-types/strategies.md): Use price tracking, conditional triggers, sequential execution or baskets to manage more complex orders.\n- [Chase](https://docs.pacifica.fi/trading-on-pacifica/order-types/strategies/chase.md): Automatically reprice a post-only limit order to follow the best bid or ask while seeking a maker fill.\n- [Conditional Market](https://docs.pacifica.fi/trading-on-pacifica/order-types/strategies/conditional-market.md): Place a market order when a chosen market meets a price condition, including a trigger on a different market.\n- [Conditional Limit](https://docs.pacifica.fi/trading-on-pacifica/order-types/strategies/conditional-limit.md): Place a limit order when a chosen market meets a price condition, with control over the limit price and time-in-force.\n- [OCO (One-Cancels-the-Other)](https://docs.pacifica.fi/trading-on-pacifica/order-types/strategies/oco.md): Set two alternative stop orders so that the first to trigger cancels the other.\n- [Trailing Stop](https://docs.pacifica.fi/trading-on-pacifica/order-types/strategies/trailing-stop.md): Track a market with a stop at a fixed percentage or dollar distance, then place a market order when the price reverses.\n- [Swarm](https://docs.pacifica.fi/trading-on-pacifica/order-types/strategies/swarm.md): Split an order into small market orders placed in quick succession, with optional randomization and a price boundary.\n- [Trigger Swarm](https://docs.pacifica.fi/trading-on-pacifica/order-types/strategies/trigger-swarm.md): Wait for a price condition, then place an amount as a sequence of small market orders, one at a time.\n- [Atomic](https://docs.pacifica.fi/trading-on-pacifica/order-types/strategies/atomic.md): Submit a weighted basket of market orders together for a pair trade or a position across several markets.\n- [Self-Trade Prevention](https://docs.pacifica.fi/trading-on-pacifica/self-trade-prevention.md)\n- [Spot Trading](https://docs.pacifica.fi/trading-on-pacifica/spot-trading.md)\n- [Funding Rates](https://docs.pacifica.fi/trading-on-pacifica/funding-rates.md)\n- [Trading Fees](https://docs.pacifica.fi/trading-on-pacifica/trading-fees.md)\n- [Deposits & Withdrawals](https://docs.pacifica.fi/trading-on-pacifica/deposits-and-withdrawals.md)\n- [Vaults](https://docs.pacifica.fi/vaults.md)\n- [Depositing Into a Vault](https://docs.pacifica.fi/vaults/depositing.md)\n- [Managing a Vault](https://docs.pacifica.fi/vaults/managing-a-vault.md)\n- [Profit & Loss](https://docs.pacifica.fi/vaults/profit-and-loss.md)\n- [Risk Controls](https://docs.pacifica.fi/vaults/risk-controls.md)\n- [Print](https://docs.pacifica.fi/print.md)\n- [Placing & Managing Orders](https://docs.pacifica.fi/print/placing-and-managing-orders.md)\n- [Strangle](https://docs.pacifica.fi/print/strangle.md)\n- [The Print Cycle](https://docs.pacifica.fi/print/the-print-cycle.md)\n- [Yield](https://docs.pacifica.fi/print/yield.md)\n- [Margin & Liquidation](https://docs.pacifica.fi/print/margin-and-liquidation.md)\n- [Examples](https://docs.pacifica.fi/print/examples.md)\n- [Specifications](https://docs.pacifica.fi/print/specifications.md)\n- [FAQ](https://docs.pacifica.fi/print/faq.md)\n- [Swim](https://docs.pacifica.fi/swim/swim-2.md)\n- [Points Program](https://docs.pacifica.fi/programs/points-program.md)\n- [Referral and Affiliate Program](https://docs.pacifica.fi/programs/referral-and-affiliate-program.md)\n- [Market Maker Program](https://docs.pacifica.fi/programs/market-maker-program.md)\n- [Builder Program](https://docs.pacifica.fi/programs/builder-program.md)\n- [VIP Program](https://docs.pacifica.fi/programs/vip-program.md)\n- [Educators Program](https://docs.pacifica.fi/programs/educators-program.md)\n- [Bug Bounty Program](https://docs.pacifica.fi/programs/bug-bounty-program.md)\n- [Audits](https://docs.pacifica.fi/other/audits.md)\n- [Brand Assets](https://docs.pacifica.fi/other/brand-assets.md)\n- [Contact Us](https://docs.pacifica.fi/other/contact-us.md)\n- [Glossary of Terms](https://docs.pacifica.fi/other/glossary-of-terms.md)\n- [Overview](https://docs.pacifica.fi/api-documentation/api.md)\n- [REST API](https://docs.pacifica.fi/api-documentation/api/rest-api.md)\n- [Markets](https://docs.pacifica.fi/api-documentation/api/rest-api/markets.md): This section covers details for interacting with all perpetual futures markets listed on Pacifica.\n- [Get Market Info](https://docs.pacifica.fi/api-documentation/api/rest-api/markets/get-market-info.md): This endpoint allows users to get exchange information, including market specifications for all available trading pairs.\n- [Get Prices](https://docs.pacifica.fi/api-documentation/api/rest-api/markets/get-prices.md): This endpoint allows users to get price information for all symbols, including mark prices, funding rates, and market statistics.\n- [Get Candle Data](https://docs.pacifica.fi/api-documentation/api/rest-api/markets/get-candle-data.md): This endpoint allows users to get historical price candles for a specific market and time interval.\n- [Get Mark Price Candle Data](https://docs.pacifica.fi/api-documentation/api/rest-api/markets/get-mark-price-candle-data.md): This endpoint allows users to get historical mark price candles for a specific market and time interval.\n- [Get Orderbook](https://docs.pacifica.fi/api-documentation/api/rest-api/markets/get-orderbook.md): This endpoint allows users to retrieve the current orderbook (bid/ask levels) for a specified trading symbol.\n- [Get Recent Trades](https://docs.pacifica.fi/api-documentation/api/rest-api/markets/get-recent-trades.md): This endpoint allows users to get recent trades for a specific market.\n- [Get Historical Funding](https://docs.pacifica.fi/api-documentation/api/rest-api/markets/get-historical-funding.md): This endpoint retrieves the historical funding for a particular symbol\n- [Get Fee Levels](https://docs.pacifica.fi/api-documentation/api/rest-api/markets/get-fee-levels.md): This endpoint returns all fee level tiers and their corresponding maker and taker fee rates.\n- [Get Loan Pool](https://docs.pacifica.fi/api-documentation/api/rest-api/markets/get-loan-pool.md): This endpoint returns the current state of the loan pool including utilization, borrow and lend rates.\n- [Account](https://docs.pacifica.fi/api-documentation/api/rest-api/account.md): This section covers details for interacting with user accounts on Pacifica.\n- [Get Account Info](https://docs.pacifica.fi/api-documentation/api/rest-api/account/get-account-info.md): This endpoint allows users to get all high-level account info such as balance, fee level, equity, etc.\n- [Get Account Settings](https://docs.pacifica.fi/api-documentation/api/rest-api/account/get-account-settings.md): This endpoint allows users to get account margin and leverage settings (if they are not at default values)\n- [Update Account Settings](https://docs.pacifica.fi/api-documentation/api/rest-api/account/update-account-settings.md): This endpoint allows users to update account settings, such as their leaderboard privacy mode.\n- [Update Leverage](https://docs.pacifica.fi/api-documentation/api/rest-api/account/update-leverage.md): This endpoint allows users to change their account leverage for a specific trading pair. For open positions, users can only increase the leverage setting.\n- [Update Margin Mode](https://docs.pacifica.fi/api-documentation/api/rest-api/account/update-margin-mode.md): This endpoint allows users to switch between isolated and cross margin modes for a specific trading pair. For open positions, users cannot change the margin mode.\n- [Get Positions](https://docs.pacifica.fi/api-documentation/api/rest-api/account/get-positions.md): This endpoint allows users to get current positions.\n- [Get Trade History](https://docs.pacifica.fi/api-documentation/api/rest-api/account/get-trade-history.md): This endpoint allows users to get trade history\n- [Get Funding History](https://docs.pacifica.fi/api-documentation/api/rest-api/account/get-funding-history.md): This endpoint allows users to get funding history.\n- [Get Account Equity History](https://docs.pacifica.fi/api-documentation/api/rest-api/account/get-account-equity-history.md): This endpoint allows users to get account equity and PnL history (over time).\n- [Get Account Balance History](https://docs.pacifica.fi/api-documentation/api/rest-api/account/get-account-balance-history.md): This endpoint allows users to get account balance history. Returns all balance effects that affect the queried account.\n- [Request Withdrawal](https://docs.pacifica.fi/api-documentation/api/rest-api/account/request-withdrawal.md): This endpoint allows users to request withdrawal.\n- [Get Account Loan Info](https://docs.pacifica.fi/api-documentation/api/rest-api/account/get-account-loan-info.md): This endpoint returns loan and collateral information for a given account under unified margin.\n- [Add Isolated Margin](https://docs.pacifica.fi/api-documentation/api/rest-api/account/add-isolated-margin.md): This endpoint allows users to add margin to an isolated position.\n- [Update Spot Settings](https://docs.pacifica.fi/api-documentation/api/rest-api/account/update-spot-settings.md): This endpoint allows users to update spot asset settings for unified margin.\n- [Toggle Auto-Lending](https://docs.pacifica.fi/api-documentation/api/rest-api/account/toggle-auto-lending.md): This endpoint allows users to enable or disable automatic lending.\n- [Get Spot Balance History](https://docs.pacifica.fi/api-documentation/api/rest-api/account/get-spot-balance-history.md): This endpoint allows users to get spot asset balance history.\n- [Withdraw Spot Asset](https://docs.pacifica.fi/api-documentation/api/rest-api/account/withdraw-spot-asset.md): This endpoint allows users to withdraw a spot asset.\n- [Get Pending Spot Withdrawals](https://docs.pacifica.fi/api-documentation/api/rest-api/account/get-pending-spot-withdrawals.md): This endpoint returns pending spot asset withdrawals.\n- [Get Spot Deposit History](https://docs.pacifica.fi/api-documentation/api/rest-api/account/get-spot-deposit-history.md): This endpoint returns spot asset deposit history.\n- [Get Spot Withdrawal History](https://docs.pacifica.fi/api-documentation/api/rest-api/account/get-spot-withdrawal-history.md): This endpoint returns spot asset withdrawal history.\n- [Two-Factor Authentication](https://docs.pacifica.fi/api-documentation/api/rest-api/two-factor.md): This section covers two-factor authentication (2FA) for withdrawals and factor changes.\n- [Get Two-Factor Status](https://docs.pacifica.fi/api-documentation/api/rest-api/two-factor/get-two-factor-status.md): This endpoint allows users to get an account's two-factor status, factors, and remaining recovery keys.\n- [Begin TOTP Enrollment](https://docs.pacifica.fi/api-documentation/api/rest-api/two-factor/begin-totp-enrollment.md): This endpoint allows users to start adding an authenticator app (TOTP) factor.\n- [Finish TOTP Enrollment](https://docs.pacifica.fi/api-documentation/api/rest-api/two-factor/finish-totp-enrollment.md): This endpoint allows users to confirm an authenticator app (TOTP) factor with a code.\n- [Begin WebAuthn Registration](https://docs.pacifica.fi/api-documentation/api/rest-api/two-factor/begin-webauthn-registration.md): This endpoint allows users to start registering a passkey or security key.\n- [Finish WebAuthn Registration](https://docs.pacifica.fi/api-documentation/api/rest-api/two-factor/finish-webauthn-registration.md): This endpoint allows users to finish registering a passkey or security key.\n- [Begin WebAuthn Authentication](https://docs.pacifica.fi/api-documentation/api/rest-api/two-factor/begin-webauthn-authentication.md): This endpoint allows users to get a challenge for a passkey or security key proof.\n- [Disable Two-Factor Authentication](https://docs.pacifica.fi/api-documentation/api/rest-api/two-factor/disable-two-factor.md): This endpoint allows users to turn off two-factor authentication and delete every factor and recovery key.\n- [Remove Factor](https://docs.pacifica.fi/api-documentation/api/rest-api/two-factor/remove-factor.md): This endpoint allows users to remove one factor.\n- [Rename Factor](https://docs.pacifica.fi/api-documentation/api/rest-api/two-factor/rename-factor.md): This endpoint allows users to change a factor's label.\n- [Regenerate Recovery Keys](https://docs.pacifica.fi/api-documentation/api/rest-api/two-factor/regenerate-recovery-keys.md): This endpoint allows users to replace their recovery keys with a new set.\n- [Notifications](https://docs.pacifica.fi/api-documentation/api/rest-api/notifications.md): This section covers push notifications to the mobile app and to browsers, notification preferences, and the in-app notification history.\n- [Register Expo Device](https://docs.pacifica.fi/api-documentation/api/rest-api/notifications/register-expo-device.md): This endpoint allows users to register an Expo push token so that the mobile app receives push notifications.\n- [Unregister Expo Device](https://docs.pacifica.fi/api-documentation/api/rest-api/notifications/unregister-expo-device.md): This endpoint allows users to stop push notifications to an Expo push token or app installation.\n- [Get Web Push Config](https://docs.pacifica.fi/api-documentation/api/rest-api/notifications/get-web-push-config.md): This endpoint allows users to check if Web Push is available and to get the VAPID public key.\n- [Register Web Push Subscription](https://docs.pacifica.fi/api-documentation/api/rest-api/notifications/register-web-push-subscription.md): This endpoint allows users to register a browser's Web Push subscription.\n- [Get Web Push Subscription Status](https://docs.pacifica.fi/api-documentation/api/rest-api/notifications/get-web-push-subscription-status.md): This endpoint allows users to check if a browser installation gets Web Push notifications.\n- [Unregister Web Push Subscription](https://docs.pacifica.fi/api-documentation/api/rest-api/notifications/unregister-web-push-subscription.md): This endpoint allows users to stop Web Push notifications to a browser installation.\n- [List Notification Preferences](https://docs.pacifica.fi/api-documentation/api/rest-api/notifications/list-notification-preferences.md): This endpoint allows users to get the notification channels that are on for an account.\n- [Set Notification Preference](https://docs.pacifica.fi/api-documentation/api/rest-api/notifications/set-notification-preference.md): This endpoint allows users to turn a channel on or off for one or more notification types.\n- [Set Notification Master Preference](https://docs.pacifica.fi/api-documentation/api/rest-api/notifications/set-notification-master-preference.md): This endpoint allows users to turn a channel on or off with the account's master switch.\n- [Send Test Notification](https://docs.pacifica.fi/api-documentation/api/rest-api/notifications/send-test-notification.md): This endpoint allows users to send a test notification on the account's enabled channels.\n- [Get Notification History](https://docs.pacifica.fi/api-documentation/api/rest-api/notifications/get-notification-history.md): This endpoint allows users to get an account's recent in-app notifications and unread count.\n- [Mark Notifications Seen](https://docs.pacifica.fi/api-documentation/api/rest-api/notifications/mark-notifications-seen.md): This endpoint allows users to mark notifications as seen.\n- [Vaults](https://docs.pacifica.fi/api-documentation/api/rest-api/vaults.md): REST API endpoints for creating, funding, configuring, and listing vaults.\n- [Create Vault](https://docs.pacifica.fi/api-documentation/api/rest-api/vaults/create-vault.md): Create a new vault (lake) and optionally set its initial configuration and seed deposit.\n- [Claim Vault Referral Code](https://docs.pacifica.fi/api-documentation/api/rest-api/vaults/claim-vault-referral-code.md): Claim a referral code for an existing vault.\n- [Deposit to Vault](https://docs.pacifica.fi/api-documentation/api/rest-api/vaults/deposit-to-vault.md): Deposit funds into a vault and receive vault shares.\n- [Claim Vault Manager](https://docs.pacifica.fi/api-documentation/api/rest-api/vaults/claim-vault-manager.md): Claim the manager role on a fresh vault.\n- [Withdraw From Vault](https://docs.pacifica.fi/api-documentation/api/rest-api/vaults/withdraw-from-vault.md): Redeem vault shares and withdraw funds from a vault.\n- [Update Vault Deposit Cap](https://docs.pacifica.fi/api-documentation/api/rest-api/vaults/update-vault-deposit-cap.md): Update or clear the deposit cap for a vault.\n- [Add Vault Whitelist](https://docs.pacifica.fi/api-documentation/api/rest-api/vaults/add-vault-whitelist.md): Add tradable symbols to a vault whitelist.\n- [Remove Vault Whitelist](https://docs.pacifica.fi/api-documentation/api/rest-api/vaults/remove-vault-whitelist.md): Remove tradable symbols from a vault whitelist.\n- [Add Vault Blacklist](https://docs.pacifica.fi/api-documentation/api/rest-api/vaults/add-vault-blacklist.md): Add blocked symbols to a vault blacklist.\n- [Remove Vault Blacklist](https://docs.pacifica.fi/api-documentation/api/rest-api/vaults/remove-vault-blacklist.md): Remove blocked symbols from a vault blacklist.\n- [Add Vault Max Leverage](https://docs.pacifica.fi/api-documentation/api/rest-api/vaults/add-vault-max-leverage.md): Add per-symbol max leverage limits for a vault.\n- [Remove Vault Max Leverage](https://docs.pacifica.fi/api-documentation/api/rest-api/vaults/remove-vault-max-leverage.md): Remove per-symbol max leverage limits from a vault.\n- [List Vaults](https://docs.pacifica.fi/api-documentation/api/rest-api/vaults/list-vaults.md): List all vaults and optionally include the querying account's share balance.\n- [Subaccounts](https://docs.pacifica.fi/api-documentation/api/rest-api/subaccounts.md)\n- [Create Subaccount](https://docs.pacifica.fi/api-documentation/api/rest-api/subaccounts/create-subaccount.md): This endpoint allows regular accounts to create subaccounts with a secure authentication scheme. Both the main account and subaccount must sign to establish the relationship.\n- [List Subaccounts](https://docs.pacifica.fi/api-documentation/api/rest-api/subaccounts/list-subaccounts.md): Lists all subaccounts associated with a main (parent) account. Returns address, balance, and other account details for each subaccount.\n- [Subaccount Fund Transfer](https://docs.pacifica.fi/api-documentation/api/rest-api/subaccounts/subaccount-fund-transfer.md): This endpoint allows transfer of funds between main and subaccounts\n- [Subaccount Spot Transfer](https://docs.pacifica.fi/api-documentation/api/rest-api/subaccounts/subaccount-spot-transfer.md): This endpoint allows users to transfer spot assets between a main account and its subaccounts\n- [Spot](https://docs.pacifica.fi/api-documentation/api/rest-api/spot.md)\n- [Get Spot Assets](https://docs.pacifica.fi/api-documentation/api/rest-api/spot/get-spot-assets.md): This endpoint returns a list of all spot assets available on the exchange, including their trading parameters and collateral eligibility.\n- [Get Bridge Info](https://docs.pacifica.fi/api-documentation/api/rest-api/spot/get-bridge-info.md): This endpoint returns bridge parameters for all spot assets, including deposit minimums, withdrawal fees, and on-chain program addresses.\n- [Get Bridge Parameters](https://docs.pacifica.fi/api-documentation/api/rest-api/spot/get-bridge-parameters.md): This endpoint returns bridge parameters for a single spot asset by symbol, including deposit minimums, withdrawal fees, and on-chain program addresses.\n- [Orders](https://docs.pacifica.fi/api-documentation/api/rest-api/orders.md): This section covers details for interacting with current and historical orders on Pacifica.\n- [Create Market Order](https://docs.pacifica.fi/api-documentation/api/rest-api/orders/create-market-order.md): This endpoint allows users to create a new market order with optional take profit and stop loss levels.\n- [Create Limit Order](https://docs.pacifica.fi/api-documentation/api/rest-api/orders/create-limit-order.md): This endpoint allows users to create a new limit order with optional take profit and stop loss levels.\n- [Create Stop Order](https://docs.pacifica.fi/api-documentation/api/rest-api/orders/create-stop-order.md): This endpoint allows users to create stop order.\n- [Create Position TP/SL](https://docs.pacifica.fi/api-documentation/api/rest-api/orders/create-position-tp-sl.md): This endpoint allows users to set take profit and stop loss levels for an existing position.\n- [Cancel Order](https://docs.pacifica.fi/api-documentation/api/rest-api/orders/cancel-order.md): This endpoint allows users to cancel an existing order.\n- [Cancel All Orders](https://docs.pacifica.fi/api-documentation/api/rest-api/orders/cancel-all-orders.md): This endpoint allows users to cancel all orders for all/given symbol(s).\n- [Cancel Stop Order](https://docs.pacifica.fi/api-documentation/api/rest-api/orders/cancel-stop-order.md): This endpoint allows users to cancel a stop order by its (CL)OID.\n- [Edit Order](https://docs.pacifica.fi/api-documentation/api/rest-api/orders/edit-order.md): This endpoint allows users to edit an existing limit order by modifying its size and/or price.\n- [Batch Order](https://docs.pacifica.fi/api-documentation/api/rest-api/orders/batch-order.md): This endpoint allows users to submit multiple order operations in a single request. Batched orders are executed in the order they are batched in, and will not be split up by other users' orders.\n- [Get Open Orders](https://docs.pacifica.fi/api-documentation/api/rest-api/orders/get-open-orders.md): This endpoint allows users to get open orders on their account.\n- [Get Order History](https://docs.pacifica.fi/api-documentation/api/rest-api/orders/get-order-history.md): This endpoint allows users to get a summarized order history.\n- [Get Order History by ID](https://docs.pacifica.fi/api-documentation/api/rest-api/orders/get-order-history-by-id.md): This endpoint allows users to get order history by id.\n- [Get Order History Records](https://docs.pacifica.fi/api-documentation/api/rest-api/orders/get-order-history-records.md): This endpoint allows users to get order history and finished order strategies in one list.\n- [Order Strategies](https://docs.pacifica.fi/api-documentation/api/rest-api/order-strategies.md): This section covers server-side order strategies such as OCO, conditional, trailing stop, chase, swarm, and TWAP orders.\n- [Create Order Strategy](https://docs.pacifica.fi/api-documentation/api/rest-api/order-strategies/create-order-strategy.md): This endpoint allows users to create an order strategy.\n- [Edit Order Strategy](https://docs.pacifica.fi/api-documentation/api/rest-api/order-strategies/edit-order-strategy.md): This endpoint allows users to replace the definition of an open order strategy.\n- [Cancel Order Strategy](https://docs.pacifica.fi/api-documentation/api/rest-api/order-strategies/cancel-order-strategy.md): This endpoint allows users to cancel an order strategy and its open orders.\n- [Get Open Order Strategies](https://docs.pacifica.fi/api-documentation/api/rest-api/order-strategies/get-open-order-strategies.md): This endpoint allows users to list an account's order strategies that have not finished.\n- [Get Order Strategy History](https://docs.pacifica.fi/api-documentation/api/rest-api/order-strategies/get-order-strategy-history.md): This endpoint allows users to list an account's finished order strategies.\n- [Get Order Strategy](https://docs.pacifica.fi/api-documentation/api/rest-api/order-strategies/get-order-strategy.md): This endpoint allows users to get one order strategy by ID.\n- [Get Order Strategy Timeline](https://docs.pacifica.fi/api-documentation/api/rest-api/order-strategies/get-order-strategy-timeline.md): This endpoint allows users to get the lifecycle, order, and trade events of one order strategy.\n- [Strategy Parameters](https://docs.pacifica.fi/api-documentation/api/rest-api/order-strategies/strategy-parameters.md): The params object for each order strategy type.\n- [TWAP](https://docs.pacifica.fi/api-documentation/api/rest-api/twap.md): This section covers creating, cancelling, and tracking TWAP orders on Pacifica.\n- [Create TWAP Order](https://docs.pacifica.fi/api-documentation/api/rest-api/twap/create-twap-order.md): This endpoint allows users to create a TWAP order that splits an amount into market orders over a set duration.\n- [Cancel TWAP Order](https://docs.pacifica.fi/api-documentation/api/rest-api/twap/cancel-twap-order.md): This endpoint allows users to cancel an open TWAP order.\n- [Get Open TWAP Orders](https://docs.pacifica.fi/api-documentation/api/rest-api/twap/get-open-twap-orders.md): This endpoint allows users to get the open TWAP orders on their account.\n- [Get TWAP Order History](https://docs.pacifica.fi/api-documentation/api/rest-api/twap/get-twap-order-history.md): This endpoint allows users to get a summarized TWAP order history.\n- [Get TWAP Order History by ID](https://docs.pacifica.fi/api-documentation/api/rest-api/twap/get-twap-order-history-by-id.md): This endpoint allows users to get every event of one TWAP order.\n- [Get TWAP Records](https://docs.pacifica.fi/api-documentation/api/rest-api/twap/get-twap-records.md): This endpoint allows users to list an account's running TWAPs, from both TWAP orders and TWAP order strategies.\n- [Get TWAP Record History](https://docs.pacifica.fi/api-documentation/api/rest-api/twap/get-twap-record-history.md): This endpoint allows users to list an account's finished TWAPs, from both TWAP orders and TWAP order strategies.\n- [Print](https://docs.pacifica.fi/api-documentation/api/rest-api/print.md): This section covers placing Print orders on Pacifica.\n- [Create Print Order](https://docs.pacifica.fi/api-documentation/api/rest-api/print/create-print-order.md): This endpoint allows users to place a Print order, with an optional builder code.\n- [Websocket](https://docs.pacifica.fi/api-documentation/api/websocket.md)\n- [Subscriptions](https://docs.pacifica.fi/api-documentation/api/websocket/subscriptions.md)\n- [Prices](https://docs.pacifica.fi/api-documentation/api/websocket/subscriptions/prices.md): Streams all symbols' price information on Pacifica as they update\n- [Orderbook](https://docs.pacifica.fi/api-documentation/api/websocket/subscriptions/orderbook.md): Streams book data for given symbol at a set aggregation level as they update\n- [Best Bid Offer (BBO)](https://docs.pacifica.fi/api-documentation/api/websocket/subscriptions/best-bid-offer-bbo.md): Real-time updates of the best bid and ask prices and amounts for a specific symbol. Updates are sent whenever the top of book changes.\n- [Trades](https://docs.pacifica.fi/api-documentation/api/websocket/subscriptions/trades.md): Streams all trades on the taker side as they occur in a chosen market.\n- [Candle](https://docs.pacifica.fi/api-documentation/api/websocket/subscriptions/candle.md): Streams candle information for given symbol and candle time interval\n- [Mark Price Candle](https://docs.pacifica.fi/api-documentation/api/websocket/subscriptions/mark-price-candle.md): Streams real-time mark price candlestick data for a specific market.\n- [Account Margin](https://docs.pacifica.fi/api-documentation/api/websocket/subscriptions/account-margin.md): Streams all changes made to an account's margin mode in any market.\n- [Account Leverage](https://docs.pacifica.fi/api-documentation/api/websocket/subscriptions/account-leverage.md): Streams all changes made to an account's max leverage in any market.\n- [Account Info](https://docs.pacifica.fi/api-documentation/api/websocket/subscriptions/account-info.md): Streams all changes made to an account's overall info such as equity, balance, order count, etc.\n- [Account Positions](https://docs.pacifica.fi/api-documentation/api/websocket/subscriptions/account-positions.md): Streams all changes made to an account's positions in any market. A position that has been fully closed will be streamed and return empty.\n- [Account Order Updates](https://docs.pacifica.fi/api-documentation/api/websocket/subscriptions/account-order-updates.md): Streams the amount and nature of changes made to any of an account's open orders in any market.\n- [Account Order Strategy Updates](https://docs.pacifica.fi/api-documentation/api/websocket/subscriptions/account-order-strategy-updates.md): Streams lifecycle changes of an account's order strategies.\n- [Account TWAP Orders](https://docs.pacifica.fi/api-documentation/api/websocket/subscriptions/account-twap-orders.md): Streams the full list of an account's open TWAP orders whenever one of them changes.\n- [Account TWAP Order Updates](https://docs.pacifica.fi/api-documentation/api/websocket/subscriptions/account-twap-order-updates.md): Streams each change to an account's TWAP orders, such as creation, sub-order fills, and cancellation.\n- [Account Trades](https://docs.pacifica.fi/api-documentation/api/websocket/subscriptions/account-trades.md): Streams all trades that take place for an account\n- [Account Transfers](https://docs.pacifica.fi/api-documentation/api/websocket/subscriptions/account-transfers.md): Streams deposit, withdrawal, and transfer events for an account.\n- [Account Liquidations](https://docs.pacifica.fi/api-documentation/api/websocket/subscriptions/account-liquidations.md): Streams each of an account's positions that liquidation or ADL closed.\n- [Trading Operations](https://docs.pacifica.fi/api-documentation/api/websocket/trading-operations.md)\n- [Create Market Order](https://docs.pacifica.fi/api-documentation/api/websocket/trading-operations/create-market-order.md): This request type allows users to place market orders through Pacifica's websocket API.\n- [Create Limit Order](https://docs.pacifica.fi/api-documentation/api/websocket/trading-operations/create-limit-order.md): This request type allows users to place limit orders through Pacifica's websocket API.\n- [Edit Order](https://docs.pacifica.fi/api-documentation/api/websocket/trading-operations/edit-order.md): This request type allows users to modify existing orders (price and/or size) through websocket API in one request.\n- [Batch Order](https://docs.pacifica.fi/api-documentation/api/websocket/trading-operations/batch-order.md): This endpoint allows users to submit multiple order operations in a single websocket request.\n- [Cancel Order](https://docs.pacifica.fi/api-documentation/api/websocket/trading-operations/cancel-order.md): This request type allows users to cancel orders through Pacifica's websocket API.\n- [Cancel All Orders](https://docs.pacifica.fi/api-documentation/api/websocket/trading-operations/cancel-all-orders.md): This request type allows users to cancel all orders through Pacifica's websocket API.\n- [MCP Server](https://docs.pacifica.fi/api-documentation/api/mcp.md): The Pacifica MCP server exposes the REST API as Model Context Protocol tools for AI agents.\n- [Configuration](https://docs.pacifica.fi/api-documentation/api/mcp/configuration.md): Environment variables, authentication modes, and security for the Pacifica MCP server.\n- [Client Setup](https://docs.pacifica.fi/api-documentation/api/mcp/clients.md): Configure the Pacifica MCP server in Claude Desktop, Claude Code, OpenAI Codex, Factory, Hermes, and Crush.\n- [Tools](https://docs.pacifica.fi/api-documentation/api/mcp/tools.md): The full list of tools the Pacifica MCP server exposes, grouped by category.\n- [Signing](https://docs.pacifica.fi/api-documentation/api/signing.md): Pacifica uses deterministic JSON formatting to generate Ed25519 signatures for API authentication.\n- [Implementation](https://docs.pacifica.fi/api-documentation/api/signing/implementation.md): The following guide provides a step-by-step breakdown of Pacifica's signing implementation\n- [Operation Types](https://docs.pacifica.fi/api-documentation/api/signing/operation-types.md): The following table provides the \"type\"s required by the signature header and their corresponding API endpoints\n- [Error Handling](https://docs.pacifica.fi/api-documentation/api/signing/error-handling.md): An invalid signed message can result in a variety of Status 400 errors. The following illustrate error messages and common causes.\n- [Hardware Wallet](https://docs.pacifica.fi/api-documentation/api/signing/hardware-wallet.md)\n- [API Agent Keys](https://docs.pacifica.fi/api-documentation/api/signing/api-agent-keys.md)\n- [Rate Limits](https://docs.pacifica.fi/api-documentation/api/rate-limits.md): Pacifica uses a credit-based rate limiting system with a 60-second rolling window.\n- [API Config Keys](https://docs.pacifica.fi/api-documentation/api/rate-limits/api-config-keys.md): The following guide covers the creation and usage of Pacifica API Config Keys.\n- [Market Symbols](https://docs.pacifica.fi/api-documentation/api/market-symbols.md): Symbols accepted by the Pacifica API are CASE SENSITIVE.\n- [Tick and Lot Size](https://docs.pacifica.fi/api-documentation/api/tick-and-lot-size.md): The following doc describes how tick and lot size, as well as rounding, are handled at an API level when Pacifica's endpoints receive requests with price and amount fields.\n- [Last ID](https://docs.pacifica.fi/api-documentation/api/last-id.md): Last ID (LI) is a per-symbol sequence number used to order events and detect gaps\n- [Error Codes](https://docs.pacifica.fi/api-documentation/api/error-codes.md): This section provides a comprehensive list and definition of all error codes generated by the Pacifica API\n- [API FAQ](https://docs.pacifica.fi/api-documentation/api/api-faq.md)\n- [403 CloudFront](https://docs.pacifica.fi/api-documentation/api/api-faq/403-cloudfront.md): Common error caused by GET requests with an empty request body.\n- [Delayed account\\_positions](https://docs.pacifica.fi/api-documentation/api/api-faq/delayed-account_positions.md): Potential delay of snapshot endpoints and best practice for reconstructing local state\n- [Changelog](https://docs.pacifica.fi/api-documentation/changelog.md): Changelog for Pacifica's API documentation\n- [Trade Outcomes](https://docs.pacifica.fi/support/trade-outcomes.md)\n- [Why Was I Liquidated?](https://docs.pacifica.fi/support/trade-outcomes/why-was-i-liquidated.md)\n- [My TP/SL Did Not Execute Properly](https://docs.pacifica.fi/support/trade-outcomes/my-tp-sl-did-not-execute-properly.md)\n- [Recover Assets After Reown to Privy Migration](https://docs.pacifica.fi/support/recover-assets-after-reown-to-privy-migration.md)\n- [Deposit/Withdrawal](https://docs.pacifica.fi/support/deposit-withdrawal.md)\n- [Mobile App Account Deletion](https://docs.pacifica.fi/support/mobile-app-account-deletion.md)",
+     "changed": 1796313360,
+     "hash": "3e2fe82e6411536b",
+     "text": "# Pacifica\n\n- [About Us](https://docs.pacifica.fi/pacifica/readme.md)\n- [Close Beta Guide](https://docs.pacifica.fi/pacifica/close-beta-guide.md)\n- [Testnet Guide](https://docs.pacifica.fi/pacifica/testnet-guide.md)\n- [Overview](https://docs.pacifica.fi/trading-on-pacifica/overview.md)\n- [Fund Security](https://docs.pacifica.fi/trading-on-pacifica/fund-security.md)\n- [Contract Specifications](https://docs.pacifica.fi/trading-on-pacifica/contract-specifications.md)\n- [Market Specifications](https://docs.pacifica.fi/trading-on-pacifica/contract-specifications/market-specifications.md): Per-market trading parameters for every Pacifica market\n- [Oracle Price & Mark Price](https://docs.pacifica.fi/trading-on-pacifica/contract-specifications/oracle-price-and-mark-price.md)\n- [Pre-Markets](https://docs.pacifica.fi/trading-on-pacifica/contract-specifications/pre-markets.md)\n- [Margin & Leverage](https://docs.pacifica.fi/trading-on-pacifica/margin-and-leverage.md)\n- [Unified Margin](https://docs.pacifica.fi/trading-on-pacifica/unified-margin.md)\n- [Spot Collateral](https://docs.pacifica.fi/trading-on-pacifica/spot-collateral.md)\n- [Money Market](https://docs.pacifica.fi/trading-on-pacifica/money-market.md)\n- [Liquidations](https://docs.pacifica.fi/trading-on-pacifica/liquidations.md)\n- [Order Types](https://docs.pacifica.fi/trading-on-pacifica/order-types.md): Choose from classic order types and strategies based on how you want to trade.\n- [Classic](https://docs.pacifica.fi/trading-on-pacifica/order-types/classic.md): Choose a market, limit, stop, RFQ, TWAP or Scale order to control price and timing.\n- [Market](https://docs.pacifica.fi/trading-on-pacifica/order-types/classic/market.md): Execute at available market prices when you want to enter or exit promptly.\n- [Limit](https://docs.pacifica.fi/trading-on-pacifica/order-types/classic/limit.md): Set the price you are willing to trade at and choose how unfilled orders are handled.\n- [Stop Market](https://docs.pacifica.fi/trading-on-pacifica/order-types/classic/stop-market.md): Place a market order when a trigger price is reached, for a stop loss, take profit or entry.\n- [Stop Limit](https://docs.pacifica.fi/trading-on-pacifica/order-types/classic/stop-limit.md): Combine a price trigger with a limit price for the order placed when it triggers.\n- [RFQ](https://docs.pacifica.fi/trading-on-pacifica/order-types/classic/rfq.md): Request liquidity and review an estimate before submitting a market order.\n- [TWAP](https://docs.pacifica.fi/trading-on-pacifica/order-types/classic/twap.md): Spread an order over 1 minute to 24 hours using smaller market orders placed over time.\n- [Scale](https://docs.pacifica.fi/trading-on-pacifica/order-types/classic/scale.md): Place up to 100 limit orders across a price range from one form, with control over how prices and sizes are distributed.\n- [Strategies](https://docs.pacifica.fi/trading-on-pacifica/order-types/strategies.md): Use price tracking, conditional triggers, sequential execution or baskets to manage more complex orders.\n- [Chase](https://docs.pacifica.fi/trading-on-pacifica/order-types/strategies/chase.md): Automatically reprice a post-only limit order to follow the best bid or ask while seeking a maker fill.\n- [Conditional Market](https://docs.pacifica.fi/trading-on-pacifica/order-types/strategies/conditional-market.md): Place a market order when a chosen market meets a price condition, including a trigger on a different market.\n- [Conditional Limit](https://docs.pacifica.fi/trading-on-pacifica/order-types/strategies/conditional-limit.md): Place a limit order when a chosen market meets a price condition, with control over the limit price and time-in-force.\n- [OCO (One-Cancels-the-Other)](https://docs.pacifica.fi/trading-on-pacifica/order-types/strategies/oco.md): Set two alternative stop orders so that the first to trigger cancels the other.\n- [Trailing Stop](https://docs.pacifica.fi/trading-on-pacifica/order-types/strategies/trailing-stop.md): Track a market with a stop at a fixed percentage or dollar distance, then place a market order when the price reverses.\n- [Swarm](https://docs.pacifica.fi/trading-on-pacifica/order-types/strategies/swarm.md): Split an order into small market orders placed in quick succession, with optional randomization and a price boundary.\n- [Trigger Swarm](https://docs.pacifica.fi/trading-on-pacifica/order-types/strategies/trigger-swarm.md): Wait for a price condition, then place an amount as a sequence of small market orders, one at a time.\n- [Atomic](https://docs.pacifica.fi/trading-on-pacifica/order-types/strategies/atomic.md): Submit a weighted basket of market orders together for a pair trade or a position across several markets.\n- [Self-Trade Prevention](https://docs.pacifica.fi/trading-on-pacifica/self-trade-prevention.md)\n- [Spot Trading](https://docs.pacifica.fi/trading-on-pacifica/spot-trading.md)\n- [Funding Rates](https://docs.pacifica.fi/trading-on-pacifica/funding-rates.md)\n- [Trading Fees](https://docs.pacifica.fi/trading-on-pacifica/trading-fees.md)\n- [Deposits & Withdrawals](https://docs.pacifica.fi/trading-on-pacifica/deposits-and-withdrawals.md)\n- [Vaults](https://docs.pacifica.fi/vaults.md)\n- [Depositing Into a Vault](https://docs.pacifica.fi/vaults/depositing.md)\n- [Managing a Vault](https://docs.pacifica.fi/vaults/managing-a-vault.md)\n- [Profit & Loss](https://docs.pacifica.fi/vaults/profit-and-loss.md)\n- [Risk Controls](https://docs.pacifica.fi/vaults/risk-controls.md)\n- [Print](https://docs.pacifica.fi/print.md)\n- [Placing & Managing Orders](https://docs.pacifica.fi/print/placing-and-managing-orders.md)\n- [Strangle](https://docs.pacifica.fi/print/strangle.md)\n- [Covered Exit](https://docs.pacifica.fi/print/covered-exit.md): Earn a premium in exchange for committing your existing perpetual position to a target exit price.\n- [The Print Cycle](https://docs.pacifica.fi/print/the-print-cycle.md)\n- [Yield](https://docs.pacifica.fi/print/yield.md)\n- [Margin & Liquidation](https://docs.pacifica.fi/print/margin-and-liquidation.md)\n- [Examples](https://docs.pacifica.fi/print/examples.md)\n- [Specifications](https://docs.pacifica.fi/print/specifications.md)\n- [FAQ](https://docs.pacifica.fi/print/faq.md)\n- [Swim](https://docs.pacifica.fi/swim/swim-2.md)\n- [Points Program](https://docs.pacifica.fi/programs/points-program.md)\n- [Referral and Affiliate Program](https://docs.pacifica.fi/programs/referral-and-affiliate-program.md)\n- [Market Maker Program](https://docs.pacifica.fi/programs/market-maker-program.md)\n- [Builder Program](https://docs.pacifica.fi/programs/builder-program.md)\n- [VIP Program](https://docs.pacifica.fi/programs/vip-program.md)\n- [Educators Program](https://docs.pacifica.fi/programs/educators-program.md)\n- [Bug Bounty Program](https://docs.pacifica.fi/programs/bug-bounty-program.md)\n- [Audits](https://docs.pacifica.fi/other/audits.md)\n- [Brand Assets](https://docs.pacifica.fi/other/brand-assets.md)\n- [Contact Us](https://docs.pacifica.fi/other/contact-us.md)\n- [Glossary of Terms](https://docs.pacifica.fi/other/glossary-of-terms.md)\n- [Overview](https://docs.pacifica.fi/api-documentation/api.md)\n- [REST API](https://docs.pacifica.fi/api-documentation/api/rest-api.md)\n- [Markets](https://docs.pacifica.fi/api-documentation/api/rest-api/markets.md): This section covers details for interacting with all perpetual futures markets listed on Pacifica.\n- [Get Market Info](https://docs.pacifica.fi/api-documentation/api/rest-api/markets/get-market-info.md): This endpoint allows users to get exchange information, including market specifications for all available trading pairs.\n- [Get Prices](https://docs.pacifica.fi/api-documentation/api/rest-api/markets/get-prices.md): This endpoint allows users to get price information for all symbols, including mark prices, funding rates, and market statistics.\n- [Get Candle Data](https://docs.pacifica.fi/api-documentation/api/rest-api/markets/get-candle-data.md): This endpoint allows users to get historical price candles for a specific market and time interval.\n- [Get Mark Price Candle Data](https://docs.pacifica.fi/api-documentation/api/rest-api/markets/get-mark-price-candle-data.md): This endpoint allows users to get historical mark price candles for a specific market and time interval.\n- [Get Orderbook](https://docs.pacifica.fi/api-documentation/api/rest-api/markets/get-orderbook.md): This endpoint allows users to retrieve the current orderbook (bid/ask levels) for a specified trading symbol.\n- [Get Recent Trades](https://docs.pacifica.fi/api-documentation/api/rest-api/markets/get-recent-trades.md): This endpoint allows users to get recent trades for a specific market.\n- [Get Historical Funding](https://docs.pacifica.fi/api-documentation/api/rest-api/markets/get-historical-funding.md): This endpoint retrieves the historical funding for a particular symbol\n- [Get Fee Levels](https://docs.pacifica.fi/api-documentation/api/rest-api/markets/get-fee-levels.md): This endpoint returns all fee level tiers and their corresponding maker and taker fee rates.\n- [Get Loan Pool](https://docs.pacifica.fi/api-documentation/api/rest-api/markets/get-loan-pool.md): This endpoint returns the current state of the loan pool including utilization, borrow and lend rates.\n- [Account](https://docs.pacifica.fi/api-documentation/api/rest-api/account.md): This section covers details for interacting with user accounts on Pacifica.\n- [Get Account Info](https://docs.pacifica.fi/api-documentation/api/rest-api/account/get-account-info.md): This endpoint allows users to get all high-level account info such as balance, fee level, equity, etc.\n- [Get Account Settings](https://docs.pacifica.fi/api-documentation/api/rest-api/account/get-account-settings.md): This endpoint allows users to get account margin and leverage settings (if they are not at default values)\n- [Update Account Settings](https://docs.pacifica.fi/api-documentation/api/rest-api/account/update-account-settings.md): This endpoint allows users to update account settings, such as their leaderboard privacy mode.\n- [Update Leverage](https://docs.pacifica.fi/api-documentation/api/rest-api/account/update-leverage.md): This endpoint allows users to change their account leverage for a specific trading pair. For open positions, users can only increase the leverage setting.\n- [Update Margin Mode](https://docs.pacifica.fi/api-documentation/api/rest-api/account/update-margin-mode.md): This endpoint allows users to switch between isolated and cross margin modes for a specific trading pair. For open positions, users cannot change the margin mode.\n- [Get Positions](https://docs.pacifica.fi/api-documentation/api/rest-api/account/get-positions.md): This endpoint allows users to get current positions.\n- [Get Trade History](https://docs.pacifica.fi/api-documentation/api/rest-api/account/get-trade-history.md): This endpoint allows users to get trade history\n- [Get Funding History](https://docs.pacifica.fi/api-documentation/api/rest-api/account/get-funding-history.md): This endpoint allows users to get funding history.\n- [Get Account Equity History](https://docs.pacifica.fi/api-documentation/api/rest-api/account/get-account-equity-history.md): This endpoint allows users to get account equity and PnL history (over time).\n- [Get Account Balance History](https://docs.pacifica.fi/api-documentation/api/rest-api/account/get-account-balance-history.md): This endpoint allows users to get account balance history. Returns all balance effects that affect the queried account.\n- [Request Withdrawal](https://docs.pacifica.fi/api-documentation/api/rest-api/account/request-withdrawal.md): This endpoint allows users to request withdrawal.\n- [Get Account Loan Info](https://docs.pacifica.fi/api-documentation/api/rest-api/account/get-account-loan-info.md): This endpoint returns loan and collateral information for a given account under unified margin.\n- [Add Isolated Margin](https://docs.pacifica.fi/api-documentation/api/rest-api/account/add-isolated-margin.md): This endpoint allows users to add margin to an isolated position.\n- [Update Spot Settings](https://docs.pacifica.fi/api-documentation/api/rest-api/account/update-spot-settings.md): This endpoint allows users to update spot asset settings for unified margin.\n- [Toggle Auto-Lending](https://docs.pacifica.fi/api-documentation/api/rest-api/account/toggle-auto-lending.md): This endpoint allows users to enable or disable automatic lending.\n- [Get Spot Balance History](https://docs.pacifica.fi/api-documentation/api/rest-api/account/get-spot-balance-history.md): This endpoint allows users to get spot asset balance history.\n- [Withdraw Spot Asset](https://docs.pacifica.fi/api-documentation/api/rest-api/account/withdraw-spot-asset.md): This endpoint allows users to withdraw a spot asset.\n- [Get Pending Spot Withdrawals](https://docs.pacifica.fi/api-documentation/api/rest-api/account/get-pending-spot-withdrawals.md): This endpoint returns pending spot asset withdrawals.\n- [Get Spot Deposit History](https://docs.pacifica.fi/api-documentation/api/rest-api/account/get-spot-deposit-history.md): This endpoint returns spot asset deposit history.\n- [Get Spot Withdrawal History](https://docs.pacifica.fi/api-documentation/api/rest-api/account/get-spot-withdrawal-history.md): This endpoint returns spot asset withdrawal history.\n- [Two-Factor Authentication](https://docs.pacifica.fi/api-documentation/api/rest-api/two-factor.md): This section covers two-factor authentication (2FA) for withdrawals and factor changes.\n- [Get Two-Factor Status](https://docs.pacifica.fi/api-documentation/api/rest-api/two-factor/get-two-factor-status.md): This endpoint allows users to get an account's two-factor status, factors, and remaining recovery keys.\n- [Begin TOTP Enrollment](https://docs.pacifica.fi/api-documentation/api/rest-api/two-factor/begin-totp-enrollment.md): This endpoint allows users to start adding an authenticator app (TOTP) factor.\n- [Finish TOTP Enrollment](https://docs.pacifica.fi/api-documentation/api/rest-api/two-factor/finish-totp-enrollment.md): This endpoint allows users to confirm an authenticator app (TOTP) factor with a code.\n- [Begin WebAuthn Registration](https://docs.pacifica.fi/api-documentation/api/rest-api/two-factor/begin-webauthn-registration.md): This endpoint allows users to start registering a passkey or security key.\n- [Finish WebAuthn Registration](https://docs.pacifica.fi/api-documentation/api/rest-api/two-factor/finish-webauthn-registration.md): This endpoint allows users to finish registering a passkey or security key.\n- [Begin WebAuthn Authentication](https://docs.pacifica.fi/api-documentation/api/rest-api/two-factor/begin-webauthn-authentication.md): This endpoint allows users to get a challenge for a passkey or security key proof.\n- [Disable Two-Factor Authentication](https://docs.pacifica.fi/api-documentation/api/rest-api/two-factor/disable-two-factor.md): This endpoint allows users to turn off two-factor authentication and delete every factor and recovery key.\n- [Remove Factor](https://docs.pacifica.fi/api-documentation/api/rest-api/two-factor/remove-factor.md): This endpoint allows users to remove one factor.\n- [Rename Factor](https://docs.pacifica.fi/api-documentation/api/rest-api/two-factor/rename-factor.md): This endpoint allows users to change a factor's label.\n- [Regenerate Recovery Keys](https://docs.pacifica.fi/api-documentation/api/rest-api/two-factor/regenerate-recovery-keys.md): This endpoint allows users to replace their recovery keys with a new set.\n- [Notifications](https://docs.pacifica.fi/api-documentation/api/rest-api/notifications.md): This section covers push notifications to the mobile app and to browsers, notification preferences, and the in-app notification history.\n- [Register Expo Device](https://docs.pacifica.fi/api-documentation/api/rest-api/notifications/register-expo-device.md): This endpoint allows users to register an Expo push token so that the mobile app receives push notifications.\n- [Unregister Expo Device](https://docs.pacifica.fi/api-documentation/api/rest-api/notifications/unregister-expo-device.md): This endpoint allows users to stop push notifications to an Expo push token or app installation.\n- [Get Web Push Config](https://docs.pacifica.fi/api-documentation/api/rest-api/notifications/get-web-push-config.md): This endpoint allows users to check if Web Push is available and to get the VAPID public key.\n- [Register Web Push Subscription](https://docs.pacifica.fi/api-documentation/api/rest-api/notifications/register-web-push-subscription.md): This endpoint allows users to register a browser's Web Push subscription.\n- [Get Web Push Subscription Status](https://docs.pacifica.fi/api-documentation/api/rest-api/notifications/get-web-push-subscription-status.md): This endpoint allows users to check if a browser installation gets Web Push notifications.\n- [Unregister Web Push Subscription](https://docs.pacifica.fi/api-documentation/api/rest-api/notifications/unregister-web-push-subscription.md): This endpoint allows users to stop Web Push notifications to a browser installation.\n- [List Notification Preferences](https://docs.pacifica.fi/api-documentation/api/rest-api/notifications/list-notification-preferences.md): This endpoint allows users to get the notification channels that are on for an account.\n- [Set Notification Preference](https://docs.pacifica.fi/api-documentation/api/rest-api/notifications/set-notification-preference.md): This endpoint allows users to turn a channel on or off for one or more notification types.\n- [Set Notification Master Preference](https://docs.pacifica.fi/api-documentation/api/rest-api/notifications/set-notification-master-preference.md): This endpoint allows users to turn a channel on or off with the account's master switch.\n- [Send Test Notification](https://docs.pacifica.fi/api-documentation/api/rest-api/notifications/send-test-notification.md): This endpoint allows users to send a test notification on the account's enabled channels.\n- [Get Notification History](https://docs.pacifica.fi/api-documentation/api/rest-api/notifications/get-notification-history.md): This endpoint allows users to get an account's recent in-app notifications and unread count.\n- [Mark Notifications Seen](https://docs.pacifica.fi/api-documentation/api/rest-api/notifications/mark-notifications-seen.md): This endpoint allows users to mark notifications as seen.\n- [Vaults](https://docs.pacifica.fi/api-documentation/api/rest-api/vaults.md): REST API endpoints for creating, funding, configuring, and listing vaults.\n- [Create Vault](https://docs.pacifica.fi/api-documentation/api/rest-api/vaults/create-vault.md): Create a new vault (lake) and optionally set its initial configuration and seed deposit.\n- [Claim Vault Referral Code](https://docs.pacifica.fi/api-documentation/api/rest-api/vaults/claim-vault-referral-code.md): Claim a referral code for an existing vault.\n- [Deposit to Vault](https://docs.pacifica.fi/api-documentation/api/rest-api/vaults/deposit-to-vault.md): Deposit funds into a vault and receive vault shares.\n- [Claim Vault Manager](https://docs.pacifica.fi/api-documentation/api/rest-api/vaults/claim-vault-manager.md): Claim the manager role on a fresh vault.\n- [Withdraw From Vault](https://docs.pacifica.fi/api-documentation/api/rest-api/vaults/withdraw-from-vault.md): Redeem vault shares and withdraw funds from a vault.\n- [Update Vault Deposit Cap](https://docs.pacifica.fi/api-documentation/api/rest-api/vaults/update-vault-deposit-cap.md): Update or clear the deposit cap for a vault.\n- [Add Vault Whitelist](https://docs.pacifica.fi/api-documentation/api/rest-api/vaults/add-vault-whitelist.md): Add tradable symbols to a vault whitelist.\n- [Remove Vault Whitelist](https://docs.pacifica.fi/api-documentation/api/rest-api/vaults/remove-vault-whitelist.md): Remove tradable symbols from a vault whitelist.\n- [Add Vault Blacklist](https://docs.pacifica.fi/api-documentation/api/rest-api/vaults/add-vault-blacklist.md): Add blocked symbols to a vault blacklist.\n- [Remove Vault Blacklist](https://docs.pacifica.fi/api-documentation/api/rest-api/vaults/remove-vault-blacklist.md): Remove blocked symbols from a vault blacklist.\n- [Add Vault Max Leverage](https://docs.pacifica.fi/api-documentation/api/rest-api/vaults/add-vault-max-leverage.md): Add per-symbol max leverage limits for a vault.\n- [Remove Vault Max Leverage](https://docs.pacifica.fi/api-documentation/api/rest-api/vaults/remove-vault-max-leverage.md): Remove per-symbol max leverage limits from a vault.\n- [List Vaults](https://docs.pacifica.fi/api-documentation/api/rest-api/vaults/list-vaults.md): List all vaults and optionally include the querying account's share balance.\n- [Subaccounts](https://docs.pacifica.fi/api-documentation/api/rest-api/subaccounts.md)\n- [Create Subaccount](https://docs.pacifica.fi/api-documentation/api/rest-api/subaccounts/create-subaccount.md): This endpoint allows regular accounts to create subaccounts with a secure authentication scheme. Both the main account and subaccount must sign to establish the relationship.\n- [List Subaccounts](https://docs.pacifica.fi/api-documentation/api/rest-api/subaccounts/list-subaccounts.md): Lists all subaccounts associated with a main (parent) account. Returns address, balance, and other account details for each subaccount.\n- [Subaccount Fund Transfer](https://docs.pacifica.fi/api-documentation/api/rest-api/subaccounts/subaccount-fund-transfer.md): This endpoint allows transfer of funds between main and subaccounts\n- [Subaccount Spot Transfer](https://docs.pacifica.fi/api-documentation/api/rest-api/subaccounts/subaccount-spot-transfer.md): This endpoint allows users to transfer spot assets between a main account and its subaccounts\n- [Spot](https://docs.pacifica.fi/api-documentation/api/rest-api/spot.md)\n- [Get Spot Assets](https://docs.pacifica.fi/api-documentation/api/rest-api/spot/get-spot-assets.md): This endpoint returns a list of all spot assets available on the exchange, including their trading parameters and collateral eligibility.\n- [Get Bridge Info](https://docs.pacifica.fi/api-documentation/api/rest-api/spot/get-bridge-info.md): This endpoint returns bridge parameters for all spot assets, including deposit minimums, withdrawal fees, and on-chain program addresses.\n- [Get Bridge Parameters](https://docs.pacifica.fi/api-documentation/api/rest-api/spot/get-bridge-parameters.md): This endpoint returns bridge parameters for a single spot asset by symbol, including deposit minimums, withdrawal fees, and on-chain program addresses.\n- [Orders](https://docs.pacifica.fi/api-documentation/api/rest-api/orders.md): This section covers details for interacting with current and historical orders on Pacifica.\n- [Create Market Order](https://docs.pacifica.fi/api-documentation/api/rest-api/orders/create-market-order.md): This endpoint allows users to create a new market order with optional take profit and stop loss levels.\n- [Create Limit Order](https://docs.pacifica.fi/api-documentation/api/rest-api/orders/create-limit-order.md): This endpoint allows users to create a new limit order with optional take profit and stop loss levels.\n- [Create Stop Order](https://docs.pacifica.fi/api-documentation/api/rest-api/orders/create-stop-order.md): This endpoint allows users to create stop order.\n- [Create Position TP/SL](https://docs.pacifica.fi/api-documentation/api/rest-api/orders/create-position-tp-sl.md): This endpoint allows users to set take profit and stop loss levels for an existing position.\n- [Cancel Order](https://docs.pacifica.fi/api-documentation/api/rest-api/orders/cancel-order.md): This endpoint allows users to cancel an existing order.\n- [Cancel All Orders](https://docs.pacifica.fi/api-documentation/api/rest-api/orders/cancel-all-orders.md): This endpoint allows users to cancel all orders for all/given symbol(s).\n- [Cancel Stop Order](https://docs.pacifica.fi/api-documentation/api/rest-api/orders/cancel-stop-order.md): This endpoint allows users to cancel a stop order by its (CL)OID.\n- [Edit Order](https://docs.pacifica.fi/api-documentation/api/rest-api/orders/edit-order.md): This endpoint allows users to edit an existing limit order by modifying its size and/or price.\n- [Batch Order](https://docs.pacifica.fi/api-documentation/api/rest-api/orders/batch-order.md): This endpoint allows users to submit multiple order operations in a single request. Batched orders are executed in the order they are batched in, and will not be split up by other users' orders.\n- [Get Open Orders](https://docs.pacifica.fi/api-documentation/api/rest-api/orders/get-open-orders.md): This endpoint allows users to get open orders on their account.\n- [Get Order History](https://docs.pacifica.fi/api-documentation/api/rest-api/orders/get-order-history.md): This endpoint allows users to get a summarized order history.\n- [Get Order History by ID](https://docs.pacifica.fi/api-documentation/api/rest-api/orders/get-order-history-by-id.md): This endpoint allows users to get order history by id.\n- [Get Order History Records](https://docs.pacifica.fi/api-documentation/api/rest-api/orders/get-order-history-records.md): This endpoint allows users to get order history and finished order strategies in one list.\n- [Order Strategies](https://docs.pacifica.fi/api-documentation/api/rest-api/order-strategies.md): This section covers server-side order strategies such as OCO, conditional, trailing stop, chase, swarm, and TWAP orders.\n- [Create Order Strategy](https://docs.pacifica.fi/api-documentation/api/rest-api/order-strategies/create-order-strategy.md): This endpoint allows users to create an order strategy.\n- [Edit Order Strategy](https://docs.pacifica.fi/api-documentation/api/rest-api/order-strategies/edit-order-strategy.md): This endpoint allows users to replace the definition of an open order strategy.\n- [Cancel Order Strategy](https://docs.pacifica.fi/api-documentation/api/rest-api/order-strategies/cancel-order-strategy.md): This endpoint allows users to cancel an order strategy and its open orders.\n- [Get Open Order Strategies](https://docs.pacifica.fi/api-documentation/api/rest-api/order-strategies/get-open-order-strategies.md): This endpoint allows users to list an account's order strategies that have not finished.\n- [Get Order Strategy History](https://docs.pacifica.fi/api-documentation/api/rest-api/order-strategies/get-order-strategy-history.md): This endpoint allows users to list an account's finished order strategies.\n- [Get Order Strategy](https://docs.pacifica.fi/api-documentation/api/rest-api/order-strategies/get-order-strategy.md): This endpoint allows users to get one order strategy by ID.\n- [Get Order Strategy Timeline](https://docs.pacifica.fi/api-documentation/api/rest-api/order-strategies/get-order-strategy-timeline.md): This endpoint allows users to get the lifecycle, order, and trade events of one order strategy.\n- [Strategy Parameters](https://docs.pacifica.fi/api-documentation/api/rest-api/order-strategies/strategy-parameters.md): The params object for each order strategy type.\n- [TWAP](https://docs.pacifica.fi/api-documentation/api/rest-api/twap.md): This section covers creating, cancelling, and tracking TWAP orders on Pacifica.\n- [Create TWAP Order](https://docs.pacifica.fi/api-documentation/api/rest-api/twap/create-twap-order.md): This endpoint allows users to create a TWAP order that splits an amount into market orders over a set duration.\n- [Cancel TWAP Order](https://docs.pacifica.fi/api-documentation/api/rest-api/twap/cancel-twap-order.md): This endpoint allows users to cancel an open TWAP order.\n- [Get Open TWAP Orders](https://docs.pacifica.fi/api-documentation/api/rest-api/twap/get-open-twap-orders.md): This endpoint allows users to get the open TWAP orders on their account.\n- [Get TWAP Order History](https://docs.pacifica.fi/api-documentation/api/rest-api/twap/get-twap-order-history.md): This endpoint allows users to get a summarized TWAP order history.\n- [Get TWAP Order History by ID](https://docs.pacifica.fi/api-documentation/api/rest-api/twap/get-twap-order-history-by-id.md): This endpoint allows users to get every event of one TWAP order.\n- [Get TWAP Records](https://docs.pacifica.fi/api-documentation/api/rest-api/twap/get-twap-records.md): This endpoint allows users to list an account's running TWAPs, from both TWAP orders and TWAP order strategies.\n- [Get TWAP Record History](https://docs.pacifica.fi/api-documentation/api/rest-api/twap/get-twap-record-history.md): This endpoint allows users to list an account's finished TWAPs, from both TWAP orders and TWAP order strategies.\n- [Print](https://docs.pacifica.fi/api-documentation/api/rest-api/print.md): This section covers placing Print orders on Pacifica.\n- [Create Print Order](https://docs.pacifica.fi/api-documentation/api/rest-api/print/create-print-order.md): This endpoint allows users to place a Print order, with an optional builder code.\n- [Websocket](https://docs.pacifica.fi/api-documentation/api/websocket.md)\n- [Subscriptions](https://docs.pacifica.fi/api-documentation/api/websocket/subscriptions.md)\n- [Prices](https://docs.pacifica.fi/api-documentation/api/websocket/subscriptions/prices.md): Streams all symbols' price information on Pacifica as they update\n- [Orderbook](https://docs.pacifica.fi/api-documentation/api/websocket/subscriptions/orderbook.md): Streams book data for given symbol at a set aggregation level as they update\n- [Best Bid Offer (BBO)](https://docs.pacifica.fi/api-documentation/api/websocket/subscriptions/best-bid-offer-bbo.md): Real-time updates of the best bid and ask prices and amounts for a specific symbol. Updates are sent whenever the top of book changes.\n- [Trades](https://docs.pacifica.fi/api-documentation/api/websocket/subscriptions/trades.md): Streams all trades on the taker side as they occur in a chosen market.\n- [Candle](https://docs.pacifica.fi/api-documentation/api/websocket/subscriptions/candle.md): Streams candle information for given symbol and candle time interval\n- [Mark Price Candle](https://docs.pacifica.fi/api-documentation/api/websocket/subscriptions/mark-price-candle.md): Streams real-time mark price candlestick data for a specific market.\n- [Account Margin](https://docs.pacifica.fi/api-documentation/api/websocket/subscriptions/account-margin.md): Streams all changes made to an account's margin mode in any market.\n- [Account Leverage](https://docs.pacifica.fi/api-documentation/api/websocket/subscriptions/account-leverage.md): Streams all changes made to an account's max leverage in any market.\n- [Account Info](https://docs.pacifica.fi/api-documentation/api/websocket/subscriptions/account-info.md): Streams all changes made to an account's overall info such as equity, balance, order count, etc.\n- [Account Positions](https://docs.pacifica.fi/api-documentation/api/websocket/subscriptions/account-positions.md): Streams all changes made to an account's positions in any market. A position that has been fully closed will be streamed and return empty.\n- [Account Order Updates](https://docs.pacifica.fi/api-documentation/api/websocket/subscriptions/account-order-updates.md): Streams the amount and nature of changes made to any of an account's open orders in any market.\n- [Account Order Strategy Updates](https://docs.pacifica.fi/api-documentation/api/websocket/subscriptions/account-order-strategy-updates.md): Streams lifecycle changes of an account's order strategies.\n- [Account TWAP Orders](https://docs.pacifica.fi/api-documentation/api/websocket/subscriptions/account-twap-orders.md): Streams the full list of an account's open TWAP orders whenever one of them changes.\n- [Account TWAP Order Updates](https://docs.pacifica.fi/api-documentation/api/websocket/subscriptions/account-twap-order-updates.md): Streams each change to an account's TWAP orders, such as creation, sub-order fills, and cancellation.\n- [Account Trades](https://docs.pacifica.fi/api-documentation/api/websocket/subscriptions/account-trades.md): Streams all trades that take place for an account\n- [Account Transfers](https://docs.pacifica.fi/api-documentation/api/websocket/subscriptions/account-transfers.md): Streams deposit, withdrawal, and transfer events for an account.\n- [Account Liquidations](https://docs.pacifica.fi/api-documentation/api/websocket/subscriptions/account-liquidations.md): Streams each of an account's positions that liquidation or ADL closed.\n- [Trading Operations](https://docs.pacifica.fi/api-documentation/api/websocket/trading-operations.md)\n- [Create Market Order](https://docs.pacifica.fi/api-documentation/api/websocket/trading-operations/create-market-order.md): This request type allows users to place market orders through Pacifica's websocket API.\n- [Create Limit Order](https://docs.pacifica.fi/api-documentation/api/websocket/trading-operations/create-limit-order.md): This request type allows users to place limit orders through Pacifica's websocket API.\n- [Edit Order](https://docs.pacifica.fi/api-documentation/api/websocket/trading-operations/edit-order.md): This request type allows users to modify existing orders (price and/or size) through websocket API in one request.\n- [Batch Order](https://docs.pacifica.fi/api-documentation/api/websocket/trading-operations/batch-order.md): This endpoint allows users to submit multiple order operations in a single websocket request.\n- [Cancel Order](https://docs.pacifica.fi/api-documentation/api/websocket/trading-operations/cancel-order.md): This request type allows users to cancel orders through Pacifica's websocket API.\n- [Cancel All Orders](https://docs.pacifica.fi/api-documentation/api/websocket/trading-operations/cancel-all-orders.md): This request type allows users to cancel all orders through Pacifica's websocket API.\n- [MCP Server](https://docs.pacifica.fi/api-documentation/api/mcp.md): The Pacifica MCP server exposes the REST API as Model Context Protocol tools for AI agents.\n- [Configuration](https://docs.pacifica.fi/api-documentation/api/mcp/configuration.md): Environment variables, authentication modes, and security for the Pacifica MCP server.\n- [Client Setup](https://docs.pacifica.fi/api-documentation/api/mcp/clients.md): Configure the Pacifica MCP server in Claude Desktop, Claude Code, OpenAI Codex, Factory, Hermes, and Crush.\n- [Tools](https://docs.pacifica.fi/api-documentation/api/mcp/tools.md): The full list of tools the Pacifica MCP server exposes, grouped by category.\n- [Signing](https://docs.pacifica.fi/api-documentation/api/signing.md): Pacifica uses deterministic JSON formatting to generate Ed25519 signatures for API authentication.\n- [Implementation](https://docs.pacifica.fi/api-documentation/api/signing/implementation.md): The following guide provides a step-by-step breakdown of Pacifica's signing implementation\n- [Operation Types](https://docs.pacifica.fi/api-documentation/api/signing/operation-types.md): The following table provides the \"type\"s required by the signature header and their corresponding API endpoints\n- [Error Handling](https://docs.pacifica.fi/api-documentation/api/signing/error-handling.md): An invalid signed message can result in a variety of Status 400 errors. The following illustrate error messages and common causes.\n- [Hardware Wallet](https://docs.pacifica.fi/api-documentation/api/signing/hardware-wallet.md)\n- [API Agent Keys](https://docs.pacifica.fi/api-documentation/api/signing/api-agent-keys.md)\n- [Rate Limits](https://docs.pacifica.fi/api-documentation/api/rate-limits.md): Pacifica uses a credit-based rate limiting system with a 60-second rolling window.\n- [API Config Keys](https://docs.pacifica.fi/api-documentation/api/rate-limits/api-config-keys.md): The following guide covers the creation and usage of Pacifica API Config Keys.\n- [Market Symbols](https://docs.pacifica.fi/api-documentation/api/market-symbols.md): Symbols accepted by the Pacifica API are CASE SENSITIVE.\n- [Tick and Lot Size](https://docs.pacifica.fi/api-documentation/api/tick-and-lot-size.md): The following doc describes how tick and lot size, as well as rounding, are handled at an API level when Pacifica's endpoints receive requests with price and amount fields.\n- [Last ID](https://docs.pacifica.fi/api-documentation/api/last-id.md): Last ID (LI) is a per-symbol sequence number used to order events and detect gaps\n- [Error Codes](https://docs.pacifica.fi/api-documentation/api/error-codes.md): This section provides a comprehensive list and definition of all error codes generated by the Pacifica API\n- [API FAQ](https://docs.pacifica.fi/api-documentation/api/api-faq.md)\n- [403 CloudFront](https://docs.pacifica.fi/api-documentation/api/api-faq/403-cloudfront.md): Common error caused by GET requests with an empty request body.\n- [Delayed account\\_positions](https://docs.pacifica.fi/api-documentation/api/api-faq/delayed-account_positions.md): Potential delay of snapshot endpoints and best practice for reconstructing local state\n- [Changelog](https://docs.pacifica.fi/api-documentation/changelog.md): Changelog for Pacifica's API documentation\n- [Trade Outcomes](https://docs.pacifica.fi/support/trade-outcomes.md)\n- [Why Was I Liquidated?](https://docs.pacifica.fi/support/trade-outcomes/why-was-i-liquidated.md)\n- [My TP/SL Did Not Execute Properly](https://docs.pacifica.fi/support/trade-outcomes/my-tp-sl-did-not-execute-properly.md)\n- [Recover Assets After Reown to Privy Migration](https://docs.pacifica.fi/support/recover-assets-after-reown-to-privy-migration.md)\n- [Deposit/Withdrawal](https://docs.pacifica.fi/support/deposit-withdrawal.md)\n- [Mobile App Account Deletion](https://docs.pacifica.fi/support/mobile-app-account-deletion.md)",
      "url": "https://docs.pacifica.fi/llms.txt"
     },
     "https://docs.pacifica.fi/print.md": {
-     "changed": 1795657104,
-     "hash": "2902316c1544afa8",
-     "text": "# Print\n\nPrint lets you earn yield while your orders wait to be filled. Instead of a limit order that sits idle until the market reaches it, a Print order pays you for every cycle it waits — and still opens your position at the exact price you chose.\n\n### How Print Works\n\nYou set a **target price** and a **direction**:\n\n* **Print Long** — target price *below* the current market (\"if BTC drops to X, I'll buy\").\n* **Print Short** — target price *above* the current market (\"if BTC rises to X, I'll sell\").\n\nYou lock a deposit, pick your leverage, and choose how long each cycle runs — **24 hours** on any market, or **7 days** or **30 days** on BTC. From there you earn a payout every cycle while you wait. Your order isn't filled the moment the market touches your target — it's checked once at the end of each cycle: if the market has reached your target by then, it fills at your target price; if not, it rolls into the next cycle and keeps earning.\n\n![A 24-hour Print order earns yield at every checkpoint while it waits, then fills at your target price](https://mintcdn.com/pacifica-fi-docs-migrate-92/kheiedfGyimX38EQ/images/print-how-it-works.svg?fit=max\\&auto=format\\&n=kheiedfGyimX38EQ\\&q=85\\&s=3c54797b43349ebb02544925305d553d)\n\nPrint is available on **BTC, ETH, SOL, HYPE, ZEC, XRP, LIT, NEAR, ENA, SKHYNIX, NVDA, GOLD (XAU), and CL**. Every listed Print market offers a 24-hour cycle; BTC also offers 7-day and 30-day cycles. See [Specifications](https://docs.pacifica.fi/print/specifications.md) for current leverage and deposit limits.\n\n### Print vs. Limit Orders\n\nLike a limit order, you pick a side, a target price, and a leverage. What's different is everything about *waiting* and *filling*:\n\n| | Limit order | Print order |\n| - | - | - |\n| Earn while waiting | No | Yes — a payout every cycle |\n| When it can fill | The instant the market touches your price, any time | Only at the **end of each cycle** |\n| Fill price | Your limit price | Your target price |\n| If the price never reaches it | Rests unchanged until you cancel | Auto-rolls to a new target at the same % distance, and keeps earning |\n| Capital while waiting | Reserved, earns nothing | Locked as margin, and earns yield every cycle |\n| Cancelling | Removed immediately | Resolves at the end of the current cycle |\n\nThe most important difference: a limit order fills the moment price touches it. **A Print order only checks at the end of each cycle.** If the market dips to your target intraday and bounces back, a limit order would have filled — a Print order does not. It only fills if the market has reached or passed your target *at the checkpoint*.\n\n### In This Section\n\n* [Placing & Managing Orders](https://docs.pacifica.fi/print/placing-and-managing-orders.md) — the inputs you set, and how to cancel or withdraw.\n* [Strangle](https://docs.pacifica.fi/print/strangle.md) — earn from both sides with one shared deposit.\n* [The Print Cycle](https://docs.pacifica.fi/print/the-print-cycle.md) — how fills and roll-overs work, and what cycle length changes.\n* [Yield](https://docs.pacifica.fi/print/yield.md) — how your payout is calculated and what drives it.\n* [Margin & Liquidation](https://docs.pacifica.fi/print/margin-and-liquidation.md) — leverage, liquidation price, and your maximum loss.\n* [Examples](https://docs.pacifica.fi/print/examples.md) — worked scenarios with real numbers.\n* [Specifications](https://docs.pacifica.fi/print/specifications.md) — markets, limits, and parameters at a glance.\n* [FAQ](https://docs.pacifica.fi/print/faq.md) — common questions.",
+     "changed": 1796313360,
+     "hash": "1f287761cb8dd13f",
+     "text": "# Print\n\nPrint lets you earn yield while your orders wait to be filled. Instead of a limit order that sits idle until the market reaches it, a Print order pays you for every cycle it waits — and still opens your position at the exact price you chose.\n\n### How Print Works\n\nYou set a **target price** and a **direction**:\n\n* **Print Long** — target price *below* the current market (\"if BTC drops to X, I'll buy\").\n* **Print Short** — target price *above* the current market (\"if BTC rises to X, I'll sell\").\n\nYou lock a deposit, pick your leverage, and choose how long each cycle runs — **24 hours** on any market, or **7 days** or **30 days** on BTC. From there you earn a payout every cycle while you wait. Your order isn't filled the moment the market touches your target — it's checked once at the end of each cycle: if the market has reached your target by then, it fills at your target price; if not, it rolls into the next cycle and keeps earning.\n\n![A 24-hour Print order earns yield at every checkpoint while it waits, then fills at your target price](https://mintcdn.com/pacifica-fi-docs-migrate-92/kheiedfGyimX38EQ/images/print-how-it-works.svg?fit=max\\&auto=format\\&n=kheiedfGyimX38EQ\\&q=85\\&s=3c54797b43349ebb02544925305d553d)\n\nPrint is available on **BTC, ETH, SOL, HYPE, ZEC, XRP, LIT, NEAR, ENA, SKHYNIX, NVDA, GOLD (XAU), and CL**. Every listed Print market offers a 24-hour cycle; BTC also offers 7-day and 30-day cycles. See [Specifications](https://docs.pacifica.fi/print/specifications.md) for current leverage and deposit limits.\n\n### Print vs. Limit Orders\n\nLike a limit order, you pick a side, a target price, and a leverage. What's different is everything about *waiting* and *filling*:\n\n| | Limit order | Print order |\n| - | - | - |\n| Earn while waiting | No | Yes — a payout every cycle |\n| When it can fill | The instant the market touches your price, any time | Only at the **end of each cycle** |\n| Fill price | Your limit price | Your target price |\n| If the price never reaches it | Rests unchanged until you cancel | Auto-rolls to a new target at the same % distance, and keeps earning |\n| Capital while waiting | Reserved, earns nothing | Locked as margin, and earns yield every cycle |\n| Cancelling | Removed immediately | Resolves at the end of the current cycle |\n\nThe most important difference: a limit order fills the moment price touches it. **A Print order only checks at the end of each cycle.** If the market dips to your target intraday and bounces back, a limit order would have filled — a Print order does not. It only fills if the market has reached or passed your target *at the checkpoint*.\n\n### Covered Exit\n\nAlready have a position you want to exit at a chosen price? [Covered Exit](https://docs.pacifica.fi/print/covered-exit.md) pays a premium in exchange for committing your entire existing position to an exit target. Each cycle lasts 24 hours. If the mark price meets the exit condition at the checkpoint, your position closes at the target; otherwise, it stays open.\n\nCovered Exit locks the position during the cycle and limits the favorable price movement you keep if it exits. The premium is paid at a completed checkpoint, and your position remains exposed to losses and liquidation. See [Covered Exit](https://docs.pacifica.fi/print/covered-exit.md) for setup, rollover, payout timing, and ending a cycle.\n\n### In This Section\n\n* [Placing & Managing Orders](https://docs.pacifica.fi/print/placing-and-managing-orders.md) — the inputs you set, and how to cancel or withdraw.\n* [Strangle](https://docs.pacifica.fi/print/strangle.md) — earn from both sides with one shared deposit.\n* [Covered Exit](https://docs.pacifica.fi/print/covered-exit.md) — earn a premium on an existing position by committing to an exit target.\n* [The Print Cycle](https://docs.pacifica.fi/print/the-print-cycle.md) — how fills and roll-overs work, and what cycle length changes.\n* [Yield](https://docs.pacifica.fi/print/yield.md) — how your payout is calculated and what drives it.\n* [Margin & Liquidation](https://docs.pacifica.fi/print/margin-and-liquidation.md) — leverage, liquidation price, and your maximum loss.\n* [Examples](https://docs.pacifica.fi/print/examples.md) — worked scenarios with real numbers.\n* [Specifications](https://docs.pacifica.fi/print/specifications.md) — markets, limits, and parameters at a glance.\n* [FAQ](https://docs.pacifica.fi/print/faq.md) — common questions.",
      "url": "https://docs.pacifica.fi/print.md"
     },
     "https://docs.pacifica.fi/programs/points-program.md": {
@@ -16473,6 +16539,50 @@
      "signal": "polymarket",
      "title": "Polymarket: Will Pacifica launch a token by March 31, 2027? 35% → 55%",
      "ts": 1796276312,
+     "venue": "pacifica"
+    },
+    {
+     "detail": "Covered Exit",
+     "family": "S2",
+     "grade": "WATCH",
+     "id": "4b71493fd0a7",
+     "ref": {
+      "moved": [],
+      "name": "문서 전체 목록",
+      "new": [
+       "Covered Exit — https://docs.pacifica.fi/print/covered-exit.md"
+      ],
+      "removed": [],
+      "url": "https://docs.pacifica.fi/llms.txt"
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "index_change",
+     "title": "공식 문서 목록 변경: 새 문서 1개",
+     "ts": 1796313360,
+     "venue": "pacifica"
+    },
+    {
+     "detail": "Covered Exit",
+     "family": "S2",
+     "grade": "WATCH",
+     "id": "b4411cdb48fb",
+     "ref": {
+      "added": [
+       "### Covered Exit",
+       "Already have a position you want to exit at a chosen price? [Covered Exit](https://docs.pacifica.fi/print/covered-exit.md) pays a premium in exchange for committing your entire existing position to an exit target. Each cycle lasts 24 hours. If the mark price meets the exit condition at the checkpoint, your position closes at the target; otherwise, it stays open.",
+       "Covered Exit locks the position during the cycle and limits the favorable price movement you keep if it exits. The premium is paid at a completed checkpoint, and your position remains exposed to losses and liquidation. See [Covered Exit](https://docs.pacifica.fi/print/covered-exit.md) for setup, rollover, payout timing, and ending a cycle.",
+       "* [Covered Exit](https://docs.pacifica.fi/print/covered-exit.md) — earn a premium on an existing position by committing to an exit target."
+      ],
+      "name": "Print",
+      "removed": 0,
+      "url": "https://docs.pacifica.fi/print.md"
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "doc_change",
+     "title": "공식 문서 'Print' 문구 변경",
+     "ts": 1796313360,
      "venue": "pacifica"
     }
    ],
@@ -16954,6 +17064,10 @@
      [
       1796299708,
       2.4
+     ],
+     [
+      1796313360,
+      2.2
      ]
     ],
     "pacifica-fdv-above-1b-one-day-after-launch-995-562": [
@@ -17260,6 +17374,10 @@
      [
       1796297311,
       1.9
+     ],
+     [
+      1796313360,
+      1.8
      ]
     ],
     "pacifica-fdv-above-200m-one-day-after-launch": [
@@ -17770,6 +17888,10 @@
      [
       1796299708,
       2.7
+     ],
+     [
+      1796313360,
+      2.1
      ]
     ],
     "pacifica-fdv-above-2b-one-day-after-launch-382-482": [
@@ -18167,6 +18289,10 @@
      ],
      [
       1796287116,
+      1.7
+     ],
+     [
+      1796313360,
       1.7
      ]
     ],
@@ -18586,13 +18712,13 @@
      [
       1796290716,
       2.5
+     ],
+     [
+      1796313360,
+      2.4
      ]
     ],
     "pacifica-fdv-above-3b-one-day-after-launch-755-395": [
-     [
-      1795091924,
-      1.4
-     ],
      [
       1795120206,
       0.8
@@ -19336,6 +19462,10 @@
      [
       1796301505,
       0.8
+     ],
+     [
+      1796313360,
+      1.0
      ]
     ],
     "pacifica-fdv-above-500m-one-day-after-launch-171-173": [
@@ -19562,6 +19692,10 @@
      [
       1796296118,
       2.5
+     ],
+     [
+      1796313360,
+      1.8
      ]
     ],
     "pacifica-fdv-above-50m-one-day-after-launch": [
@@ -19764,6 +19898,10 @@
      [
       1796301505,
       2.9
+     ],
+     [
+      1796313360,
+      2.4
      ]
     ],
     "pacifica-fdv-above-800m-one-day-after-launch-685-634": [
@@ -20178,6 +20316,10 @@
      [
       1796301505,
       2.2
+     ],
+     [
+      1796313360,
+      2.1
      ]
     ],
     "will-pacifica-launch-a-token-by-december-31-2026": [
@@ -20504,6 +20646,10 @@
      [
       1796301505,
       2.8
+     ],
+     [
+      1796313360,
+      2.9
      ]
     ],
     "will-pacifica-launch-a-token-by-december-31-2027": [
@@ -21728,10 +21874,6 @@
     ],
     "will-pacifica-launch-a-token-by-march-31-2027": [
      [
-      1795091924,
-      26.0
-     ],
-     [
       1795120206,
       20.5
      ],
@@ -22266,6 +22408,10 @@
      [
       1796301505,
       29.0
+     ],
+     [
+      1796313360,
+      30.5
      ]
     ]
    },
@@ -22481,33 +22627,36 @@
      "ffd1a1c36744",
      "ee114ebb95b6",
      "b23fd03c01d4",
-     "7f5f47c17cf7"
+     "7f5f47c17cf7",
+     "4f32db073bd1",
+     "d3a2a5c7cd2a",
+     "62b96fbf389f"
     ]
    },
    "status": {
     "ann": {
-     "at": 1796301505,
+     "at": 1796313360,
      "note": "3건",
      "ok": true
     },
     "docs": {
-     "at": 1796301505,
+     "at": 1796313360,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796301505,
-     "note": "9건",
+     "at": 1796313360,
+     "note": "27건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796301505,
+     "at": 1796313360,
      "note": "열린 시장 13개",
      "ok": true
     },
     "x:pacifica_fi": {
-     "at": 1796301505,
-     "note": "19건",
+     "at": 1796313360,
+     "note": "18건",
      "ok": true
     }
    }
@@ -23587,6 +23736,10 @@
      [
       1796296118,
       54.5
+     ],
+     [
+      1796313360,
+      46.0
      ]
     ],
     "qfex-fdv-above-200m-one-day-after-launch": [
@@ -23861,6 +24014,10 @@
      [
       1796299708,
       48.5
+     ],
+     [
+      1796313360,
+      43.5
      ]
     ],
     "qfex-fdv-above-300m-one-day-after-launch": [
@@ -24437,6 +24594,10 @@
      [
       1796296118,
       35.0
+     ],
+     [
+      1796313360,
+      34.5
      ]
     ],
     "qfex-fdv-above-50m-one-day-after-launch": [
@@ -25085,6 +25246,10 @@
      [
       1796301505,
       55.0
+     ],
+     [
+      1796313360,
+      47.0
      ]
     ],
     "will-qfex-launch-a-token-by-december-31-2026": [
@@ -25649,6 +25814,10 @@
      [
       1796299708,
       49.5
+     ],
+     [
+      1796313360,
+      48.0
      ]
     ],
     "will-qfex-launch-a-token-by-june-30-2027": [
@@ -26228,10 +26397,6 @@
      ]
     ],
     "will-qfex-launch-a-token-by-september-30-2027": [
-     [
-      1795258559,
-      39.5
-     ],
      [
       1795262899,
       34.0
@@ -27027,6 +27192,10 @@
      [
       1796281718,
       37.5
+     ],
+     [
+      1796313360,
+      37.5
      ]
     ]
    },
@@ -27179,33 +27348,34 @@
      "389ae7e2092b",
      "dbcefac63a5f",
      "28cfb7b16f21",
-     "bfbcef3febb8"
+     "bfbcef3febb8",
+     "d3a5441e36e7"
     ]
    },
    "status": {
     "docs": {
-     "at": 1796301505,
+     "at": 1796313360,
      "note": "3/3 페이지",
      "ok": true
     },
     "feed": {
-     "at": 1796301505,
+     "at": 1796313360,
      "note": "18건",
      "ok": true
     },
     "news": {
-     "at": 1796301505,
-     "note": "22건",
+     "at": 1796313360,
+     "note": "13건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796301505,
+     "at": 1796313360,
      "note": "열린 시장 11개",
      "ok": true
     },
     "x:QFEX": {
-     "at": 1796301505,
-     "note": "20건",
+     "at": 1796313360,
+     "note": "21건",
      "ok": true
     }
    }
@@ -27915,10 +28085,6 @@
     ],
     "will-risex-launch-a-token-by-december-31-2027-20260708174012706": [
      [
-      1795091924,
-      49.0
-     ],
-     [
       1795120206,
       48.5
      ],
@@ -28281,10 +28447,6 @@
     ],
     "will-risex-launch-a-token-by-june-30-2027-20260708174012705": [
      [
-      1795091924,
-      41.0
-     ],
-     [
       1795120206,
       40.0
      ],
@@ -28639,6 +28801,10 @@
      [
       1796287116,
       40.0
+     ],
+     [
+      1796313360,
+      40.0
      ]
     ]
    },
@@ -28814,28 +28980,29 @@
      "18d791372005",
      "81b2cc775825",
      "d19f5a40be8f",
-     "d647df422092"
+     "d647df422092",
+     "8274260a365f"
     ]
    },
    "status": {
     "docs": {
-     "at": 1796301505,
+     "at": 1796313360,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796301505,
-     "note": "19건",
+     "at": 1796313360,
+     "note": "6건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796301505,
+     "at": 1796313360,
      "note": "열린 시장 3개",
      "ok": true
     },
     "x:risextrade": {
-     "at": 1796301505,
-     "note": "20건",
+     "at": 1796313360,
+     "note": "19건",
      "ok": true
     }
    }
@@ -30352,18 +30519,18 @@
    },
    "status": {
     "docs": {
-     "at": 1796301505,
+     "at": 1796313360,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796301505,
+     "at": 1796313360,
      "note": "3건",
      "ok": true
     },
     "x:TitanExchange_": {
-     "at": 1796301505,
-     "note": "11건",
+     "at": 1796313360,
+     "note": "9건",
      "ok": true
     }
    }
@@ -30375,7 +30542,7 @@
    "api_watch": {
     "pages": {
      "https://docs.txflow.com/api/exchange.md": {
-      "at": 1796301505,
+      "at": 1796313360,
       "state": "closed"
      }
     },
@@ -30723,32 +30890,34 @@
      "a450a900f0cf",
      "fc904e451121",
      "442af0fd9ea1",
-     "66076d0ef54c"
+     "66076d0ef54c",
+     "64f71ff95a03",
+     "8d688eba6ff7"
     ]
    },
    "status": {
     "api_watch": {
-     "at": 1796301505,
+     "at": 1796313360,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1796301505,
+     "at": 1796313360,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796301505,
+     "at": 1796313360,
      "note": "10건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796301505,
+     "at": 1796313360,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:TxFlow_L1": {
-     "at": 1796301505,
+     "at": 1796313360,
      "note": "18건",
      "ok": true
     }
@@ -30761,11 +30930,11 @@
    "api_watch": {
     "pages": {
      "https://docs.variational.io/technical-documentation/api.md": {
-      "at": 1796301505,
+      "at": 1796313360,
       "state": "closed"
      },
      "https://help.variational.io/en/articles/14766804-variational-api-access": {
-      "at": 1796301505,
+      "at": 1796313360,
       "state": "closed"
      }
     },
@@ -31487,10 +31656,6 @@
    "odds": {
     "variational-fdv-above-100m-one-day-after-launch-519": [
      [
-      1795091924,
-      97.4
-     ],
-     [
       1795120206,
       97.2
      ],
@@ -31824,10 +31989,6 @@
      ]
     ],
     "variational-fdv-above-1b-one-day-after-launch-636-229-681": [
-     [
-      1795091924,
-      68.0
-     ],
      [
       1795120206,
       66.0
@@ -32267,6 +32428,10 @@
      [
       1796301505,
       51.0
+     ],
+     [
+      1796313360,
+      50.5
      ]
     ],
     "variational-fdv-above-1pt5b-one-day-after-launch": [
@@ -32831,10 +32996,6 @@
     ],
     "variational-fdv-above-2b-one-day-after-launch-713-376-681": [
      [
-      1795091924,
-      24.1
-     ],
-     [
       1795120206,
       15.8
      ],
@@ -33269,6 +33430,10 @@
      [
       1796301505,
       11.9
+     ],
+     [
+      1796313360,
+      12.2
      ]
     ],
     "variational-fdv-above-300m-one-day-after-launch-777-637": [
@@ -33591,13 +33756,13 @@
      [
       1796301505,
       96.0
+     ],
+     [
+      1796313360,
+      95.8
      ]
     ],
     "variational-fdv-above-3b-one-day-after-launch-846-887-175": [
-     [
-      1795091924,
-      13.5
-     ],
      [
       1795120206,
       10.1
@@ -34121,10 +34286,6 @@
     ],
     "variational-fdv-above-4b-one-day-after-launch-174-657-695": [
      [
-      1795091924,
-      5.7
-     ],
-     [
       1795120206,
       5.6
      ],
@@ -34358,6 +34519,10 @@
      ],
      [
       1796287116,
+      2.6
+     ],
+     [
+      1796313360,
       2.6
      ]
     ],
@@ -34612,10 +34777,6 @@
      ]
     ],
     "variational-fdv-above-5b-one-day-after-launch-995-724-585": [
-     [
-      1795091924,
-      2.4
-     ],
      [
       1795120206,
       2.2
@@ -35241,13 +35402,13 @@
      [
       1796292510,
       69.5
+     ],
+     [
+      1796313360,
+      68.5
      ]
     ],
     "will-variational-launch-a-token-by-december-31-2026-577-621": [
-     [
-      1795342104,
-      70.5
-     ],
      [
       1795368240,
       71.6
@@ -36043,6 +36204,10 @@
      [
       1796301505,
       66.8
+     ],
+     [
+      1796313360,
+      67.2
      ]
     ]
    },
@@ -36140,7 +36305,8 @@
      "63ff03a5d8e4",
      "a2d8ff58e749",
      "e37f0bf3f6a9",
-     "02a9625ec7ec"
+     "02a9625ec7ec",
+     "a00d49eda428"
     ],
     "x:variational_io": [
      "21f25f747f75",
@@ -36291,38 +36457,40 @@
      "cb1775c94867",
      "eaf0541ad919",
      "e63dfbdbc78e",
-     "e7b8afe2791e"
+     "e7b8afe2791e",
+     "d467bdaafb11",
+     "9df47bd17254"
     ]
    },
    "status": {
     "api_watch": {
-     "at": 1796301505,
+     "at": 1796313360,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1796301505,
+     "at": 1796313360,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796301505,
-     "note": "24건",
+     "at": 1796313360,
+     "note": "26건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796301505,
+     "at": 1796313360,
      "note": "열린 시장 12개",
      "ok": true
     },
     "telegram": {
-     "at": 1796301505,
+     "at": 1796313360,
      "note": "20건",
      "ok": true
     },
     "x:variational_io": {
-     "at": 1796301505,
-     "note": "18건",
+     "at": 1796313360,
+     "note": "19건",
      "ok": true
     }
    }
