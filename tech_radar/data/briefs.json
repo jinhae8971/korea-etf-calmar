@@ -1,77 +1,13 @@
 {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "by": "claude-scheduled",
   "items": {
-    "hf:PaddlePaddle/PaddleOCR-VL-1.8": {
+    "gh-readme:opendatalab/OmniDocBench@c5c2b35c943f": {
       "importance": 5,
-      "what": "Baidu PaddlePaddle의 문서 파싱 VLM — PP-DocLayoutV4 레이아웃과 0.9B 인식 모델 2단계, 문서 이미지→텍스트·표·수식",
-      "perf": "OmniDocBench v1.6 97.44(자체 발표) vs 1위 Sangfor-OCR 97.12(공식 리더보드), A100 1장 초당 4.34쪽(자체 발표)",
-      "diff": "레이아웃을 PP-DocLayoutV4로 바꿔 촬영·변형 페이지 오류를 줄이고 희귀 문자·복잡한 표·수식 위주로 인식 데이터를 재구축(인식기 구조는 1.6과 동일)",
-      "for_us": "Apache-2.0·0.9B라 사내 GPU 자체 호스팅 유력 후보, 단 한국어 개별 수치가 없어 사내 한국어 스캔 문서로 TEDS·KIE 검증 필요",
-      "drop_reason": ""
-    },
-    "hf:PaddlePaddle/PP-DocLayoutV4": {
-      "importance": 3,
-      "what": "PaddleOCR-VL-1.8의 레이아웃 분석 모델 — 페이지 이미지에서 요소의 사각형 박스·종류·읽기 순서·페이지 왜곡을 한 번에 예측",
-      "perf": "레이아웃 시간 V3 대비 약 52% 감소, 시스템 단위 Wild-OmniDocBench 84.83 vs 91.18(VL-1.6 vs VL-1.8, 자체 발표)",
-      "diff": "V3의 마스크 기반 다각형 대신 사각형을 직접 회귀하고 변형 헤드로 기울기·전단·원근을 추정해 인식 전에 영역 이미지를 보정",
-      "for_us": "단독으로 쓸 수 있는 Apache-2.0 레이아웃 모델이라 한국어 인식기와 묶는 2단계 파이프라인의 스캔·촬영 문서 전처리로 시험해 볼 만함",
-      "drop_reason": ""
-    },
-    "hf:PaddlePaddle/PP-DocLayoutV4_safetensors": {
-      "importance": 1,
-      "what": "PP-DocLayoutV4 가중치를 safetensors 형식으로 낸 변환본(모델 카드 동일)",
-      "perf": "",
-      "diff": "",
-      "for_us": "",
-      "drop_reason": "형식 변환 파생본"
-    },
-    "arxiv:2612.04209": {
-      "importance": 1,
-      "what": "PaddleOCR-VL-1.8 기술 보고서 — 모델 항목과 같은 내용(PP-DocLayoutV4·롱테일 인식 데이터·처리량)",
-      "perf": "OmniDocBench v1.6 97.44(자체 발표), 기준표 비교는 모델 항목과 같음",
-      "diff": "",
-      "for_us": "",
-      "drop_reason": "VL-1.8 보고서 중복"
-    },
-    "arxiv:2612.03484": {
-      "importance": 2,
-      "what": "아랍어 문서 OCR용 오픈웨이트 VLM 2종(0.89B·4.75B) — 책·스캔·사진·표·신분증을 텍스트·Markdown(HTML 표)으로 읽고 발음 부호 보존",
-      "perf": "KITAB-Bench CER 0.111 vs 기존 최고 0.13, Misraj-DocOCR MARS 81.0 vs 77.8(4.75B, 자체 발표)",
-      "diff": "반복이 시작되는 지점에서 롤아웃을 분기하는 RL과 부호만 바꾼 counterfactual 쌍 학습으로 없는 부호 생성을 억제",
-      "for_us": "",
-      "drop_reason": "아랍어 전용 OCR"
-    },
-    "arxiv:2612.03383": {
-      "importance": 1,
-      "what": "엔드투엔드 레이아웃 분석에서 읽기 순서를 국소 직후 관계와 전역 상대 관계로 나눠 함께 예측하는 D²RO(PP-DocLayoutV4 탑재 기법)",
-      "perf": "기존 최고 대비 읽기 순서 Edit Distance 감소폭 Easy 18.99% → Hard 41.38%(자체 발표)",
-      "diff": "",
-      "for_us": "",
-      "drop_reason": "V4 읽기순서 기법"
-    },
-    "gh-pr:vllm-project/vllm#71637": {
-      "importance": 2,
-      "what": "vLLM에서 dots.ocr이 uint8 픽셀을 보내 GPU에서 정규화하도록 mm_device_do_normalize를 켜는 PR(열림)",
-      "perf": "켜고 끈 출력 토큰 동일, 속도 수치 없음",
-      "diff": "",
-      "for_us": "",
-      "drop_reason": "GPU 정규화 최적화"
-    },
-    "gh-pr:vllm-project/vllm#71612": {
-      "importance": 2,
-      "what": "vLLM에서 DeepSeek-OCR·Unlimited-OCR·Unlimited-OCR-2의 픽셀 정규화를 CPU에서 GPU로 옮기는 PR(열림)",
-      "perf": "켜고 끈 출력 토큰 동일, 속도 수치 없음",
-      "diff": "",
-      "for_us": "",
-      "drop_reason": "GPU 정규화 최적화"
-    },
-    "gh-rel:PaddlePaddle/PaddleOCR@v3.8.0": {
-      "importance": 4,
-      "what": "PaddleOCR-VL-1.8을 기본 문서 파싱 파이프라인으로 채택한 PaddleOCR 릴리스(저장소 Apache-2.0)",
-      "perf": "OmniDocBench v1.6 VL-1.8 97.44(자체 발표) vs 이전 VL-1.6 96.34(공식 리더보드)",
-      "diff": "vLLM 0.19.0 공용 서버 이미지와 온·오프라인 배포 이미지(NVIDIA·SM120) 제공, 페이지 보정 옵션·쪽 넘김 표·제목 계층 재구성 추가",
-      "for_us": "vLLM 서버·오프라인 이미지가 있어 폐쇄망 사내 GPU에 VL-1.8을 올려 처리량·한국어 정확도 PoC를 바로 시작할 수 있음",
+      "what": "NJUNLP가 SoMark OXR-1.0(1.3B)을 수식 인식 위주로 증류한 문서 파싱 VLM Ki-OCR의 OmniDocBench 공식 리더보드 등재",
+      "perf": "Ki-OCR이 Overall 97.27로 1위, 직전 1위 Sangfor-OCR 97.12·기반 모델 OXR-1.0 97.03(공식 리더보드)",
+      "diff": "MiniCPM-OCR 1.0을 교사로 수식만 증류해 OXR-1.0 대비 FormulaCDM 97.59 vs 96.93(공식 리더보드), 표 TEDS는 거의 같음",
+      "for_us": "OXR 라이선스상 매출·투자 규모 기준을 넘는 기업은 내부 사용에도 상업 계약이 필요하고 개선도 수식 위주라 사내 도입보다 비교 기준으로",
       "drop_reason": ""
     }
   }
