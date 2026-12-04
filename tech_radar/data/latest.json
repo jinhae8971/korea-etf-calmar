@@ -1,33 +1,28 @@
 {
- "as_of_kst": "2026-12-05 07:42",
- "candidates": 115,
- "inbox": {
-  "ocr": [
-   "gh-readme:opendatalab/OmniDocBench@c5c2b35c943f"
-  ]
- },
- "mode": "normal",
- "stage": "collect",
- "status": {
-  "arxiv": {
-   "errors": [],
-   "fail": 0,
-   "ok": 2
-  },
-  "github": {
-   "errors": [],
-   "fail": 0,
-   "ok": 16
-  },
-  "hf": {
-   "errors": [],
-   "fail": 0,
-   "ok": 28
-  },
-  "papers": {
-   "errors": [],
-   "fail": 0,
-   "ok": 0
+ "as_of_kst": "2026-12-05 08:03",
+ "brief": {
+  "ocr": {
+   "dropped": [],
+   "kept": [
+    [
+     "gh-readme:opendatalab/OmniDocBench@c5c2b35c943f",
+     5
+    ]
+   ],
+   "pending": []
   }
- }
+ },
+ "briefs_by": "claude-scheduled",
+ "inbox_date": "2026-12-05",
+ "messages": [
+  "<b>OCR·문서 파싱 신기술</b> · 12/05(토)\n후보 1건 중 1건 선별\n기준표: OmniDocBench v1.6_full 1위 Ki-OCR Overall 97.27 (12/04 갱신)\n\n<b>1. [주목] OmniDocBench 리더보드 갱신</b> · 발표 12/04\n무엇 — NJUNLP가 SoMark OXR-1.0(1.3B)을 수식 인식 위주로 증류한 문서 파싱 VLM Ki-OCR의 OmniDocBench 공식 리더보드 등재\n순위 변화 — Ki-OCR이 Overall 97.27로 1위, 직전 1위 Sangfor-OCR 97.12·기반 모델 OXR-1.0 97.03(공식 리더보드)\n핵심 — MiniCPM-OCR 1.0을 교사로 수식만 증류해 OXR-1.0 대비 FormulaCDM 97.59 vs 96.93(공식 리더보드), 표 TEDS는 거의 같음\n우리 과제 — OXR 라이선스상 매출·투자 규모 기준을 넘는 기업은 내부 사용에도 상업 계약이 필요하고 개선도 수식 위주라 사내 도입보다 비교 기준으로\n<a href=\"https://github.com/opendatalab/OmniDocBench/commit/c5c2b35c943f97ff4feecc582fdd46ca734aa3bf\">변경 내역</a>"
+ ],
+ "sent": [
+  {
+   "at_kst": "08:03:33",
+   "message_id": 10,
+   "topic": "ocr"
+  }
+ ],
+ "stage": "send"
 }
