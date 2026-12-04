@@ -1,7 +1,49 @@
 {
- "generated_at": 1796384308,
+ "generated_at": 1796386115,
  "name": "퍼프덱스 레이더",
  "recent_all": [
+  {
+   "detail": "User Positions: Return current positions and balance for the authenticated account, including linked isolated positions. Returns 503 when a current complete snapshot is unavailable.",
+   "family": "S2",
+   "grade": "WATCH",
+   "id": "8392eada589b",
+   "ref": {
+    "name": "문서 전체 목록",
+    "url": "https://docs.qfex.com/llms.txt"
+   },
+   "refute": "",
+   "refuted": false,
+   "signal": "doc_change",
+   "title": "공식 문서 '문서 전체 목록' 문구 변경",
+   "ts": 1796386115,
+   "venue": "qfex",
+   "venue_name": "QFEX"
+  },
+  {
+   "detail": "4th December 2026",
+   "family": "S2",
+   "grade": "WATCH",
+   "id": "00d565a1166d",
+   "ref": {
+    "added": [
+     "**4th December 2026**",
+     "Fix",
+     "**Correct default account labels.**",
+     "Fixed an issue where subaccounts could incorrectly be named main.",
+     "**4th December 2026**"
+    ],
+    "name": "변경 기록",
+    "removed": 0,
+    "url": "https://docs.qfex.com/websocket/changelog.md"
+   },
+   "refute": "",
+   "refuted": false,
+   "signal": "doc_change",
+   "title": "공식 문서 '변경 기록' 문구 변경",
+   "ts": 1796386115,
+   "venue": "qfex",
+   "venue_name": "QFEX"
+  },
   {
    "detail": "0x073f5644 → 0x91d40e48",
    "family": "S1",
@@ -5051,53 +5093,9 @@
    "ts": 1794563627,
    "venue": "lighter-rh",
    "venue_name": "Lighter RH"
-  },
-  {
-   "detail": "0xf89d7b9c → 0xb829e684",
-   "family": "S1",
-   "grade": "WATCH",
-   "id": "6f63717101b3",
-   "ref": {
-    "amount": 1000000.0,
-    "chain": "eth",
-    "from": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
-    "to": "0xb829e684df8e31b402a4d4aedf3bbc18a52e7589",
-    "tx": "0xe1e71533f25f81538f0382c80dc11e3cb68fac83ec54d7e303ba8dba9f8a68db"
-   },
-   "refute": "72시간 안에 받은 지갑에서 보낸 지갑으로 되돌아오면 해제",
-   "refute_kind": "data",
-   "refute_reason": "이동한 LIT가 72시간 안에 원래 지갑으로 돌아왔어요",
-   "refuted": true,
-   "refuted_at": 1794712108,
-   "signal": "eth_large",
-   "title": "이더리움 LIT 1.00M개 대량 이동",
-   "ts": 1794563615,
-   "venue": "lighter-rh",
-   "venue_name": "Lighter RH"
-  },
-  {
-   "detail": "/docs/risex/faq",
-   "family": "S2",
-   "grade": "WATCH",
-   "id": "b7f0ebdf439d",
-   "ref": {
-    "name": "문서 사이트 지도",
-    "url": "https://docs.risechain.com/sitemap.xml"
-   },
-   "refute": "",
-   "refuted": false,
-   "signal": "doc_change",
-   "title": "공식 문서 '문서 사이트 지도' 문구 변경",
-   "ts": 1794562704,
-   "venue": "risex",
-   "venue_name": "RISEx"
   }
  ],
  "runs": [
-  [
-   1796299708,
-   "d"
-  ],
   [
    1796301505,
    "d"
@@ -5221,6 +5219,10 @@
   [
    1796384308,
    "d"
+  ],
+  [
+   1796386115,
+   "d"
   ]
  ],
  "venues": [
@@ -5276,37 +5278,37 @@
    "site": "https://app.arcus.xyz/rewards",
    "sources": {
     "api": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "항목 19개",
      "ok": true
     },
     "blog": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "27건",
      "ok": true
     },
     "docs": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796384308,
-     "note": "19건",
+     "at": 1796386115,
+     "note": "32건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "열린 시장 0개",
      "ok": true
     },
     "telegram": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "20건",
      "ok": true
     },
     "x:arcus_xyz": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "19건",
      "ok": true
     }
@@ -5753,11 +5755,6 @@
    ],
    "id": "lighter-rh",
    "lb_hist": [
-    [
-     1795169303,
-     306600.445,
-     76163.266
-    ],
     [
      1795171110,
      306624.585,
@@ -7752,6 +7749,11 @@
      1796384308,
      360631.651,
      95517.04
+    ],
+    [
+     1796386115,
+     360641.519,
+     95522.305
     ]
    ],
    "level": "ALERT",
@@ -7759,10 +7761,6 @@
    "name": "Lighter RH",
    "odds": "",
    "rh_supply_hist": [
-    [
-     1795176502,
-     496618.3
-    ],
     [
      1795178313,
      499617.07
@@ -9346,62 +9344,66 @@
     [
      1796384308,
      529116.09
+    ],
+    [
+     1796386115,
+     529116.09
     ]
    ],
    "site": "https://robinhoodchain.lighter.xyz",
    "sources": {
     "ann": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "21건",
      "ok": true
     },
     "board": {
-     "at": 1796384308,
-     "note": "상위 10명 합계 360,632",
+     "at": 1796386115,
+     "note": "상위 10명 합계 360,642",
      "ok": true
     },
     "docs": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "4/4 페이지",
      "ok": true
     },
     "eth_transfers": {
-     "at": 1796384308,
-     "note": "147블록 · 대량 0건",
+     "at": 1796386115,
+     "note": "149블록 · 대량 0건",
      "ok": true
     },
     "frontend": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "모듈 179 · API 154",
      "ok": true
     },
     "news": {
-     "at": 1796384308,
-     "note": "139건",
+     "at": 1796386115,
+     "note": "69건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "열린 시장 0개",
      "ok": true
     },
     "rh_supply": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "529,116 LIT",
      "ok": true
     },
     "rh_transfers": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "대량 0건",
      "ok": true
     },
     "x:Lighter_xyz": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "18건",
      "ok": true
     },
     "x:vnovakovski": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "20건",
      "ok": true
     }
@@ -9414,6 +9416,46 @@
   {
    "api_watch": null,
    "events": [
+    {
+     "detail": "User Positions: Return current positions and balance for the authenticated account, including linked isolated positions. Returns 503 when a current complete snapshot is unavailable.",
+     "family": "S2",
+     "grade": "WATCH",
+     "id": "8392eada589b",
+     "ref": {
+      "name": "문서 전체 목록",
+      "url": "https://docs.qfex.com/llms.txt"
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "doc_change",
+     "title": "공식 문서 '문서 전체 목록' 문구 변경",
+     "ts": 1796386115,
+     "venue": "qfex"
+    },
+    {
+     "detail": "4th December 2026",
+     "family": "S2",
+     "grade": "WATCH",
+     "id": "00d565a1166d",
+     "ref": {
+      "added": [
+       "**4th December 2026**",
+       "Fix",
+       "**Correct default account labels.**",
+       "Fixed an issue where subaccounts could incorrectly be named main.",
+       "**4th December 2026**"
+      ],
+      "name": "변경 기록",
+      "removed": 0,
+      "url": "https://docs.qfex.com/websocket/changelog.md"
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "doc_change",
+     "title": "공식 문서 '변경 기록' 문구 변경",
+     "ts": 1796386115,
+     "venue": "qfex"
+    },
     {
      "detail": "Funding Schedules",
      "family": "S2",
@@ -9558,32 +9600,32 @@
    "level": "WATCH",
    "links": {},
    "name": "QFEX",
-   "odds": "토큰 출시 확률 12/31까지 1% · 27년 3/31까지 11% · 27년 6/30까지 16%",
+   "odds": "토큰 출시 확률 12/31까지 1% · 27년 3/31까지 13% · 27년 6/30까지 16%",
    "rh_supply_hist": null,
    "site": "https://www.qfex.com",
    "sources": {
     "docs": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "3/3 페이지",
      "ok": true
     },
     "feed": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "18건",
      "ok": true
     },
     "news": {
-     "at": 1796384308,
-     "note": "24건",
+     "at": 1796386115,
+     "note": "13건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "열린 시장 11개",
      "ok": true
     },
     "x:QFEX": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "20건",
      "ok": true
     }
@@ -10148,27 +10190,27 @@
    "site": "https://app.extended.exchange",
    "sources": {
     "docs": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796384308,
-     "note": "28건",
+     "at": 1796386115,
+     "note": "61건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "열린 시장 6개",
      "ok": true
     },
     "telegram": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "20건",
      "ok": true
     },
     "x:extendedapp": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "19건",
      "ok": true
     }
@@ -10423,32 +10465,32 @@
    "site": "https://omni.variational.io",
    "sources": {
     "api_watch": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "27건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "열린 시장 12개",
      "ok": true
     },
     "telegram": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "20건",
      "ok": true
     },
     "x:variational_io": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "18건",
      "ok": true
     }
@@ -10536,32 +10578,32 @@
    "level": "WATCH",
    "links": {},
    "name": "Pacifica",
-   "odds": "토큰 출시 확률 12/31까지 2% · 27년 3/31까지 28% · 27년 6/30까지 50%",
+   "odds": "토큰 출시 확률 12/31까지 2% · 27년 3/31까지 26% · 27년 6/30까지 50%",
    "rh_supply_hist": null,
    "site": "https://app.pacifica.fi",
    "sources": {
     "ann": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "3건",
      "ok": true
     },
     "docs": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796384308,
-     "note": "27건",
+     "at": 1796386115,
+     "note": "10건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "열린 시장 13개",
      "ok": true
     },
     "x:pacifica_fi": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "19건",
      "ok": true
     }
@@ -10618,27 +10660,27 @@
    "site": "https://app.txflow.com",
    "sources": {
     "api_watch": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "14건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:TxFlow_L1": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "18건",
      "ok": true
     }
@@ -10662,22 +10704,22 @@
    "site": "https://www.hello.trade",
    "sources": {
     "docs": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796384308,
-     "note": "8건",
+     "at": 1796386115,
+     "note": "7건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:hellotradeapp": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "20건",
      "ok": true
     }
@@ -10701,17 +10743,17 @@
    "site": "https://titanx.cc",
    "sources": {
     "docs": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "5건",
      "ok": true
     },
     "x:TitanExchange_": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "9건",
      "ok": true
     }
@@ -10845,27 +10887,27 @@
    "level": "WATCH",
    "links": {},
    "name": "RISEx",
-   "odds": "토큰 출시 확률 12/31까지 2% · 27년 6/30까지 40% · 27년 12/31까지 62%",
+   "odds": "토큰 출시 확률 12/31까지 2% · 27년 6/30까지 39% · 27년 12/31까지 62%",
    "rh_supply_hist": null,
    "site": "https://www.rise.trade",
    "sources": {
     "docs": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796384308,
-     "note": "6건",
+     "at": 1796386115,
+     "note": "7건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "열린 시장 3개",
      "ok": true
     },
     "x:risextrade": {
-     "at": 1796384308,
+     "at": 1796386115,
      "note": "19건",
      "ok": true
     }
