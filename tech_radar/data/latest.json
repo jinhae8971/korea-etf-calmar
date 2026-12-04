@@ -1,61 +1,33 @@
 {
- "as_of_kst": "2026-12-04 07:59",
- "brief": {
-  "ocr": {
-   "dropped": [
-    [
-     "hf:PaddlePaddle/PP-DocLayoutV4_safetensors",
-     "형식 변환 파생본"
-    ],
-    [
-     "arxiv:2612.04209",
-     "VL-1.8 보고서 중복"
-    ],
-    [
-     "arxiv:2612.03484",
-     "아랍어 전용 OCR"
-    ],
-    [
-     "arxiv:2612.03383",
-     "V4 읽기순서 기법"
-    ],
-    [
-     "gh-pr:vllm-project/vllm#71637",
-     "GPU 정규화 최적화"
-    ],
-    [
-     "gh-pr:vllm-project/vllm#71612",
-     "GPU 정규화 최적화"
-    ]
-   ],
-   "kept": [
-    [
-     "hf:PaddlePaddle/PaddleOCR-VL-1.8",
-     5
-    ],
-    [
-     "gh-rel:PaddlePaddle/PaddleOCR@v3.8.0",
-     4
-    ],
-    [
-     "hf:PaddlePaddle/PP-DocLayoutV4",
-     3
-    ]
-   ],
-   "pending": []
-  }
+ "as_of_kst": "2026-12-05 07:42",
+ "candidates": 115,
+ "inbox": {
+  "ocr": [
+   "gh-readme:opendatalab/OmniDocBench@c5c2b35c943f"
+  ]
  },
- "briefs_by": "claude-scheduled",
- "inbox_date": "2026-12-04",
- "messages": [
-  "<b>OCR·문서 파싱 신기술</b> · 12/04(금)\n후보 9건 중 3건 선별\n기준표: OmniDocBench v1.6_full 1위 Sangfor-OCR Overall 97.12 (11/26 갱신)\n\n<b>1. [주목] PaddlePaddle/PaddleOCR-VL-1.8</b> · apache-2.0(상업 가능) · 959M · 좋아요 355 · +변형 1\n무엇 — Baidu PaddlePaddle의 문서 파싱 VLM — PP-DocLayoutV4 레이아웃과 0.9B 인식 모델 2단계, 문서 이미지→텍스트·표·수식\nSOTA 대비 — OmniDocBench v1.6 97.44(자체 발표) vs 1위 Sangfor-OCR 97.12(공식 리더보드), A100 1장 초당 4.34쪽(자체 발표)\n핵심 차이 — 레이아웃을 PP-DocLayoutV4로 바꿔 촬영·변형 페이지 오류를 줄이고 희귀 문자·복잡한 표·수식 위주로 인식 데이터를 재구축(인식기 구조는 1.6과 동일)\n우리 과제 — Apache-2.0·0.9B라 사내 GPU 자체 호스팅 유력 후보, 단 한국어 개별 수치가 없어 사내 한국어 스캔 문서로 TEDS·KIE 검증 필요\n<a href=\"https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8\">모델</a> · <a href=\"https://arxiv.org/abs/2612.04209\">논문</a>\n\n<b>2. PaddleOCR v3.8.0</b> · 12/03\n무엇 — PaddleOCR-VL-1.8을 기본 문서 파싱 파이프라인으로 채택한 PaddleOCR 릴리스(저장소 Apache-2.0)\n성능 변화 — OmniDocBench v1.6 VL-1.8 97.44(자체 발표) vs 이전 VL-1.6 96.34(공식 리더보드)\n핵심 변경 — vLLM 0.19.0 공용 서버 이미지와 온·오프라인 배포 이미지(NVIDIA·SM120) 제공, 페이지 보정 옵션·쪽 넘김 표·제목 계층 재구성 추가\n우리 과제 — vLLM 서버·오프라인 이미지가 있어 폐쇄망 사내 GPU에 VL-1.8을 올려 처리량·한국어 정확도 PoC를 바로 시작할 수 있음\n<a href=\"https://github.com/PaddlePaddle/PaddleOCR/releases/tag/v3.8.0\">릴리스 노트</a>\n\n<b>3. PaddlePaddle/PP-DocLayoutV4</b> · apache-2.0(상업 가능) · 좋아요 11 · +변형 1\n무엇 — PaddleOCR-VL-1.8의 레이아웃 분석 모델 — 페이지 이미지에서 요소의 사각형 박스·종류·읽기 순서·페이지 왜곡을 한 번에 예측\nSOTA 대비 — 레이아웃 시간 V3 대비 약 52% 감소, 시스템 단위 Wild-OmniDocBench 84.83 vs 91.18(VL-1.6 vs VL-1.8, 자체 발표)\n핵심 차이 — V3의 마스크 기반 다각형 대신 사각형을 직접 회귀하고 변형 헤드로 기울기·전단·원근을 추정해 인식 전에 영역 이미지를 보정\n우리 과제 — 단독으로 쓸 수 있는 Apache-2.0 레이아웃 모델이라 한국어 인식기와 묶는 2단계 파이프라인의 스캔·촬영 문서 전처리로 시험해 볼 만함\n<a href=\"https://huggingface.co/PaddlePaddle/PP-DocLayoutV4\">모델</a> · <a href=\"https://arxiv.org/abs/2612.04209\">논문</a>\n\n제외 6건: PP-DocLayoutV4_safetensors(형식 변환 파생본) · PaddleOCR-VL-1.8: Higher Accuracy, Fa…(VL-1.8 보고서 중복) · Nuqta OCR: Open Vision-Language Model…(아랍어 전용 OCR) · D$^2$RO: Local-Global Dual-Relation R…(V4 읽기순서 기법) 외 2건\n일부 수집 실패: arXiv 1건(HF 논문 검색으로 보완)"
- ],
- "sent": [
-  {
-   "at_kst": "07:59:24",
-   "message_id": 9,
-   "topic": "ocr"
+ "mode": "normal",
+ "stage": "collect",
+ "status": {
+  "arxiv": {
+   "errors": [],
+   "fail": 0,
+   "ok": 2
+  },
+  "github": {
+   "errors": [],
+   "fail": 0,
+   "ok": 16
+  },
+  "hf": {
+   "errors": [],
+   "fail": 0,
+   "ok": 28
+  },
+  "papers": {
+   "errors": [],
+   "fail": 0,
+   "ok": 0
   }
- ],
- "stage": "send"
+ }
 }
