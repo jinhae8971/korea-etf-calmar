@@ -261,6 +261,10 @@
   [
    1796355513,
    "d"
+  ],
+  [
+   1796357309,
+   "d"
   ]
  ],
  "scope": [
@@ -839,37 +843,37 @@
    },
    "status": {
     "api": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "항목 19개",
      "ok": true
     },
     "blog": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "27건",
      "ok": true
     },
     "docs": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "19건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "열린 시장 0개",
      "ok": true
     },
     "telegram": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "20건",
      "ok": true
     },
     "x:arcus_xyz": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "19건",
      "ok": true
     }
@@ -4851,6 +4855,10 @@
      [
       1796346682,
       17.5
+     ],
+     [
+      1796357309,
+      15.0
      ]
     ],
     "extended-listed-on-revolut-within-30-days-of-tge": [
@@ -5428,10 +5436,6 @@
      ]
     ],
     "extended-listed-on-upbit-within-30-days-of-tge": [
-     [
-      1795147708,
-      23.5
-     ],
      [
       1795149501,
       26.5
@@ -6261,29 +6265,29 @@
    },
    "status": {
     "docs": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "57건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "열린 시장 6개",
      "ok": true
     },
     "telegram": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "20건",
      "ok": true
     },
     "x:extendedapp": {
-     "at": 1796355513,
-     "err": "X 수집 실패: https://xcancel.com/extendedapp/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/extendedapp/statuses → HTTP 404",
-     "ok": false
+     "at": 1796357309,
+     "note": "19건",
+     "ok": true
     }
    }
   },
@@ -6431,22 +6435,22 @@
    },
    "status": {
     "docs": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "7건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:hellotradeapp": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "20건",
      "ok": true
     }
@@ -6851,8 +6855,8 @@
    "api_flat": null,
    "calm_since": null,
    "cursors": {
-    "eth": 26554154,
-    "rh": 129516490
+    "eth": 26554301,
+    "rh": 129533240
    },
    "doc_moves": {
     "https://docs.lighter.xyz/points-program.md": {
@@ -9517,7 +9521,10 @@
       "tx": "0xee299766fe83592a1e639c1f162aabc01c9a0767a5b0b1d949828271d89c1c09"
      },
      "refute": "72시간 안에 받은 지갑에서 보낸 지갑으로 되돌아오면 해제",
-     "refuted": false,
+     "refute_kind": "data",
+     "refute_reason": "이동한 LIT가 72시간 안에 원래 지갑으로 돌아왔어요",
+     "refuted": true,
+     "refuted_at": 1796357309,
      "signal": "eth_large",
      "title": "이더리움 LIT 1.46M개 대량 이동",
      "ts": 1796304011,
@@ -9561,6 +9568,25 @@
      "signal": "eth_pool_cumulative",
      "title": "같은 지갑에서 7일간 LIT 12.17M개 출금 (포인트 풀 규모)",
      "ts": 1796353716,
+     "venue": "lighter-rh"
+    },
+    {
+     "detail": "0x91d40e48 → 0x073f5644",
+     "family": "S1",
+     "grade": "WATCH",
+     "id": "26e6c0d94cfc",
+     "ref": {
+      "amount": 2397298.63,
+      "chain": "eth",
+      "from": "0x91d40e4818f4d4c57b4578d9eca6afc92ac8debe",
+      "to": "0x073f564419b625a45d8aea3bb0de4d5647113ad7",
+      "tx": "0x9f3c2e987617d3878dba7542e608ada819dc5ba40870c150797ef41df7a85b11"
+     },
+     "refute": "72시간 안에 받은 지갑에서 보낸 지갑으로 되돌아오면 해제",
+     "refuted": false,
+     "signal": "eth_large",
+     "title": "이더리움 LIT 2.40M개 대량 이동",
+     "ts": 1796355587,
      "venue": "lighter-rh"
     }
    ],
@@ -10034,14 +10060,17 @@
      "to": "0x91d40e4818f4d4c57b4578d9eca6afc92ac8debe",
      "ts": 1796304011,
      "tx": "0xee299766fe83592a1e639c1f162aabc01c9a0767a5b0b1d949828271d89c1c09"
+    },
+    {
+     "amount": 2397298.63,
+     "block": 26554163,
+     "from": "0x91d40e4818f4d4c57b4578d9eca6afc92ac8debe",
+     "to": "0x073f564419b625a45d8aea3bb0de4d5647113ad7",
+     "ts": 1796355587,
+     "tx": "0x9f3c2e987617d3878dba7542e608ada819dc5ba40870c150797ef41df7a85b11"
     }
    ],
    "lb_hist": [
-    [
-     1794044306,
-     271363.51,
-     65158.125
-    ],
     [
      1794046098,
      271375.537,
@@ -14036,6 +14065,11 @@
      1796355513,
      360386.851,
      95362.555
+    ],
+    [
+     1796357309,
+     360395.476,
+     95367.734
     ]
    ],
    "level": "ALERT",
@@ -14371,10 +14405,6 @@
    "odds_titles": {},
    "pm_seen": [],
    "rh_supply_hist": [
-    [
-     1795147708,
-     495722.24
-    ],
     [
      1795149501,
      495722.24
@@ -15954,6 +15984,10 @@
     [
      1796355513,
      529116.09
+    ],
+    [
+     1796357309,
+     529116.09
     ]
    ],
    "seeded": true,
@@ -16125,57 +16159,57 @@
    },
    "status": {
     "ann": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "21건",
      "ok": true
     },
     "board": {
-     "at": 1796355513,
-     "note": "상위 10명 합계 360,387",
+     "at": 1796357309,
+     "note": "상위 10명 합계 360,395",
      "ok": true
     },
     "docs": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "4/4 페이지",
      "ok": true
     },
     "eth_transfers": {
-     "at": 1796355513,
-     "note": "149블록 · 대량 0건",
+     "at": 1796357309,
+     "note": "147블록 · 대량 1건",
      "ok": true
     },
     "frontend": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "모듈 180 · API 154",
      "ok": true
     },
     "news": {
-     "at": 1796355513,
-     "note": "113건",
+     "at": 1796357309,
+     "note": "139건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "열린 시장 0개",
      "ok": true
     },
     "rh_supply": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "529,116 LIT",
      "ok": true
     },
     "rh_transfers": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "대량 0건",
      "ok": true
     },
     "x:Lighter_xyz": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "18건",
      "ok": true
     },
     "x:vnovakovski": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "20건",
      "ok": true
     }
@@ -17239,13 +17273,13 @@
      [
       1796341114,
       1.7
+     ],
+     [
+      1796357309,
+      1.6
      ]
     ],
     "pacifica-fdv-above-200m-one-day-after-launch": [
-     [
-      1795147708,
-      3.9
-     ],
      [
       1795171110,
       3.9
@@ -20177,6 +20211,10 @@
      [
       1796355513,
       2.0
+     ],
+     [
+      1796357309,
+      2.1
      ]
     ],
     "will-pacifica-launch-a-token-by-december-31-2026": [
@@ -21731,10 +21769,6 @@
     ],
     "will-pacifica-launch-a-token-by-march-31-2027": [
      [
-      1795147708,
-      18.0
-     ],
-     [
       1795149501,
       19.0
      ],
@@ -22485,27 +22519,27 @@
    },
    "status": {
     "ann": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "3건",
      "ok": true
     },
     "docs": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796355513,
-     "note": "27건",
+     "at": 1796357309,
+     "note": "10건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "열린 시장 13개",
      "ok": true
     },
     "x:pacifica_fi": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "18건",
      "ok": true
     }
@@ -23611,6 +23645,10 @@
      [
       1796353716,
       50.0
+     ],
+     [
+      1796357309,
+      45.5
      ]
     ],
     "qfex-fdv-above-200m-one-day-after-launch": [
@@ -23913,6 +23951,10 @@
      [
       1796355513,
       44.0
+     ],
+     [
+      1796357309,
+      45.0
      ]
     ],
     "qfex-fdv-above-300m-one-day-after-launch": [
@@ -25213,6 +25255,10 @@
      [
       1796355513,
       55.0
+     ],
+     [
+      1796357309,
+      56.5
      ]
     ],
     "will-qfex-launch-a-token-by-december-31-2026": [
@@ -25797,13 +25843,13 @@
      [
       1796351907,
       53.5
+     ],
+     [
+      1796357309,
+      55.0
      ]
     ],
     "will-qfex-launch-a-token-by-june-30-2027": [
-     [
-      1795147708,
-      28.5
-     ],
      [
       1795149501,
       29.0
@@ -27307,27 +27353,27 @@
    },
    "status": {
     "docs": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "3/3 페이지",
      "ok": true
     },
     "feed": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "18건",
      "ok": true
     },
     "news": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "13건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "열린 시장 11개",
      "ok": true
     },
     "x:QFEX": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "20건",
      "ok": true
     }
@@ -28907,22 +28953,22 @@
    },
    "status": {
     "docs": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "7건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "열린 시장 3개",
      "ok": true
     },
     "x:risextrade": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "19건",
      "ok": true
     }
@@ -30442,17 +30488,17 @@
    },
    "status": {
     "docs": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "4건",
      "ok": true
     },
     "x:TitanExchange_": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "9건",
      "ok": true
     }
@@ -30465,7 +30511,7 @@
    "api_watch": {
     "pages": {
      "https://docs.txflow.com/api/exchange.md": {
-      "at": 1796355513,
+      "at": 1796357309,
       "state": "closed"
      }
     },
@@ -30822,28 +30868,28 @@
    },
    "status": {
     "api_watch": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "10건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:TxFlow_L1": {
-     "at": 1796355513,
-     "note": "18건",
+     "at": 1796357309,
+     "note": "20건",
      "ok": true
     }
    }
@@ -30855,11 +30901,11 @@
    "api_watch": {
     "pages": {
      "https://docs.variational.io/technical-documentation/api.md": {
-      "at": 1796355513,
+      "at": 1796357309,
       "state": "closed"
      },
      "https://help.variational.io/en/articles/14766804-variational-api-access": {
-      "at": 1796355513,
+      "at": 1796357309,
       "state": "closed"
      }
     },
@@ -32362,6 +32408,10 @@
      [
       1796351907,
       48.5
+     ],
+     [
+      1796357309,
+      47.5
      ]
     ],
     "variational-fdv-above-1pt5b-one-day-after-launch": [
@@ -32962,6 +33012,10 @@
      [
       1796355513,
       97.2
+     ],
+     [
+      1796357309,
+      97.4
      ]
     ],
     "variational-fdv-above-2b-one-day-after-launch-713-376-681": [
@@ -33746,10 +33800,6 @@
     ],
     "variational-fdv-above-3b-one-day-after-launch-846-887-175": [
      [
-      1795147708,
-      10.2
-     ],
-     [
       1795167518,
       10.4
      ],
@@ -34272,6 +34322,10 @@
      [
       1796355513,
       6.5
+     ],
+     [
+      1796357309,
+      6.6
      ]
     ],
     "variational-fdv-above-4b-one-day-after-launch-174-657-695": [
@@ -35006,10 +35060,6 @@
     ],
     "variational-fdv-above-800m-one-day-after-launch-842-835-884": [
      [
-      1795147708,
-      78.5
-     ],
-     [
       1795149501,
       79.0
      ],
@@ -35356,13 +35406,13 @@
      [
       1796355513,
       68.5
+     ],
+     [
+      1796357309,
+      68.0
      ]
     ],
     "will-variational-launch-a-token-by-december-31-2026-577-621": [
-     [
-      1795477108,
-      70.9
-     ],
      [
       1795478901,
       70.8
@@ -36158,6 +36208,10 @@
      [
       1796355513,
       69.8
+     ],
+     [
+      1796357309,
+      69.9
      ]
     ]
    },
@@ -36418,32 +36472,32 @@
    },
    "status": {
     "api_watch": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796355513,
-     "note": "26건",
+     "at": 1796357309,
+     "note": "23건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "열린 시장 12개",
      "ok": true
     },
     "telegram": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "20건",
      "ok": true
     },
     "x:variational_io": {
-     "at": 1796355513,
+     "at": 1796357309,
      "note": "18건",
      "ok": true
     }
