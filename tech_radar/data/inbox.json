@@ -1,43 +1,9 @@
 {
  "bootstrap_seen": [],
- "date": "2026-12-05",
+ "date": "2026-12-06",
  "first": false,
- "made_at_kst": "2026-12-05 07:42",
+ "made_at_kst": "2026-12-06 07:42",
  "mode": "normal",
  "note": "",
- "topics": [
-  {
-   "covered": [],
-   "focus": "에이전트 개발용 문서 OCR 내재화 — 사내 GPU에 올릴 오픈 VLM·OCR로 상용 OCR API를 대체·축소한다. 중요: 한국어·스캔 문서 정확도, 표 구조(TEDS)·KIE 필드 정확도, 처리량(초당 페이지), vLLM 서빙 가능 여부, 상업적 이용이 가능한 라이선스(매출·규모 제한이 있는 라이선스는 대기업 사용 불가로 본다).",
-   "id": "ocr",
-   "items": [
-    {
-     "evidence": "[README 변경분 — '(삭제)' 표시 외에는 추가된 줄]\n[2026/12/04] Added Ki-OCR leaderboard results.\nKi-OCR | Specialized VLMs | 1.3B | 97.27 | 0.0241 | 97.5894 | 96.6351 | 98.4606 | 0.1203\n(삭제) 97.12 | 97.12\n(삭제) 97.11 | 97.11\n(삭제) 0.0244 | 0.0244\n(삭제) 98.44 | 98.44\n(삭제) 0.025846 | 0.025846",
-     "header": "종류: 리더보드 갱신 | 이름: OmniDocBench README 갱신 — add ki-ocr leadboard | 정보: 12/04 | 링크: https://github.com/opendatalab/OmniDocBench/commit/c5c2b35c943f97ff4feecc582fdd46ca734aa3bf",
-     "item": {
-      "extra": {
-       "repo": "opendatalab/OmniDocBench",
-       "sha": "c5c2b35c943f97ff4feecc582fdd46ca734aa3bf"
-      },
-      "facts": [
-       "12/04"
-      ],
-      "id": "gh-readme:opendatalab/OmniDocBench@c5c2b35c943f",
-      "kind": "readme",
-      "score": 0,
-      "title": "OmniDocBench README 갱신 — add ki-ocr leadboard",
-      "topic": "ocr",
-      "url": "https://github.com/opendatalab/OmniDocBench/commit/c5c2b35c943f97ff4feecc582fdd46ca734aa3bf",
-      "when": "2026-12-04T02:41:22+00:00"
-     },
-     "reference": "[기준표] OmniDocBench v1.6_full 공식 리더보드(2026-12-04 갱신), Overall 순, 전체 42개\n1. Ki-OCR (1.3B, Specialized VLMs) Overall 97.27 · TextEdit↓ 0.0241 · FormulaCDM 97.5894 · TableTEDS 96.6351 · ReadOrderEdit↓ 0.1203\n2. Sangfor-OCR (1.2B, Specialized VLMs) Overall 97.12 · TextEdit↓ 0.0288 · FormulaCDM 98.5932 · TableTEDS 95.6527 · ReadOrderEdit↓ 0.1174\n3. Youtu-Parsing-Omni (5B, Omni-modal Parser) Overall 97.11 · TextEdit↓ 0.026 · FormulaCDM 96.84 · TableTEDS 97.13 · ReadOrderEdit↓ 0.11\n4. OXR-1.0 (1.3B, Specialized VLMs) Overall 97.03 · TextEdit↓ 0.0244 · FormulaCDM 96.93 · TableTEDS 96.61 · ReadOrderEdit↓ 0.1216\n5. TeleOCR (1.2B, Specialized VLMs) Overall 96.91 · TextEdit↓ 0.0267 · FormulaCDM 96.5895 · TableTEDS 96.8183 · ReadOrderEdit↓ 0.1184\n6. OvisOCR3 (0.8B, Specialized VLMs) Overall 96.6861 · TextEdit↓ 0.025846 · FormulaCDM 97.6571 · TableTEDS 94.9858 · ReadOrderEdit↓ 0.113291\n7. OvisOCR2 (0.8B, Specialized VLMs) Overall 96.47 · TextEdit↓ 0.0265 · FormulaCDM 97.4854 · TableTEDS 94.5842 · ReadOrderEdit↓ 0.112\n8. MiniCPM-OCR 1.0 (1.3B, Specialized VLMs) Overall 96.44 · TextEdit↓ 0.0316 · FormulaCDM 98.0814 · TableTEDS 94.3999 · ReadOrderEdit↓ 0.1269\n9. PaddleOCR-VL-1.6 (0.9B, Specialized VLMs) Overall 96.34 · TextEdit↓ 0.0326 · FormulaCDM 97.5304 · TableTEDS 94.7619 · ReadOrderEdit↓ 0.1278\n10. MinerU2.5-Pro (1.2B, Specialized VLMs) Overall 95.75 · TextEdit↓ 0.036 · FormulaCDM 97.45 · TableTEDS 93.42 · ReadOrderEdit↓ 0.120\n(이 항목은 기준표에 아직 없음)"
-    }
-   ],
-   "n_candidates": 1,
-   "over_cap": [],
-   "reference_headline": "기준표: OmniDocBench v1.6_full 1위 Ki-OCR Overall 97.27 (12/04 갱신)",
-   "rules": "너는 매일 아침 OCR·문서 파싱 신기술 소식을 골라 정리하는 기술 레이더 편집자다. 독자는 이 분야를 잘 아는 그룹장이고 휴대폰으로 항목당 10초 안에 읽는다.\n1. 숫자는 그 항목의 evidence 와 reference 에 적힌 것만 그대로 옮긴다. 근거에 없는 숫자를 만들거나 차이·비율을 계산하지 않는다. 비교는 \"A 85.24 vs B 78.50\"처럼 두 값을 나란히 쓴다.\n2. 원문(모델 카드·논문·릴리스 노트)이 스스로 밝힌 수치 뒤에는 \"(자체 발표)\", reference(공식 리더보드)에서 가져온 수치 뒤에는 \"(공식 리더보드)\"를 붙인다.\n3. perf: 같은 벤치가 reference 에 있으면 기준표 1위·상위권과 비교한다. 다른 벤치뿐이면 원문이 비교한 가장 강한 상대와의 수치를 쓴다. 벤치 수치가 없으면 \"공개 벤치 수치 없음\"이라고만 쓴다.\n4. 릴리스·PR이면 perf에 이전 버전 대비 정확도·속도 변화(수치가 있으면), diff에 새로 지원하는 모델·기능을 쓴다. 리더보드 갱신이면 perf에 새로 오른 모델과 순위·점수를 쓴다.\n5. what: 무엇인지(누가 만든, 어떤 구조·크기, 입력→출력). diff: 기존 대표 모델·도구와 다른 핵심 기능 1~2개.\n6. for_us: 우리 과제(아래 focus) 관점의 시사점 한 문장 — 라이선스(매출·규모 제한이 있으면 대기업은 쓸 수 없다고 본다)·한국어·서빙 방식 같은 실제 제약을 포함. 관련이 없으면 빈 문자열.\n7. 각 필드는 한국어 한 문장, 90자 이내. 모델·벤치·기술 이름은 영어 그대로 쓰고 홍보성 표현은 뺀다.\n8. importance: 5=SOTA 경신·근접(기준표 상위 3위권 또는 그에 준하는 자체 발표)이거나 우리 과제에 바로 쓸 수 있음 / 4=의미 있는 성능 향상·새 모델 지원·큰 속도 개선 / 3=참고할 만한 새 기능·방법 / 2=소규모 개선·버그 수정·문서·의존성 변경 / 1=주제와 무관·파생본·중복.\n9. drop_reason: importance가 2 이하일 때 제외 사유를 15자 이내로(예: \"버그 수정 위주\", \"웹 HTML 추출용\"). 3 이상이면 빈 문자열.",
-   "title": "OCR·문서 파싱"
-  }
- ]
+ "topics": []
 }
