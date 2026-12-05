@@ -189,6 +189,7 @@ class DayTest(unittest.TestCase):
         c = bc.Conductor(CFG, w, now_fn=w.clock, sleep_fn=w.sleep, out=lambda *_: None, standalone=bc.STANDALONE)
         c.run()
         self.assertEqual([t for t, wf in w.dispatches if wf == "tech-radar.yml"], ["07:41:00"])
+        self.assertEqual([t for t, wf in w.dispatches if wf == "btc-tranche-alert.yml"], ["07:41:00"])   # 밤사이 보류 알림
         self.assertEqual(hub_times(w), ["08:00:30", "08:10:30", "08:20:30", "08:30:30", "08:40:30", "08:50:30", "09:05:30"])
 
     def test_standalone_failure_does_not_stop_briefs(self):

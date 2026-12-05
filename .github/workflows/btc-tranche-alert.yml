@@ -1,0 +1,84 @@
+name: BTC Tranche Alert
+
+# BTC 분할매수 알림 (2026-12-05 영길님 "응 걸어놔") — BTC 매크로 레이더 부속.
+# 12/05 분할매수 계획의 2차($40,000·$38,000 터치)·3차(주봉 종가 > 실현가격) 조건을 10분마다 판정해
+# BTC 매크로 레이더와 같은 봇(@spytltgld_strategy_bot, HUB_BOT_TOKEN)으로 바로 보낸다. 코드 btc_macro/tranche_alert.py.
+# 야간(KST 22~07시)에 생긴 알림은 btc_macro/data/tranche_state.json 의 pending 에 두었다가 07시 이후 첫 실행에서 보낸다.
+# 아침 cron 이 몇 시간씩 밀리므로 Brief Conductor 가 07:41 에 한 번 깨운다(.github/scripts/brief_conductor.py STANDALONE).
+# 세션 토큰으로 workflow_dispatch 가 막히면 ops/kick/btc-tranche.txt 에 시각 한 줄을 커밋하면 바로 돈다.
+# 데이터 오류로는 잡을 실패시키지 않는다(10분 cron 실패 메일 방지) — 6시간 넘게 판정이 실패하면 하루 1회 점검 알림.
+on:
+  schedule:
+    - cron: "4-59/10 * * * *"   # 매시 :04 :14 :24 :34 :44 :54 (정각·30분 혼잡 슬롯 회피)
+  push:
+    branches: [main]
+    paths: ["ops/kick/btc-tranche.txt"]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check = 평소 판정 · status = 지금 상태 1회 발송(야간 제외)"
+        type: choice
+        options: [check, status]
+        default: check
+
+permissions:
+  contents: write
+
+concurrency:
+  group: btc-tranche-alert
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  alert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Test gate
+        run: |
+          set -euo pipefail
+          cd btc_macro && python3 -m unittest discover -s tests -p "test_tranche_alert.py"
+
+      - name: Check & send
+        env:
+          HUB_BOT_TOKEN: ${{ secrets.HUB_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MODE_INPUT: ${{ inputs.mode }}
+          TZ: "Asia/Seoul"
+        run: |
+          set -euo pipefail
+          MODE="${MODE_INPUT:-check}"
+          if [[ ! "$MODE" =~ ^(check|status)$ ]]; then
+            echo "::error::mode 값 오류: ${MODE}"
+            exit 1
+          fi
+          python3 btc_macro/tranche_alert.py --mode "$MODE"
+
+      - name: Commit state
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add btc_macro/data/tranche_state.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "변경 없음 — 커밋 생략"
+            exit 0
+          fi
+          STAMP="$(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
+          git commit -m "chore(btc-tranche): state ${STAMP} KST"
+          for i in 1 2 3; do
+            if python3 "$GITHUB_WORKSPACE/.github/scripts/verified_push.py"; then exit 0; fi
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            sleep $((i * 5))
+          done
+          echo "::error::3회 시도 후에도 푸시 실패"; exit 1

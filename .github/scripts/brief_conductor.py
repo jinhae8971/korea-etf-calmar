@@ -47,7 +47,8 @@ SAME_JOB = {"kospi_wave": "kospi_levels"}
 # 다른 레포에서 수집하고 허브가 실행마다 받아 가는 소스 — 여기선 신선도만 본다(수집 깨우기는 Claude 예약작업 몫).
 REMOTE = {"ai_credit": "repos/jinhae8971/ai-credit-radar/contents/docs/hub/latest.json?ref=main"}
 # 허브를 거치지 않고 자기 봇으로 직접 보내는 잡 — 지휘 중 이 시각(KST) 뒤에 한 번만 깨운다. 하루 1회·발송 창은 잡이 지킨다.
-STANDALONE = {"tech-radar.yml": "07:41"}       # 2026-12-01 OCR·L2 라우팅 레이더 → @work_assi_my_bot
+STANDALONE = {"tech-radar.yml": "07:41",       # 2026-12-01 OCR·L2 라우팅 레이더 → @work_assi_my_bot
+              "btc-tranche-alert.yml": "07:41"}   # 2026-12-05 BTC 분할매수 알림 — 밤사이 보류된 알림을 아침에 내보냄
 
 DEADLINE = "10:40"        # 여기까지 못 끝낸 건 허브의 지연 알림과 기존 cron 에 맡긴다
 LATE_GRACE = timedelta(minutes=25)   # 상한 뒤에 시작하면(수동 복구) 시작 후 이만큼만 따라잡기
