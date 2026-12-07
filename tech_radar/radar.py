@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Tech Radar — OCR·L2(시맨틱) 라우팅 신기술 아침 알림 (2026-12-01 영길님 요청).
+2026-12-08 영길님 요청("엔비디아 칩네모같은 특화모델도 추가") — 세 번째 주제 '도메인 특화 sLLM'(settings.json 의 domain).
 
 원천을 하루 한 번 확인해 새 항목을 골라 @work_assi_my_bot(시크릿 WORK_BOT_TOKEN)으로 보낸다.
   · arXiv        — 기술보고서가 모델 공개보다 먼저 나오는 경우가 많다(Granite Docling V2: 논문 11/27 → 모델 11/30).
@@ -673,8 +674,9 @@ def run_collect(mode: str, http: Http, env: dict, now: datetime, cfg: dict, stat
         recent = [x for x in st.get("sent_log", []) if x.get("date", "") >= (now - timedelta(days=30)).strftime("%Y-%m-%d")]
         cnt = {t["id"]: sum(x.get("count", 0) for x in recent if x.get("topic") == t["id"]) for t in cfg["topics"]}
         try:
+            per_topic = " · ".join(f"{esc(t.get('short') or t['title'])} {cnt.get(t['id'], 0)}건" for t in cfg["topics"])
             send_telegram(http, token, chat, f"<b>기술 레이더</b> · {now:%m/%d}({WD[now.weekday()]})\n정상 동작 중이에요. "
-                                             f"지난 30일 알림 OCR {cnt.get('ocr', 0)}건 · L2 {cnt.get('l2', 0)}건")
+                                             f"지난 30일 알림 {per_topic}")
             st["heartbeat_month"] = month
         except SendError as e:
             out(f"생존 신고 발송 실패: {e}")

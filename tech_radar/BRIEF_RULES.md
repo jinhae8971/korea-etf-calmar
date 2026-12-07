@@ -13,7 +13,9 @@
 ## inbox.json 읽는 법
 
 - `date`: KST 날짜. 오늘 날짜가 아니면 아직 수집 전이다.
-- `topics[]`: 주제(ocr·l2)마다 `focus`(우리 과제), `rules`(아래 규칙과 같음), `reference_headline`, `items[]`.
+- `topics[]`: 주제(ocr·l2·domain)마다 `focus`(우리 과제), `rules`(아래 규칙과 같음), `reference_headline`, `items[]`.
+  `domain`(도메인 특화 sLLM)은 2026-12-08 영길님 요청("엔비디아 칩네모같은 특화모델도 추가")으로 더한 주제다.
+  공식 기준표가 없어 `reference` 가 비어 있다 — perf 는 원문이 비교한 범용 기반 모델·가장 강한 상대와의 도메인 벤치 수치로 쓴다.
 - `items[]` 항목마다 `item.id`(요약 키), `header`(종류·이름·정보·링크), `evidence`(모델 카드 발췌·초록·릴리스 노트·
   저장소 라이선스·리더보드 변경분), `reference`(공식 리더보드 상위와 같은 계열 행).
 - `covered`(같은 저장소의 이전 릴리스)와 `over_cap`(상한 밖)은 요약하지 않는다.

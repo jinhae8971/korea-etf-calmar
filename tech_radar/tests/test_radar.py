@@ -144,6 +144,21 @@ class UnitTest(unittest.TestCase):
         self.assertGreaterEqual(radar.score_paper(SEM_ROUTER["title"], SEM_ROUTER["abstract"], L2["arxiv"])[0], 5)
         self.assertLess(radar.score_paper(MOE["title"], MOE["abstract"], L2["arxiv"])[0], 5)
 
+    def test_domain_topic(self):
+        """2026-12-08 추가 주제 — ChipNeMo 같은 특화모델·DAPT 방법은 잡고, 의료 응용·범용 VLM 은 거른다."""
+        dom = next(t for t in CFG["topics"] if t["id"] == "domain")
+        chip = dict(aid="2612.50001", pub="2026-12-05T10:00:00Z", cat="cs.CL",
+                    title="Domain-Adapted LLMs for Semiconductor Chip Design",
+                    abstract="We apply domain-adaptive pretraining (DAPT) with a domain tokenizer, continued pretraining on "
+                             "internal design documents and SFT, and compare against the general-purpose base model.")
+        clinic = dict(aid="2612.50002", pub="2026-12-05T11:00:00Z", cat="cs.CL",
+                      title="Continual Pretraining of a Clinical LLM",
+                      abstract="We continue pretraining on clinical notes of patients for medical question answering.")
+        ids = [i.id for i in radar.arxiv_items(dom, radar.parse_arxiv(feed(chip, clinic, GENERIC_VLM)))]
+        self.assertEqual(ids, ["arxiv:2612.50001"])
+        self.assertEqual(dom["short"], "특화 sLLM")
+        self.assertNotIn("reference", dom)          # 공식 기준표 없음 — perf 는 원문이 비교한 상대로 쓴다
+
     def test_parse_arxiv(self):
         ps = radar.parse_arxiv(feed(GRANITE))
         self.assertEqual(ps[0]["aid"], "2611.37727")
@@ -465,7 +480,8 @@ class RunTest(unittest.TestCase):
         l2 = h.sent[-1]
         self.assertIn("Semantic Routing", l2)                          # 막힌 arXiv 대신 HF 논문 검색으로
         self.assertNotIn("Budget Constraints", l2)                     # 창 밖(2025) 논문은 안 나옴
-        self.assertIn("arXiv 2건(HF 논문 검색으로 보완)", l2)
+        n_arxiv = sum(1 for t in CFG["topics"] if t.get("arxiv"))     # 주제마다 arXiv 1회 — 막히면 주제 수만큼 실패
+        self.assertIn(f"arXiv {n_arxiv}건(HF 논문 검색으로 보완)", l2)
 
     def test_bad_mode(self):
         self.assertEqual(self.go("rm -rf", FakeHttp([]), datetime(2026, 12, 1, 7, 45, tzinfo=KST)), 2)

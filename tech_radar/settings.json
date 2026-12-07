@@ -19,6 +19,7 @@
     {
       "id": "ocr",
       "title": "OCR·문서 파싱",
+      "short": "OCR",
       "arxiv": {
         "query": "(abs:\"document parsing\" OR abs:\"document conversion\" OR abs:OCR OR abs:OmniDocBench OR abs:\"page image\" OR abs:\"table recognition\" OR abs:\"layout analysis\" OR ti:document) AND (cat:cs.CV OR cat:cs.CL OR cat:cs.AI OR cat:cs.IR OR cat:cs.LG)",
         "max_results": 100,
@@ -54,6 +55,7 @@
     {
       "id": "l2",
       "title": "L2 시맨틱 라우팅",
+      "short": "L2",
       "arxiv": {
         "query": "(abs:\"LLM routing\" OR abs:\"model routing\" OR abs:\"semantic routing\" OR abs:\"semantic router\" OR abs:\"query routing\" OR abs:\"LLM router\" OR abs:RouterBench OR abs:RouterArena OR ti:router OR ti:routing) AND (cat:cs.CL OR cat:cs.LG OR cat:cs.AI OR cat:cs.IR OR cat:cs.DC OR cat:cs.NI OR cat:cs.SE)",
         "max_results": 100,
@@ -86,6 +88,37 @@
         "top": 10
       },
       "papers_fallback": ["LLM routing", "LLM router", "semantic router", "model routing", "query routing"]
+    },
+    {
+      "id": "domain",
+      "title": "도메인 특화 sLLM",
+      "short": "특화 sLLM",
+      "arxiv": {
+        "query": "(abs:\"domain-adaptive pretraining\" OR abs:\"domain-adaptive pre-training\" OR abs:\"domain adaptive pretraining\" OR abs:\"continual pretraining\" OR abs:\"continued pretraining\" OR abs:\"continual pre-training\" OR abs:\"continued pre-training\" OR abs:\"domain-specific LLM\" OR abs:\"domain-specific LLMs\" OR abs:\"domain-specific large language model\" OR abs:\"domain-specific large language models\" OR abs:\"domain-specialized\" OR abs:\"knowledge injection\" OR abs:ChipNeMo OR (abs:\"chip design\" AND abs:LLM) OR (abs:\"electronic design automation\" AND abs:LLM) OR (abs:semiconductor AND abs:LLM) OR (abs:manufacturing AND abs:LLM) OR (abs:\"vocabulary expansion\" AND abs:LLM)) AND (cat:cs.CL OR cat:cs.LG OR cat:cs.AI OR cat:cs.AR OR cat:cs.IR OR cat:cs.SE)",
+        "max_results": 100,
+        "strong": ["domain-adaptive pretraining", "domain-adaptive pre-training", "domain adaptive pretraining", "DAPT", "continual pretraining", "continued pretraining", "continual pre-training", "continued pre-training", "domain-specific LLM", "domain-specific large language model", "domain-specific language model", "domain-specialized LLM", "domain-specialized language model", "domain-specialized model", "knowledge injection", "ChipNeMo", "chip design", "semiconductor", "electronic design automation", "Verilog", "OLED", "industrial LLM", "industrial domain", "manufacturing domain", "manufacturing knowledge", "vocabulary expansion", "vocabulary adaptation", "tokenizer adaptation", "domain tokenizer", "RTL", "EDA", "hardware design", "equipment maintenance", "materials R&D", "materials science", "process engineering"],
+        "weak": ["domain-specific", "domain-adapted", "domain adaptation", "domain knowledge", "domain expert", "catastrophic forgetting", "forgetting", "data mixture", "data mixing", "small language model", "SLM", "sLLM", "SFT", "instruction tuning", "RLVR", "verifiable reward", "tokenizer", "corpus", "retrieval-augmented", "RAG", "manufacturing", "industrial", "engineering", "materials", "Korean"],
+        "negative": ["clinical", "patient", "medical", "biomedical", "radiolog", "surgical", "surgery", "legal", "e-commerce", "recommender", "social media", "sports", "robot", "anomaly detection", "speech recognition", "low-resource language", "dialect"],
+        "min_score": 5,
+        "min_strong": 1
+      },
+      "hf": {
+        "authors": ["nvidia", "pentagoniac"],
+        "author_name_re": "chip|verilog|rtl|semicon|semikong|industr|manufactur|domain",
+        "search": ["semikong", "chipnemo", "verilog", "semiconductor", "manufactur"],
+        "search_name_re": "semikong|chipnemo|verilog|rtl|semicon|manufactur|industr|chip-?design",
+        "exclude_re": "classif|detect|segment|yolo|sdxl|flux|style",
+        "pipelines": ["text-generation", "image-text-to-text", null],
+        "min_likes_other": 10
+      },
+      "github": {
+        "releases": [],
+        "pr_repos": [],
+        "pr_terms": [],
+        "readme": []
+      },
+      "focus": "제조업 도메인 특화 sLLM — 범용 LLM이 모르는 사내 지식은 CPT(DAPT), 사내 업무 절차는 SFT·RLVR로 주입한 소형 언어모델을 사내 GPU에 구축한다(ChipNeMo 유형, RAG·라우팅과 병행). 중요: 범용 기반 모델 대비 도메인 정확도(%p)와 일반 능력 회귀(망각), 학습 데이터 규모·혼합 비율, 토크나이저 확장, 학습 비용(GPU 시간·토큰 수), 오픈 가중치·상업적 이용이 가능한 라이선스(매출·규모 제한이 있는 라이선스는 대기업 사용 불가로 본다), 한국어. 의료·법률·금융 등 다른 산업 모델은 방법론이 새로울 때만 참고한다. 공식 기준표가 없으니 perf 는 원문이 비교한 범용 기반 모델·가장 강한 상대와의 도메인 벤치 수치로 쓴다.",
+      "papers_fallback": ["domain-adaptive pretraining", "continual pretraining domain", "domain-specific LLM", "chip design LLM", "semiconductor LLM"]
     }
   ]
 }
