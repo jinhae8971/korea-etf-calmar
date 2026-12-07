@@ -1,13 +1,53 @@
 {
-  "date": "2026-12-05",
+  "date": "2026-12-08",
   "by": "claude-scheduled",
   "items": {
-    "gh-readme:opendatalab/OmniDocBench@c5c2b35c943f": {
+    "gh-readme:opendatalab/OmniDocBench@c849439f3cb8": {
       "importance": 5,
-      "what": "NJUNLP가 SoMark OXR-1.0(1.3B)을 수식 인식 위주로 증류한 문서 파싱 VLM Ki-OCR의 OmniDocBench 공식 리더보드 등재",
-      "perf": "Ki-OCR이 Overall 97.27로 1위, 직전 1위 Sangfor-OCR 97.12·기반 모델 OXR-1.0 97.03(공식 리더보드)",
-      "diff": "MiniCPM-OCR 1.0을 교사로 수식만 증류해 OXR-1.0 대비 FormulaCDM 97.59 vs 96.93(공식 리더보드), 표 TEDS는 거의 같음",
-      "for_us": "OXR 라이선스상 매출·투자 규모 기준을 넘는 기업은 내부 사용에도 상업 계약이 필요하고 개선도 수식 위주라 사내 도입보다 비교 기준으로",
+      "what": "OmniDocBench 공식 리더보드에 Baidu의 0.9B 문서 파싱 VLM PaddleOCR-VL-1.8 결과 추가",
+      "perf": "PaddleOCR-VL-1.8이 Overall 97.43으로 1위, 직전 1위 Ki-OCR 97.27 2위·Sangfor-OCR 97.12 3위(공식 리더보드)",
+      "diff": "직전 VL-1.6(10위) Overall 96.34 → 97.43, TableTEDS 94.76 → 96.63, 상위 3개 중 최소 0.9B(공식 리더보드)",
+      "for_us": "Apache 라이선스 모델이 공식 1위로 확인돼 사내 OCR PoC 기준 모델 1순위, 한국어 스캔 문서 TEDS·KIE는 자체 측정 필요",
+      "drop_reason": ""
+    },
+    "arxiv:2612.07483": {
+      "importance": 3,
+      "what": "LaTeX 원본을 Tagged PDF로 컴파일해 블록 박스·읽기 순서·LaTeX 수식·HTML 표 정답을 뽑는 학습 데이터 파이프라인과 1.2M쪽 데이터셋",
+      "perf": "주석 오류가 DocGenome·NVpdftex 등 기존 4개보다 약 7~26배 적고, 50,000쪽 학습이 타 파이프라인 250,000쪽보다 우수(자체 발표)",
+      "diff": "LaTeX 소스에서 주석을 재구성하지 않고 PDF 태그 구조 트리에서 그대로 추출해 누락·읽기 순서 뒤섞임을 줄임",
+      "for_us": "영어 arXiv(CC-BY·CC-BY-SA 등) 전용이라 한국어 효과는 미지수, 원본→Tagged PDF로 정답을 뽑는 방식은 사내 학습 데이터 구축에 참고",
+      "drop_reason": ""
+    },
+    "gh-rel:datalab-to/marker@v2.2.1": {
+      "importance": 3,
+      "what": "Datalab의 PDF·이미지→Markdown·JSON 변환 도구 marker의 패치 릴리스, CPU용 Indra OCR(ONNX) 통합",
+      "perf": "새 버전 수치 없음, 기존 Marker는 OmniDocBench Overall 78.44로 43개 중 43위 vs 1위 97.43(공식 리더보드)",
+      "diff": "Indra ONNX 통합·변환 모드 4종 추가, indra-ocr 1.2.0·surya-ocr 0.24로 올리고 torch·streamlit 의존성 제거",
+      "for_us": "코드는 Apache-2.0이나 Indra 모델 가중치는 연구·개인·소규모 스타트업만 무료라 사내 도입은 상용 계약이 전제",
+      "drop_reason": ""
+    },
+    "arxiv:2612.07150": {
+      "importance": 2,
+      "what": "페이지 이미지를 가로·세로 축 청크 피라미드로 나눠 청크 단위 다중 벡터로 찾는 시각 문서 검색(VDR) 프레임워크",
+      "perf": "ViDoRe v3 단일 벡터 백본 평균 +2.10(8B)·+3.09(2B)점, 최고 토큰 단위 모델 성능 96%를 저장 1.99%·지연 12.05%로(자체 발표)",
+      "diff": "",
+      "for_us": "",
+      "drop_reason": "문서 검색(VDR)용"
+    },
+    "gh-rel:docling-project/docling-core@v2.110.0": {
+      "importance": 2,
+      "what": "Docling 데이터 모델·직렬화 라이브러리 정기 릴리스 — DocLang 0.11 트랙·rich turn 채택, 표 헤더 플래그 버그 수정",
+      "perf": "공개 벤치 수치 없음",
+      "diff": "",
+      "for_us": "",
+      "drop_reason": "형식 확장·버그 수정"
+    },
+    "arxiv:2612.07500": {
+      "importance": 3,
+      "what": "비용 인지 LLM 라우팅을 경제학 관점에서 한계비용(MCR)·개별 예산(ICR)·공유 예산(ACR) 3유형으로 나누고 통합 평가 틀을 제시한 논문",
+      "perf": "공개 벤치 수치 없음",
+      "diff": "라우팅 기법 8종을 금액·추정 에너지 비용으로 비교해 품질-비용 frontier가 비슷해도 비용 목표 충족도는 크게 다름을 보임",
+      "for_us": "사내 L2 라우터 평가를 APGR 같은 품질-비용 곡선 지표만이 아니라 질의별 예산·부서 총예산 충족도로 나눠 설계할 근거",
       "drop_reason": ""
     }
   }
