@@ -1,40 +1,61 @@
 {
- "as_of_kst": "2026-12-08 07:42",
- "candidates": 112,
- "inbox": {
-  "l2": [
-   "arxiv:2612.07500"
-  ],
-  "ocr": [
-   "arxiv:2612.07483",
-   "arxiv:2612.07150",
-   "gh-readme:opendatalab/OmniDocBench@c849439f3cb8",
-   "gh-rel:datalab-to/marker@v2.2.1",
-   "gh-rel:docling-project/docling-core@v2.110.0"
-  ]
- },
- "mode": "normal",
- "stage": "collect",
- "status": {
-  "arxiv": {
-   "errors": [],
-   "fail": 0,
-   "ok": 2
+ "as_of_kst": "2026-12-08 08:03",
+ "brief": {
+  "l2": {
+   "dropped": [],
+   "kept": [
+    [
+     "arxiv:2612.07500",
+     3
+    ]
+   ],
+   "pending": []
   },
-  "github": {
-   "errors": [],
-   "fail": 0,
-   "ok": 16
-  },
-  "hf": {
-   "errors": [],
-   "fail": 0,
-   "ok": 28
-  },
-  "papers": {
-   "errors": [],
-   "fail": 0,
-   "ok": 0
+  "ocr": {
+   "dropped": [
+    [
+     "arxiv:2612.07150",
+     "문서 검색(VDR)용"
+    ],
+    [
+     "gh-rel:docling-project/docling-core@v2.110.0",
+     "형식 확장·버그 수정"
+    ]
+   ],
+   "kept": [
+    [
+     "gh-readme:opendatalab/OmniDocBench@c849439f3cb8",
+     5
+    ],
+    [
+     "arxiv:2612.07483",
+     3
+    ],
+    [
+     "gh-rel:datalab-to/marker@v2.2.1",
+     3
+    ]
+   ],
+   "pending": []
   }
- }
+ },
+ "briefs_by": "claude-scheduled",
+ "inbox_date": "2026-12-08",
+ "messages": [
+  "<b>OCR·문서 파싱 신기술</b> · 12/08(화)\n후보 5건 중 3건 선별\n기준표: OmniDocBench v1.6_full 1위 PaddleOCR-VL-1.8 Overall 97.43 (12/07 갱신)\n\n<b>1. [주목] OmniDocBench 리더보드 갱신</b> · 발표 12/07\n무엇 — OmniDocBench 공식 리더보드에 Baidu의 0.9B 문서 파싱 VLM PaddleOCR-VL-1.8 결과 추가\n순위 변화 — PaddleOCR-VL-1.8이 Overall 97.43으로 1위, 직전 1위 Ki-OCR 97.27 2위·Sangfor-OCR 97.12 3위(공식 리더보드)\n핵심 — 직전 VL-1.6(10위) Overall 96.34 → 97.43, TableTEDS 94.76 → 96.63, 상위 3개 중 최소 0.9B(공식 리더보드)\n우리 과제 — Apache 라이선스 모델이 공식 1위로 확인돼 사내 OCR PoC 기준 모델 1순위, 한국어 스캔 문서 TEDS·KIE는 자체 측정 필요\n<a href=\"https://github.com/opendatalab/OmniDocBench/commit/c849439f3cb8c9193019f16437232a32fb7e5462\">변경 내역</a>\n\n<b>2. GroundTeX: From Tagged PDF Compilation to Faithful Training Data for Document Parsing</b> · 발표 12/04 · cs.CV · document parsing · OmniDocBench\n무엇 — LaTeX 원본을 Tagged PDF로 컴파일해 블록 박스·읽기 순서·LaTeX 수식·HTML 표 정답을 뽑는 학습 데이터 파이프라인과 1.2M쪽 데이터셋\nSOTA 대비 — 주석 오류가 DocGenome·NVpdftex 등 기존 4개보다 약 7~26배 적고, 50,000쪽 학습이 타 파이프라인 250,000쪽보다 우수(자체 발표)\n핵심 차이 — LaTeX 소스에서 주석을 재구성하지 않고 PDF 태그 구조 트리에서 그대로 추출해 누락·읽기 순서 뒤섞임을 줄임\n우리 과제 — 영어 arXiv(CC-BY·CC-BY-SA 등) 전용이라 한국어 효과는 미지수, 원본→Tagged PDF로 정답을 뽑는 방식은 사내 학습 데이터 구축에 참고\n<a href=\"https://arxiv.org/abs/2612.07483\">논문</a>\n\n<b>3. marker v2.2.1</b> · 발표 12/08\n무엇 — Datalab의 PDF·이미지→Markdown·JSON 변환 도구 marker의 패치 릴리스, CPU용 Indra OCR(ONNX) 통합\n성능 변화 — 새 버전 수치 없음, 기존 Marker는 OmniDocBench Overall 78.44로 43개 중 43위 vs 1위 97.43(공식 리더보드)\n핵심 변경 — Indra ONNX 통합·변환 모드 4종 추가, indra-ocr 1.2.0·surya-ocr 0.24로 올리고 torch·streamlit 의존성 제거\n우리 과제 — 코드는 Apache-2.0이나 Indra 모델 가중치는 연구·개인·소규모 스타트업만 무료라 사내 도입은 상용 계약이 전제\n<a href=\"https://github.com/datalab-to/marker/releases/tag/v2.2.1\">릴리스 노트</a>\n\n제외 2건: ChunkingVDR: Bridging Page-Level and…(문서 검색(VDR)용) · docling-core v2.110.0(형식 확장·버그 수정)",
+  "<b>L2 시맨틱 라우팅 신기술</b> · 12/08(화)\n후보 1건 중 1건 선별\n기준표: RouterArena 1위 Divyam Acc-Cost Arena 77.19\n\n<b>1. Three Types of Cost-Aware LLM Routing</b> · 발표 12/04 · cs.AI · LLM routing · model selection\n무엇 — 비용 인지 LLM 라우팅을 경제학 관점에서 한계비용(MCR)·개별 예산(ICR)·공유 예산(ACR) 3유형으로 나누고 통합 평가 틀을 제시한 논문\nSOTA 대비 — 공개 벤치 수치 없음\n핵심 차이 — 라우팅 기법 8종을 금액·추정 에너지 비용으로 비교해 품질-비용 frontier가 비슷해도 비용 목표 충족도는 크게 다름을 보임\n우리 과제 — 사내 L2 라우터 평가를 APGR 같은 품질-비용 곡선 지표만이 아니라 질의별 예산·부서 총예산 충족도로 나눠 설계할 근거\n<a href=\"https://arxiv.org/abs/2612.07500\">논문</a>"
+ ],
+ "sent": [
+  {
+   "at_kst": "08:03:54",
+   "message_id": 12,
+   "topic": "ocr"
+  },
+  {
+   "at_kst": "08:03:54",
+   "message_id": 13,
+   "topic": "l2"
+  }
+ ],
+ "stage": "send"
 }
