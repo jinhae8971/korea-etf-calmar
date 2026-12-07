@@ -93,6 +93,7 @@
       "id": "domain",
       "title": "도메인 특화 sLLM",
       "short": "특화 sLLM",
+      "lookback_days": {"paper": 30},
       "arxiv": {
         "query": "(abs:\"domain-adaptive pretraining\" OR abs:\"domain-adaptive pre-training\" OR abs:\"domain adaptive pretraining\" OR abs:\"continual pretraining\" OR abs:\"continued pretraining\" OR abs:\"continual pre-training\" OR abs:\"continued pre-training\" OR abs:\"domain-specific LLM\" OR abs:\"domain-specific LLMs\" OR abs:\"domain-specific large language model\" OR abs:\"domain-specific large language models\" OR abs:\"domain-specialized\" OR abs:\"knowledge injection\" OR abs:ChipNeMo OR (abs:\"chip design\" AND abs:LLM) OR (abs:\"electronic design automation\" AND abs:LLM) OR (abs:semiconductor AND abs:LLM) OR (abs:manufacturing AND abs:LLM) OR (abs:\"vocabulary expansion\" AND abs:LLM)) AND (cat:cs.CL OR cat:cs.LG OR cat:cs.AI OR cat:cs.AR OR cat:cs.IR OR cat:cs.SE)",
         "max_results": 100,

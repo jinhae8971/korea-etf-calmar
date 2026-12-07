@@ -518,8 +518,16 @@ def collect(cfg: dict, http: Http, now: datetime, windows: dict, out=print) -> t
     return uniq, status
 
 
-def select_new(items: list, seen: dict, now: datetime, windows: dict) -> list:
-    return [it for it in items if it.id not in seen and it.when >= now - timedelta(days=windows[it.kind])]
+def select_new(items: list, seen: dict, now: datetime, windows: dict, topic_windows: dict | None = None) -> list:
+    """창 안의 새 항목. 주제별 창(settings 의 topics[].lookback_days)이 있으면 그 값을 쓴다 — 2026-12-08 domain 주제를
+    넣은 날 최근 4주 치 논문을 한 번에 보려고(본 항목은 다시 안 나오니 이후엔 매일 새 항목만)."""
+    tw = topic_windows or {}
+    return [it for it in items
+            if it.id not in seen and it.when >= now - timedelta(days=tw.get(it.topic, windows)[it.kind])]
+
+
+def topic_windows_for(cfg: dict, windows: dict) -> dict:
+    return {t["id"]: {**windows, **(t.get("lookback_days") or {})} for t in cfg["topics"]}
 
 
 def enrich_sizes(items: list, http: Http, cap: int, min_show: int = 50_000_000) -> None:
@@ -647,7 +655,7 @@ def run_collect(mode: str, http: Http, env: dict, now: datetime, cfg: dict, stat
     seen_for_select = st["seen"]
     if mode in ("redo", "redo_dry"):                     # 오늘 본 항목도 다시 모은다(형식 변경 뒤 오늘 치 재발송용)
         seen_for_select = {k: v for k, v in st["seen"].items() if v != today}
-    new = select_new(items, seen_for_select, now, windows)
+    new = select_new(items, seen_for_select, now, windows, topic_windows_for(cfg, windows))
     topics = []
     for topic in cfg["topics"]:
         its = [i for i in new if i.topic == topic["id"]]

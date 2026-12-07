@@ -235,6 +235,12 @@ class UnitTest(unittest.TestCase):
         seen = radar.Item("c", "ocr", "paper", "t", "u", now - timedelta(days=1))
         got = radar.select_new([fresh, stale, seen], {"c": "2026-11-30"}, now, CFG["lookback_days"])
         self.assertEqual([i.id for i in got], ["a"])
+        # 주제별 창: domain 논문은 30일(새 주제 첫날 최근 4주 치), 다른 주제는 기본 7일 그대로
+        dom = radar.Item("d", "domain", "paper", "t", "u", now - timedelta(days=20))
+        tw = radar.topic_windows_for(CFG, CFG["lookback_days"])
+        got = radar.select_new([fresh, stale, dom], {}, now, CFG["lookback_days"], tw)
+        self.assertEqual([i.id for i in got], ["a", "d"])
+        self.assertEqual(tw["ocr"], CFG["lookback_days"])
 
     def test_send_error_redacts_token(self):
         h = FakeHttp([], send_fail=(401, {"description": "Unauthorized for SECRET123"}))
