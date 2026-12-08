@@ -158,6 +158,7 @@
       "title": "스웜 에이전트 오케스트레이션",
       "short": "스웜 에이전트",
       "lookback_days": {"paper": 30},
+      "reserve_non_paper": 4,
       "arxiv": {
         "query": "(abs:\"multi-agent system\" OR abs:\"multi-agent systems\" OR abs:\"multi-agent framework\" OR abs:\"multi-agent collaboration\" OR abs:\"multi-agent coordination\" OR abs:\"multi-agent orchestration\" OR abs:\"agent orchestration\" OR abs:orchestrator OR abs:orchestration OR abs:swarm OR abs:\"agentic workflow\" OR abs:\"agentic workflows\" OR abs:Agent2Agent OR abs:\"agent communication\" OR ti:\"multi-agent\") AND (abs:LLM OR abs:LLMs OR abs:\"language model\" OR abs:\"language models\" OR abs:agentic) AND (cat:cs.AI OR cat:cs.CL OR cat:cs.MA OR cat:cs.LG OR cat:cs.SE OR cat:cs.DC)",
         "max_results": 100,

@@ -480,6 +480,15 @@ def make_inbox_topic(topic: dict, items: list, http, ref: dict | None, cfg: dict
     heads, covered = group_releases(items)
     cands = sorted(heads, key=lambda i: (KIND_ORDER.get(i.kind, 9), -i.score, -i.when.timestamp()))
     cap = int(b.get("max_items_per_topic", 12))
+    # 주제별 선택 설정 reserve_non_paper(2026-12-09, swarm): 논문이 상한을 다 채우는 주제에서도 릴리스·PR·리더보드 갱신이
+    # 매일 밀려 이틀 뒤 접히지 않게 그만큼 자리를 남긴다. 없으면(기본 0) 예전과 같다.
+    reserve = min(cap, int(topic.get("reserve_non_paper", 0) or 0))
+    if reserve:
+        lead = [i for i in cands if i.kind in ("model", "paper")]
+        rest = [i for i in cands if i.kind not in ("model", "paper")]
+        n_rest = min(len(rest), max(reserve, cap - len(lead)))
+        keep = {i.id for i in lead[:cap - n_rest] + rest[:n_rest]}
+        cands = [i for i in cands if i.id in keep] + [i for i in cands if i.id not in keep]
     entries = []
     for it in cands[:cap]:
         entries.append({"item": item_to_dict(it), "header": item_header(it),

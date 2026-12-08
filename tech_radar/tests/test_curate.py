@@ -212,6 +212,22 @@ class InboxTest(unittest.TestCase):
         back = curate.item_from_dict(curate.item_to_dict(model_item()))
         self.assertEqual((back.id, back.kind, back.extra["arxiv"], back.facts[1]), ("hf:llamaindex/OCRia-1", "model", ["2611.00092"], "5.17B"))
 
+    def test_reserve_non_paper_slots(self):
+        """논문이 많은 주제(swarm)도 릴리스 자리를 남긴다 — 설정이 없는 주제는 예전처럼 논문이 먼저 상한을 채운다."""
+        papers = [radar.Item(f"arxiv:2612.{n:05d}", "swarm", "paper", f"Paper {n}", "u", NOW - timedelta(days=1), 20 - n,
+                             ["12/01"], {"abstract": "x"}) for n in range(5)]
+        rels = [release_item(f"org/fw-{n}", "v1.0.0", n + 1) for n in range(3)]
+        cfg = dict(CFG, brief=dict(CFG["brief"], max_items_per_topic=4))
+        plain = curate.make_inbox_topic(dict(OCR, id="swarm"), papers + rels, FakeHttp([]), None, cfg)
+        self.assertEqual([e["item"]["kind"] for e in plain["items"]], ["paper"] * 4)
+        t = curate.make_inbox_topic(dict(OCR, id="swarm", reserve_non_paper=2), papers + rels, FakeHttp([]), None, cfg)
+        self.assertEqual([e["item"]["title"] for e in t["items"]],
+                         ["Paper 0", "Paper 1", "org/fw-0 v1.0.0", "org/fw-1 v1.0.0"])       # 점수 상위 논문 + 최근 릴리스
+        self.assertEqual([d["title"] for d in t["over_cap"]], ["Paper 2", "Paper 3", "Paper 4", "org/fw-2 v1.0.0"])
+        few = curate.make_inbox_topic(dict(OCR, id="swarm", reserve_non_paper=2), papers[:1] + rels, FakeHttp([]), None, cfg)
+        self.assertEqual(len(few["items"]), 4)                                         # 논문이 적으면 남는 자리는 릴리스로
+        self.assertEqual(next(t for t in CFG["topics"] if t["id"] == "swarm")["reserve_non_paper"], 4)
+
 
 class BriefsTest(unittest.TestCase):
     def topic(self):
