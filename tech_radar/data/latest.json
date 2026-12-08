@@ -1,57 +1,47 @@
 {
- "as_of_kst": "2026-12-08 08:30",
- "brief": {
-  "domain": {
-   "dropped": [
-    [
-     "arxiv:2612.05680",
-     "브라질어 특화 모델"
-    ],
-    [
-     "arxiv:2611.24058",
-     "지식 갱신 추론 기법"
-    ],
-    [
-     "arxiv:2611.19061",
-     "AI 인프라 서베이"
-    ]
-   ],
-   "kept": [
-    [
-     "arxiv:2611.30588",
-     4
-    ],
-    [
-     "arxiv:2611.26833",
-     4
-    ],
-    [
-     "arxiv:2611.15342",
-     3
-    ],
-    [
-     "arxiv:2612.02496",
-     3
-    ],
-    [
-     "arxiv:2611.30123",
-     3
-    ]
-   ],
-   "pending": []
-  }
+ "as_of_kst": "2026-12-09 07:42",
+ "candidates": 131,
+ "inbox": {
+  "domain": [
+   "arxiv:2612.09384",
+   "arxiv:2612.11651"
+  ],
+  "l2": [
+   "arxiv:2612.10245",
+   "arxiv:2612.10269",
+   "arxiv:2612.08681",
+   "gh-rel:aurelio-labs/semantic-router@v1.4.0"
+  ],
+  "ocr": [
+   "arxiv:2612.09404",
+   "arxiv:2612.10866",
+   "gh-pr:vllm-project/vllm#72680",
+   "gh-rel:opendatalab/MinerU@mineru-4.4.0-released",
+   "gh-rel:docling-project/docling@v2.157.0"
+  ]
  },
- "briefs_by": "claude-scheduled",
- "inbox_date": "2026-12-08",
- "messages": [
-  "<b>도메인 특화 sLLM 신기술</b> · 12/08(화)\n후보 8건 중 5건 선별\n\n<b>1. SuSi-RAG: A Hybrid Graph RAG for Equipment Maintenance</b> · 발표 11/23 · cs.IR · manufacturing domain · equipment maintenance\n무엇 — Bosch 생산 라인의 설비 정비 문서 QA용 하이브리드 Graph RAG, 질의와 정비 기록을 부분 그래프 유사도로 매칭\nSOTA 대비 — 벡터 RAG 대비 top-1 검색 정확도 61.5% vs 96.2%, 전문가 평가 답변 품질 44.9% vs 84.1%(자체 발표)\n핵심 차이 — 인과 사슬이 길고 여러 분야를 엮는 정비 질의에 맞춘 그래프 매칭, 8개월 넘게 실가동하며 10,664건 처리·운영 피드백 루프 포함\n우리 과제 — 사내 설비·공정 문서 QA는 sLLM 단독보다 Graph RAG 병행이 유리하다는 제조 현장 실가동 근거로 하이브리드 설계에 참고\n<a href=\"https://arxiv.org/abs/2611.30588\">논문</a>\n\n<b>2. Rethinking Full-Weight LoRA with Domain and Task Adapter Scaling for Question Answering over Portuguese Well…</b> · 발표 11/20 · cs.CL · domain-adaptive pretraining · DAPT\n무엇 — 포르투갈어 시추 보고서 QA에서 Qwen2.5-7B·Llama-3.1-8B에 LoRA로 DAPT하고 어댑터 적용 비율을 조절한 연구\nSOTA 대비 — 어댑터를 1.0 대신 일부 비율로 적용해 F1 68.8% vs 71.9%(Qwen2.5-7B), 63.2% vs 68.5%(Llama-3.1-8B)(자체 발표)\n핵심 차이 — 추가 데이터·학습 없이 적용 비율 조절만으로 개선, instruct 모델에 바로 DAPT하기보다 base에 DAPT 후 어댑터를 옮기는 편이 나음\n우리 과제 — 사내 문서 CPT 뒤 지시 이행이 떨어지는 문제를 base→instruct 어댑터 이전·비율 조절로 줄이는 저비용 레시피라 1차 학습에 시험할 만함\n<a href=\"https://arxiv.org/abs/2611.26833\">논문</a>\n\n<b>3. MechBench: A Domain-Specific LLM Benchmark for Parallel Mechanisms</b> · 발표 11/11 · cs.LG · domain-specific LLM\n무엇 — 병렬 메커니즘(기계공학) 분야 LLM 평가용 2,541문항 벤치 MechBench와 진단용 도메인 적응 모델 MechGPT(Qwen3-8B 기반)\nSOTA 대비 — 상용 최상위 모델도 표준 문항 95 이상 vs 도전 문항 47~60, MechGPT는 Qwen3-8B 대비 크게 올랐으나 제약 분석·설계 격차는 큼(자체 발표)\n핵심 차이 — 전문가 지식 정리·LLM 문항 생성·프로그램 생성 문제·2단계 전문가 검토·프로그램 검증 채점을 묶은 도메인 벤치 제작 절차(MechForge)\n우리 과제 — 지식 QA 정답률이 실제 분석·설계 능력으로 이어지지 않는다는 결과라, 사내 특화모델 KPI를 지식형과 실행형 과제로 나눠 잡는 근거\n<a href=\"https://arxiv.org/abs/2611.15342\">논문</a>\n\n<b>4. Large Language Models for RTL Design: A Review of Generation, Verification, Evaluation, and Implementation</b> · 발표 11/30 · cs.AR · electronic design automation · RTL\n무엇 — LLM 기반 RTL 생성·디버깅·검증·최적화 연구를 평가·구현 관점에서 정리한 리뷰(칩 설계 도메인)\nSOTA 대비 — LLM 9종의 설계 24개를 FPGA·65nm ASIC로 합성해 비교, LLM이 만든 PID 제어기의 ASIC 면적은 기준 설계의 약 5.7배(자체 발표)\n핵심 차이 — 도구 처리 가능 → 사양대로 동작 → 면적·타이밍·전력 제약 충족의 단계별 평가 틀, 기능 검사를 통과해도 구현 품질은 크게 다름을 보임\n우리 과제 — 특화모델 평가를 정답률에서 멈추지 말고 현업 도구 실행·제약 충족까지 단계별로 재야 한다는 근거, 설계 부문 과제에 직접 참고\n<a href=\"https://arxiv.org/abs/2612.02496\">논문</a>\n\n<b>5. Parameter-Efficient Vocabulary Expansion via Cross-Lingual Embedding Alignment</b> · 발표 11/23 · cs.CL · continual pretraining · vocabulary expansion\n무엇 — 여러 언어로 어휘를 확장하는 CPT에서 주 언어 단어와의 의미 대응으로 새 토큰 표현을 옮기는 MATE 기법\nSOTA 대비 — 토큰당 추가 파라미터 8배 절감, 토큰화 압축률을 낮추고 여러 벤치에서 개선(자체 발표, 초록에 세부 수치 없음)\n핵심 차이 — 새 토큰 임베딩을 따로 학습하지 않고 주 언어 표현을 옮겨 써, 학습 횟수가 적은 새 토큰 탓에 어휘 확장 효과가 줄던 문제를 완화\n우리 과제 — 한국어·사내 용어로 토크나이저를 넓히는 CPT 설계 시 파라미터 증가와 새 토큰 학습 부족을 줄이는 방법으로 참고\n<a href=\"https://arxiv.org/abs/2611.30123\">논문</a>\n\n제외 3건: Guará 0.8B: A Small Language Model fo…(브라질어 특화 모델) · MIRAGE: A Framework for Multi-hop Rea…(지식 갱신 추론 기법) · Large Language Models for AI Infrastr…(AI 인프라 서베이)"
- ],
- "sent": [
-  {
-   "at_kst": "08:30:15",
-   "message_id": 14,
-   "topic": "domain"
+ "mode": "normal",
+ "stage": "collect",
+ "status": {
+  "arxiv": {
+   "errors": [],
+   "fail": 0,
+   "ok": 3
+  },
+  "github": {
+   "errors": [],
+   "fail": 0,
+   "ok": 16
+  },
+  "hf": {
+   "errors": [],
+   "fail": 0,
+   "ok": 35
+  },
+  "papers": {
+   "errors": [],
+   "fail": 0,
+   "ok": 0
   }
- ],
- "stage": "send"
+ }
 }

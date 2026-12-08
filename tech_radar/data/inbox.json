@@ -1,183 +1,265 @@
 {
  "bootstrap_seen": [],
- "date": "2026-12-08",
+ "date": "2026-12-09",
  "first": false,
- "made_at_kst": "2026-12-08 08:26",
- "mode": "force",
+ "made_at_kst": "2026-12-09 07:42",
+ "mode": "normal",
  "note": "",
  "topics": [
+  {
+   "covered": [],
+   "focus": "에이전트 개발용 문서 OCR 내재화 — 사내 GPU에 올릴 오픈 VLM·OCR로 상용 OCR API를 대체·축소한다. 중요: 한국어·스캔 문서 정확도, 표 구조(TEDS)·KIE 필드 정확도, 처리량(초당 페이지), vLLM 서빙 가능 여부, 상업적 이용이 가능한 라이선스(매출·규모 제한이 있는 라이선스는 대기업 사용 불가로 본다).",
+   "id": "ocr",
+   "items": [
+    {
+     "evidence": "[초록]\nIn production intelligent document processing (IDP), extraction determines whether a downstream business process can proceed. In insurance servicing, handwritten identity fields must reconcile with a carrier's system of record (SoR) before a transaction can auto-advance rather than enter human review, so a single misread character can turn a processable document into a manual-review case. We present Self-Correcting IDP, a verifier-guided extraction loop for documents whose critical fields must satisfy a downstream business check. After an initial read, the model revisits the fields that fail validation, re-reads them on the page image, proposes a bounded set of plausible alternate reads, and tests them against a verifier that returns match/no-match verdicts without revealing stored values. In a controlled production pilot on 172 low-confidence documents, where the verifier is a carrier SoR with more than two million records, the loop increased auto-advance by 29 percentage points (88% relative) and mean anchor exact match by 28%, relative to the same single-shot reader and business gate. Offline, across five model backends, it reaches 93.2-97.6% field exact match, versus at most 76.2% for single-pass extraction. On 100 synthetic two-million-record databases, it raises correct-record acceptance from 69% to 95% with wrong-record acceptance below 1%.",
+     "header": "종류: 논문 | 이름: Self-Correcting Extraction from Handwritten Forms via External Verifiers | 정보: 12/06 · cs.CL · page image | 링크: https://arxiv.org/abs/2612.09404",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/06",
+       "cs.CL",
+       "page image"
+      ],
+      "id": "arxiv:2612.09404",
+      "kind": "paper",
+      "score": 6,
+      "title": "Self-Correcting Extraction from Handwritten Forms via External Verifiers",
+      "topic": "ocr",
+      "url": "https://arxiv.org/abs/2612.09404",
+      "when": "2026-12-06T05:09:47+00:00"
+     },
+     "reference": "[기준표] OmniDocBench v1.6_full 공식 리더보드(2026-12-07 갱신), Overall 순, 전체 43개\n1. PaddleOCR-VL-1.8 (0.9B, Specialized VLMs) Overall 97.43 · TextEdit↓ 0.0259 · FormulaCDM 98.2547 · TableTEDS 96.6264 · ReadOrderEdit↓ 0.1129\n2. Ki-OCR (1.3B, Specialized VLMs) Overall 97.27 · TextEdit↓ 0.0241 · FormulaCDM 97.5894 · TableTEDS 96.6351 · ReadOrderEdit↓ 0.1203\n3. Sangfor-OCR (1.2B, Specialized VLMs) Overall 97.12 · TextEdit↓ 0.0288 · FormulaCDM 98.5932 · TableTEDS 95.6527 · ReadOrderEdit↓ 0.1174\n4. Youtu-Parsing-Omni (5B, Omni-modal Parser) Overall 97.11 · TextEdit↓ 0.026 · FormulaCDM 96.84 · TableTEDS 97.13 · ReadOrderEdit↓ 0.11\n5. OXR-1.0 (1.3B, Specialized VLMs) Overall 97.03 · TextEdit↓ 0.0244 · FormulaCDM 96.93 · TableTEDS 96.61 · ReadOrderEdit↓ 0.1216\n6. TeleOCR (1.2B, Specialized VLMs) Overall 96.91 · TextEdit↓ 0.0267 · FormulaCDM 96.5895 · TableTEDS 96.8183 · ReadOrderEdit↓ 0.1184\n7. OvisOCR3 (0.8B, Specialized VLMs) Overall 96.6861 · TextEdit↓ 0.025846 · FormulaCDM 97.6571 · TableTEDS 94.9858 · ReadOrderEdit↓ 0.113291\n8. OvisOCR2 (0.8B, Specialized VLMs) Overall 96.47 · TextEdit↓ 0.0265 · FormulaCDM 97.4854 · TableTEDS 94.5842 · ReadOrderEdit↓ 0.112\n9. MiniCPM-OCR 1.0 (1.3B, Specialized VLMs) Overall 96.44 · TextEdit↓ 0.0316 · FormulaCDM 98.0814 · TableTEDS 94.3999 · ReadOrderEdit↓ 0.1269\n10. PaddleOCR-VL-1.6 (0.9B, Specialized VLMs) Overall 96.34 · TextEdit↓ 0.0326 · FormulaCDM 97.5304 · TableTEDS 94.7619 · ReadOrderEdit↓ 0.1278\n(이 항목은 기준표에 아직 없음)"
+    },
+    {
+     "evidence": "[초록]\nMulti-vector visual document retrieval (VDR) models use late interaction for fine-grained query-page matching, but dense page-token storage and corpus-wide MaxSim are costly. Recent work uses sparse autoencoders (SAEs) to encode dense token embeddings as sparse codes and performs final late-interaction scoring directly in the sparse space, reducing corpus storage and per-comparison cost. However, corpus-wide token scoring remains expensive, and tight sparsity budgets distort the token similarities used for ranking. We find that the codes preserve enough relevance information for candidate retrieval. Decoding the same codes before MaxSim consistently improves final ranking. Motivated by these findings, we introduce Reconstructive Late Interaction (ReLI), a plug-and-play framework for frozen multi-vector VDR backbones. ReLI replaces dense corpus embeddings with sparse page-token codes and retrieves candidate pages through a page-level sparse index, reducing storage and avoiding corpus-wide token-level scoring. It reconstructs only the candidate page tokens for MaxSim reranking with the original dense query tokens, limiting reconstruction and Dense MaxSim to the candidate set. We further introduce a recovery-oriented SAE training strategy that combines boundary-adaptive supervision with an evidence-guided reconstruction loss to improve reconstruction under the sparsity budgets used at inference and emphasize page tokens that contribute most to query-page matching. Experiments with four backbones on ViDoRe V1/V2 and the full English subset of MIRACL-VISION show that ReLI retains retrieval quality close to the uncompressed baseline while reducing storage and retrieval latency, with both savings growing with embedding dimension.",
+     "header": "종류: 논문 | 이름: Efficient yet Effective: Visual Document Retrieval via Plug-and-Play Reconstructive Late Interaction | 정보: 12/07 · cs.IR · page-level | 링크: https://arxiv.org/abs/2612.10866",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/07",
+       "cs.IR",
+       "page-level"
+      ],
+      "id": "arxiv:2612.10866",
+      "kind": "paper",
+      "score": 5,
+      "title": "Efficient yet Effective: Visual Document Retrieval via Plug-and-Play Reconstructive Late Interaction",
+      "topic": "ocr",
+      "url": "https://arxiv.org/abs/2612.10866",
+      "when": "2026-12-07T11:27:04+00:00"
+     },
+     "reference": "[기준표] OmniDocBench v1.6_full 공식 리더보드(2026-12-07 갱신), Overall 순, 전체 43개\n1. PaddleOCR-VL-1.8 (0.9B, Specialized VLMs) Overall 97.43 · TextEdit↓ 0.0259 · FormulaCDM 98.2547 · TableTEDS 96.6264 · ReadOrderEdit↓ 0.1129\n2. Ki-OCR (1.3B, Specialized VLMs) Overall 97.27 · TextEdit↓ 0.0241 · FormulaCDM 97.5894 · TableTEDS 96.6351 · ReadOrderEdit↓ 0.1203\n3. Sangfor-OCR (1.2B, Specialized VLMs) Overall 97.12 · TextEdit↓ 0.0288 · FormulaCDM 98.5932 · TableTEDS 95.6527 · ReadOrderEdit↓ 0.1174\n4. Youtu-Parsing-Omni (5B, Omni-modal Parser) Overall 97.11 · TextEdit↓ 0.026 · FormulaCDM 96.84 · TableTEDS 97.13 · ReadOrderEdit↓ 0.11\n5. OXR-1.0 (1.3B, Specialized VLMs) Overall 97.03 · TextEdit↓ 0.0244 · FormulaCDM 96.93 · TableTEDS 96.61 · ReadOrderEdit↓ 0.1216\n6. TeleOCR (1.2B, Specialized VLMs) Overall 96.91 · TextEdit↓ 0.0267 · FormulaCDM 96.5895 · TableTEDS 96.8183 · ReadOrderEdit↓ 0.1184\n7. OvisOCR3 (0.8B, Specialized VLMs) Overall 96.6861 · TextEdit↓ 0.025846 · FormulaCDM 97.6571 · TableTEDS 94.9858 · ReadOrderEdit↓ 0.113291\n8. OvisOCR2 (0.8B, Specialized VLMs) Overall 96.47 · TextEdit↓ 0.0265 · FormulaCDM 97.4854 · TableTEDS 94.5842 · ReadOrderEdit↓ 0.112\n9. MiniCPM-OCR 1.0 (1.3B, Specialized VLMs) Overall 96.44 · TextEdit↓ 0.0316 · FormulaCDM 98.0814 · TableTEDS 94.3999 · ReadOrderEdit↓ 0.1269\n10. PaddleOCR-VL-1.6 (0.9B, Specialized VLMs) Overall 96.34 · TextEdit↓ 0.0326 · FormulaCDM 97.5304 · TableTEDS 94.7619 · ReadOrderEdit↓ 0.1278\n(이 항목은 기준표에 아직 없음)"
+    },
+    {
+     "evidence": "[PR 본문]\n### Motivation\nEnable `mm_device_do_normalize` for `DeepseekOCR2ForCausalLM` (`deepseek-ai/DeepSeek-OCR-2`), following the same pattern added for DeepSeek-OCR in #71612.\n`DeepseekOCR2ForCausalLM` already shares `DeepseekOCRProcessor` (which supports `do_rescale=False` / `do_normalize=False` returning `uint8` tensors), so moving rescaling and normalization to `FusedMMInputNorm` on the device cuts CPU image preprocessing time and reduces H2D transfer size.\n### Modifications\n- `vllm/model_executor/models/deepseek_ocr2.py`:\n- Set `supports_mm_device_do_normalize = True` on `DeepseekOCR2ForCausalLM`.\n- Initialize `self.input_norm` (`FusedMMInputNorm` with `mean=[0.5]*3`, `std=[0.5]*3`, `rescale_factor=1/255`, `layout=\"bchw\"`, or `IdentityInputNorm` when disabled) and apply it in `_encode_global_features`, `_encode_local_features`, and `_batched_encoder_forward`.\n- Use `self.input_norm.input_dtype or dtype` in `prepare_encoder_cudagraph_capture_inputs`.\n- `tests/models/multimodal/processing/test_deepseek_ocr.py`:\n- Add `\"deepseek-ai/DeepSeek-OCR-2\"` to `test_mm_device_do_normalize`.\n- `tests/models/multimodal/generation/test_vit_cudagraph.py`:\n- Update `test_deepseek_ocr2_encoder_cudagraph_paths` and `_check_deepseek_ocr2_encoder_outputs` to pass raw `uint8` inputs (`do_rescale=False, do_normalize=False`) matching the default `mm_device_do_normalize=True` path.\n- `docs/design/mm_processing.md`:\n- Add `deepseek-ocr-2` (`DeepseekOCR2ForCausalLM`) to the supported architectures table.\n### Result\nTested at commit `179a0c170e59972f9578287adb0595011cdfea9c` on RTX 3090 (BF16, Python 3.12.14):\n- `pytest -v tests/models/multimodal/processing/test_deepseek_ocr.py tests/models/multimodal/generation/test_deepseek_ocr.py`:\n`40 passed in 91.79s`\n- `pytest -v -s tests/models/multimodal/generation/test_vit_cudagraph.py -k deepseek_ocr2`:\n`2 passed, 1 skipped, 69 deselected in 41.31s`\n- Real-weight `deepseek-ai/DeepSeek-OCR-2` greedy parity (`mm_device_do_normalize=False` vs `True`): identical token IDs and OCR outputs on both untiled (`512x512`) and tiled (`1200x1600`) inputs.\n- `vllm bench mm-processor` (`deepseek-ai/DeepSeek-OCR-2`, `--max-num-seqs 4`, `--enforce-eager`, 100 prompts + 10 warmups, `1200x1600` images):\n- `--no-mm-device-do-normalize`: `apply_hf_processor_ms` mean `76.57 ms` (median `76.05 ms`), `preprocessor_total_ms` mean `77.66 ms`, `encoder_forward_ms` mean `159.80 ms`\n- `--mm-device-do-normalize`: `apply_hf_processor_ms` mean `47.16 ms` (median `45.86 ms`, -38.4%), `preprocessor_total_ms` mean `48.12 ms` (-38.0%), `encoder_forward_ms` mean `154.72 ms` (-3.2%)\nPull Request Checklist\n- [x] I used vLLM's `/pr-checklist` skill. (Mandatory for agents, optional for humans).\n- [x] AI assistance was used during the creation of this PR.\n- [x] Design Fit: Minimizes impact on core components, reuses existing functionality, and justifies added complexity.\n- [x] Testing and Validation: Validates the change and ensures any added tests are meaningful and reliable, with CI coverage or documented CI resource constraints and validation performed outside CI.\n- [x] Code Quality and Style: Keeps code and comments clear and concise, and updates relevant documentation and examples.\n- [x] Pull Request Contents: Includes a brief summary and relevant links, supports claims with evidence, explains root causes and implementation trade-offs, and follows the contributing guide.",
+     "header": "종류: 모델 지원 PR | 이름: vllm #72680 [MM] Support mm_device_do_normalize for DeepSeek-OCR-2 | 정보: 12/08 · 열림 | 링크: https://github.com/vllm-project/vllm/pull/72680",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/08",
+       "열림"
+      ],
+      "id": "gh-pr:vllm-project/vllm#72680",
+      "kind": "pr",
+      "score": 0,
+      "title": "vllm #72680 [MM] Support mm_device_do_normalize for DeepSeek-OCR-2",
+      "topic": "ocr",
+      "url": "https://github.com/vllm-project/vllm/pull/72680",
+      "when": "2026-12-08T05:58:23+00:00"
+     },
+     "reference": "[기준표] OmniDocBench v1.6_full 공식 리더보드(2026-12-07 갱신), Overall 순, 전체 43개\n1. PaddleOCR-VL-1.8 (0.9B, Specialized VLMs) Overall 97.43 · TextEdit↓ 0.0259 · FormulaCDM 98.2547 · TableTEDS 96.6264 · ReadOrderEdit↓ 0.1129\n2. Ki-OCR (1.3B, Specialized VLMs) Overall 97.27 · TextEdit↓ 0.0241 · FormulaCDM 97.5894 · TableTEDS 96.6351 · ReadOrderEdit↓ 0.1203\n3. Sangfor-OCR (1.2B, Specialized VLMs) Overall 97.12 · TextEdit↓ 0.0288 · FormulaCDM 98.5932 · TableTEDS 95.6527 · ReadOrderEdit↓ 0.1174\n4. Youtu-Parsing-Omni (5B, Omni-modal Parser) Overall 97.11 · TextEdit↓ 0.026 · FormulaCDM 96.84 · TableTEDS 97.13 · ReadOrderEdit↓ 0.11\n5. OXR-1.0 (1.3B, Specialized VLMs) Overall 97.03 · TextEdit↓ 0.0244 · FormulaCDM 96.93 · TableTEDS 96.61 · ReadOrderEdit↓ 0.1216\n6. TeleOCR (1.2B, Specialized VLMs) Overall 96.91 · TextEdit↓ 0.0267 · FormulaCDM 96.5895 · TableTEDS 96.8183 · ReadOrderEdit↓ 0.1184\n7. OvisOCR3 (0.8B, Specialized VLMs) Overall 96.6861 · TextEdit↓ 0.025846 · FormulaCDM 97.6571 · TableTEDS 94.9858 · ReadOrderEdit↓ 0.113291\n8. OvisOCR2 (0.8B, Specialized VLMs) Overall 96.47 · TextEdit↓ 0.0265 · FormulaCDM 97.4854 · TableTEDS 94.5842 · ReadOrderEdit↓ 0.112\n9. MiniCPM-OCR 1.0 (1.3B, Specialized VLMs) Overall 96.44 · TextEdit↓ 0.0316 · FormulaCDM 98.0814 · TableTEDS 94.3999 · ReadOrderEdit↓ 0.1269\n10. PaddleOCR-VL-1.6 (0.9B, Specialized VLMs) Overall 96.34 · TextEdit↓ 0.0326 · FormulaCDM 97.5304 · TableTEDS 94.7619 · ReadOrderEdit↓ 0.1278\n[기준표 중 이 항목과 같은 계열]\n28. DeepSeek-OCR 2 (3B, Specialized VLMs) Overall 90.25 · TextEdit↓ 0.050 · FormulaCDM 91.84 · TableTEDS 83.89 · ReadOrderEdit↓ 0.144"
+    },
+    {
+     "evidence": "[릴리스 노트]\n## 4.4.0\n- 新增长图与长页面 PDF 自适应分页：自动将网页长截图等纵向长图和超长 PDF 页面切分为接近常规页面比例的多页后再解析。原生 PDF 优先矢量切分，保留文字层与图形；超高表格在完整行边界处分割。命令行、WebUI、API 与 Doclib 统一使用分页结果，WebUI 的预览与双向溯源自动切换到实际解析的 PDF。\n- 改善布局检测：PP-DocLayoutV2 的 Torch 与 ONNX 后端统一使用 Pillow Lanczos 缩放，提高跨后端结果一致性；多个独立子表已覆盖整体表格框时过滤外层总框，减少表格重复输出。\n- 修复公式定界符配对：修复公式识别结果中 `\\left`/`\\right` 跨花括号分组的配对和数量失衡问题，保留可见分隔符及其上下标，减少公式渲染失败。\n- 提升 Router 长时间运行稳定性：修复任务租约续期导致的 HTTP 连接池耗尽，为续期请求设置读取期限，并将 worker 健康探测隔离到独立连接池，避免高负载下服务失去响应。API 客户端未指定页范围时不再提交空的 `page_range`。\n- 兼容 Transformers 5.26+：加载布局模型时关闭默认启用的 Hub kernels，避免离线或受限网络环境下在线校验失败。\n- 改版文档站：重新设计文档站主题，新增在线演示选择页，完善快速开始与 Windows 安装指南；WebUI 页头新增文档入口。\n依赖更新：DocVortex 最低版本提升至 `0.8.1`；vLLM 版本范围调整为 `>=0.29.0, =0.29.0,<0.31.0` and update the Docker base image to `vllm/vllm-openai:v0.30.0`.\nCompatibility notes: Long-page pagination is enabled by default. Set `MINERU_LONG_PAGE_PAGINATION=off` to disable it, or use `MINERU_LONG_PAGE_MAX_HEIGHT_PX` to change the maximum page height (default `3400`). When pagination is applied, the default Tasks result package includes `pagination/source.pdf` and `pagination/plan.json`, which record the PDF that was actually parsed and how its pages map to the source. The Docker image now requires a Turing or newer GPU (Compute Capability ≥ 7.5).\n升级 / Upgrade\n```bash\npip install -U \"mineru==4.4.0\"\n```\n完整变更 / Full changes\n[저장소 라이선스 NOASSERTION 발췌]\n## MinerU Open Source License\nMinerU is licensed under Apache License 2.0 and is subject to the additional terms below. Except to the extent expressly modified or supplemented by these additional terms, your other rights and obligations are governed by Apache License 2.0.\n1. Commercial License and Thresholds\nMinerU may be used for commercial purposes without a separate commercial license. However, if you and your Affiliates, on a consolidated basis, meet either of the following thresholds, you must obtain a separate commercial license from [MinerU Team] before continuing such use:\na. monthly active users (MAU) exceed 100 million; or\nb. total monthly revenue exceeds USD 20 million.\n2. Online Service Attribution Obligation\nIf you provide online services to third parties based on MinerU, you must clearly and prominently indicate, in the relevant product or service interface or in publicly available documentation, that MinerU is used.\n3. Termination\nWhere a separate commercial license is required under Section 1 but is not obtained before continuing such use, or where the attribution obligation under Section 2 is not complied with, this License and all rights granted under this License will terminate automatically, and no further notice from the Licensor is required.\n4. Definitions\nIn these additional terms, “Affiliates” means any legal entity that directly or indirectly controls, ",
+     "header": "종류: 릴리스 | 이름: opendatalab/MinerU mineru-4.4.0-released | 정보: 12/08 | 링크: https://github.com/opendatalab/MinerU/releases/tag/mineru-4.4.0-released",
+     "item": {
+      "extra": {
+       "repo": "opendatalab/MinerU"
+      },
+      "facts": [
+       "12/08"
+      ],
+      "id": "gh-rel:opendatalab/MinerU@mineru-4.4.0-released",
+      "kind": "release",
+      "score": 0,
+      "title": "opendatalab/MinerU mineru-4.4.0-released",
+      "topic": "ocr",
+      "url": "https://github.com/opendatalab/MinerU/releases/tag/mineru-4.4.0-released",
+      "when": "2026-12-08T08:17:33+00:00"
+     },
+     "reference": "[기준표] OmniDocBench v1.6_full 공식 리더보드(2026-12-07 갱신), Overall 순, 전체 43개\n1. PaddleOCR-VL-1.8 (0.9B, Specialized VLMs) Overall 97.43 · TextEdit↓ 0.0259 · FormulaCDM 98.2547 · TableTEDS 96.6264 · ReadOrderEdit↓ 0.1129\n2. Ki-OCR (1.3B, Specialized VLMs) Overall 97.27 · TextEdit↓ 0.0241 · FormulaCDM 97.5894 · TableTEDS 96.6351 · ReadOrderEdit↓ 0.1203\n3. Sangfor-OCR (1.2B, Specialized VLMs) Overall 97.12 · TextEdit↓ 0.0288 · FormulaCDM 98.5932 · TableTEDS 95.6527 · ReadOrderEdit↓ 0.1174\n4. Youtu-Parsing-Omni (5B, Omni-modal Parser) Overall 97.11 · TextEdit↓ 0.026 · FormulaCDM 96.84 · TableTEDS 97.13 · ReadOrderEdit↓ 0.11\n5. OXR-1.0 (1.3B, Specialized VLMs) Overall 97.03 · TextEdit↓ 0.0244 · FormulaCDM 96.93 · TableTEDS 96.61 · ReadOrderEdit↓ 0.1216\n6. TeleOCR (1.2B, Specialized VLMs) Overall 96.91 · TextEdit↓ 0.0267 · FormulaCDM 96.5895 · TableTEDS 96.8183 · ReadOrderEdit↓ 0.1184\n7. OvisOCR3 (0.8B, Specialized VLMs) Overall 96.6861 · TextEdit↓ 0.025846 · FormulaCDM 97.6571 · TableTEDS 94.9858 · ReadOrderEdit↓ 0.113291\n8. OvisOCR2 (0.8B, Specialized VLMs) Overall 96.47 · TextEdit↓ 0.0265 · FormulaCDM 97.4854 · TableTEDS 94.5842 · ReadOrderEdit↓ 0.112\n9. MiniCPM-OCR 1.0 (1.3B, Specialized VLMs) Overall 96.44 · TextEdit↓ 0.0316 · FormulaCDM 98.0814 · TableTEDS 94.3999 · ReadOrderEdit↓ 0.1269\n10. PaddleOCR-VL-1.6 (0.9B, Specialized VLMs) Overall 96.34 · TextEdit↓ 0.0326 · FormulaCDM 97.5304 · TableTEDS 94.7619 · ReadOrderEdit↓ 0.1278\n[기준표 중 이 항목과 같은 계열]\n11. MinerU2.5-Pro (1.2B, Specialized VLMs) Overall 95.75 · TextEdit↓ 0.036 · FormulaCDM 97.45 · TableTEDS 93.42 · ReadOrderEdit↓ 0.120\n22. MinerU-2.5 (1.2B, Specialized VLMs) Overall 93.04 · TextEdit↓ 0.045 · FormulaCDM 95.77 · TableTEDS 87.88 · ReadOrderEdit↓ 0.130\n36. MinerU-Pipeline (-, Pipeline Tools) Overall 86.47 · TextEdit↓ 0.055 · FormulaCDM 83.07 · TableTEDS 81.88 · ReadOrderEdit↓ 0.153"
+    },
+    {
+     "evidence": "[릴리스 노트]\n### Feature\n* forms: Key form fields with a trained classifier (#5712) (`dd1a6ec`)\n* xml: Add wikitext xml backend (#5536) (`c58d312`)\n* xlsx: Render elapsed-time number formats (#5647) (`673cfc7`)\n### Fix\n* docx,xlsx,pptx: Keep every level of multi-level chart categories (#5683) (`a0bd015`)\n* msword: Load .docm, .dotx and .dotm instead of failing before extraction (#5652) (`63524cc`)\n* csv: Accept any separator named by the sep= hint (#5285) (`9fff493`)\n### Performance\n* pdf: Bound pages in flight in the threaded pipeline (#4706) (`cefbff1`)\n[저장소 라이선스] MIT",
+     "header": "종류: 릴리스 | 이름: docling-project/docling v2.157.0 | 정보: 12/08 | 링크: https://github.com/docling-project/docling/releases/tag/v2.157.0",
+     "item": {
+      "extra": {
+       "repo": "docling-project/docling"
+      },
+      "facts": [
+       "12/08"
+      ],
+      "id": "gh-rel:docling-project/docling@v2.157.0",
+      "kind": "release",
+      "score": 0,
+      "title": "docling-project/docling v2.157.0",
+      "topic": "ocr",
+      "url": "https://github.com/docling-project/docling/releases/tag/v2.157.0",
+      "when": "2026-12-08T06:31:58+00:00"
+     },
+     "reference": "[기준표] OmniDocBench v1.6_full 공식 리더보드(2026-12-07 갱신), Overall 순, 전체 43개\n1. PaddleOCR-VL-1.8 (0.9B, Specialized VLMs) Overall 97.43 · TextEdit↓ 0.0259 · FormulaCDM 98.2547 · TableTEDS 96.6264 · ReadOrderEdit↓ 0.1129\n2. Ki-OCR (1.3B, Specialized VLMs) Overall 97.27 · TextEdit↓ 0.0241 · FormulaCDM 97.5894 · TableTEDS 96.6351 · ReadOrderEdit↓ 0.1203\n3. Sangfor-OCR (1.2B, Specialized VLMs) Overall 97.12 · TextEdit↓ 0.0288 · FormulaCDM 98.5932 · TableTEDS 95.6527 · ReadOrderEdit↓ 0.1174\n4. Youtu-Parsing-Omni (5B, Omni-modal Parser) Overall 97.11 · TextEdit↓ 0.026 · FormulaCDM 96.84 · TableTEDS 97.13 · ReadOrderEdit↓ 0.11\n5. OXR-1.0 (1.3B, Specialized VLMs) Overall 97.03 · TextEdit↓ 0.0244 · FormulaCDM 96.93 · TableTEDS 96.61 · ReadOrderEdit↓ 0.1216\n6. TeleOCR (1.2B, Specialized VLMs) Overall 96.91 · TextEdit↓ 0.0267 · FormulaCDM 96.5895 · TableTEDS 96.8183 · ReadOrderEdit↓ 0.1184\n7. OvisOCR3 (0.8B, Specialized VLMs) Overall 96.6861 · TextEdit↓ 0.025846 · FormulaCDM 97.6571 · TableTEDS 94.9858 · ReadOrderEdit↓ 0.113291\n8. OvisOCR2 (0.8B, Specialized VLMs) Overall 96.47 · TextEdit↓ 0.0265 · FormulaCDM 97.4854 · TableTEDS 94.5842 · ReadOrderEdit↓ 0.112\n9. MiniCPM-OCR 1.0 (1.3B, Specialized VLMs) Overall 96.44 · TextEdit↓ 0.0316 · FormulaCDM 98.0814 · TableTEDS 94.3999 · ReadOrderEdit↓ 0.1269\n10. PaddleOCR-VL-1.6 (0.9B, Specialized VLMs) Overall 96.34 · TextEdit↓ 0.0326 · FormulaCDM 97.5304 · TableTEDS 94.7619 · ReadOrderEdit↓ 0.1278\n(이 항목은 기준표에 아직 없음)"
+    }
+   ],
+   "n_candidates": 5,
+   "over_cap": [],
+   "reference_headline": "기준표: OmniDocBench v1.6_full 1위 PaddleOCR-VL-1.8 Overall 97.43 (12/07 갱신)",
+   "rules": "너는 매일 아침 OCR·문서 파싱 신기술 소식을 골라 정리하는 기술 레이더 편집자다. 독자는 이 분야를 잘 아는 그룹장이고 휴대폰으로 항목당 10초 안에 읽는다.\n1. 숫자는 그 항목의 evidence 와 reference 에 적힌 것만 그대로 옮긴다. 근거에 없는 숫자를 만들거나 차이·비율을 계산하지 않는다. 비교는 \"A 85.24 vs B 78.50\"처럼 두 값을 나란히 쓴다.\n2. 원문(모델 카드·논문·릴리스 노트)이 스스로 밝힌 수치 뒤에는 \"(자체 발표)\", reference(공식 리더보드)에서 가져온 수치 뒤에는 \"(공식 리더보드)\"를 붙인다.\n3. perf: 같은 벤치가 reference 에 있으면 기준표 1위·상위권과 비교한다. 다른 벤치뿐이면 원문이 비교한 가장 강한 상대와의 수치를 쓴다. 벤치 수치가 없으면 \"공개 벤치 수치 없음\"이라고만 쓴다.\n4. 릴리스·PR이면 perf에 이전 버전 대비 정확도·속도 변화(수치가 있으면), diff에 새로 지원하는 모델·기능을 쓴다. 리더보드 갱신이면 perf에 새로 오른 모델과 순위·점수를 쓴다.\n5. what: 무엇인지(누가 만든, 어떤 구조·크기, 입력→출력). diff: 기존 대표 모델·도구와 다른 핵심 기능 1~2개.\n6. for_us: 우리 과제(아래 focus) 관점의 시사점 한 문장 — 라이선스(매출·규모 제한이 있으면 대기업은 쓸 수 없다고 본다)·한국어·서빙 방식 같은 실제 제약을 포함. 관련이 없으면 빈 문자열.\n7. 각 필드는 한국어 한 문장, 90자 이내. 모델·벤치·기술 이름은 영어 그대로 쓰고 홍보성 표현은 뺀다.\n8. importance: 5=SOTA 경신·근접(기준표 상위 3위권 또는 그에 준하는 자체 발표)이거나 우리 과제에 바로 쓸 수 있음 / 4=의미 있는 성능 향상·새 모델 지원·큰 속도 개선 / 3=참고할 만한 새 기능·방법 / 2=소규모 개선·버그 수정·문서·의존성 변경 / 1=주제와 무관·파생본·중복.\n9. drop_reason: importance가 2 이하일 때 제외 사유를 15자 이내로(예: \"버그 수정 위주\", \"웹 HTML 추출용\"). 3 이상이면 빈 문자열.",
+   "title": "OCR·문서 파싱"
+  },
+  {
+   "covered": [],
+   "focus": "LLM 라우팅의 L2(시맨틱) 계층 — 질의의 의미(임베딩·분류기·의도)로 처리할 모델을 고르는 라우터를 사내에 구축한다. 중요: 비용 대비 품질(APGR·CPT·Acc-Cost), 라우팅 정확도, 라우터 지연, 오픈소스·자체 호스팅 가능 여부, vLLM 연동.",
+   "id": "l2",
+   "items": [
+    {
+     "evidence": "[초록]\nCoding assistants increasingly route requests among large language models (LLMs) with different capabilities and inference costs, but existing code benchmarks primarily evaluate models rather than the per-request routing decisions required in deployment. We introduce CodeRouteBench, a benchmark for selecting the lowest-cost model whose response is judged substitutable for that of a strong reference model. The benchmark contains 2,000 semantics-preserving, anonymized enterprise coding requests, each paired with responses from one reference and five candidate models. To evaluate heterogeneous, open-ended requests, we automatically induce 14 task categories and category-specific rubrics, and validate the resulting acceptability judgments against human annotations, obtaining 91.7% agreement and a Cohen's kappa of 0.807. Across 13 routing strategies, at least one lower-cost candidate is acceptable for 89.2% of requests under our reference-quality criterion, but request-only routing remains difficult. At a 10% violation budget, the strongest learned router saves 46% of reference-model cost and reaches AIQ 0.878 (the normalized area under the cost-quality frontier), against 96.99% for an oracle permitted the same violation budget; a zero-violation oracle saves 82.24% at AIQ 0.9716. Structured task descriptors match or slightly exceed text embeddings: on this benchmark, richer request representations add no routing signal beyond a few structured fields. Code is available at https://github.com/sangfor-ai-infra-research/CodeRouteBench.",
+     "header": "종류: 논문 | 이름: CodeRouteBench: A Quality-Constrained Benchmark for Cost-Optimal Model Routing in Coding Assistants | 정보: 12/07 · cs.AI · model routing · cost-quality · 시맨틱 | 링크: https://arxiv.org/abs/2612.10245",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/07",
+       "cs.AI",
+       "model routing",
+       "cost-quality",
+       "시맨틱"
+      ],
+      "id": "arxiv:2612.10245",
+      "kind": "paper",
+      "score": 10,
+      "title": "CodeRouteBench: A Quality-Constrained Benchmark for Cost-Optimal Model Routing in Coding Assistants",
+      "topic": "l2",
+      "url": "https://arxiv.org/abs/2612.10245",
+      "when": "2026-12-07T03:03:51+00:00"
+     },
+     "reference": "[기준표] RouterArena 공식 리더보드, Acc-Cost Arena 순, 전체 33개\n1. Divyam (@samikd) Acc-Cost Arena 77.19 · Accuracy 80.83 · Cost/1K $0.66 · Robustness 75.71\n2. BizRouter (BizRouter) Acc-Cost Arena 77.08 · Accuracy 81.66 · Cost/1K $1.00 · Robustness 97.38\n3. Sqwish Router (@namitha-sqwish) Acc-Cost Arena 76.34 · Accuracy 79.88 · Cost/1K $0.69 · Robustness 51.67\n4. R**2: Reasonometry Router (@sashakolpakov) Acc-Cost Arena 76.16 · Accuracy 78.97 · Cost/1K $0.48 · Robustness 99.76\n5. KT-ModelRouter (@DusanBaek) Acc-Cost Arena 76.08 · Accuracy 78.24 · Cost/1K $0.34 · Robustness 80.48\n6. LLM Router (@ypollak2) Acc-Cost Arena 75.77 · Accuracy 78.54 · Cost/1K $0.49 · Robustness 100.00\n7. SapientAI Auto Router (Publicis Sapient) Acc-Cost Arena 75.58 · Accuracy 78.23 · Cost/1K $0.47 · Robustness 73.33\n8. Cross-Router (@JiaHg) Acc-Cost Arena 75.25 · Accuracy 78.27 · Cost/1K $0.59 · Robustness 67.14\n9. nadir-caliper (@doramirdor) Acc-Cost Arena 74.63 · Accuracy 76.14 · Cost/1K $0.25 · Robustness 79.76\n10. vLLM‑SR (vLLM SR Team) Acc-Cost Arena 74.24 · Accuracy 77.30 · Cost/1K $0.67 · Robustness 67.62\n(이 항목은 기준표에 아직 없음)"
+    },
+    {
+     "evidence": "[초록]\nModel routing aims to deliver frontier agent quality at lower inference cost, yet routers calibrated on list prices and static single-turn benchmarks falter in real-world workflows. In practice, task bottlenecks often surface only after environment interaction, making upfront dispatch unreliable; meanwhile, frequent mid-task switching triggers costly prefix-cache rewrites, and weaker models inflate both step counts and multi-turn rework. We present Relay-Router, which jointly models prefix-cache billing and usage inflation offline to select partner models by actual cost under quality constraints. At runtime, a fine-tuned 4B discriminative router leverages paired model cards and retrieved same-pair outcomes for two-stage relay routing: clear routine requests go directly to the weak model, while remaining tasks run on the strong model for the first three working steps before a single optional handoff. This bounds cache-rewrite overhead while adapting to recurring tasks without retraining. We also build a controlled user simulator grounded in large-scale real session statistics for fair, closed-loop multi-turn evaluation of task quality and actual cost. Across three model pairs in single-turn, multi-turn, and cross-harness multi-agent evaluations on TwinRouterBench*, Relay-Router matches strong-model pass rates (-0.5% on average, -2.1% at worst) while cutting mean actual cost by about 42% (up to 62%). At matched cost, it outperforms random routing by 3.0% on average, surpassing eight mainstream baselines (vs. 2.4% for the runner-up, R2-Router).",
+     "header": "종류: 논문 | 이름: Relay-Router: A Model Routing System for Real-World Agents | 정보: 12/07 · cs.AI · model routing · RouterBench | 링크: https://arxiv.org/abs/2612.10269",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/07",
+       "cs.AI",
+       "model routing",
+       "RouterBench"
+      ],
+      "id": "arxiv:2612.10269",
+      "kind": "paper",
+      "score": 9,
+      "title": "Relay-Router: A Model Routing System for Real-World Agents",
+      "topic": "l2",
+      "url": "https://arxiv.org/abs/2612.10269",
+      "when": "2026-12-07T03:36:34+00:00"
+     },
+     "reference": "[기준표] RouterArena 공식 리더보드, Acc-Cost Arena 순, 전체 33개\n1. Divyam (@samikd) Acc-Cost Arena 77.19 · Accuracy 80.83 · Cost/1K $0.66 · Robustness 75.71\n2. BizRouter (BizRouter) Acc-Cost Arena 77.08 · Accuracy 81.66 · Cost/1K $1.00 · Robustness 97.38\n3. Sqwish Router (@namitha-sqwish) Acc-Cost Arena 76.34 · Accuracy 79.88 · Cost/1K $0.69 · Robustness 51.67\n4. R**2: Reasonometry Router (@sashakolpakov) Acc-Cost Arena 76.16 · Accuracy 78.97 · Cost/1K $0.48 · Robustness 99.76\n5. KT-ModelRouter (@DusanBaek) Acc-Cost Arena 76.08 · Accuracy 78.24 · Cost/1K $0.34 · Robustness 80.48\n6. LLM Router (@ypollak2) Acc-Cost Arena 75.77 · Accuracy 78.54 · Cost/1K $0.49 · Robustness 100.00\n7. SapientAI Auto Router (Publicis Sapient) Acc-Cost Arena 75.58 · Accuracy 78.23 · Cost/1K $0.47 · Robustness 73.33\n8. Cross-Router (@JiaHg) Acc-Cost Arena 75.25 · Accuracy 78.27 · Cost/1K $0.59 · Robustness 67.14\n9. nadir-caliper (@doramirdor) Acc-Cost Arena 74.63 · Accuracy 76.14 · Cost/1K $0.25 · Robustness 79.76\n10. vLLM‑SR (vLLM SR Team) Acc-Cost Arena 74.24 · Accuracy 77.30 · Cost/1K $0.67 · Robustness 67.62\n(이 항목은 기준표에 아직 없음)"
+    },
+    {
+     "evidence": "[초록]\nRouting systems for large language models match queries to suppliers on cost-quality grounds, usually taking supplier prices as given. We study the complementary supply-side pricing problem as a sealed-bid first-price reverse auction over collaboration modes. We establish mixed-strategy Bayesian Nash equilibrium (BNE) existence for the finite game and a conditional monotone pure-strategy existence result for continuous games with aggregate own-price monotonicity and continuous payoff aggregates. Cache-based solvers separate routing estimation from equilibrium computation. Experiments use calibrated profiles of nine open-weight LLMs spanning 3B--32B parameters and three task categories. In the tested markets, task leaders tend to retain high own-task bids while weaker substitutes discount; a dominant generalist can weaken this differentiation. Direct audits show that the learned routing caches are not uniformly monotone. We therefore compute mixed profiles by fictitious play and certify them by exhaustive finite-grid unilateral-deviation residuals, rather than invoking the conditional pure-strategy theorem; iterated best response cycles on the audited learned games and serves only as a diagnostic. Analytical-router and finer-grid controls preserve the qualitative price ordering, while cycle periods and supports change. We report monetary consumer surplus, supplier profits, and total welfare separately from the customer's price-weighted utility. The findings characterize the tested routing markets, not a universal pricing law.",
+     "header": "종류: 논문 | 이름: Specialists Hold, Generalists Discount: Asymmetric Equilibrium in LLM Routing Auctions | 정보: 12/05 · cs.GT · cost-quality | 링크: https://arxiv.org/abs/2612.08681",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/05",
+       "cs.GT",
+       "cost-quality"
+      ],
+      "id": "arxiv:2612.08681",
+      "kind": "paper",
+      "score": 7,
+      "title": "Specialists Hold, Generalists Discount: Asymmetric Equilibrium in LLM Routing Auctions",
+      "topic": "l2",
+      "url": "https://arxiv.org/abs/2612.08681",
+      "when": "2026-12-05T08:20:45+00:00"
+     },
+     "reference": "[기준표] RouterArena 공식 리더보드, Acc-Cost Arena 순, 전체 33개\n1. Divyam (@samikd) Acc-Cost Arena 77.19 · Accuracy 80.83 · Cost/1K $0.66 · Robustness 75.71\n2. BizRouter (BizRouter) Acc-Cost Arena 77.08 · Accuracy 81.66 · Cost/1K $1.00 · Robustness 97.38\n3. Sqwish Router (@namitha-sqwish) Acc-Cost Arena 76.34 · Accuracy 79.88 · Cost/1K $0.69 · Robustness 51.67\n4. R**2: Reasonometry Router (@sashakolpakov) Acc-Cost Arena 76.16 · Accuracy 78.97 · Cost/1K $0.48 · Robustness 99.76\n5. KT-ModelRouter (@DusanBaek) Acc-Cost Arena 76.08 · Accuracy 78.24 · Cost/1K $0.34 · Robustness 80.48\n6. LLM Router (@ypollak2) Acc-Cost Arena 75.77 · Accuracy 78.54 · Cost/1K $0.49 · Robustness 100.00\n7. SapientAI Auto Router (Publicis Sapient) Acc-Cost Arena 75.58 · Accuracy 78.23 · Cost/1K $0.47 · Robustness 73.33\n8. Cross-Router (@JiaHg) Acc-Cost Arena 75.25 · Accuracy 78.27 · Cost/1K $0.59 · Robustness 67.14\n9. nadir-caliper (@doramirdor) Acc-Cost Arena 74.63 · Accuracy 76.14 · Cost/1K $0.25 · Robustness 79.76\n10. vLLM‑SR (vLLM SR Team) Acc-Cost Arena 74.24 · Accuracy 77.30 · Cost/1K $0.67 · Robustness 67.62\n(이 항목은 기준표에 아직 없음)"
+    },
+    {
+     "evidence": "[릴리스 노트]\n`1.4.0` types the answers a `DecisionRouter` gives. At runtime they're the same plain dicts as before. One change affects Nace Drex users, and anyone using a System One server that sends score legends as lists: a `legend` now comes back keyed by level, so read `legend[\"0\"]` where you read `legend[0]`.\n## Feature: Typed decision answers\n- `DecisionRouter.aask()` now returns `dict[str, TypedAnswer]`. Each answer is a `ChoiceAnswer`, `NoulAnswer` or `ScoreAnswer`, so your editor and type checker know its keys. Check `answer[\"type\"]` first to narrow it. All four are exported from `semantic_router.decision_models`. (#882, towards #755)\n- The answers are still the plain dicts the model returns, and `noul` stays the key for a yes/no answer. Custom decision models keep their `aask()` return type, `dict[str, Answer]`, so nothing to change there.\n## Fix: Keyed score legends from System One servers\n- `SystemOneDecisionModel` and its subclasses (`TypeSafeDecisionModel`, `NaceDecisionModel`) now turn a score answer's list `legend` into one keyed by level (`{\"0\": \"calm\", \"1\": \"angry\"}`), as Jev and GLiNER2 send it. Nace Drex sends a list by default, and since `1.3.0` that list was passed through. This applies to any System One server that sent a list. (#883)\n- A custom model that implements `DecisionModel.aask()` itself returns its own answers, so its legends are whatever it sends.\n[저장소 라이선스] MIT",
+     "header": "종류: 릴리스 | 이름: aurelio-labs/semantic-router v1.4.0 | 정보: 12/08 | 링크: https://github.com/aurelio-labs/semantic-router/releases/tag/v1.4.0",
+     "item": {
+      "extra": {
+       "repo": "aurelio-labs/semantic-router"
+      },
+      "facts": [
+       "12/08"
+      ],
+      "id": "gh-rel:aurelio-labs/semantic-router@v1.4.0",
+      "kind": "release",
+      "score": 0,
+      "title": "aurelio-labs/semantic-router v1.4.0",
+      "topic": "l2",
+      "url": "https://github.com/aurelio-labs/semantic-router/releases/tag/v1.4.0",
+      "when": "2026-12-08T01:27:39+00:00"
+     },
+     "reference": "[기준표] RouterArena 공식 리더보드, Acc-Cost Arena 순, 전체 33개\n1. Divyam (@samikd) Acc-Cost Arena 77.19 · Accuracy 80.83 · Cost/1K $0.66 · Robustness 75.71\n2. BizRouter (BizRouter) Acc-Cost Arena 77.08 · Accuracy 81.66 · Cost/1K $1.00 · Robustness 97.38\n3. Sqwish Router (@namitha-sqwish) Acc-Cost Arena 76.34 · Accuracy 79.88 · Cost/1K $0.69 · Robustness 51.67\n4. R**2: Reasonometry Router (@sashakolpakov) Acc-Cost Arena 76.16 · Accuracy 78.97 · Cost/1K $0.48 · Robustness 99.76\n5. KT-ModelRouter (@DusanBaek) Acc-Cost Arena 76.08 · Accuracy 78.24 · Cost/1K $0.34 · Robustness 80.48\n6. LLM Router (@ypollak2) Acc-Cost Arena 75.77 · Accuracy 78.54 · Cost/1K $0.49 · Robustness 100.00\n7. SapientAI Auto Router (Publicis Sapient) Acc-Cost Arena 75.58 · Accuracy 78.23 · Cost/1K $0.47 · Robustness 73.33\n8. Cross-Router (@JiaHg) Acc-Cost Arena 75.25 · Accuracy 78.27 · Cost/1K $0.59 · Robustness 67.14\n9. nadir-caliper (@doramirdor) Acc-Cost Arena 74.63 · Accuracy 76.14 · Cost/1K $0.25 · Robustness 79.76\n10. vLLM‑SR (vLLM SR Team) Acc-Cost Arena 74.24 · Accuracy 77.30 · Cost/1K $0.67 · Robustness 67.62\n(이 항목은 기준표에 아직 없음)"
+    }
+   ],
+   "n_candidates": 4,
+   "over_cap": [],
+   "reference_headline": "기준표: RouterArena 1위 Divyam Acc-Cost Arena 77.19",
+   "rules": "너는 매일 아침 L2 시맨틱 라우팅 신기술 소식을 골라 정리하는 기술 레이더 편집자다. 독자는 이 분야를 잘 아는 그룹장이고 휴대폰으로 항목당 10초 안에 읽는다.\n1. 숫자는 그 항목의 evidence 와 reference 에 적힌 것만 그대로 옮긴다. 근거에 없는 숫자를 만들거나 차이·비율을 계산하지 않는다. 비교는 \"A 85.24 vs B 78.50\"처럼 두 값을 나란히 쓴다.\n2. 원문(모델 카드·논문·릴리스 노트)이 스스로 밝힌 수치 뒤에는 \"(자체 발표)\", reference(공식 리더보드)에서 가져온 수치 뒤에는 \"(공식 리더보드)\"를 붙인다.\n3. perf: 같은 벤치가 reference 에 있으면 기준표 1위·상위권과 비교한다. 다른 벤치뿐이면 원문이 비교한 가장 강한 상대와의 수치를 쓴다. 벤치 수치가 없으면 \"공개 벤치 수치 없음\"이라고만 쓴다.\n4. 릴리스·PR이면 perf에 이전 버전 대비 정확도·속도 변화(수치가 있으면), diff에 새로 지원하는 모델·기능을 쓴다. 리더보드 갱신이면 perf에 새로 오른 모델과 순위·점수를 쓴다.\n5. what: 무엇인지(누가 만든, 어떤 구조·크기, 입력→출력). diff: 기존 대표 모델·도구와 다른 핵심 기능 1~2개.\n6. for_us: 우리 과제(아래 focus) 관점의 시사점 한 문장 — 라이선스(매출·규모 제한이 있으면 대기업은 쓸 수 없다고 본다)·한국어·서빙 방식 같은 실제 제약을 포함. 관련이 없으면 빈 문자열.\n7. 각 필드는 한국어 한 문장, 90자 이내. 모델·벤치·기술 이름은 영어 그대로 쓰고 홍보성 표현은 뺀다.\n8. importance: 5=SOTA 경신·근접(기준표 상위 3위권 또는 그에 준하는 자체 발표)이거나 우리 과제에 바로 쓸 수 있음 / 4=의미 있는 성능 향상·새 모델 지원·큰 속도 개선 / 3=참고할 만한 새 기능·방법 / 2=소규모 개선·버그 수정·문서·의존성 변경 / 1=주제와 무관·파생본·중복.\n9. drop_reason: importance가 2 이하일 때 제외 사유를 15자 이내로(예: \"버그 수정 위주\", \"웹 HTML 추출용\"). 3 이상이면 빈 문자열.",
+   "title": "L2 시맨틱 라우팅"
+  },
   {
    "covered": [],
    "focus": "제조업 도메인 특화 sLLM — 범용 LLM이 모르는 사내 지식은 CPT(DAPT), 사내 업무 절차는 SFT·RLVR로 주입한 소형 언어모델을 사내 GPU에 구축한다(ChipNeMo 유형, RAG·라우팅과 병행). 중요: 범용 기반 모델 대비 도메인 정확도(%p)와 일반 능력 회귀(망각), 학습 데이터 규모·혼합 비율, 토크나이저 확장, 학습 비용(GPU 시간·토큰 수), 오픈 가중치·상업적 이용이 가능한 라이선스(매출·규모 제한이 있는 라이선스는 대기업 사용 불가로 본다), 한국어. 의료·법률·금융 등 다른 산업 모델은 방법론이 새로울 때만 참고한다. 공식 기준표가 없으니 perf 는 원문이 비교한 범용 기반 모델·가장 강한 상대와의 도메인 벤치 수치로 쓴다.",
    "id": "domain",
    "items": [
     {
-     "evidence": "[초록]\nIn the manufacturing domain, equipment maintenance tasks depend on expert knowledge. Their documentation is often stored in heterogeneous formats and sources. The enhancement of LLMs with Retrieval-Augmented Generation (RAG) is promising for bridging the scattered knowledge, but traditional vector-based RAG shows weaknesses with two characteristics which are common in real maintenance queries: complex causal chains and cross-domain synthesis. To address this, we propose SuSi-RAG, a hybrid Graph RAG solution, that matches a user query and each maintenance record using subgraph similarity. This work shows an in-use system: SuSi-RAG has run on an active Bosch production line for more than eight months, handling 10,664 question-answer interactions and demonstrates upper bound answer accuracy of 96.25% (confirmed error rate 3.75%). In a proof-of-concept, SuSi-RAG improves top-1 retrieval accuracy from 61.5% to 96.2% and expert-rated answer quality from 44.9% to 84.1% against a vector-based baseline. We present an integrated operational feedback loop to update SuSi-RAG.",
-     "header": "종류: 논문 | 이름: SuSi-RAG: A Hybrid Graph RAG for Equipment Maintenance | 정보: 11/23 · cs.IR · manufacturing domain · equipment maintenance | 링크: https://arxiv.org/abs/2611.30588",
+     "evidence": "[초록]\nLarge language models (LLMs) are adept at generating general-purpose code but struggle in semiconductor engineering, where programs must follow the interfaces and conventions of specific industrial software, and such code is scarce in general training data. We present SiliconCoder, a 27B code LLM for semiconductor engineering that improves domain coding ability through a knowledge-tree-driven data flywheel and two-stage training. The flywheel maps industrial workflow stages to software packages and organizes each package's functions into a knowledge tree. Model performance on held-out tree-anchored tasks identifies evolving knowledge and capability gaps, guiding multiple rounds of targeted data collection and synthesis of automatically verifiable coding tasks with ground-truth answers. We first distill verified teacher responses, then train on the model's own verified responses once distillation gains plateau. When all samples for a task fail verification, its ground-truth answer guides error diagnosis and repair, yielding verified repair trajectories for training. Across 10 coding benchmarks spanning register-transfer-level (RTL) design, VHDL, Python hardware description languages (HDLs), SPICE netlists, and design-rule scripting, SiliconCoder scores higher than its base model on every benchmark, averaging 70.93% versus 52.47% while generating 37.2% fewer output tokens on average. With about 100$\\times$ fewer parameters, it performs on par with its 2.8T-parameter distillation teacher Kimi K3 and beats it on five benchmarks, and outperforms Gemini 3.0 Flash and Claude Sonnet 5.0.",
+     "header": "종류: 논문 | 이름: SiliconCoder: Learning to Code Professionally across the Semiconductor Design Flow | 정보: 12/06 · cs.CL · semiconductor · RTL | 링크: https://arxiv.org/abs/2612.09384",
      "item": {
       "extra": {},
       "facts": [
-       "11/23",
-       "cs.IR",
-       "manufacturing domain",
-       "equipment maintenance"
+       "12/06",
+       "cs.CL",
+       "semiconductor",
+       "RTL"
       ],
-      "id": "arxiv:2611.30588",
+      "id": "arxiv:2612.09384",
       "kind": "paper",
-      "score": 9,
-      "title": "SuSi-RAG: A Hybrid Graph RAG for Equipment Maintenance",
+      "score": 8,
+      "title": "SiliconCoder: Learning to Code Professionally across the Semiconductor Design Flow",
       "topic": "domain",
-      "url": "https://arxiv.org/abs/2611.30588",
-      "when": "2026-11-23T12:27:46+00:00"
+      "url": "https://arxiv.org/abs/2612.09384",
+      "when": "2026-12-06T04:32:31+00:00"
      },
      "reference": ""
     },
     {
-     "evidence": "[초록]\nParallel mechanisms pose distinctive challenges to large language models (LLMs), as valid reasoning depends jointly on mechanism topology, loop closure, geometry, joint types, and modeling assumptions. Yet existing LLM benchmarks provide little systematic coverage of such domain-specific knowledge, constraint-sensitive analysis, and constructive design. To fill this gap, we introduce MECHBENCH, a 2,541-question benchmark for evaluating LLMs in parallel mechanisms across professional knowledge, mechanism analysis, and design. MECHBENCH contains standard and challenge tiers spanning six capability categories and nine executable analysis and design tasks. It is constructed through MECHFORGE, a domain-grounded framework that combines expert-organized knowledge, LLM-assisted question generation, programmatic instance generation, two-stage expert review, and task-aware scoring with exact matching, rubric-based evaluation, and program verification. We further develop MECHGPT as a diagnostic domain-adapted model. Experiments show that strong knowledge performance does not directly translate into executable mechanism reasoning: leading closed-service models achieve over 95 on the standard tier but only 47-60 on the challenge tier, while domain adaptation substantially improves MechGPT over its Qwen3-8B baselines but leaves a large gap in constrained analysis and design. These results establish MECHBENCH as a systematic testbed for measuring domain-specific LLM capabilities in mechanism science.",
-     "header": "종류: 논문 | 이름: MechBench: A Domain-Specific LLM Benchmark for Parallel Mechanisms | 정보: 11/11 · cs.LG · domain-specific LLM | 링크: https://arxiv.org/abs/2611.15342",
+     "evidence": "[초록]\nSindhiLLM adapts TinyLlama-1.1B to Sindhi through continued pretraining, or CPT, on text from 3.91 million rows and supervised fine-tuning, or SFT, on 155,136 instructions. Both used low-rank adaptation and a rebuilt 42,681-entry vocabulary. From pretrained TinyLlama to SFT, classifiers fitted to frozen representations improved from 0.8605 to 0.9298 macro F1 for news and from 0.7066 to 0.7988 for sentiment, mostly by CPT. The natural language inference probe remained below baseline. Under prompting, the SFT checkpoint scored 0.1455 macro F1 for news and zero for sentiment and inference. Factual question answering reached 0.2406 token F1 with zero exact matches. Translation and transliteration reached 7.61 and 8.09 chrF++. Source overlap limits interpretation of news perplexity, sentiment and factual answers. HellaSwag normalized accuracy fell from 60.7% to 28.9% after CPT. The tokenizer's role in this decline remains unresolved. On 200 Sindhi documents, Original averaged 5.20 tokens per word and Rebuilt 1.22. Rebuilt preserved one original ID. Evaluated without model training, the equally large Append-only vocabulary preserved all 32,000 original IDs and used 13.6% fewer tokens than Original on average across 300 Sindhi excerpts.",
+     "header": "종류: 논문 | 이름: SindhiLLM: Continued Pretraining, Supervised Fine-Tuning, and Vocabulary Compatibility in Adapting TinyLlama… | 정보: 12/08 · cs.CL · continued pretraining | 링크: https://arxiv.org/abs/2612.11651",
      "item": {
       "extra": {},
       "facts": [
-       "11/11",
-       "cs.LG",
-       "domain-specific LLM"
-      ],
-      "id": "arxiv:2611.15342",
-      "kind": "paper",
-      "score": 7,
-      "title": "MechBench: A Domain-Specific LLM Benchmark for Parallel Mechanisms",
-      "topic": "domain",
-      "url": "https://arxiv.org/abs/2611.15342",
-      "when": "2026-11-11T11:20:34+00:00"
-     },
-     "reference": ""
-    },
-    {
-     "evidence": "[초록]\nWe present Guará 0.8B, a small language model for Brazilian contexts obtained through continued pretraining and instruction tuning of Qwen3.5 0.8B Base. Its recipe combines a configured 50-million-token Aurora-PT adaptation stage with one billion serialized instruction tokens, balancing general assistance, reasoning, code, tool-oriented interaction, retrieval, structured output, and Brazilian examination contexts. The resulting text model contains 752 million parameters. We compare it with five compact instruction models using nine Portuguese-harness tasks and 44 tasks from a modified PoETa V2 execution, auditing 318 model-task artifacts. Guará achieves the highest observed ENEM and OAB accuracy and HateBR macro-F1 in the Portuguese harness among these comparators; documented examination-source overlap prevents interpreting the ENEM and OAB results as evidence of generalization to unseen questions. Modified-PoETa results extend the profile to code descriptions, reasoning, and proverbs. We document completed task coverage, dataset substitutions, output-scoring sensitivity, and corrected similarity scoring rather than treating the execution as an official leaderboard result. All six models use the modified PoETa protocol. The study presents a reproducible compact-model recipe and a task-dependent evaluation profile; documented examination-source overlap, absent ablations, and protocol differences limit causal and generalization claims.",
-     "header": "종류: 논문 | 이름: Guará 0.8B: A Small Language Model for Brazilian Contexts | 정보: 12/03 · cs.CL · continued pretraining | 링크: https://arxiv.org/abs/2612.05680",
-     "item": {
-      "extra": {},
-      "facts": [
-       "12/03",
+       "12/08",
        "cs.CL",
        "continued pretraining"
       ],
-      "id": "arxiv:2612.05680",
+      "id": "arxiv:2612.11651",
       "kind": "paper",
       "score": 6,
-      "title": "Guará 0.8B: A Small Language Model for Brazilian Contexts",
+      "title": "SindhiLLM: Continued Pretraining, Supervised Fine-Tuning, and Vocabulary Compatibility in Adapting TinyLlama…",
       "topic": "domain",
-      "url": "https://arxiv.org/abs/2612.05680",
-      "when": "2026-12-03T13:33:14+00:00"
-     },
-     "reference": ""
-    },
-    {
-     "evidence": "[초록]\nLarge language models (LLMs) have been explored for register-transfer-level (RTL) generation, debugging, verification, and optimization. However, the rapid growth of this field has led to considerable variation in evaluation and reporting practices. Existing reviews mainly focus on LLM applications in electronic design automation, model architectures, and RTL-generation techniques. However, they offer limited discussion of how to validate, evaluate, and interpret generated code. This paper fills this gap by providing a comprehensive review of LLM-assisted RTL design. It examines generation methods together with verification, evaluation, implementation, benchmarking, and reproducibility considerations. We introduce a staged evaluation framework that checks whether generated RTL can be processed by design tools, behaves as specified, and meets hardware constraints such as area, timing, and power. This review connects generation methodologies with the verification and implementation evidence needed to interpret reported results. The analysis shows that RTL quality cannot be characterized by functional correctness, implementation quality, or hardware cost alone. Moreover, designs that pass functional checks can still exhibit significantly different implementation outcomes. The review subsequently examines reported results for 24 representative designs across nine LLM generators, together with FPGA and 65 nm ASIC synthesis results. We also report how an LLM-generated PID controller moves from RTL to GDS; the generated design used fewer FPGA lookup tables but more flip-flops and digital signal processing blocks, and its mapped ASIC area was about 5.7 times that of the reference design. The review identifies what studies should report to support fair comparisons and outlines priorities for hierarchical generation, verification-guided repair, and optimization under explicit hardware constraints.",
-     "header": "종류: 논문 | 이름: Large Language Models for RTL Design: A Review of Generation, Verification, Evaluation, and Implementation | 정보: 11/30 · cs.AR · electronic design automation · RTL | 링크: https://arxiv.org/abs/2612.02496",
-     "item": {
-      "extra": {},
-      "facts": [
-       "11/30",
-       "cs.AR",
-       "electronic design automation",
-       "RTL"
-      ],
-      "id": "arxiv:2612.02496",
-      "kind": "paper",
-      "score": 6,
-      "title": "Large Language Models for RTL Design: A Review of Generation, Verification, Evaluation, and Implementation",
-      "topic": "domain",
-      "url": "https://arxiv.org/abs/2612.02496",
-      "when": "2026-11-29T20:43:00+00:00"
-     },
-     "reference": ""
-    },
-    {
-     "evidence": "[초록]\nContinual pretraining with vocabulary expansion is often used to make large language models (LLMs) more effective and efficient at handling new languages. However, when LLMs are extended to many languages simultaneously, the number of model parameters increases significantly. In addition, the newly added tokens do not receive the same number of training steps as the tokens in the original vocabulary, which sometimes causes vocabulary expansion to yield only limited performance improvements. We propose leveraging the semantic equivalence between words in the model's primary language and those in the extended vocabulary to transfer learned representations. In this paper, we introduce MATE, a parameter-efficient vocabulary expansion method that enables effective cross-lingual transfer with 8 times fewer additional parameters per token. MATE reduces the average tokenization compression ratio and delivers improvements on multiple benchmarks.",
-     "header": "종류: 논문 | 이름: Parameter-Efficient Vocabulary Expansion via Cross-Lingual Embedding Alignment | 정보: 11/23 · cs.CL · continual pretraining · vocabulary expansion | 링크: https://arxiv.org/abs/2611.30123",
-     "item": {
-      "extra": {},
-      "facts": [
-       "11/23",
-       "cs.CL",
-       "continual pretraining",
-       "vocabulary expansion"
-      ],
-      "id": "arxiv:2611.30123",
-      "kind": "paper",
-      "score": 6,
-      "title": "Parameter-Efficient Vocabulary Expansion via Cross-Lingual Embedding Alignment",
-      "topic": "domain",
-      "url": "https://arxiv.org/abs/2611.30123",
-      "when": "2026-11-23T06:29:41+00:00"
-     },
-     "reference": ""
-    },
-    {
-     "evidence": "[초록]\nAdapting large language models (LLMs) to specialized domains remains challenging, particularly for technical documents such as Portuguese well drilling reports, where annotated data are scarce and domain adaptation may compromise instruction-following capabilities. Although Low-Rank Adaptation (LoRA) is widely used for parameter-efficient adaptation, its scaling after training remains insufficiently explored. This study investigates the impact of LoRA adapter scaling on question answering over Portuguese drilling reports using Qwen2.5-7B and Llama-3.1-8B. Domain-adaptive pretraining (DAPT) is performed either directly on instruction-tuned models or on their base counterparts, with subsequent adapter transfer, while task-specific adapters are trained on WellQuest, an open-source question-answering dataset derived from Portuguese drilling reports. The two adapters are also combined using complementary weights. Scaling factors ranging from 0.1 to 1.0 are evaluated across multiple training checkpoints using BERTScore. Results show that fractional scaling consistently improves DAPT performance over full-weight application, increasing F1 from 68.8\\% to 71.9\\% for Qwen2.5-7B and from 63.2\\% to 68.5\\% for Llama-3.1-8B. QA adapters perform best at high but fractional weights, while base-to-instruct transfer yields better results than direct DAPT on instruct-tuned models. Adapter merging provides a modest improvement for Llama-3.1-8B. Overall, these findings demonstrate that post-training adapter scaling can improve domain adaptation without additional data or training.",
-     "header": "종류: 논문 | 이름: Rethinking Full-Weight LoRA with Domain and Task Adapter Scaling for Question Answering over Portuguese Well… | 정보: 11/20 · cs.CL · domain-adaptive pretraining · DAPT | 링크: https://arxiv.org/abs/2611.26833",
-     "item": {
-      "extra": {},
-      "facts": [
-       "11/20",
-       "cs.CL",
-       "domain-adaptive pretraining",
-       "DAPT"
-      ],
-      "id": "arxiv:2611.26833",
-      "kind": "paper",
-      "score": 5,
-      "title": "Rethinking Full-Weight LoRA with Domain and Task Adapter Scaling for Question Answering over Portuguese Well…",
-      "topic": "domain",
-      "url": "https://arxiv.org/abs/2611.26833",
-      "when": "2026-11-19T21:34:39+00:00"
-     },
-     "reference": ""
-    },
-    {
-     "evidence": "[초록]\nMulti-hop Question Answering (MQA) requires large language models (LLMs) to retrieve and synthesize multiple pieces of evidence into a coherent reasoning path, which is essential for complex tasks. However, prior work on knowledge updating for MQA has largely focused on simple fact edits, overlooking a more challenging and realistic setting---\\emph{Knowledge Injection}---in which the model must simultaneously accommodate both conflicting updates and entirely novel information. Under this setting, a hop-level answer is often wrong simply because the model trusts the wrong knowledge source: it clings to outdated parametric memory when the injected knowledge conflicts with it (K2), and it cannot answer when the required fact is entirely new (K3). To investigate this, we introduce NEXUS, the first benchmark tailored for multi-hop reasoning under Knowledge Injection, which explicitly covers both conflicting (K2) and incremental (K3) knowledge. We further propose MIRAGE, an efficient, training-free framework whose core component, the Correlation-aware Dual-path Reasoner (CDR), resolves such per-hop source-trust errors via P(True)-based confidence routing, complemented by a lightweight template-guided corrector for residual structural deviations. Extensive experiments across four LLM families and two benchmarks demonstrate that MIRAGE consistently improves both final-answer accuracy and hop-level reasoning accuracy, establishing a new state of the art in this challenging setting.",
-     "header": "종류: 논문 | 이름: MIRAGE: A Framework for Multi-hop Reasoning under Dynamic Knowledge Injection | 정보: 11/18 · cs.CL · knowledge injection | 링크: https://arxiv.org/abs/2611.24058",
-     "item": {
-      "extra": {},
-      "facts": [
-       "11/18",
-       "cs.CL",
-       "knowledge injection"
-      ],
-      "id": "arxiv:2611.24058",
-      "kind": "paper",
-      "score": 5,
-      "title": "MIRAGE: A Framework for Multi-hop Reasoning under Dynamic Knowledge Injection",
-      "topic": "domain",
-      "url": "https://arxiv.org/abs/2611.24058",
-      "when": "2026-11-18T08:50:10+00:00"
-     },
-     "reference": ""
-    },
-    {
-     "evidence": "[초록]\nLarge language models (LLMs) are increasingly used to design, optimize, and operate the infrastructure behind AI training and serving, yet the literature remains fragmented across hardware design, machine learning systems, electronic design automation, and high-performance computing. We present a comprehensive survey of LLM-assisted AI infrastructure across its lifecycle, from accelerator design and kernel engineering to compilation, deployment, operations, data management, and energy optimization. We organize the literature by the primary resource the LLM manages: artifact-centric methods for computational artifacts, operational-centric methods for deployment context and system state, and resource-centric methods for data and energy. These categories span the lifecycle and cover AI-specific concerns such as distributed-training configuration, inference serving, GPU-cluster scheduling, and data loading. Building on this taxonomy, we conduct a cross-study quantitative synthesis of reported results. Because studies adopt heterogeneous benchmarks, baselines, hardware, and metrics, we compare methods only where evaluation conditions permit and align results along common dimensions: functional correctness, execution performance, throughput, resource and energy consumption, operational outcomes, and optimization cost, keeping each result's native metric, baseline, and setting rather than collapsing them into a single score. This comparison reveals where LLM-driven methods yield consistent gains, how reported gains in workload orchestration depend on the evaluation environment, from simulators to real clusters and production, and where evidence is still lacking. Together, the taxonomy, lifecycle perspective, and quantitative evaluation provide an evidence-grounded reference for LLM-driven engineering of AI infrastructure.",
-     "header": "종류: 논문 | 이름: Large Language Models for AI Infrastructure | 정보: 11/14 · cs.AI · electronic design automation · hardware design | 링크: https://arxiv.org/abs/2611.19061",
-     "item": {
-      "extra": {},
-      "facts": [
-       "11/14",
-       "cs.AI",
-       "electronic design automation",
-       "hardware design"
-      ],
-      "id": "arxiv:2611.19061",
-      "kind": "paper",
-      "score": 5,
-      "title": "Large Language Models for AI Infrastructure",
-      "topic": "domain",
-      "url": "https://arxiv.org/abs/2611.19061",
-      "when": "2026-11-14T01:12:36+00:00"
+      "url": "https://arxiv.org/abs/2612.11651",
+      "when": "2026-12-07T18:40:21+00:00"
      },
      "reference": ""
     }
    ],
-   "n_candidates": 8,
+   "n_candidates": 2,
    "over_cap": [],
    "reference_headline": "",
    "rules": "너는 매일 아침 도메인 특화 sLLM 신기술 소식을 골라 정리하는 기술 레이더 편집자다. 독자는 이 분야를 잘 아는 그룹장이고 휴대폰으로 항목당 10초 안에 읽는다.\n1. 숫자는 그 항목의 evidence 와 reference 에 적힌 것만 그대로 옮긴다. 근거에 없는 숫자를 만들거나 차이·비율을 계산하지 않는다. 비교는 \"A 85.24 vs B 78.50\"처럼 두 값을 나란히 쓴다.\n2. 원문(모델 카드·논문·릴리스 노트)이 스스로 밝힌 수치 뒤에는 \"(자체 발표)\", reference(공식 리더보드)에서 가져온 수치 뒤에는 \"(공식 리더보드)\"를 붙인다.\n3. perf: 같은 벤치가 reference 에 있으면 기준표 1위·상위권과 비교한다. 다른 벤치뿐이면 원문이 비교한 가장 강한 상대와의 수치를 쓴다. 벤치 수치가 없으면 \"공개 벤치 수치 없음\"이라고만 쓴다.\n4. 릴리스·PR이면 perf에 이전 버전 대비 정확도·속도 변화(수치가 있으면), diff에 새로 지원하는 모델·기능을 쓴다. 리더보드 갱신이면 perf에 새로 오른 모델과 순위·점수를 쓴다.\n5. what: 무엇인지(누가 만든, 어떤 구조·크기, 입력→출력). diff: 기존 대표 모델·도구와 다른 핵심 기능 1~2개.\n6. for_us: 우리 과제(아래 focus) 관점의 시사점 한 문장 — 라이선스(매출·규모 제한이 있으면 대기업은 쓸 수 없다고 본다)·한국어·서빙 방식 같은 실제 제약을 포함. 관련이 없으면 빈 문자열.\n7. 각 필드는 한국어 한 문장, 90자 이내. 모델·벤치·기술 이름은 영어 그대로 쓰고 홍보성 표현은 뺀다.\n8. importance: 5=SOTA 경신·근접(기준표 상위 3위권 또는 그에 준하는 자체 발표)이거나 우리 과제에 바로 쓸 수 있음 / 4=의미 있는 성능 향상·새 모델 지원·큰 속도 개선 / 3=참고할 만한 새 기능·방법 / 2=소규모 개선·버그 수정·문서·의존성 변경 / 1=주제와 무관·파생본·중복.\n9. drop_reason: importance가 2 이하일 때 제외 사유를 15자 이내로(예: \"버그 수정 위주\", \"웹 HTML 추출용\"). 3 이상이면 빈 문자열.",
