@@ -2,7 +2,7 @@
  "bootstrap_seen": [],
  "date": "2026-12-09",
  "first": false,
- "made_at_kst": "2026-12-09 08:26",
+ "made_at_kst": "2026-12-09 08:31",
  "mode": "force",
  "note": "",
  "topics": [
@@ -728,6 +728,27 @@
    "id": "swarm",
    "items": [
     {
+     "evidence": "[초록]\nAgent swarms have demonstrated the ability to scale intelligence through parallel computation. In many systems, collaboration emerges from prompting or orchestrator training, and agents are rarely trained to communicate. We ask how much more effective swarms become when agents are post-trained to do so. To this end, we formulate counterfactual message rewards (CMRs) that credit agents for helping others achieve higher task rewards. By exploiting the conditional independence of messages within each communication round, we show that a broad family of CMRs induces the same expected message policy gradient. This insight leads to Counterfactual Message Optimization (CoMO), which estimates this gradient using the rollouts already sampled by standard approaches such as GRPO. We find that communication skills learned in small decentralized swarms transfer far beyond the training setting. A 27B model post-trained in swarms of just 4 agents generalizes zero-shot to inputs of up to 4 million tokens and to 512-agent swarms; on an unseen 4M-token reasoning task, it outperforms the strongest baseline by 13 points. The same model also improves orchestrated swarms zero-shot, yielding 4x the gains of orchestrator post-training on a distributed aggregation task. Our findings suggest that communication is a general capability that standard post-training leaves underdeveloped, and that post-training it directly benefits swarms well beyond the setting in which it was learned.",
+     "header": "종류: 논문 | 이름: How to Train Your Swarm: Counterfactual Credit for Scalable Communication | 정보: 12/07 · cs.LG · orchestrator · orchestrated | 링크: https://arxiv.org/abs/2612.10834",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/07",
+       "cs.LG",
+       "orchestrator",
+       "orchestrated"
+      ],
+      "id": "arxiv:2612.10834",
+      "kind": "paper",
+      "score": 14,
+      "title": "How to Train Your Swarm: Counterfactual Credit for Scalable Communication",
+      "topic": "swarm",
+      "url": "https://arxiv.org/abs/2612.10834",
+      "when": "2026-12-07T11:02:05+00:00"
+     },
+     "reference": ""
+    },
+    {
      "evidence": "[초록]\nLarge Language Model (LLM)-based agents are rapidly evolving from stateless text generators into tool-integrated, stateful, and multi-agent systems operating over live digital infrastructure. While prior work catalogs agentic threat models and vulnerabilities, security benchmarking remains fragmented across inconsistent threat assumptions, emulated versus live testbeds, and unstandardized scoring. In this Systematization of Knowledge (SoK), we review AI agent security benchmarks published between 2022 and 2026 across three pillars: offensive security, defensive security, and agentic AI security. We analyze evaluation metrics, environmental realism, task complexity and duration, and outcome verification, assessing applicability to Security Operations Center (SOC) workflows, red-team exercises, and blue-team operations. Our analysis surfaces four foundational findings: (i) a reasoning-to-execution gap, where frontier agents excel in tactical planning yet score below 20% on deterministic, repository-scale Proof-of-Concept (PoC) exploit tasks; (ii) an inverse scaling paradox, where stronger reasoning and instruction-following increase susceptibility to indirect prompt injection, control-flow hijacking, and protocol abuse; (iii) severe measurement instability, where unstandardized generation limits cause up to 30% variance in attack success rates and omitted False Refusal Rates mask up to 70% over-refusal on benign security tasks; and (iv) persistent risks from cross-session memory exploitation and multi-agent steganographic collusion that evade text-only monitoring. Finally, we highlight missing testbed coverage for multi-protocol architectures spanning Model Context Protocol (MCP) and Agent-to-Agent (A2A) communication.(Note: Abstract slightly condensed to meet arXiv abstract character limit; full abstract appears in the PDF.)",
      "header": "종류: 논문 | 이름: SoK: Security Benchmarking for Autonomous AI Agents | 정보: 12/04 · cs.CR · multi-agent system · A2A | 링크: https://arxiv.org/abs/2612.06948",
      "item": {
@@ -749,35 +770,14 @@
      "reference": ""
     },
     {
-     "evidence": "[초록]\nAgent swarms have demonstrated the ability to scale intelligence through parallel computation. In many systems, collaboration emerges from prompting or orchestrator training, and agents are rarely trained to communicate. We ask how much more effective swarms become when agents are post-trained to do so. To this end, we formulate counterfactual message rewards (CMRs) that credit agents for helping others achieve higher task rewards. By exploiting the conditional independence of messages within each communication round, we show that a broad family of CMRs induces the same expected message policy gradient. This insight leads to Counterfactual Message Optimization (CoMO), which estimates this gradient using the rollouts already sampled by standard approaches such as GRPO. We find that communication skills learned in small decentralized swarms transfer far beyond the training setting. A 27B model post-trained in swarms of just 4 agents generalizes zero-shot to inputs of up to 4 million tokens and to 512-agent swarms; on an unseen 4M-token reasoning task, it outperforms the strongest baseline by 13 points. The same model also improves orchestrated swarms zero-shot, yielding 4x the gains of orchestrator post-training on a distributed aggregation task. Our findings suggest that communication is a general capability that standard post-training leaves underdeveloped, and that post-training it directly benefits swarms well beyond the setting in which it was learned.",
-     "header": "종류: 논문 | 이름: How to Train Your Swarm: Counterfactual Credit for Scalable Communication | 정보: 12/07 · cs.LG · orchestrat · agent swarm | 링크: https://arxiv.org/abs/2612.10834",
-     "item": {
-      "extra": {},
-      "facts": [
-       "12/07",
-       "cs.LG",
-       "orchestrat",
-       "agent swarm"
-      ],
-      "id": "arxiv:2612.10834",
-      "kind": "paper",
-      "score": 12,
-      "title": "How to Train Your Swarm: Counterfactual Credit for Scalable Communication",
-      "topic": "swarm",
-      "url": "https://arxiv.org/abs/2612.10834",
-      "when": "2026-12-07T11:02:05+00:00"
-     },
-     "reference": ""
-    },
-    {
      "evidence": "[초록]\nA user tells an AI assistant that a one-week delivery delay is fine, or a packaging change is fine, but not both. An orchestrator splits the request across parallel subagents. Each part passes its own check, yet the merged plan can break the rule: accepted, but wrong. We tested which handoff designs keep such requirements in seven preregistered layers with over 8,000 workflows and nine models, scored exactly with no LLM judge. We varied whether subagents see the full request or a brief, whether they return summaries or structured records, and whether the merger rereads the request. No interface effect held up across task sets. Rereading at merge helped Qwen3-8B on the original tasks (+5.6 points, Holm p = 0.028) but not on fresh tasks (+2.4, p = 0.44). Visibility and handoff-form effects varied across three task sets (I^2 = 86% and 87%). Two early effects came from the instrument: empty summaries and an orchestrator that answered instead of delegating. A replication on five new models, including two GPT-6.1 tiers, added equivalence tests. Every interface contrast (visibility, rereading, handoff form) stayed within +/-10 points for the GPT-6.1 tiers, gpt-oss-20b and Gemma-4-12B. Only GLM-4.7-Flash differed, and only where its outputs hit the length limit. A single agent reading the whole request was the cheapest design for every model, never dominated on quality and cost. With GPT-6.1 it cost under a fifth of any parallel design. Builders should start from a single context and test handoff designs on many task sets.",
-     "header": "종류: 논문 | 이름: What Survives Preregistered Testing in Multi-Agent Handoffs? | 정보: 12/03 · cs.AI · orchestrat · handoff | 링크: https://arxiv.org/abs/2612.04274",
+     "header": "종류: 논문 | 이름: What Survives Preregistered Testing in Multi-Agent Handoffs? | 정보: 12/03 · cs.AI · orchestrator · handoff | 링크: https://arxiv.org/abs/2612.04274",
      "item": {
       "extra": {},
       "facts": [
        "12/03",
        "cs.AI",
-       "orchestrat",
+       "orchestrator",
        "handoff"
       ],
       "id": "arxiv:2612.04274",
@@ -813,13 +813,13 @@
     },
     {
      "evidence": "[초록]\nAgentic workflow orchestration has emerged as a promising paradigm for improving LLM-based multi-agent systems, yet adapting workflow topology to individual queries remains challenging. Existing workflow search methods commonly optimize reusable structures at the dataset level, while query-adaptive orchestration must balance flexible topology modification with the constraints required for reliable execution. We propose MorphFlow, a reinforcement learning-based framework that treats workflow orchestration as Test-Time Topology Optimization over executable directed acyclic graphs. The key idea is validity-aware graph morphing. Rather than building workflows from scratch, MorphFlow refines existing graphs through typed atomic edit operations, with executability enforced by validity-aware screening and final-candidate selection. A compact masked Dueling-DQN policy is trained offline from execution feedback and paired with a population of high-performing graphs, forming a reusable topology prior. For inference, MorphFlow starts from this prior and performs a small number of graph-editing steps under a task-specific optimization trigger, using execution signals to select the final workflow. MorphFlow achieves 80.64% average performance across five benchmarks, outperforming all compared baselines. Its 3.48 MB trainable editing policy requires no LLM calls during graph rollout and can be reused without retraining across heterogeneous execution backbones, while remaining on the accuracy-inference-cost frontier.",
-     "header": "종류: 논문 | 이름: MorphFlow: Dynamic Test-Time Topology Optimization for Agentic Workflow Orchestration | 정보: 12/06 · cs.AI · orchestrat · multi-agent system | 링크: https://arxiv.org/abs/2612.09006",
+     "header": "종류: 논문 | 이름: MorphFlow: Dynamic Test-Time Topology Optimization for Agentic Workflow Orchestration | 정보: 12/06 · cs.AI · orchestration · multi-agent system | 링크: https://arxiv.org/abs/2612.09006",
      "item": {
       "extra": {},
       "facts": [
        "12/06",
        "cs.AI",
-       "orchestrat",
+       "orchestration",
        "multi-agent system"
       ],
       "id": "arxiv:2612.09006",
@@ -834,13 +834,13 @@
     },
     {
      "evidence": "[초록]\nLLM-based agents are rapidly moving into production. Their behavior is governed by an orchestration layer that defines the tools a model can invoke, the state carried between steps, and the conditions under which execution stops. This layer is written and maintained by developers and, like any code, accumulates technical debt. Yet existing refactoring catalogs do not apply to it: its structural primitives have no counterpart in traditional code, and the stochastic output of an agent challenges the notion of behavior preservation. This paper presents the first empirical study of refactoring in LLM-based agent systems. From 36,293 candidate changes in 14,585 LangGraph repositories, we manually validate a stratified sample of 800 candidates and confirm 237 refactoring changes comprising 273 refactoring instances. From this corpus, we derive a catalog of 18 agent-specific refactoring types, organized into five architectural dimensions and associated with five categories of technical debt. Five types account for 49.1% of the instances, and maintainability (41.4%) and reliability (38.1%) are the debts most often addressed. Using controlled execution, structural analysis, fault injection, and blinded pairwise judgment, we show that these refactorings pay off: at the median, they cut latency by 43.7% and monetary cost by 59.8%; 72.9% of the maintainability refactorings improve the structural metric they target; and 81.8% of the reliability refactorings improve failure behavior under injected faults. These benefits hold under preconditions that depend on the workload, the model, and the deployment. We consolidate these preconditions and derive implications for practitioners and tool builders.",
-     "header": "종류: 논문 | 이름: How Do Developers Refactor Agents? Types, Technical Debt, and Effects in LangGraph Systems | 정보: 12/05 · cs.SE · orchestrat · LangGraph | 링크: https://arxiv.org/abs/2612.08565",
+     "header": "종류: 논문 | 이름: How Do Developers Refactor Agents? Types, Technical Debt, and Effects in LangGraph Systems | 정보: 12/05 · cs.SE · orchestration · LangGraph | 링크: https://arxiv.org/abs/2612.08565",
      "item": {
       "extra": {},
       "facts": [
        "12/05",
        "cs.SE",
-       "orchestrat",
+       "orchestration",
        "LangGraph"
       ],
       "id": "arxiv:2612.08565",
@@ -855,13 +855,13 @@
     },
     {
      "evidence": "[초록]\nIndustrial LLM agents are increasingly evaluated as tool-using systems, but current benchmarks underrepresent maintenance workflows where decisions require coordinated reasoning across diverse operational interfaces. We present SmartGridBench, an AssetOpsBench extension for smart-grid power transformer operations. SmartGridBench pairs a license-clean synthetic transformer fleet with 36 validated transformer-maintenance scenarios and four tool domains: IoT telemetry, fault and maintenance standards, time-series forecasting, and work orders, exposed through both direct-call and Model Context Protocol (MCP) tool surfaces. The benchmark separates two often-confounded factors in industrial-agent evaluation: protocol transport overhead and orchestration strategy. In controlled A100 runs with Llama-3.1-8B-Instruct, we evaluate direct Agent-as-Tool, MCP Agent-as-Tool, optimized MCP transport, Plan-Execute, Verified Plan-Execute, Self-Ask, optimized-serving follow-ons, and mitigation ablations over repeated judged trials. The current evidence floor contains 2,420 judged trajectories across 37 row groups, including a 31-scenario core matrix and hosted-70B top-ups. The resulting matrix shows that MCP standardization adds measurable latency without a corresponding quality gain, that PE-family orchestration raises judged quality at higher latency, and that Self-Ask and optimized transport are not uniformly positive. A mitigation ladder over evidence guard, repair, and fault-risk adjudication makes failure accounting more auditable: repair is the narrowest positive intervention, while guard and adjudication often expose quality-completion trade-offs rather than improving pass rate. SmartGridBench contributes a reusable industrial benchmark resource and an auditable systems study of protocol and orchestration choices in tool-using agents.",
-     "header": "종류: 논문 | 이름: SmartGridBench: MCP-Based Industrial Agent Benchmarking for Smart Grid Transformer Operations | 정보: 12/01 · cs.AI · orchestrat | 링크: https://arxiv.org/abs/2612.00963",
+     "header": "종류: 논문 | 이름: SmartGridBench: MCP-Based Industrial Agent Benchmarking for Smart Grid Transformer Operations | 정보: 12/01 · cs.AI · orchestration | 링크: https://arxiv.org/abs/2612.00963",
      "item": {
       "extra": {},
       "facts": [
        "12/01",
        "cs.AI",
-       "orchestrat"
+       "orchestration"
       ],
       "id": "arxiv:2612.00963",
       "kind": "paper",
@@ -874,22 +874,23 @@
      "reference": ""
     },
     {
-     "evidence": "[초록]\nA multi-agent assistant must repeatedly decide which agent acts next. Continuous reasoning (ReAct) makes this decision with an LLM at every step, which is flexible but costly; upfront planning makes it once, which is cheap but commits to a plan before the runtime is observed. We study this trade-off in a deployed assistant for programmatic advertising, whose specialist agents retrieve campaign data, answer from documentation, and propose changes to live campaigns. Over identical agents, we compare continuous reasoning, upfront planning, and Reasoning on Demand (RoD), which executes an upfront plan and invokes an LLM only when rules flag a runtime anomaly or before a consequential hand-off. On 400 queries executed live and scored by domain experts, RoD matches the cost of upfront planning and the quality of continuous reasoning, at about 40% lower cost and half the median latency of ReAct. Our analysis reveals that static plans rarely suffer from execution failures; instead, they suffer from overcompletion, executing actions no longer justified by retrieved context. RoD excels at preventing these unwarranted actions, though it remains vulnerable to semantically flawed plans that execute without runtime anomalies.",
-     "header": "종류: 논문 | 이름: Reasoning on Demand for Production Multi-Agent Assistants | 정보: 12/04 · cs.AI · hand-off | 링크: https://arxiv.org/abs/2612.06883",
+     "evidence": "[초록]\nAs large language model (LLM) powered agents increasingly rely on external tools, should the tools for a dedicated service be exposed directly to the client agent's LLM (Direct Tool Exposure, DTE), or should they be wrapped behind a capable inner agent to which the client delegates tasks (Agent-as-a-Tool, AaT)? Existing studies predominantly take the client's perspective: given a fixed tool set registered with the client agent, they measure whether multi-agent orchestration improves the client's performance compared with a single LLM orchestrator. On the other hand, no existing study has quantified the benefit from the provider's lens: what does a client agent gain / lose when a service provider offers a capable agent wrapper as a single registered tool instead of directly exposing all low-level tools? In this paper, we present the first systematic comparison of DTE and AAT from the provider's perspective through a dedicated, controlled experiment. Our central finding is that benefits for a client to use a service in terms of AaT are predominantly explained by capability transfer: wrapping tools behind a service agent enables the client agent to draw on the service agent's capabilities, largely independent of the client LLM's own capabilities. In addition, AaT localizes the tool schema on the provider side: although the extra delegation layer adds token overhead on a small tool catalog, it shields the client from tool-schema growth, saving tokens when clients expose large tool catalogs directly.",
+     "header": "종류: 논문 | 이름: Agent-as-a-Tool for Service Providers: Capability Transfer and Token Savings at Scale | 정보: 12/05 · cs.AI · orchestration · orchestrator | 링크: https://arxiv.org/abs/2612.08227",
      "item": {
       "extra": {},
       "facts": [
-       "12/04",
+       "12/05",
        "cs.AI",
-       "hand-off"
+       "orchestration",
+       "orchestrator"
       ],
-      "id": "arxiv:2612.06883",
+      "id": "arxiv:2612.08227",
       "kind": "paper",
       "score": 10,
-      "title": "Reasoning on Demand for Production Multi-Agent Assistants",
+      "title": "Agent-as-a-Tool for Service Providers: Capability Transfer and Token Savings at Scale",
       "topic": "swarm",
-      "url": "https://arxiv.org/abs/2612.06883",
-      "when": "2026-12-04T05:11:25+00:00"
+      "url": "https://arxiv.org/abs/2612.08227",
+      "when": "2026-12-04T19:21:06+00:00"
      },
      "reference": ""
     },
@@ -979,14 +980,29 @@
      "reference": ""
     }
    ],
-   "n_candidates": 64,
+   "n_candidates": 66,
    "over_cap": [
     {
      "extra": {},
      "facts": [
       "12/04",
+      "cs.AI",
+      "hand-off"
+     ],
+     "id": "arxiv:2612.06883",
+     "kind": "paper",
+     "score": 10,
+     "title": "Reasoning on Demand for Production Multi-Agent Assistants",
+     "topic": "swarm",
+     "url": "https://arxiv.org/abs/2612.06883",
+     "when": "2026-12-04T05:11:25+00:00"
+    },
+    {
+     "extra": {},
+     "facts": [
+      "12/04",
       "cs.DC",
-      "orchestrat"
+      "orchestration"
      ],
      "id": "arxiv:2612.05877",
      "kind": "paper",
@@ -1001,7 +1017,7 @@
      "facts": [
       "12/02",
       "cs.MA",
-      "orchestrat",
+      "orchestration",
       "multi-agent collaboration"
      ],
      "id": "arxiv:2612.03504",
@@ -1110,7 +1126,7 @@
      "facts": [
       "12/03",
       "cs.AI",
-      "orchestrat",
+      "orchestration",
       "agentic workflow"
      ],
      "id": "arxiv:2612.05769",
@@ -1151,6 +1167,22 @@
      "topic": "swarm",
      "url": "https://arxiv.org/abs/2612.05071",
      "when": "2026-12-03T06:19:48+00:00"
+    },
+    {
+     "extra": {},
+     "facts": [
+      "12/03",
+      "cs.LG",
+      "orchestration",
+      "orchestrator"
+     ],
+     "id": "arxiv:2612.04686",
+     "kind": "paper",
+     "score": 9,
+     "title": "Papersmith: Agent Tutors and Workspace Orchestration for Researcher-Led Scientific Paper Production",
+     "topic": "swarm",
+     "url": "https://arxiv.org/abs/2612.04686",
+     "when": "2026-12-02T22:12:23+00:00"
     },
     {
      "extra": {},
@@ -1203,7 +1235,7 @@
      "facts": [
       "12/01",
       "cs.DB",
-      "orchestrat",
+      "orchestration",
       "agentic workflow"
      ],
      "id": "arxiv:2612.01727",
@@ -1219,7 +1251,7 @@
      "facts": [
       "12/07",
       "cs.DC",
-      "orchestrat"
+      "orchestration"
      ],
      "id": "arxiv:2612.10434",
      "kind": "paper",
@@ -1250,21 +1282,6 @@
      "facts": [
       "12/05",
       "cs.AI",
-      "orchestrat"
-     ],
-     "id": "arxiv:2612.08227",
-     "kind": "paper",
-     "score": 8,
-     "title": "Agent-as-a-Tool for Service Providers: Capability Transfer and Token Savings at Scale",
-     "topic": "swarm",
-     "url": "https://arxiv.org/abs/2612.08227",
-     "when": "2026-12-04T19:21:06+00:00"
-    },
-    {
-     "extra": {},
-     "facts": [
-      "12/05",
-      "cs.AI",
       "agent swarm",
       "swarm of agents"
      ],
@@ -1281,7 +1298,7 @@
      "facts": [
       "12/02",
       "cs.MA",
-      "orchestrat",
+      "orchestration",
       "multi-agent collaboration"
      ],
      "id": "arxiv:2612.03811",
@@ -1312,7 +1329,7 @@
      "facts": [
       "12/02",
       "cs.SE",
-      "orchestrat"
+      "orchestrator"
      ],
      "id": "arxiv:2612.02273",
      "kind": "paper",
@@ -1327,7 +1344,7 @@
      "facts": [
       "12/01",
       "cs.AI",
-      "orchestrat",
+      "orchestration",
       "handoff"
      ],
      "id": "arxiv:2612.01955",
@@ -1343,7 +1360,7 @@
      "facts": [
       "12/01",
       "cs.AI",
-      "orchestrat"
+      "orchestrator"
      ],
      "id": "arxiv:2612.01473",
      "kind": "paper",
@@ -1373,7 +1390,7 @@
      "facts": [
       "12/01",
       "cs.AI",
-      "orchestrat"
+      "orchestration"
      ],
      "id": "arxiv:2612.00604",
      "kind": "paper",
@@ -1403,7 +1420,7 @@
      "facts": [
       "12/05",
       "cs.MA",
-      "orchestrat",
+      "orchestrator",
       "multi-agent system"
      ],
      "id": "arxiv:2612.07937",
@@ -1443,6 +1460,22 @@
      "topic": "swarm",
      "url": "https://arxiv.org/abs/2612.07273",
      "when": "2026-12-04T10:52:57+00:00"
+    },
+    {
+     "extra": {},
+     "facts": [
+      "12/04",
+      "cs.CV",
+      "orchestration",
+      "orchestrator"
+     ],
+     "id": "arxiv:2612.06478",
+     "kind": "paper",
+     "score": 7,
+     "title": "O-JAT: Object-centric Reasoning-Action-Observation Joint Agentic Training for Video Understanding",
+     "topic": "swarm",
+     "url": "https://arxiv.org/abs/2612.06478",
+     "when": "2026-12-03T19:52:35+00:00"
     },
     {
      "extra": {},
