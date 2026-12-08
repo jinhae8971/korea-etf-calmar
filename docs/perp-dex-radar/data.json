@@ -1,7 +1,32 @@
 {
- "generated_at": 1796701122,
+ "generated_at": 1796702904,
  "name": "퍼프덱스 레이더",
  "recent_all": [
+  {
+   "detail": "8th December 2026",
+   "family": "S2",
+   "grade": "WATCH",
+   "id": "c4a395268301",
+   "ref": {
+    "added": [
+     "**8th December 2026**",
+     "API Update",
+     "**Withdrawable balance uses buffered maintenance and initial margin limits.**",
+     "Endpoints: `GET /user/withdrawable-balance`, `POST /user/transfer`.",
+     "The wallet limit is account equity excluding unrealized PnL, minus 110% of maintenance position margin. The equity limit is account equity minus 110% of initial margin, including isolated order funding committed by the main account. The closeout limit is account equity minus adverse closeout costs within the price bands, accounting for pending fills and trading fees. The withdrawable balance is the lowest of these three limits, with a minimum of zero. The same check applies to outbound transfers and isolated margin removal. Funded accounts use the same collateral checks and are also capped by their funded profit entitlement."
+    ],
+    "name": "변경 기록",
+    "removed": 0,
+    "url": "https://docs.qfex.com/websocket/changelog.md"
+   },
+   "refute": "",
+   "refuted": false,
+   "signal": "doc_change",
+   "title": "공식 문서 '변경 기록' 문구 변경",
+   "ts": 1796702904,
+   "venue": "qfex",
+   "venue_name": "QFEX"
+  },
   {
    "detail": "0x91d40e48 → 0x073f5644",
    "family": "S1",
@@ -5086,28 +5111,6 @@
    "ts": 1794910103,
    "venue": "lighter-rh",
    "venue_name": "Lighter RH"
-  },
-  {
-   "detail": "https://news.google.com/rss/articles/CBMinAFBVV95cUxORjhtV1Q1UVF1cUkwWEJ6QldtTlNxak5Pak5FMXNHNnk1eGtZQl92MlFMSnlxZHRaUDhRZldQeHhRV1p1V0E2YUtRaU81MnVDZW9LZVZnYXh",
-   "family": "S4",
-   "grade": "WATCH",
-   "id": "859aee2bba3f",
-   "ref": {
-    "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxORjhtV1Q1UVF1cUkwWEJ6QldtTlNxak5Pak5FMXNHNnk1eGtZQl92MlFMSnlxZHRaUDhRZldQeHhRV1p1V0E2YUtRaU81MnVDZW9LZVZnYXhlUTVlNXBXOGZyMFBjU1ZfNmxQMTFDWUs2dFFXLW4xc2s1ZFA1S1VLaE10ZzV6ZXd0YnRYQlNJeFRlTVFNelU4Y0JLLUQ?oc=5",
-    "words": [
-     "Launches LIT Token",
-     "Airdrop",
-     "Launches",
-     "Allocates"
-    ]
-   },
-   "refute": "",
-   "refuted": false,
-   "signal": "news",
-   "title": "뉴스: Lighter Launches LIT Token, Allocates 50% to Ecosystem and Airdrop - CoinMarketCap",
-   "ts": 1794910103,
-   "venue": "lighter-rh",
-   "venue_name": "Lighter RH"
   }
  ],
  "runs": [
@@ -5234,6 +5237,10 @@
   [
    1796701122,
    "d"
+  ],
+  [
+   1796702904,
+   "d"
   ]
  ],
  "venues": [
@@ -5289,37 +5296,37 @@
    "site": "https://app.arcus.xyz/rewards",
    "sources": {
     "api": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "항목 19개",
      "ok": true
     },
     "blog": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "28건",
      "ok": true
     },
     "docs": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "33건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "열린 시장 0개",
      "ok": true
     },
     "telegram": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "20건",
      "ok": true
     },
     "x:arcus_xyz": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "19건",
      "ok": true
     }
@@ -5740,11 +5747,6 @@
    ],
    "id": "lighter-rh",
    "lb_hist": [
-    [
-     1795582375,
-     334713.069,
-     85642.26
-    ],
     [
      1795599078,
      334933.706,
@@ -7739,6 +7741,11 @@
      1796701122,
      376030.655,
      102840.61
+    ],
+    [
+     1796702904,
+     376036.808,
+     102843.99
     ]
    ],
    "level": "ALERT",
@@ -9429,62 +9436,66 @@
     [
      1796701122,
      544359.87
+    ],
+    [
+     1796702904,
+     544359.87
     ]
    ],
    "site": "https://robinhoodchain.lighter.xyz",
    "sources": {
     "ann": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "21건",
      "ok": true
     },
     "board": {
-     "at": 1796701122,
-     "note": "상위 10명 합계 376,031",
+     "at": 1796702904,
+     "note": "상위 10명 합계 376,037",
      "ok": true
     },
     "docs": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "4/4 페이지",
      "ok": true
     },
     "eth_transfers": {
-     "at": 1796701122,
-     "note": "181블록 · 대량 1건",
+     "at": 1796702904,
+     "note": "145블록 · 대량 0건",
      "ok": true
     },
     "frontend": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "모듈 179 · API 154",
      "ok": true
     },
     "news": {
-     "at": 1796701122,
-     "note": "133건",
+     "at": 1796702904,
+     "note": "134건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "열린 시장 0개",
      "ok": true
     },
     "rh_supply": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "544,360 LIT",
      "ok": true
     },
     "rh_transfers": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "대량 0건",
      "ok": true
     },
     "x:Lighter_xyz": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "15건",
      "ok": true
     },
     "x:vnovakovski": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "20건",
      "ok": true
     }
@@ -9497,6 +9508,30 @@
   {
    "api_watch": null,
    "events": [
+    {
+     "detail": "8th December 2026",
+     "family": "S2",
+     "grade": "WATCH",
+     "id": "c4a395268301",
+     "ref": {
+      "added": [
+       "**8th December 2026**",
+       "API Update",
+       "**Withdrawable balance uses buffered maintenance and initial margin limits.**",
+       "Endpoints: `GET /user/withdrawable-balance`, `POST /user/transfer`.",
+       "The wallet limit is account equity excluding unrealized PnL, minus 110% of maintenance position margin. The equity limit is account equity minus 110% of initial margin, including isolated order funding committed by the main account. The closeout limit is account equity minus adverse closeout costs within the price bands, accounting for pending fills and trading fees. The withdrawable balance is the lowest of these three limits, with a minimum of zero. The same check applies to outbound transfers and isolated margin removal. Funded accounts use the same collateral checks and are also capped by their funded profit entitlement."
+      ],
+      "name": "변경 기록",
+      "removed": 0,
+      "url": "https://docs.qfex.com/websocket/changelog.md"
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "doc_change",
+     "title": "공식 문서 '변경 기록' 문구 변경",
+     "ts": 1796702904,
+     "venue": "qfex"
+    },
     {
      "detail": "6th December 2026",
      "family": "S2",
@@ -9739,32 +9774,32 @@
    "level": "WATCH",
    "links": {},
    "name": "QFEX",
-   "odds": "토큰 출시 확률 12/31까지 1% · 27년 3/31까지 7% · 27년 6/30까지 18%",
+   "odds": "토큰 출시 확률 12/31까지 1% · 27년 3/31까지 6% · 27년 6/30까지 18%",
    "rh_supply_hist": null,
    "site": "https://www.qfex.com",
    "sources": {
     "docs": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "3/3 페이지",
      "ok": true
     },
     "feed": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "18건",
      "ok": true
     },
     "news": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "22건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "열린 시장 11개",
      "ok": true
     },
     "x:QFEX": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "20건",
      "ok": true
     }
@@ -9950,24 +9985,6 @@
      "title": "뉴스: Bitrue announces listing of XTEN, native token of Extended, for spot trading - Traders Union",
      "ts": 1796117916,
      "venue": "extended"
-    },
-    {
-     "detail": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQMDdTRWlCWUJLRzZ3eUFabXlwZWJKdEtRb05YejNxXzM0OGZYV2VLRERKZ0ZQdVJkVGROUy1kWkdKYW9XSnQwc0I3MWMzMm5yeVVMLWZtQWJ",
-     "family": "S4",
-     "grade": "WATCH",
-     "id": "eb2dd2efbb8b",
-     "ref": {
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQMDdTRWlCWUJLRzZ3eUFabXlwZWJKdEtRb05YejNxXzM0OGZYV2VLRERKZ0ZQdVJkVGROUy1kWkdKYW9XSnQwc0I3MWMzMm5yeVVMLWZtQWJuNlJTZGxWOVp3anlyMndHeTNvaEdScVJ3XzhIZVhwVk0yQnl5Wk5GTmhLZC1rbV9YZmlWS2twZXVZMkRwZ01MX2Y0WTM4c2ZQRHllLWRsTQ?oc=5",
-      "words": [
-       "distribution"
-      ]
-     },
-     "refute": "",
-     "refuted": false,
-     "signal": "news",
-     "title": "뉴스: XTEN token distribution complete; trading and s... - Pluang",
-     "ts": 1796097402,
-     "venue": "extended"
     }
    ],
    "groups": [],
@@ -9981,29 +9998,29 @@
    "site": "https://app.extended.exchange",
    "sources": {
     "docs": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "56건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "열린 시장 6개",
      "ok": true
     },
     "telegram": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "20건",
      "ok": true
     },
     "x:extendedapp": {
-     "at": 1796701122,
-     "err": "X 수집 실패: https://xcancel.com/extendedapp/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/extendedapp/statuses → HTTP 404",
-     "ok": false
+     "at": 1796702904,
+     "note": "20건",
+     "ok": true
     }
    },
    "sources_all": 2,
@@ -10297,33 +10314,33 @@
    "site": "https://omni.variational.io",
    "sources": {
     "api_watch": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "25건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "열린 시장 12개",
      "ok": true
     },
     "telegram": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "20건",
      "ok": true
     },
     "x:variational_io": {
-     "at": 1796701122,
-     "note": "18건",
+     "at": 1796702904,
+     "note": "20건",
      "ok": true
     }
    },
@@ -10410,32 +10427,32 @@
    "level": "WATCH",
    "links": {},
    "name": "Pacifica",
-   "odds": "토큰 출시 확률 12/31까지 3% · 27년 3/31까지 34% · 27년 6/30까지 49%",
+   "odds": "토큰 출시 확률 12/31까지 3% · 27년 3/31까지 31% · 27년 6/30까지 49%",
    "rh_supply_hist": null,
    "site": "https://app.pacifica.fi",
    "sources": {
     "ann": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "3건",
      "ok": true
     },
     "docs": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "27건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "열린 시장 13개",
      "ok": true
     },
     "x:pacifica_fi": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "19건",
      "ok": true
     }
@@ -10492,27 +10509,27 @@
    "site": "https://app.txflow.com",
    "sources": {
     "api_watch": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "15건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:TxFlow_L1": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "19건",
      "ok": true
     }
@@ -10557,22 +10574,22 @@
    "site": "https://www.hello.trade",
    "sources": {
     "docs": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "7건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:hellotradeapp": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "21건",
      "ok": true
     }
@@ -10596,17 +10613,17 @@
    "site": "https://titanx.cc",
    "sources": {
     "docs": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "6건",
      "ok": true
     },
     "x:TitanExchange_": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "9건",
      "ok": true
     }
@@ -10779,22 +10796,22 @@
    "site": "https://www.rise.trade",
    "sources": {
     "docs": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796701122,
-     "note": "24건",
+     "at": 1796702904,
+     "note": "23건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "열린 시장 3개",
      "ok": true
     },
     "x:risextrade": {
-     "at": 1796701122,
+     "at": 1796702904,
      "note": "20건",
      "ok": true
     }
