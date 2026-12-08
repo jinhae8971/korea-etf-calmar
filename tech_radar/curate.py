@@ -4,8 +4,8 @@
 
 두 단계로 나눈다 — 판단은 Claude, 수집·검증·발송은 Actions.
   1. 수집(Actions, 07:41) — 새 항목마다 원문(모델 카드의 소개·벤치·라이선스 절, 연결 논문 초록, 논문 초록, 릴리스 노트
-     +저장소 라이선스, PR 본문, 리더보드 README 변경분)과 주제별 공식 리더보드 기준표(OCR: OmniDocBench, L2: RouterArena —
-     매번 새로 읽음)를 모아 data/inbox.json 에 올린다.
+     +저장소 라이선스, PR 본문, 리더보드 README 변경분)과 주제별 공식 리더보드 기준표(OCR: OmniDocBench, L2: RouterArena,
+     특화 툴: BFCL — 매번 새로 읽음)를 모아 data/inbox.json 에 올린다.
   2. 요약(예약 Claude 작업, 07:52) — BRIEF_RULES.md 대로 항목마다 무엇·SOTA 대비·핵심 차이·우리 과제 + 중요도(1~5)를
      data/briefs.json 에 쓰고 `radar.py --mode check` 로 점검한 뒤 tech_radar/.run 을 "send" 로 바꿔 push 한다.
   3. 발송(Actions, send) — 근거에 없는 숫자가 든 문장은 지우고(반올림만 허용), 중요도 3 이상만 보낸다(5 는 [주목]).
@@ -15,7 +15,9 @@
 from __future__ import annotations
 
 import base64
+import csv
 import html
+import io
 import json
 import re
 from dataclasses import dataclass, field
@@ -305,7 +307,33 @@ def parse_routerarena(md: str) -> dict | None:
     return {"title": "RouterArena", "version": "", "updated": "", "metric": "Acc-Cost Arena", "rows": rows}
 
 
-PARSERS = {"omnidocbench": parse_omnidocbench, "routerarena": parse_routerarena}
+def parse_bfcl(text: str) -> dict | None:
+    """BFCL(Berkeley Function Calling Leaderboard) 공식 표 data_overall.csv — 2026-12-09 '특화 툴'(tools) 주제 기준표.
+    툴 콜링 정확도(Overall·Multi Turn·Live·Non-Live)와 라이선스를 함께 남긴다. 갱신일은 reference.updated_url 에서 읽는다."""
+    try:
+        src = list(csv.DictReader(io.StringIO((text or "").lstrip("﻿"))))
+    except csv.Error:
+        return None
+    rows = []
+    for r in src:
+        g = lambda k: re.sub(r"\s+", " ", str(r.get(k) or "")).strip()   # noqa: E731
+        ov = _num(g("Overall Acc"))
+        if not g("Model") or ov is None:
+            continue
+        rank = _num(g("Rank"))
+        rows.append({"rank": int(rank) if rank else None, "name": g("Model"), "overall": g("Overall Acc"),
+                     "multi_turn": g("Multi Turn Acc"), "live": g("Live Acc"), "nonlive": g("Non-Live AST Acc"),
+                     "org": g("Organization"), "license": g("License"), "_v": ov})
+    if not rows:
+        return None
+    rows.sort(key=lambda x: (x["rank"] or 999, -x["_v"]))
+    for i, r in enumerate(rows, 1):
+        r["rank"] = r["rank"] or i
+    return {"title": "BFCL", "version": "", "updated": "", "metric": "Overall Acc", "rows": rows}
+
+
+PARSERS = {"omnidocbench": parse_omnidocbench, "routerarena": parse_routerarena, "bfcl": parse_bfcl}
+UPDATED_RE = re.compile(r"Last Updated:\s*(?:<[^>]*>\s*)*(20\d\d-\d\d-\d\d)", re.I)
 
 
 def load_reference(topic: dict, http, out=print) -> dict | None:
@@ -317,6 +345,12 @@ def load_reference(topic: dict, http, out=print) -> dict | None:
         res = PARSERS[ref["kind"]](md)
         if res:
             res["top"] = ref.get("top", 10)
+            if ref.get("updated_url") and not res.get("updated"):     # 표와 갱신일이 다른 곳에 있는 기준표(BFCL)
+                try:
+                    m = UPDATED_RE.search(http.get(ref["updated_url"]).decode("utf-8", "replace"))
+                    res["updated"] = m.group(1) if m else ""
+                except Exception:  # noqa: BLE001 — 갱신일만 못 읽으면 표는 그대로 쓴다
+                    pass
         else:
             out(f"[기준표] {ref['kind']} 표를 찾지 못함")
         return res
@@ -326,6 +360,13 @@ def load_reference(topic: dict, http, out=print) -> dict | None:
 
 
 def ref_line(r: dict, kind: str) -> str:
+    if kind == "BFCL":
+        extra = " · ".join(x for x in (f"Multi Turn {r['multi_turn']}" if r.get("multi_turn") else "",
+                                       f"Live {r['live']}" if r.get("live") else "",
+                                       f"Non-Live {r['nonlive']}" if r.get("nonlive") else "",
+                                       f"라이선스 {r['license']}" if r.get("license") else "") if x)
+        return (f"{r['rank']}. {r['name']}" + (f" ({r['org']})" if r.get("org") else "") + f" Overall Acc {r['overall']}"
+                + (f" · {extra}" if extra else ""))
     if kind == "RouterArena":
         extra = " · ".join(x for x in (f"Accuracy {r['acc']}" if r.get("acc") else "",
                                        f"Cost/1K {r['cost']}" if r.get("cost") else "",
@@ -366,7 +407,7 @@ def ref_headline(ref: dict | None) -> str:
     if not ref or not ref.get("rows"):
         return ""
     r = ref["rows"][0]
-    val = r["overall"] if ref["title"] == "OmniDocBench" else r["arena"]
+    val = r.get("arena") if ref["title"] == "RouterArena" else r.get("overall")
     upd = ""
     if ref.get("updated"):
         y, m, d = ref["updated"].split("-")

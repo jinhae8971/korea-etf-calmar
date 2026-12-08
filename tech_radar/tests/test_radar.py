@@ -189,10 +189,25 @@ class UnitTest(unittest.TestCase):
         self.assertEqual(sw["short"], "스웜 에이전트")
         self.assertNotIn("reference", sw)
 
+    def test_tools_topic(self):
+        """2026-12-09 추가 주제 — 툴 콜링·MCP·사무/연구개발 툴은 잡고, 로봇의 도구 사용·모델 라우팅은 거른다. 기준표는 BFCL."""
+        tl = next(t for t in CFG["topics"] if t["id"] == "tools")
+        fc = dict(aid="2612.70001", pub="2026-12-07T10:00:00Z", cat="cs.CL",
+                  title="Small Function-Calling Models for Enterprise Spreadsheet Tools",
+                  abstract="We fine-tune a small model for function calling over MCP servers that edit Excel spreadsheets, "
+                           "and report BFCL accuracy and tool selection success rate.")
+        robot = dict(aid="2612.70002", pub="2026-12-07T11:00:00Z", cat="cs.RO",
+                     title="Learning Tool Use for Robotic Manipulation",
+                     abstract="A robot learns tool use and grasp strategies with an LLM planner in embodied settings.")
+        ids = [i.id for i in radar.arxiv_items(tl, radar.parse_arxiv(feed(fc, robot, GENERIC_VLM, SEM_ROUTER)))]
+        self.assertEqual(ids, ["arxiv:2612.70001"])
+        self.assertEqual(tl["short"], "특화 툴")
+        self.assertEqual(tl["reference"]["kind"], "bfcl")
+
     def test_topics_well_formed(self):
         """주제마다 id·제목·짧은 이름(메일 제목·생존 신고)·우리 과제가 있고, id 는 겹치지 않는다."""
         ids = [t["id"] for t in CFG["topics"]]
-        self.assertEqual(ids, ["ocr", "l2", "domain", "vlm", "swarm"])  # 겹치는 항목은 앞 주제에 둔다(collect)
+        self.assertEqual(ids, ["ocr", "l2", "domain", "vlm", "swarm", "tools"])  # 겹치는 항목은 앞 주제에 둔다(collect)
         for t in CFG["topics"]:
             self.assertTrue(t["title"] and t["short"] and t["focus"], t["id"])
             self.assertGreaterEqual(t["arxiv"]["min_strong"], 1, t["id"])

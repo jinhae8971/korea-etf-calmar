@@ -212,6 +212,29 @@ class InboxTest(unittest.TestCase):
         back = curate.item_from_dict(curate.item_to_dict(model_item()))
         self.assertEqual((back.id, back.kind, back.extra["arxiv"], back.facts[1]), ("hf:llamaindex/OCRia-1", "model", ["2611.00092"], "5.17B"))
 
+    def test_bfcl_reference(self):
+        """특화 툴 기준표 — BFCL 공식 표(CSV)와 갱신일 페이지. 갱신일을 못 읽어도 표는 쓴다."""
+        csv_text = ("Rank,Overall Acc,Model,Live Acc,Non-Live AST Acc,Multi Turn Acc,Organization,License\n"
+                    "2,73.24%,Claude-Sonnet-4-5-20250929 (FC),81.13%,88.65%,61.37%,Anthropic,Proprietary\n"
+                    "1,77.47%,Claude-Opus-4-5-20251101 (FC),79.79%,88.58%,68.38%,Anthropic,Proprietary\n"
+                    "34,46.68%,xLAM-2-8b-fc-r (FC),67.95%,84.58%,70.00%,Salesforce,cc-by-nc-4.0\n"
+                    "x,N/A,Broken Row,,,,,\n")
+        topic = {"id": "tools", "reference": {"kind": "bfcl", "url": "https://gorilla.cs.berkeley.edu/data_overall.csv",
+                                              "updated_url": "https://gorilla.cs.berkeley.edu/leaderboard.html", "top": 1}}
+        h = FakeHttp([("data_overall.csv", csv_text.encode()),
+                      ("leaderboard.html", b"<b><i>Last Updated:\n      2026-04-12 &nbsp; <a href='x'>[Change Log]</a>")])
+        ref = curate.load_reference(topic, h)
+        self.assertEqual([r["name"] for r in ref["rows"]],
+                         ["Claude-Opus-4-5-20251101 (FC)", "Claude-Sonnet-4-5-20250929 (FC)", "xLAM-2-8b-fc-r (FC)"])
+        self.assertEqual(ref["updated"], "2026-04-12")
+        self.assertEqual(curate.ref_headline(ref),
+                         "기준표: BFCL 1위 Claude-Opus-4-5-20251101 (FC) Overall Acc 77.47% (04/12 갱신)")
+        blk = curate.reference_block(ref, "Salesforce/xLAM-2-8b-fc-r")
+        self.assertIn("[기준표 중 이 항목과 같은 계열]\n34. xLAM-2-8b-fc-r (FC) (Salesforce) Overall Acc 46.68% · Multi Turn 70.00%", blk)
+        self.assertIn("라이선스 cc-by-nc-4.0", blk)
+        h2 = FakeHttp([("data_overall.csv", csv_text.encode()), ("leaderboard.html", RuntimeError("HTTP 503"))])
+        self.assertEqual(curate.load_reference(topic, h2)["updated"], "")
+
     def test_reserve_non_paper_slots(self):
         """논문이 많은 주제(swarm)도 릴리스 자리를 남긴다 — 설정이 없는 주제는 예전처럼 논문이 먼저 상한을 채운다."""
         papers = [radar.Item(f"arxiv:2612.{n:05d}", "swarm", "paper", f"Paper {n}", "u", NOW - timedelta(days=1), 20 - n,

@@ -185,6 +185,40 @@
       },
       "focus": "스웜 에이전트 오케스트레이션 — 여러 전문 에이전트(특화 LLM·VLM·툴 에이전트)를 감독자·스웜·핸드오프 구조로 묶어 큰 업무를 나눠 처리하는 Agent 실행기법을 확보해 사내 에이전트 플랫폼에 적용한다. 중요: 단일 에이전트 대비 태스크 성공률(%p)·태스크당 비용(토큰·호출 수)·지연, 툴 콜링 성공률, 에이전트 수 확장성과 조정 비용, 실패 모드(루프·역할 이탈·오류 전파)와 복구, 상태·메모리 공유, 관측성(트레이싱), MCP·A2A 프로토콜 호환, 오픈소스 라이선스·자체 호스팅과 vLLM 사내 모델 연동. 공식 기준표가 없으니 perf 는 원문이 비교한 단일 에이전트·기존 멀티에이전트 프레임워크 중 가장 강한 상대와의 수치로 쓴다.",
       "papers_fallback": ["multi-agent orchestration", "agent swarm", "multi-agent framework", "agentic workflow", "multi-agent collaboration"]
+    },
+    {
+      "id": "tools",
+      "title": "연구개발·사무 특화 툴",
+      "short": "특화 툴",
+      "lookback_days": {"paper": 30},
+      "reserve_non_paper": 3,
+      "arxiv": {
+        "query": "(((abs:\"function calling\" OR abs:\"tool calling\" OR abs:\"tool use\" OR abs:\"tool-use\" OR abs:\"tool learning\" OR abs:\"tool-augmented\" OR abs:\"tool retrieval\" OR abs:\"Model Context Protocol\" OR abs:\"MCP server\" OR abs:\"MCP servers\") AND (abs:LLM OR abs:LLMs OR abs:agent OR abs:agents OR abs:\"language model\" OR abs:\"language models\")) OR ((abs:spreadsheet OR abs:spreadsheets OR abs:Excel OR abs:PowerPoint OR abs:\"office automation\" OR abs:\"office tasks\" OR abs:\"office work\" OR abs:\"enterprise workflows\" OR abs:\"scientific tools\" OR abs:\"lab automation\" OR abs:\"laboratory automation\" OR abs:\"self-driving laboratory\" OR abs:\"self-driving lab\") AND (abs:LLM OR abs:LLMs OR abs:agent OR abs:agents))) AND (cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.SE OR cat:cs.IR OR cat:cs.HC OR cat:cs.MA)",
+        "max_results": 100,
+        "strong": ["function call", "function-call", "tool call", "tool-call", "tool learning", "tool retrieval", "tool selection", "tool invocation", "tool creation", "tool-augmented", "BFCL", "Berkeley Function Calling", "tau-bench", "τ-bench", "τ2-bench", "τ²-bench", "ToolBench", "API-Bank", "MCP server", "Model Context Protocol", "MCP-Universe", "MCPMark", "MCP-Bench", "LiveMCP", "spreadsheet", "Excel", "PowerPoint", "slide generation", "presentation generation", "office automation", "office task", "office work", "document editing", "Text-to-SQL", "text-to-SQL", "NL2SQL", "enterprise workflow", "enterprise tool", "scientific tool", "lab automation", "laboratory automation", "self-driving lab", "self-driving laboratory", "self-driving laboratories", "materials discovery", "ChemCrow", "simulation tool", "EDA tool", "patent search", "computational chemistry", "molecular simulation", "data analysis agent"],
+        "weak": ["tool use", "tool-use", "API", "MCP", "LLM agent", "success rate", "multi-turn", "parallel call", "schema", "JSON", "small model", "fine-tun", "synthetic data", "reinforcement learning", "enterprise", "workflow", "scientific", "experiment", "chemistry", "materials", "simulation", "email", "calendar", "database", "SQL", "Korean", "open-source"],
+        "negative": ["robot", "robotic", "grasp", "embodied", "animal", "primate", "surgical", "clinical", "patient", "medical", "trading", "Minecraft", "autonomous driving", "multi-agent reinforcement learning"],
+        "min_score": 5,
+        "min_strong": 1
+      },
+      "hf": {
+        "authors": ["Salesforce", "Team-ACE", "MadeAgents", "watt-ai", "gorilla-llm", "meetkai"],
+        "author_name_re": "xlam|function|tool|hammer|openfunctions|functionary|watt-tool",
+        "search": ["function-calling", "tool-calling", "xlam", "toolace", "mcp"],
+        "search_name_re": "function|tool|xlam|toolace|hammer|mcp",
+        "exclude_re": "sdxl|flux|lora-|diffusion",
+        "pipelines": ["text-generation", null],
+        "min_likes_other": 20
+      },
+      "github": {
+        "releases": ["modelcontextprotocol/python-sdk", "modelcontextprotocol/modelcontextprotocol", "microsoft/markitdown", "Future-House/paper-qa", "microsoft/UFO", "ShishirPatil/gorilla"],
+        "pr_repos": [],
+        "pr_terms": [],
+        "readme": []
+      },
+      "reference": {"kind": "bfcl", "url": "https://gorilla.cs.berkeley.edu/data_overall.csv", "updated_url": "https://gorilla.cs.berkeley.edu/leaderboard.html", "top": 10},
+      "focus": "연구개발·사무 특화 툴 — 사내 에이전트가 부르는 툴 포트폴리오(연구개발: 시뮬레이션·물성 예측·데이터 분석·문헌·특허 검색·실험 자동화, 사무: 문서·스프레드시트·슬라이드 작성, 메일·일정·결재, 사내 DB 조회(Text2SQL))를 MCP 같은 표준 인터페이스로 구축·선별하고 툴 호출 신뢰성을 높인다. 중요: 툴 콜링 성공률(함수 선택·인자 정확도, BFCL·τ-bench), 대규모 툴 카탈로그에서의 툴 검색·선택, 다중 턴·연쇄 호출 성공률, 지연·토큰 비용, 오류 복구, 보안(권한·프롬프트 인젝션), MCP 호환·자체 호스팅·상업적 이용이 가능한 라이선스(매출·규모 제한이 있는 라이선스는 대기업 사용 불가로 본다), vLLM 사내 모델의 함수 호출 지원, 한국어 업무 문서. BFCL 수치가 있으면 기준표와 비교하고, 툴·벤치 논문은 원문이 비교한 가장 강한 상대와의 수치로 쓴다.",
+      "papers_fallback": ["function calling", "tool calling benchmark", "Model Context Protocol", "spreadsheet agent", "laboratory automation agent"]
     }
   ]
 }
