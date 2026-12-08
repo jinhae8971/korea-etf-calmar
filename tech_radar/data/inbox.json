@@ -2,7 +2,7 @@
  "bootstrap_seen": [],
  "date": "2026-12-09",
  "first": false,
- "made_at_kst": "2026-12-09 08:22",
+ "made_at_kst": "2026-12-09 08:26",
  "mode": "force",
  "note": "",
  "topics": [
@@ -894,90 +894,155 @@
      "reference": ""
     },
     {
-     "evidence": "[초록]\nThe exponential growth of big data continues to transform how large organisations leverage information to drive innovation, optimise processes, and preserve competitive advantage. Managing and extracting insights from vast, heterogeneous data sources requires a scalable, secure, and well-integrated architecture. This paper presents a state-of-the-art big data framework that corresponds to organisational objectives while ensuring flexibility, scalability, and governance. The architecture introduces two foundational advances over prior work: a dedicated Agentic AI layer supporting multi-agent orchestration, tool registries based on the Model Context Protocol (MCP), agent memory systems, and Human-In-The-Loop (HITL) controls; and an expanded AI infrastructure tier that unifies classical Machine Learning Operations (MLOps) with Large Language Model Operations (LLMOps), vector and knowledge stores, and a multi-provider AI gateway. Additional updates include formal Data Contracts within the Data Ocean layer, a restructured AI Trust, Governance and Security layer with agent audit trails and responsible AI dashboards, and a consolidated Analytics and Business Intelligence tier augmented by agentic analytics capabilities. Cloud-based implementations across Google Cloud, AWS, and Microsoft Azure are analysed.",
-     "header": "종류: 논문 | 이름: Big Data Architecture for Large Organizations:Incorporating Generative AI and Agentic AI | 정보: 12/04 · cs.DC · orchestrat | 링크: https://arxiv.org/abs/2612.05877",
+     "evidence": "[릴리스 노트]\n## What's Changed\n### Features\n- Add paginated read-only sqlite state history.\n### Bug Fixes\n- Fix usage of provider-qualified catalog windows for OpenAI-compatible providers.\n- Fix separation of arxiv results with the rule.\n- Fix handling of non-UTF-8 eval token files as no evaluation pending.\n- Fix handling of non-UTF-8 user data files as corrupt, not fatal.\n- Fix separation of Serply query string with a question mark.\n- Fix Linkup, Scrapfly and Invoke Automation tools to accept BaseTool options.\n## Contributors\n@AustinCLieu, @Jiaming07, @Kiko0301, @Raghucharan16, @Vidit-Ostwal, @cyb3r-vishal, @joaomdmoura, @lorenzejay\n[같은 기간 이전 릴리스 노트]\n## What's Changed\n### Features\n- Add approval stand-in to specify reason for resumed call\n### Bug Fixes\n- Fix preservation of any-value schemas in strict anyof/oneof\n- Fix preservation of legacy arxiv ID prefixes in downloads\n- Require transformers version >=5.17.0 due to security advisory\n### Performance\n- Optimize managed agent's state saving to occur once per turn\n### Documentation\n- Update snapshot and changelog for v1.15.49\n## Contributors\n@Kiko0301, @iris-clawd, @joaomdmoura, @sallyw02\n## What's Changed\n### Bug Fixes\n- Fix agent to offer state tools only when the agent may change a field.\n- Fix RAG to parse BOM-prefixed XML bodies instead of reopening the source.\n- Fix tools to preserve empty Exa content option dictionaries.\n### Documentation\n- Update signer example to refuse a missing user.\n### Performance\n- Improve resolution of an agent's platform apps in one request.\n## Contributors\n@Kiko0301, @joaomdmoura\n## What's Changed\n### Features\n- Keep tool calls and results across conversational turns (#10026)\n- Pause a conversation turn for approval before listed tools run (#10030)\n- Let load_skill read a skill's reference files (#10029)\n- Sign each MCP HTTP request with an httpx.Auth (#10028)\n### Bug Fixes\n- Fix build tool schemas whose property names start with an underscore (#10138)\n- Resolve traversal issue by treating only .. path segments (#10091)\n- Fix unique generation of tool-call IDs (#10046)\n- Bump semver to >=3.1.3 to address dependency vulnerability (GHSA-3qgw-g8j9-rcg4) (#10127)\n### Documentation\n- Update documentation to indicate that a pending tool confirmation needs persistent flow storage (#10108)\n## Contributors\n@bballhaus, @iris-clawd, @joaomdmoura, @lorenzejay\n[저장소 라이선스] MIT",
+     "header": "종류: 릴리스 | 이름: crewAIInc/crewAI 1.15.51 | 정보: 12/09 · +이전 4개 | 링크: https://github.com/crewAIInc/crewAI/releases/tag/1.15.51",
      "item": {
-      "extra": {},
+      "extra": {
+       "repo": "crewAIInc/crewAI"
+      },
       "facts": [
-       "12/04",
-       "cs.DC",
-       "orchestrat"
+       "12/09",
+       "+이전 4개"
       ],
-      "id": "arxiv:2612.05877",
-      "kind": "paper",
-      "score": 10,
-      "title": "Big Data Architecture for Large Organizations:Incorporating Generative AI and Agentic AI",
+      "id": "gh-rel:crewAIInc/crewAI@1.15.51",
+      "kind": "release",
+      "score": 0,
+      "title": "crewAIInc/crewAI 1.15.51",
       "topic": "swarm",
-      "url": "https://arxiv.org/abs/2612.05877",
-      "when": "2026-12-03T15:10:17+00:00"
+      "url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.51",
+      "when": "2026-12-08T22:39:36+00:00"
      },
      "reference": ""
     },
     {
-     "evidence": "[초록]\nSolving complex tasks with multiple agents requires orchestration that explicitly specifies how agents interact and can be revised in response to execution feedback. Predefined workflows organize agent collaboration through explicit but fixed coordination rules, while runtime delegation allows adaptation but makes the overall control flow harder to inspect and validate in advance. Therefore, we introduce COS (Code as Orchestration System), which expresses the coordination of each task as a script that specifies agent invocation, control flow, and information exchange and is executed directly by a runtime, making the orchestration interpretable and easier to revise. When the accumulated evidence does not support the candidate answer, COS diagnoses the failure from execution traces and regenerates the script, while a fact store carries reviewed findings across rounds. Each regeneration is thus explicit in the code and traceable to the diagnosed failure, with changes limited to the orchestration strategy. Evaluated on four benchmarks spanning deep research and scientific reasoning against ReAct, Frontier Agent, and DeepSeek Harness using the same base model, COS outperforms all three baselines on BrowseComp and FrontierScience-Research, reaching 89.65% and 53.33% and exceeding the strongest baselines by 2.37 and 21.67 percentage points, respectively.",
-     "header": "종류: 논문 | 이름: Code as Orchestration: Self-Evolving Multi-Agent Collaboration through Executable Scripts | 정보: 12/02 · cs.MA · orchestrat · multi-agent collaboration | 링크: https://arxiv.org/abs/2612.03504",
+     "evidence": "[릴리스 노트]\nChanges since 1.2.25\n* release(langgraph): 1.3.0 (#9994)\n* perf(langgraph): optimize StreamMessagesHandler output, subgraph, and v2 streaming paths (#10072)\n* perf(langgraph): scan only new input messages in stream_mode=messages (#10070)\n* chore(deps-dev): bump syrupy from 6.1.1 to 7.0.3 in /libs/langgraph in the major group (#10064)\n* fix(langgraph): forward cancel message through v3 run stream (#9727)\n* chore(deps): bump the minor-and-patch group across 1 directory with 8 updates (#9987)\n* chore(deps): bump tornado from 6.5.9 to 6.6.1 in /libs/langgraph (#10029)\n* chore(deps): bump soupsieve from 2.9 to 4.0 in /libs/langgraph (#10030)\n* fix(langgraph): stop sync stream waiter from taking a max_concurrency worker (#10018)\n* chore(deps): bump the minor-and-patch group in libs/langgraph with 9 updates (#9989)\n* chore(deps-dev): bump types-requests from 2.33.0.20261006 to 2.33.0.20261030 in /libs/langgraph (#9963)\n* chore: remove obsolete Python 3.10 compatibility paths (#9985)\n* feat(langgraph): derive id-less input message ids from the run id (#9991)\n* chore(sdk-py): drop Python 3.10 support (#9979)\n* chore(prebuilt): drop Python 3.10 support (#9978)\n* chore(langgraph): drop Python 3.10 support (#9977)\n* chore(cli): drop Python 3.10 support (#9976)\n* test(langgraph): fix flaky async test_stream_buffering_single_node (#9940)\n* test(langgraph): fix flaky test_stream_subgraphs_during_execution (#9798)\n[같은 기간 이전 릴리스 노트]\nChanges since cli==0.4.45\n* release(cli): 0.5.0 (#10027)\n* chore(deps): bump the minor-and-patch group across 1 directory with 9 updates (#9988)\n* chore(deps): bump filelock from 4.3.0 to 4.3.3 in /libs/cli (#10042)\n* chore(deps): bump minimatch from 11.0.8 to 11.0.10 in /libs/cli/js-monorepo-example (#10041)\n* chore(deps): bump filelock from 4.2.9 to 4.3.0 in /libs/cli (#10028)\n* fix(cli): avoid Hadolint warnings for local Python packages (#10006)\n* chore(deps): bump the minor-and-patch group across 1 directory with 9 updates (#9958)\n* chore(deps): bump the minor-and-patch group in /libs/cli/js-examples with 9 updates (#9957)\n* chore(deps): bump cross-spawn from 7.0.6 to 7.1.2 in /libs/cli/js-examples (#9969)\n* chore(deps): bump cross-spawn from 7.0.6 to 7.1.2 in /libs/cli/js-monorepo-example (#9970)\n* chore(deps): bump minimatch from 10.2.6 to 11.0.8 in /libs/cli/js-monorepo-example (#9996)\n* chore: remove obsolete Python 3.10 compatibility paths (#9985)\n* chore(cli): drop Python 3.10 support (#9976)\nChanges since cli==0.4.44\n* release(cli): 0.4.45 (#9974)\n* feat(cli): accept unchanged create-only flags when updating an Agent Server (#9943)\nChanges since 1.2.24\n* release(langgraph): 1.2.25 (#9968)\n* fix(langgraph): give add_messages writes and StateGraph input message ids before they are saved (#9772)\n* fix(langgraph): stream tool events live with stream_mode=\"tools\" alone (#9779)\n* fix(langgraph): add \"tools\" to the public `StreamMode` type (#9778)\n* refactor(langgraph): name the `root` channel with a `ROOT` constant (#9775)\n* chore(deps): bump the minor-and-patch group across 1 directory with 8 updates (#9533)\n[저장소 라이선스] MIT",
+     "header": "종류: 릴리스 | 이름: langchain-ai/langgraph 1.3.0 | 정보: 12/09 · +이전 4개 | 링크: https://github.com/langchain-ai/langgraph/releases/tag/1.3.0",
      "item": {
-      "extra": {},
+      "extra": {
+       "repo": "langchain-ai/langgraph"
+      },
       "facts": [
-       "12/02",
-       "cs.MA",
-       "orchestrat",
-       "multi-agent collaboration"
+       "12/09",
+       "+이전 4개"
       ],
-      "id": "arxiv:2612.03504",
-      "kind": "paper",
-      "score": 10,
-      "title": "Code as Orchestration: Self-Evolving Multi-Agent Collaboration through Executable Scripts",
+      "id": "gh-rel:langchain-ai/langgraph@1.3.0",
+      "kind": "release",
+      "score": 0,
+      "title": "langchain-ai/langgraph 1.3.0",
       "topic": "swarm",
-      "url": "https://arxiv.org/abs/2612.03504",
-      "when": "2026-12-02T09:44:30+00:00"
+      "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.0",
+      "when": "2026-12-08T22:33:18+00:00"
      },
      "reference": ""
     },
     {
-     "evidence": "[초록]\nFact-verification systems use adaptive workflows to decompose claims and acquire evidence through retrieval, tools, and multi-agent reasoning. These workflows can improve verification but may alter the claim by dropping qualifiers such as time, quantity, attribution, or comparison scope. We call this failure verification-target drift. Existing methods improve decomposition or retrieval independently but do not explicitly prevent downstream execution from changing an accepted verification target. We present DyVerif, a target-stable fact-verification framework that separates target representation from evidence execution. Heterogeneous decomposers and constrained consensus construct scope-preserving atomic targets, which are frozen before execution. A guarded planner then adaptively composes evidence operators for retrieval, conflict resolution, and synthesis, while deterministic guards prevent target modification. We evaluate DyVerif on Snopes, LIAR-Plus, and AVeriTeC. A target-fidelity audit shows that mutable workflows alter 9.6-14.8% of accepted verification targets, whereas freezing eliminates downstream target mutation by construction. In end-to-end evaluation, DyVerif-Strong consistently outperforms baselines across accuracy, macro-F1, and evidence-aware metrics. Ablations show that target representation, aggregation, adaptive routing, and evidence operators make complementary contributions, with the tested ablations reducing accuracy by up to 4.28 points and JVE by up to 8.14 points. When all settings are held fixed, freezing improves accuracy by 1.6-3.2 points and evidence-aware scores by 2.0-4.4 points under both single and consensus decomposition across all three datasets. Together, these results show that fixing what is verified while adapting how it is verified enables more faithful, accurate, and evidence-grounded fact verification.",
-     "header": "종류: 논문 | 이름: Freeze the Claim, Adapt the Evidence Workflow: Fine-Grained Fact Verification with Multi-Agent Systems | 정보: 12/07 · cs.CL · multi-agent system | 링크: https://arxiv.org/abs/2612.09804",
+     "evidence": "[릴리스 노트]\n### Added\n- agent-framework-core, agent-framework-hyperlight, agent-framework-monty: Preserve MCP server information-flow labels on generated tool results and retain restrictions across retries, persistence, and replay (#9879)\n- samples: Add a Freehand-inspired harness example (#10631)\n### Changed\n- agent-framework-core: [BREAKING] Reject absolute, rooted, and drive-prefixed `FileCheckpointStorage` IDs before path resolution; use relative checkpoint IDs such as `./Round-A` (#10479)\n- agent-framework-tools: [BREAKING] Require full paths for configured shells and Docker runtimes, reject relative `PATH` entries, and rename `confine_workdir` to `disable_workdir_reset_on_each_call` (#10318, #10487)\nMigration: Pass a full path to `shell`, `AGENT_FRAMEWORK_SHELL`, and the required `DockerShellTool(docker_binary=...)`. On Linux and macOS, provide a `PATH` containing at least one absolute directory when using `LocalShellTool(clean_env=True)`. Replace `confine_workdir=True` by omitting the option; replace `confine_workdir=False` with `disable_workdir_reset_on_each_call=True`. Commands no longer discover executables through relative `PATH` entries; invoke a local executable with `./tool` or `.\\tool`.\n- agent-framework-monty: Run guest code in worker processes without blocking the event loop and apply a 30-second execution limit by default; concurrent calls can overlap, while calls sharing writable mounts are serialized (#10312)\nMigration: Set `resource_limits={\"max_feed_duration_secs\": }` for a longer limit. To remove the default, set `resource_limits={\"max_feed_duration_secs\": None}`; passing `resource_limits=None` keeps the 30-second default. Bound application concurrency when running many guest programs.\n- agent-framework-hyperlight: Require Hyperlight SDK packages 0.10.x (#10434)\n- agent-framework-devui: Add framing headers to DevUI responses (#10404)\n- agent-framework-ag-ui, agent-framework-redis: Expand supported AG-UI protocol versions and Redis versions. With Redis 8, configure injected Redis clients with `protocol=2` (#10435)\n- agent-framework-azure-cosmos-memory: [BREAKING] Leave injected memory clients configured and owned by the caller; validate their topology without initializing or closing them (#10457)\nMigration: Initialize an injected client with `create_memory_store()` or `connect_cosmos()` before entering the provider, and configure cadence on the client with `cadence_thresholds`. The provider ignores `prompts_dir`, `auto_extract`, and `processor_config` for injected clients and warns when those options are supplied.\n- agent-framework-azure-ai-search: [BREAKING] Give injected search clients precedence over connection settings and keep them caller-owned (#10455)\nMigration: Close injected clients in application code. `managed_client=True` no longer transfers ownership and emits a deprecation warning; pass connection settings instead when the connector should create and close the client.\n- agent-framework-hosting, agent-framework-hosting-a2a, agent-framework-hosting-mcp, agent-framework-hosting-responses, agent-framework-hosting-telegram: [BREAKING] Harden workflow state, response-option, MCP error, A2A input-mode, and Telegram file-URL defaults. Add opt-in caller-scoped session keys (#10492)\nMigration: Pass `allowed_options` to `responses_to_run()` when forwarding options outside its default allow-list. Use `WorkflowState` for workflow agents instead of `AgentState`. With A2A `input_modes`, URL parts are now validated; Telegram file resolvers must return a `data:` URI or a credential-free URL. MCP failures now return an error result with fixed text instead of exposing exception text through a JSON-RPC error.\n- agent-framework-core: Clarify that recorded approval for a mixed tool batch is not revoked by changing `approval_mode` before resume (#10481)\n- agent-framework-declarative: [BREAKING] Store external-loop continuations per request. Runs checkpointed by an older version while waiting for external input cannot resume; restart those workflow runs (#10600)\n- agent-framework-declarative: Enforce MCP catalog page and item limits on the reserved `tools/list` operation and send approved tool arguments unchanged (#10601, #10602)\n- agent-framework-foundry, agent-framework-cohere, agent-framework-azure-contentunderstanding, agent-framework-foundry-hosting: [BREAKING] Move Foundry Models embeddings to the resource's OpenAI-compatible route, remove image support and legacy serverless inference hosts, add Cohere multimodal embedding clients, and update dependent Foundry version bounds (#10493)\nMigration: Use `FoundryEmbeddingClient` for text embeddings on a Foundry resource endpoint. Move Cohere image or multimodal embeddings to `CohereEmbeddingClient` or `CohereFoundryEmbeddingClient` from `agent-framework-cohere`. Remove `text_client`, `image_client`, and `image_model`; legacy `*.inference.ai.azure.com` and `*.models.ai.azure.com` endpoints are not supported.\n- agent-framework-core: Refresh retained MCP tool descriptions and schemas after a successful reload while preserving tool instances and caller configuration (#10572)\n- agent-framework-core: Forward new invocation and client kwargs when resuming nested workflows (#10476)\n- agent-framework-core: Support both legacy and current OpenTelemetry logs APIs; logging export with SDK 1.46 or later requires `opentelemetry-instrumentation-logging` (#10620)\n- tests: Harden Python CI permissions, isolate integration jobs, and run API compatibility checks with standard pull-request permissions (#10424, #10426, #10453, #10467)\n- tooling: Exclude packages published to PyPI in the previous seven days from new root and Lab dependency resolutions; existing frozen locks remain unchanged (#10643)\n- docs: Require Python draft release titles to match the full `python- ` tag (#10311)\n### Fixed\n- agent-framework-azure-documentdb: Convert BSON `Int64` values and raw BSON document mappings to ordinary Python integers and dictionaries on reads (#10460)\n- agent-framework-hosting-mcp: Reject agent results that request external input instead of returning them as successful MCP results (#10478.\n* Microsoft.Agents.AI.Workflows: Workflow agents expose the originating `executorId` in response updates' additional properties (#7934 by @baywet).\n* A2A and Foundry samples: Add a basic A2A agent sample and demonstrate tool search in the Foundry Toolbox MCP sample. The separate Foundry A2A project is scaffolding only; it does not ship a package or implement the protocol (#10340 by @SergeyMenshykh, #10499 by @rogerbarreto, #10244 by @SergeyMenshykh).\n* Community projects: List `CommunityToolkit.VectorData.Milvus` in the .NET catalog (#10388 by @Laurianti).\n### Changed\n* .NET targets: [BREAKING] Add `net11.0` support and remove `net8.0` and `net9.0` assets. The repository SDK moved through 10.0.404 to 11.0.100 (#10399 by @rogerbarreto, #10386 by @rogerbarreto, #10341 by @SergeyMenshykh).\nMigration: Retarget modern .NET applications to `net10.0` or `net11.0` and use the matching SDK. The existing `netstandard2.0` and `net472` targets remain where the packages already supported them.\n* Microsoft.Agents.AI.A2A: [BREAKING] Promote the client package to release candidate and align the agent-card extension name and return types (#10342 by @SergeyMenshykh, #10211 by @SergeyMenshykh).\nMigration: Change explicit static references f\n[저장소 라이선스] MIT",
+     "header": "종류: 릴리스 | 이름: microsoft/agent-framework python-1.27.0 | 정보: 12/09 · +이전 1개 | 링크: https://github.com/microsoft/agent-framework/releases/tag/python-1.27.0",
      "item": {
-      "extra": {},
+      "extra": {
+       "repo": "microsoft/agent-framework"
+      },
       "facts": [
-       "12/07",
-       "cs.CL",
-       "multi-agent system"
+       "12/09",
+       "+이전 1개"
       ],
-      "id": "arxiv:2612.09804",
-      "kind": "paper",
-      "score": 9,
-      "title": "Freeze the Claim, Adapt the Evidence Workflow: Fine-Grained Fact Verification with Multi-Agent Systems",
+      "id": "gh-rel:microsoft/agent-framework@python-1.27.0",
+      "kind": "release",
+      "score": 0,
+      "title": "microsoft/agent-framework python-1.27.0",
       "topic": "swarm",
-      "url": "https://arxiv.org/abs/2612.09804",
-      "when": "2026-12-06T15:15:45+00:00"
+      "url": "https://github.com/microsoft/agent-framework/releases/tag/python-1.27.0",
+      "when": "2026-12-08T15:16:29+00:00"
      },
      "reference": ""
     },
     {
-     "evidence": "[초록]\nLLM-based multi-agent systems extend single agents with role specialization and inter-agent communication, but they also expand the attack surface: an attacker can compromise an externally writable module of one agent, and the malicious payload may propagate across communication hops before some downstream agent invokes an attacker-chosen tool. Existing defenses against such attacks can often be circumvented by stronger or adaptive attacks, which motivates a complementary forensic capability that traces an incorrect tool invocation back to its root cause. We formulate this task as three-level forensic localization, where the goal is to jointly identify the source agent that the attacker compromises, the specific module of this agent that is exploited, and the exact units inside this module carrying the malicious payload. To enable systematic evaluation, we construct MAFL-Bench, the first forensic localization benchmark for LLM-based multi-agent systems, which spans three application scenarios, four communication structures, and twelve attack instances, with 21,200 interaction logs annotated at the agent, module, and unit levels. We further propose MATracer, a black-box forensic framework that resolves the three-level attribution through a coarse-to-fine cascade driven by log-likelihood queries on a proxy LLM, progressively localizing the source agent, the compromised module, and the contaminated units. Extensive experiments show that MATracer accurately localizes the attack across diverse multi-agent settings, outperforms ten baselines on nearly every configuration and attack, and remains robust under adaptive attacks. Our code and data are available at https://github.com/kalis757/MAFL-Bench.",
-     "header": "종류: 논문 | 이름: Forensic Localization in LLM Multi-Agent Systems | 정보: 12/06 · cs.CR · multi-agent system · agent communication | 링크: https://arxiv.org/abs/2612.09438",
+     "evidence": "[릴리스 노트]\n# OpenAI Agents SDK v1.0.0-alpha.5\nSandbox commands and command hooks can now read variables such as `DOCKER_HOST` from the executor. Set `inherit_env=\"all\"` on `Sandbox` when you create or restore a session. The default, `\"core\"`, still limits which variables commands inherit.\nUse `\"all\"` only if commands the model runs may read the executor's tool credentials. The SDK excludes reserved SDK and runtime variables. Stdio MCP servers use separate environment settings.\n## Highlights\n- Pass a Pydantic model as `output_type` to validate the answer and read the typed value from `result.final_output`. Use `result.output_text` for the original text.\n- Hand off a conversation to a named agent or register native subagent roles. Use `usage.turn_with_subagents` to include native subagent tokens in the turn total.\n- Check user input, tool calls, and final answers with guardrails. Use `RunHooks` to observe model requests, responses, and tool calls.\n- Steer an active turn by ID or stop after the current tools finish. You can also detach the stream reader and keep the event loop running until the turn ends.\n- Compact session history on demand and resume a pending local tool approval after a worker restarts.\n## Upgrade from alpha.4\nSet `DOCKER_HOST` on the executor before starting `codex exec-server`. Setting it only on the Python client won't send it to a separate executor.\nIn an async function, use your existing `sandbox`, `agent`, and `prompt` to opt in for one run. Supply the setting again when you restore the session.\n```python\nfrom dataclasses import replace\nexecutor = replace(sandbox, inherit_env=\"all\")\nresult = await agent.run(prompt, environment=executor)\n```\nFor v0 applications, see the v1 import mapping.\n## Install\nUse a separate virtual environment for v1. Both v0 and v1 use the package name `openai-agents`. The wheels support standard 64-bit CPython 3.10 through 3.14 and include the Codex runtime. You don't need Rust.\nChoose the command for your platform. pip checks the SHA-256 digest.\nLinux x86-64 (glibc 2.28 or newer)\n```sh\npython -m pip install --only-binary=:all: \"https://github.com/openai/openai-agents-python/releases/download/v1.0.0-alpha.5/openai_agents-1.0.0a5-cp310-abi3-manylinux_2_28_x86_64.whl#sha256=71a21c645ad38d2604cdc7edf4b23cdd50d93b73e63c4393e541e1d19f925537\"\n```\nLinux ARM64 (glibc 2.28 or newer)\n```sh\npython -m pip install --only-binary=:all: \"https://github.com/openai/openai-agents-python/releases/download/v1.0.0-alpha.5/openai_agents-1.0.0a5-cp310-abi3-manylinux_2_28_aarch64.whl#sha256=2126cf2648a3850fc25f65f5fd649dec98f02212dbd8ebd8441d779bc069c604\"\n```\nmacOS 11 or newer on Apple Silicon\n```sh\npython -m pip install --only-binary=:all: \"https://github.com/openai/openai-agents-python/releases/download/v1.0.0-alpha.5/openai_agents-1.0.0a5-cp310-abi3-macosx_11_0_arm64.whl#sha256=a020465f056e8e5fcd31b0d5cf88b5b472c91b6d86344c88ef59b2e0a5f42355\"\n```\nWindows x64\n```powershell\npython -m pip install --only-binary=:all: \"https://github.com/openai/openai-agents-python/releases/download/v1.0.0-alpha.5/openai_agents-1.0.0a5-cp310-abi3-win_amd64.whl#sha256=60b1a0d786c72f73a483e0f4838b3321cd086a4592f4db24e5df86f0bb5a4dbc\"\n```\nCheck the installed runtime offline. This command needs no API key and should print `0.172.0`.\n```sh\npython -I -m openai_agents.codex\n```\n## Run a history tutor\nSet `OPENAI_API_KEY` to your OpenAI API key and `OPENAI_MODEL` to a Codex-compatible model available to your project. Save this example as `tutor.py`.\n```python\nimport asyncio\nimport os\nfrom openai_agents import Agent\nasync def main():\nagent = Agent(\nmodel=os.environ[\"OPENAI_MODEL\"],\ninstructions=\"Answer history questions clearly and concisely.\",\n)\nprompt = \"When did the Western Roman Empire fall?\"\nresult = await agent.run(prompt)\nprint(result.output_text)\nasyncio.run(main())\n```\nRunning the tutor makes a billable Responses API request. Expect an answer that mentions 476 CE.\n```sh\npython tutor.py\n```\n## Release details\nFull changelog · Wheel build\n[같은 기간 이전 릴리스 노트]\n# OpenAI Agents SDK v1.0.0-alpha.4\nCustom instructions now replace the Codex base prompt when supplied to `Agent`. When you omit instructions, the default prompt stays in place. Set `instructions_mode=\"codex\"` to append your instructions to the base prompt as in alpha.3.\n## Highlights\n- Validate final answers against JSON Schema before returning them to callers.\n- Apply tool policies and defer individual function definitions. Let Codex recover from invalid arguments in the same turn for decorated functions without approval or an input transform.\n- Connect MCP servers, including stdio servers running in sandboxes. Call another agent as a tool.\n- Use the A2A client to contact approved endpoints and continue tasks that need more input.\n- Store session checkpoints in Redis, filter conversation snapshots before storage, and trace streams with OpenTelemetry.\n- Test offline with scripted Responses API replies and explore new sandbox examples.\n## Upgrade\n- Replace deprecated Codex `Runner` calls with `agent.run()`. Omit the deprecated `Agent.name`.\n- Replace `RealtimeRunner` with `agent.start()`.\n- Upgrade all workers sharing a SQLite session database together.\nFor v0 applications, keep the Python loop by moving most `agents` imports to `openai_agents.classic`. Move Realtime imports to `openai_agents.realtime`. See the v1 import mapping.\n## Install\nInstall the compiled GitHub release wheel for your platform. The wheels support standard 64-bit CPython 3.10-3.14 and include the Codex r\n# OpenAI Agents SDK v1.0.0-alpha.3\nBuild agents in Python with the Codex harness. This release runs the same agent loop as the Codex CLI inside your Python process. Your application supplies tools, access checks, approvals, and storage.\n## What's changed\n- `from openai_agents import Agent, Runner` now selects Codex. The wheel includes the compiled engine.\n- Existing Python workflows can use `openai_agents.classic`, including Voice and Python model adapters. Use `openai_agents.realtime` for speech-to-speech applications.\n- Codex agents can react to tool results, compact long conversations, and resume saved checkpoints on another worker.\n- Unlike alpha.2, this release uses the `openai_agents` namespace and always runs Codex from the root API. There is no `agents` alias or provider switch at the root.\n## Install\nThis GitHub-only prerelease provides four platform wheels and `SHA256SUMS`, as alpha.2 did. It is not published to PyPI.\nUse a standard 64-bit CPython 3.10 through 3.14 environment. Run the command for your platform. Each command pins the wheel and its SHA-256 digest, which pip checks before installation.\nLinux x86-64 (glibc 2.28 or newer)\n```sh\npython -m pip install --only-binary=:all: \"https://github.com/openai/openai-agents-python/releases/download/v1.0.0-alpha.3/openai_agents-1.0.0a3-cp310-abi3-manylinux_2_28_x86_64.whl#sha256=69aa2d66eb0fa87e480e6e563adb6e4b3676e004c1387833dbb27cf0f1e2d2d8\"\n```\nLinux ARM64 (glibc 2.28 or newer)\n```sh\npython -m pip install --only-bin\n## Special thanks\nThanks to Luca Franco for disclosing the risk of running a previously rejected tool call after a change to the tool's approval default. Original report · Python fix\n## 0.26.2 (2026-12-01)\n### Bug Fixes\n* clean the session window when a compaction wrapper's store applies the limit (81d25ba)\n* deps: bump actions/create-github-app-token from 3.3.0 to 3.4.0 (#6301) (229d04d)\n* deps: bump actions/upload-artifact from 7.0.1 to 7.0.2 (#6302) (1d230d1)\n* deps: bump astral-sh/setup-uv from 10.3.2 to 10.4.0 (#6300) (65c19e7)\n* deps: bump pypa/gh-action-pypi-publish from 1.14.2 to 1.14.3 (#6303) (923d35e)\n* deps: bump the codeql group with 2 updates (#6299) (f93ce98)\n* deps: update openai requirement from =3.52.0 to >=3.58.0,<4 in /examples/realtime/twilio_sip (#6304) (47d0352)\n* deps: update openai requirement in /examples/realtime/twilio_sip (47d0352)\n* preserve per-call decisions when changing tool approval defaults (f59a089)\n* sandbox: omit unmaterialized eager skills when manifest owns skills path (#6146) (6d1e385)\n* sandbox: resend the same Cloudflare workspace archive on hydrate retry (8949a45)\n* use max_completion_tokens for official Chat Completions (4c29ee6)\n### Release readiness review (v0.26.1 → 0.26.2)\nFinal candidate for #6289 · `$final-release-review`\n### Diff\nhttps://github.com/openai/openai-agents-python/compare/v0.26.1...2cd8b01b60af501b439eac9736fed821d2ce6777\n### Release intent\n0.26.2 · Patch. Minimum required release type — patch. Compatible wi\n[저장소 라이선스] MIT",
+     "header": "종류: 릴리스 | 이름: openai/openai-agents-python v1.0.0-alpha.5 | 정보: 12/08 · 프리릴리스 · +이전 4개 | 링크: https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.5",
      "item": {
-      "extra": {},
+      "extra": {
+       "repo": "openai/openai-agents-python"
+      },
       "facts": [
-       "12/06",
-       "cs.CR",
-       "multi-agent system",
-       "agent communication"
+       "12/08",
+       "프리릴리스",
+       "+이전 4개"
       ],
-      "id": "arxiv:2612.09438",
-      "kind": "paper",
-      "score": 9,
-      "title": "Forensic Localization in LLM Multi-Agent Systems",
+      "id": "gh-rel:openai/openai-agents-python@v1.0.0-alpha.5",
+      "kind": "release",
+      "score": 0,
+      "title": "openai/openai-agents-python v1.0.0-alpha.5",
       "topic": "swarm",
-      "url": "https://arxiv.org/abs/2612.09438",
-      "when": "2026-12-06T06:19:01+00:00"
+      "url": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.5",
+      "when": "2026-12-07T19:05:24+00:00"
      },
      "reference": ""
     }
    ],
    "n_candidates": 64,
    "over_cap": [
+    {
+     "extra": {},
+     "facts": [
+      "12/04",
+      "cs.DC",
+      "orchestrat"
+     ],
+     "id": "arxiv:2612.05877",
+     "kind": "paper",
+     "score": 10,
+     "title": "Big Data Architecture for Large Organizations:Incorporating Generative AI and Agentic AI",
+     "topic": "swarm",
+     "url": "https://arxiv.org/abs/2612.05877",
+     "when": "2026-12-03T15:10:17+00:00"
+    },
+    {
+     "extra": {},
+     "facts": [
+      "12/02",
+      "cs.MA",
+      "orchestrat",
+      "multi-agent collaboration"
+     ],
+     "id": "arxiv:2612.03504",
+     "kind": "paper",
+     "score": 10,
+     "title": "Code as Orchestration: Self-Evolving Multi-Agent Collaboration through Executable Scripts",
+     "topic": "swarm",
+     "url": "https://arxiv.org/abs/2612.03504",
+     "when": "2026-12-02T09:44:30+00:00"
+    },
+    {
+     "extra": {},
+     "facts": [
+      "12/07",
+      "cs.CL",
+      "multi-agent system"
+     ],
+     "id": "arxiv:2612.09804",
+     "kind": "paper",
+     "score": 9,
+     "title": "Freeze the Claim, Adapt the Evidence Workflow: Fine-Grained Fact Verification with Multi-Agent Systems",
+     "topic": "swarm",
+     "url": "https://arxiv.org/abs/2612.09804",
+     "when": "2026-12-06T15:15:45+00:00"
+    },
+    {
+     "extra": {},
+     "facts": [
+      "12/06",
+      "cs.CR",
+      "multi-agent system",
+      "agent communication"
+     ],
+     "id": "arxiv:2612.09438",
+     "kind": "paper",
+     "score": 9,
+     "title": "Forensic Localization in LLM Multi-Agent Systems",
+     "topic": "swarm",
+     "url": "https://arxiv.org/abs/2612.09438",
+     "when": "2026-12-06T06:19:01+00:00"
+    },
     {
      "extra": {},
      "facts": [
@@ -1409,71 +1474,6 @@
      "topic": "swarm",
      "url": "https://arxiv.org/abs/2612.04801",
      "when": "2026-12-03T01:30:05+00:00"
-    },
-    {
-     "extra": {
-      "repo": "crewAIInc/crewAI"
-     },
-     "facts": [
-      "12/09",
-      "+이전 4개"
-     ],
-     "id": "gh-rel:crewAIInc/crewAI@1.15.51",
-     "kind": "release",
-     "score": 0,
-     "title": "crewAIInc/crewAI 1.15.51",
-     "topic": "swarm",
-     "url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.51",
-     "when": "2026-12-08T22:39:36+00:00"
-    },
-    {
-     "extra": {
-      "repo": "langchain-ai/langgraph"
-     },
-     "facts": [
-      "12/09",
-      "+이전 4개"
-     ],
-     "id": "gh-rel:langchain-ai/langgraph@1.3.0",
-     "kind": "release",
-     "score": 0,
-     "title": "langchain-ai/langgraph 1.3.0",
-     "topic": "swarm",
-     "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.0",
-     "when": "2026-12-08T22:33:18+00:00"
-    },
-    {
-     "extra": {
-      "repo": "microsoft/agent-framework"
-     },
-     "facts": [
-      "12/09",
-      "+이전 1개"
-     ],
-     "id": "gh-rel:microsoft/agent-framework@python-1.27.0",
-     "kind": "release",
-     "score": 0,
-     "title": "microsoft/agent-framework python-1.27.0",
-     "topic": "swarm",
-     "url": "https://github.com/microsoft/agent-framework/releases/tag/python-1.27.0",
-     "when": "2026-12-08T15:16:29+00:00"
-    },
-    {
-     "extra": {
-      "repo": "openai/openai-agents-python"
-     },
-     "facts": [
-      "12/08",
-      "프리릴리스",
-      "+이전 4개"
-     ],
-     "id": "gh-rel:openai/openai-agents-python@v1.0.0-alpha.5",
-     "kind": "release",
-     "score": 0,
-     "title": "openai/openai-agents-python v1.0.0-alpha.5",
-     "topic": "swarm",
-     "url": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.5",
-     "when": "2026-12-07T19:05:24+00:00"
     },
     {
      "extra": {
