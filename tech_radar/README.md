@@ -1,4 +1,4 @@
-# OCR·L2 라우팅·도메인 특화 sLLM 신기술 레이더 (tech_radar)
+# OCR·L2 라우팅·도메인 특화 sLLM·특화 VLM·스웜 에이전트 신기술 레이더 (tech_radar)
 
 2026-12-01 요청. OCR(문서 파싱)과 L2(시맨틱) 라우팅의 새 모델·논문·릴리스를 하루 한 번 아침에 텔레그램 **@work_assi_my_bot**으로 보낸다.
 2026-12-08 추가 요청 두 가지:
@@ -7,6 +7,17 @@
   Verilog·반도체·제조 검색, NVIDIA 의 칩·도메인 모델)를 본다. 공식 리더보드가 없어 기준표 없이 원문이 비교한 상대로 요약한다.
   논문 창은 주제별 설정 `lookback_days` 로 30일 — 넣은 날 최근 4주 치를 한 번에 보고, 본 항목은 다시 안 나오니 이후엔 새 항목만.
 - 같은 브리프를 메일로도 — 예약 Claude 작업이 텔레그램 발송 확인 뒤 Gmail 로 한 통 보낸다(Actions 는 텔레그램만, 받는 주소는 예약 작업에만 둔다).
+
+2026-12-09 추가 요청("특화 브이엘엠과 스웜에이전트오케스트레이션도 추가해줘") — 주제 두 개:
+- **특화 VLM**(`vlm`) — 문서 OCR(별도 주제) 밖의 목적별 특화 VLM: 제조 검사·결함·이상 탐지, 도면·회로도·CAD, 차트,
+  현미경 이미지와 VLM 도메인 적응 방법. arXiv(VLM·MLLM × 산업·결함·검사·도면·차트·도메인 적응)와 Hugging Face
+  (anomaly·defect·industrial·inspection·wafer·Cosmos-Reason 검색, VLM 파이프라인만)를 본다. 의료·위성·GUI 에이전트는 거른다.
+- **스웜 에이전트 오케스트레이션**(`swarm`) — LLM 멀티에이전트 협업·조정(감독자·스웜·핸드오프·토폴로지·에이전트 간 통신)과
+  프레임워크. arXiv(멀티에이전트·오케스트레이션·스웜·agentic workflow × LLM, 점수 기준 7), GitHub 릴리스(OpenAI Agents SDK·
+  LangGraph·LangGraph Swarm·Microsoft Agent Framework·CrewAI·Google ADK·Strands Agents·A2A·Swarms), Hugging Face
+  (orchestrator·swarm·multi-agent 검색)를 본다. MARL·드론 군집·입자 군집 최적화는 거른다.
+- 둘 다 공식 리더보드가 없어 기준표 없이 원문이 비교한 상대로 요약한다. 논문 창 30일(넣은 날은 최근 몇 주 치 중 점수 상위부터 —
+  상한 밖은 다음 날 다시 다루고 이틀 뒤 접는다). 여러 주제에 걸리는 항목은 앞 주제에 둔다(ocr → l2 → domain → vlm → swarm).
 
 - **원천**
   - arXiv — 주제별 검색 후 용어 점수로 거름(강한 용어 1개 이상). 기술보고서가 모델 공개보다 먼저 나오는 경우가 많다

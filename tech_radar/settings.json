@@ -120,6 +120,70 @@
       },
       "focus": "제조업 도메인 특화 sLLM — 범용 LLM이 모르는 사내 지식은 CPT(DAPT), 사내 업무 절차는 SFT·RLVR로 주입한 소형 언어모델을 사내 GPU에 구축한다(ChipNeMo 유형, RAG·라우팅과 병행). 중요: 범용 기반 모델 대비 도메인 정확도(%p)와 일반 능력 회귀(망각), 학습 데이터 규모·혼합 비율, 토크나이저 확장, 학습 비용(GPU 시간·토큰 수), 오픈 가중치·상업적 이용이 가능한 라이선스(매출·규모 제한이 있는 라이선스는 대기업 사용 불가로 본다), 한국어. 의료·법률·금융 등 다른 산업 모델은 방법론이 새로울 때만 참고한다. 공식 기준표가 없으니 perf 는 원문이 비교한 범용 기반 모델·가장 강한 상대와의 도메인 벤치 수치로 쓴다.",
       "papers_fallback": ["domain-adaptive pretraining", "continual pretraining domain", "domain-specific LLM", "chip design LLM", "semiconductor LLM"]
+    },
+    {
+      "id": "vlm",
+      "title": "특화 VLM",
+      "short": "특화 VLM",
+      "lookback_days": {"paper": 30},
+      "arxiv": {
+        "query": "(abs:\"vision-language model\" OR abs:\"vision-language models\" OR abs:\"vision language model\" OR abs:\"vision language models\" OR abs:VLM OR abs:VLMs OR abs:MLLM OR abs:MLLMs OR abs:LVLM OR abs:LVLMs OR abs:\"multimodal large language model\" OR abs:\"multimodal large language models\") AND (abs:\"anomaly detection\" OR abs:defect OR abs:defects OR abs:inspection OR abs:industrial OR abs:manufacturing OR abs:semiconductor OR abs:wafer OR abs:\"engineering drawing\" OR abs:\"engineering drawings\" OR abs:\"technical drawing\" OR abs:schematic OR abs:schematics OR abs:\"circuit diagram\" OR abs:CAD OR abs:microscopy OR abs:\"chart understanding\" OR abs:\"chart reasoning\" OR abs:\"domain-specific\" OR abs:\"domain-specialized\" OR abs:\"domain adaptation\" OR abs:\"domain-adaptive\") AND (cat:cs.CV OR cat:cs.CL OR cat:cs.AI OR cat:cs.LG OR cat:eess.IV)",
+        "max_results": 100,
+        "strong": ["anomaly detection", "anomaly reasoning", "defect", "visual inspection", "quality inspection", "industrial inspection", "surface inspection", "wafer", "semiconductor", "PCB", "printed circuit board", "display panel", "OLED", "LCD", "SEM image", "electron microscop", "microscopy", "MVTec", "VisA", "MMAD", "manufacturing", "factory", "engineering drawing", "technical drawing", "mechanical drawing", "CAD", "schematic", "circuit diagram", "P&ID", "chart understanding", "chart reasoning", "chart question answering", "scientific figure", "domain-specific VLM", "domain-specific MLLM", "domain-specific multimodal", "domain-specific vision-language", "domain-specialized", "domain-adaptive", "specialized VLM", "specialist VLM", "expert VLM"],
+        "weak": ["vision-language", "VLM", "MLLM", "LVLM", "multimodal", "visual instruction", "instruction tuning", "fine-tun", "LoRA", "SFT", "GRPO", "reinforcement learning", "synthetic data", "high-resolution", "small", "lightweight", "Korean", "industrial", "inspection", "zero-shot", "few-shot", "grounding", "localization", "chart", "diagram", "domain-specific", "domain adaptation", "domain knowledge"],
+        "negative": ["clinical", "patient", "medical", "biomedical", "radiolog", "pathology", "surgical", "neuroscience", "connectom", "remote sensing", "satellite", "aerial", "autonomous driving", "e-commerce", "text-to-image", "image generation", "video generation", "video anomaly", "deepfake", "jailbreak", "software defect", "bug report", "GUI agent"],
+        "min_score": 5,
+        "min_strong": 1
+      },
+      "hf": {
+        "authors": ["nvidia"],
+        "author_name_re": "cosmos-reason|anomal|defect|inspect|factory",
+        "search": ["anomaly", "defect", "industrial", "inspection", "wafer", "cosmos-reason"],
+        "search_name_re": "anomal|defect|industr|inspect|wafer|manufactur|semicon|pcb|factory|cosmos-reason",
+        "exclude_re": "yolo|detr|segment|sdxl|flux",
+        "pipelines": ["image-text-to-text", "video-text-to-text", "visual-question-answering", "image-to-text"],
+        "min_likes_other": 10
+      },
+      "github": {
+        "releases": [],
+        "pr_repos": [],
+        "pr_terms": [],
+        "readme": []
+      },
+      "focus": "사내 특화 VLM 포트폴리오 — 문서 OCR(별도 주제) 외에 제조 검사·결함 이미지, 도면·회로도·차트, 현미경·계측 이미지처럼 목적이 정해진 시각 과제에 맞춘 소형 VLM을 오픈 VLM 기반 SFT·RL로 구축·선별한다. 중요: 범용 VLM 대비 도메인 정확도(%p)와 일반 능력 회귀, 학습 데이터 규모(이미지-텍스트 쌍·합성 데이터), 고해상도·미세 결함 인식, 처리량·지연과 vLLM 서빙 가능 여부, 상업적 이용이 가능한 라이선스(매출·규모 제한이 있는 라이선스는 대기업 사용 불가로 본다), 한국어. 의료·위성 등 다른 산업 모델은 방법론이 새로울 때만 참고한다. 공식 기준표가 없으니 perf 는 원문이 비교한 범용 VLM·가장 강한 상대와의 도메인 벤치 수치로 쓴다.",
+      "papers_fallback": ["industrial anomaly detection vision-language", "defect inspection multimodal large language model", "domain-specific vision-language model", "engineering drawing vision-language", "chart understanding vision-language"]
+    },
+    {
+      "id": "swarm",
+      "title": "스웜 에이전트 오케스트레이션",
+      "short": "스웜 에이전트",
+      "lookback_days": {"paper": 30},
+      "arxiv": {
+        "query": "(abs:\"multi-agent system\" OR abs:\"multi-agent systems\" OR abs:\"multi-agent framework\" OR abs:\"multi-agent collaboration\" OR abs:\"multi-agent coordination\" OR abs:\"multi-agent orchestration\" OR abs:\"agent orchestration\" OR abs:orchestrator OR abs:orchestration OR abs:swarm OR abs:\"agentic workflow\" OR abs:\"agentic workflows\" OR abs:Agent2Agent OR abs:\"agent communication\" OR ti:\"multi-agent\") AND (abs:LLM OR abs:LLMs OR abs:\"language model\" OR abs:\"language models\" OR abs:agentic) AND (cat:cs.AI OR cat:cs.CL OR cat:cs.MA OR cat:cs.LG OR cat:cs.SE OR cat:cs.DC)",
+        "max_results": 100,
+        "strong": ["orchestrat", "agent swarm", "swarm of agents", "swarm of LLM", "LLM swarm", "Swarm", "multi-agent system", "multi-agent framework", "multi-agent collaboration", "multi-agent coordination", "multi-agent architecture", "multi-agent workflow", "multi-agent topology", "agent topology", "communication topology", "agent communication", "Agent2Agent", "A2A", "handoff", "hand-off", "supervisor agent", "hierarchical multi-agent", "subagent", "sub-agent", "agentic workflow", "workflow optimization", "AutoGen", "LangGraph", "CrewAI", "MetaGPT", "AFlow", "Agents SDK"],
+        "weak": ["multi-agent", "agents", "agentic", "LLM agent", "tool use", "tool calling", "tool-calling", "planning", "planner", "parallel", "delegat", "decompos", "consensus", "debate", "shared memory", "memory", "token", "cost", "latency", "failure", "fault", "robust", "scalab", "MCP", "Model Context Protocol", "SWE-bench", "GAIA", "enterprise", "task success"],
+        "negative": ["multi-agent reinforcement learning", "MARL", "particle swarm", "swarm robotics", "robot swarm", "robotic swarm", "UAV", "drone", "unmanned", "traffic", "power grid", "wireless", "satellite", "clinical", "patient", "medical", "trading", "stock market", "autonomous driving", "social simulation"],
+        "min_score": 7,
+        "min_strong": 1
+      },
+      "hf": {
+        "authors": ["nvidia"],
+        "author_name_re": "orchestrat|swarm|multi-?agent",
+        "search": ["orchestrator", "swarm", "multi-agent"],
+        "search_name_re": "orchestrat|swarm|multi-?agent|subagent",
+        "exclude_re": "particle|robot|drone|uav|pso|diffusion|sdxl|flux",
+        "pipelines": ["text-generation", null],
+        "min_likes_other": 10
+      },
+      "github": {
+        "releases": ["openai/openai-agents-python", "langchain-ai/langgraph", "langchain-ai/langgraph-swarm-py", "microsoft/agent-framework", "crewAIInc/crewAI", "google/adk-python", "strands-agents/sdk-python", "a2aproject/A2A", "kyegomez/swarms"],
+        "pr_repos": [],
+        "pr_terms": [],
+        "readme": []
+      },
+      "focus": "스웜 에이전트 오케스트레이션 — 여러 전문 에이전트(특화 LLM·VLM·툴 에이전트)를 감독자·스웜·핸드오프 구조로 묶어 큰 업무를 나눠 처리하는 Agent 실행기법을 확보해 사내 에이전트 플랫폼에 적용한다. 중요: 단일 에이전트 대비 태스크 성공률(%p)·태스크당 비용(토큰·호출 수)·지연, 툴 콜링 성공률, 에이전트 수 확장성과 조정 비용, 실패 모드(루프·역할 이탈·오류 전파)와 복구, 상태·메모리 공유, 관측성(트레이싱), MCP·A2A 프로토콜 호환, 오픈소스 라이선스·자체 호스팅과 vLLM 사내 모델 연동. 공식 기준표가 없으니 perf 는 원문이 비교한 단일 에이전트·기존 멀티에이전트 프레임워크 중 가장 강한 상대와의 수치로 쓴다.",
+      "papers_fallback": ["multi-agent orchestration", "agent swarm", "multi-agent framework", "agentic workflow", "multi-agent collaboration"]
     }
   ]
 }

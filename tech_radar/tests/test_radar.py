@@ -159,6 +159,44 @@ class UnitTest(unittest.TestCase):
         self.assertEqual(dom["short"], "특화 sLLM")
         self.assertNotIn("reference", dom)          # 공식 기준표 없음 — perf 는 원문이 비교한 상대로 쓴다
 
+    def test_vlm_topic(self):
+        """2026-12-09 추가 주제 — 제조 검사·도면 같은 특화 VLM 은 잡고, 범용 VLM·의료 VLM 은 거른다."""
+        vlm = next(t for t in CFG["topics"] if t["id"] == "vlm")
+        iad = dict(aid="2612.60001", pub="2026-12-07T10:00:00Z", cat="cs.CV",
+                   title="Adapting Small Vision-Language Models for Industrial Defect Inspection",
+                   abstract="We fine-tune a small vision-language model (VLM) for industrial anomaly detection and defect "
+                            "classification on display panel images, with results on MVTec AD and VisA.")
+        med = dict(aid="2612.60002", pub="2026-12-07T11:00:00Z", cat="cs.CV",
+                   title="A Domain-Specific Vision-Language Model for Radiology",
+                   abstract="We adapt a VLM to clinical radiology reports of patients with domain-specific instruction tuning.")
+        ids = [i.id for i in radar.arxiv_items(vlm, radar.parse_arxiv(feed(iad, med, GENERIC_VLM)))]
+        self.assertEqual(ids, ["arxiv:2612.60001"])
+        self.assertEqual(vlm["short"], "특화 VLM")
+        self.assertNotIn("reference", vlm)
+
+    def test_swarm_topic(self):
+        """2026-12-09 추가 주제 — LLM 멀티에이전트 오케스트레이션은 잡고, MARL·드론 군집·모델 라우팅은 거른다."""
+        sw = next(t for t in CFG["topics"] if t["id"] == "swarm")
+        mas = dict(aid="2612.60003", pub="2026-12-07T10:00:00Z", cat="cs.MA",
+                   title="Hierarchical Orchestration of LLM Agent Swarms",
+                   abstract="An orchestrator agent decomposes each task and hands subtasks to a swarm of agents through "
+                            "handoff; the multi-agent framework cuts token cost while raising task success on GAIA.")
+        marl = dict(aid="2612.60004", pub="2026-12-07T11:00:00Z", cat="cs.MA",
+                    title="Multi-Agent Reinforcement Learning for UAV Swarm Coordination",
+                    abstract="We study multi-agent reinforcement learning (MARL) for drone swarm coordination.")
+        ids = [i.id for i in radar.arxiv_items(sw, radar.parse_arxiv(feed(mas, marl, SEM_ROUTER)))]
+        self.assertEqual(ids, ["arxiv:2612.60003"])
+        self.assertEqual(sw["short"], "스웜 에이전트")
+        self.assertNotIn("reference", sw)
+
+    def test_topics_well_formed(self):
+        """주제마다 id·제목·짧은 이름(메일 제목·생존 신고)·우리 과제가 있고, id 는 겹치지 않는다."""
+        ids = [t["id"] for t in CFG["topics"]]
+        self.assertEqual(ids, ["ocr", "l2", "domain", "vlm", "swarm"])  # 겹치는 항목은 앞 주제에 둔다(collect)
+        for t in CFG["topics"]:
+            self.assertTrue(t["title"] and t["short"] and t["focus"], t["id"])
+            self.assertGreaterEqual(t["arxiv"]["min_strong"], 1, t["id"])
+
     def test_parse_arxiv(self):
         ps = radar.parse_arxiv(feed(GRANITE))
         self.assertEqual(ps[0]["aid"], "2611.37727")
