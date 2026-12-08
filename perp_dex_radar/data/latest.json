@@ -1,8 +1,8 @@
 {
- "generated_at": 1796733520,
+ "generated_at": 1796759230,
  "levels": {
   "arcus": "WATCH",
-  "extended": "WATCH",
+  "extended": "ALERT",
   "hellotrade": "WATCH",
   "lighter-rh": "ALERT",
   "pacifica": "WATCH",
@@ -10,15 +10,11 @@
   "risex": "WATCH",
   "titanx": "NONE",
   "txflow": "WATCH",
-  "variational": "IMMINENT"
+  "variational": "ALERT"
  },
  "outbox": null,
  "outboxes": [],
  "runs": [
-  [
-   1796652751,
-   "s"
-  ],
   [
    1796681318,
    "d"
@@ -142,6 +138,10 @@
   [
    1796733520,
    "d"
+  ],
+  [
+   1796759230,
+   "s"
   ]
  ],
  "status": {
@@ -159,11 +159,11 @@
    "news": true,
    "polymarket": true,
    "telegram": true,
-   "x:extendedapp": false
+   "x:extendedapp": true
   },
   "hellotrade": {
    "docs": true,
-   "news": true,
+   "news": false,
    "polymarket": true,
    "x:hellotradeapp": true
   },
@@ -198,7 +198,7 @@
    "docs": true,
    "news": true,
    "polymarket": true,
-   "x:risextrade": false
+   "x:risextrade": true
   },
   "titanx": {
    "docs": true,

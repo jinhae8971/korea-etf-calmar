@@ -1,7 +1,223 @@
 {
- "generated_at": 1796733520,
+ "generated_at": 1796759230,
  "name": "퍼프덱스 레이더",
  "recent_all": [
+  {
+   "detail": "",
+   "family": "S3",
+   "grade": "WATCH",
+   "id": "efacc28096dc",
+   "ref": {
+    "name": "XVerifiedBadge"
+   },
+   "refute": "",
+   "refuted": false,
+   "signal": "fe_chunk",
+   "title": "앱에 새 화면 모듈: XVerifiedBadge",
+   "ts": 1796759230,
+   "venue": "lighter-rh",
+   "venue_name": "Lighter RH"
+  },
+  {
+   "detail": "",
+   "family": "S3",
+   "grade": "WATCH",
+   "id": "6832c29be7fa",
+   "ref": {
+    "name": "/api/v1/operatorMarkets"
+   },
+   "refute": "",
+   "refuted": false,
+   "signal": "fe_path",
+   "title": "앱에 새 API 경로: /api/v1/operatorMarkets",
+   "ts": 1796759230,
+   "venue": "lighter-rh",
+   "venue_name": "Lighter RH"
+  },
+  {
+   "detail": "",
+   "family": "S3",
+   "grade": "WATCH",
+   "id": "b30ae0a9a58c",
+   "ref": {
+    "name": "/api/v1/strategy/finished"
+   },
+   "refute": "",
+   "refuted": false,
+   "signal": "fe_path",
+   "title": "앱에 새 API 경로: /api/v1/strategy/finished",
+   "ts": 1796759230,
+   "venue": "lighter-rh",
+   "venue_name": "Lighter RH"
+  },
+  {
+   "detail": "",
+   "family": "S3",
+   "grade": "WATCH",
+   "id": "549983524d49",
+   "ref": {
+    "name": "/api/v1/strategy/heartbeat"
+   },
+   "refute": "",
+   "refuted": false,
+   "signal": "fe_path",
+   "title": "앱에 새 API 경로: /api/v1/strategy/heartbeat",
+   "ts": 1796759230,
+   "venue": "lighter-rh",
+   "venue_name": "Lighter RH"
+  },
+  {
+   "detail": "",
+   "family": "S3",
+   "grade": "WATCH",
+   "id": "fcda0a21aba8",
+   "ref": {
+    "name": "/api/v1/strategy/heartbeat/finish"
+   },
+   "refute": "",
+   "refuted": false,
+   "signal": "fe_path",
+   "title": "앱에 새 API 경로: /api/v1/strategy/heartbeat/finish",
+   "ts": 1796759230,
+   "venue": "lighter-rh",
+   "venue_name": "Lighter RH"
+  },
+  {
+   "detail": "",
+   "family": "S3",
+   "grade": "WATCH",
+   "id": "1f69fb1c4381",
+   "ref": {
+    "name": "/api/v1/strategy/heartbeat/ping"
+   },
+   "refute": "",
+   "refuted": false,
+   "signal": "fe_path",
+   "title": "앱에 새 API 경로: /api/v1/strategy/heartbeat/ping",
+   "ts": 1796759230,
+   "venue": "lighter-rh",
+   "venue_name": "Lighter RH"
+  },
+  {
+   "detail": "Funding Historic: Return historic funding rates for a symbol over a time range with forward filling. Requests exceeding the server's time bucket limit (10,000 by default) return HTTP 400.",
+   "family": "S2",
+   "grade": "WATCH",
+   "id": "718a1a499752",
+   "ref": {
+    "name": "문서 전체 목록",
+    "url": "https://docs.qfex.com/llms.txt"
+   },
+   "refute": "",
+   "refuted": false,
+   "signal": "doc_change",
+   "title": "공식 문서 '문서 전체 목록' 문구 변경",
+   "ts": 1796759230,
+   "venue": "qfex",
+   "venue_name": "QFEX"
+  },
+  {
+   "detail": "Breaking Change",
+   "family": "S2",
+   "grade": "WATCH",
+   "id": "24add1475f48",
+   "ref": {
+    "added": [
+     "Breaking Change",
+     "**Market history requests are limited to 10,000 time buckets by default.**",
+     "Endpoints: `GET /funding/{symbol}`, `GET /open-interest/{symbol}`, `GET /taker-volume/{symbol}`.",
+     "The API counts the requested buckets at the selected interval and returns HTTP 400 when the request exceeds the limit.",
+     "**Migration:** Use a larger interval or split your date range into shorter requests."
+    ],
+    "name": "변경 기록",
+    "removed": 0,
+    "url": "https://docs.qfex.com/websocket/changelog.md"
+   },
+   "refute": "",
+   "refuted": false,
+   "signal": "doc_change",
+   "title": "공식 문서 '변경 기록' 문구 변경",
+   "ts": 1796759230,
+   "venue": "qfex",
+   "venue_name": "QFEX"
+  },
+  {
+   "detail": "/docs/cookbook/deploy-erc20-token",
+   "family": "S2",
+   "grade": "WATCH",
+   "id": "51850faaa16d",
+   "ref": {
+    "name": "문서 사이트 지도",
+    "url": "https://docs.risechain.com/sitemap.xml"
+   },
+   "refute": "",
+   "refuted": false,
+   "signal": "doc_change",
+   "title": "공식 문서 '문서 사이트 지도' 문구 변경",
+   "ts": 1796759230,
+   "venue": "risex",
+   "venue_name": "RISEx"
+  },
+  {
+   "detail": "https://t.me/extended_updates/417",
+   "family": "S2",
+   "grade": "ALERT",
+   "id": "0a7da30016d0",
+   "ref": {
+    "label": "공식 텔레그램",
+    "text": "The Extended Affiliate Programme: Introducing the Staking League Multiplier Affiliates on Extended can now increase their earnings by staking XTEN, with no additional referred volume required. Following the XTEN TGE, the Extended affiliate programme combines two components: a base revenue share determined by referred trading volume, and a multiplier based on the affiliate's Staking League tier. At.",
+    "url": "https://t.me/extended_updates/417",
+    "words": [
+     "TGE"
+    ]
+   },
+   "refute": "토큰·에어드랍과 무관한 이벤트 안내로 확인되면 해제",
+   "refuted": false,
+   "signal": "telegram_post",
+   "title": "Extended 공식 텔레그램: The Extended Affiliate Programme: Introducing the Staking League Multiplier Affiliates on Extended can now increase thei",
+   "ts": 1796750032,
+   "venue": "extended",
+   "venue_name": "Extended"
+  },
+  {
+   "detail": "0xf89d7b9c → 0xb829e684",
+   "family": "S1",
+   "grade": "WATCH",
+   "id": "81257215005e",
+   "ref": {
+    "amount": 1000000.0,
+    "chain": "eth",
+    "from": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
+    "to": "0xb829e684df8e31b402a4d4aedf3bbc18a52e7589",
+    "tx": "0xda6768e4a55c4ae81be74386809ca87958d3dc4c731eab9e69ac99891c743122"
+   },
+   "refute": "72시간 안에 받은 지갑에서 보낸 지갑으로 되돌아오면 해제",
+   "refuted": false,
+   "signal": "eth_large",
+   "title": "이더리움 LIT 1.00M개 대량 이동",
+   "ts": 1796742443,
+   "venue": "lighter-rh",
+   "venue_name": "Lighter RH"
+  },
+  {
+   "detail": "0x073f5644 → 0x91d40e48",
+   "family": "S1",
+   "grade": "WATCH",
+   "id": "14451a1cfa86",
+   "ref": {
+    "amount": 1719826.58,
+    "chain": "eth",
+    "from": "0x073f564419b625a45d8aea3bb0de4d5647113ad7",
+    "to": "0x91d40e4818f4d4c57b4578d9eca6afc92ac8debe",
+    "tx": "0x63ef49a460e0447e8f0f3681421ae46f5527c7af5ff6a11137c95dc6216edf5a"
+   },
+   "refute": "72시간 안에 받은 지갑에서 보낸 지갑으로 되돌아오면 해제",
+   "refuted": false,
+   "signal": "eth_large",
+   "title": "이더리움 LIT 1.72M개 대량 이동",
+   "ts": 1796736095,
+   "venue": "lighter-rh",
+   "venue_name": "Lighter RH"
+  },
   {
    "detail": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5BS1BRV3NGam80c3pvM3JvdXc4MlRITV8ycXVGV0xzZWFCMHdHemtIX01PLTgyckhMaGtNamYzZkpEUG96UEo2VmhWd2drS1Q5UzdNTUNCQ0l",
    "family": "S4",
@@ -4884,263 +5100,9 @@
    "ts": 1795056851,
    "venue": "lighter-rh",
    "venue_name": "Lighter RH"
-  },
-  {
-   "detail": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5Dd1Q5cTRMVjRrRUhlQVdsX2p3MWlBb2lDTnFNREowenBwR3d6ZExvb3NUd0t3R1A2c3JzdFJjRVJjdVRBUVgtXzJJNlZtc0ljdmZqMFYtekt",
-   "family": "S4",
-   "grade": "WATCH",
-   "id": "e9308a10f3b8",
-   "ref": {
-    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5Dd1Q5cTRMVjRrRUhlQVdsX2p3MWlBb2lDTnFNREowenBwR3d6ZExvb3NUd0t3R1A2c3JzdFJjRVJjdVRBUVgtXzJJNlZtc0ljdmZqMFYtektrNTNBLWJoUElhSlB5bGtHNFk5ZjdnaXA?oc=5",
-    "words": [
-     "Unlocks"
-    ]
-   },
-   "refute": "",
-   "refuted": false,
-   "signal": "news",
-   "title": "뉴스: Lighter (LIT) Volatility: US License Walkback, Unlocks - CoinMarketCap",
-   "ts": 1795043311,
-   "venue": "lighter-rh",
-   "venue_name": "Lighter RH"
-  },
-  {
-   "detail": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPOUZ5TzZnUDVUTV9VREctdjJQOUJ6RFEwNUtrSUtGanktekx4SnU5RzJTcEJGUWFRc01rLWRraE1mbE9RZDlCWFpLampEUnpNakd2cmtSMFk",
-   "family": "S4",
-   "grade": "WATCH",
-   "id": "83d457baa12d",
-   "ref": {
-    "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPOUZ5TzZnUDVUTV9VREctdjJQOUJ6RFEwNUtrSUtGanktekx4SnU5RzJTcEJGUWFRc01rLWRraE1mbE9RZDlCWFpLampEUnpNakd2cmtSMFk5Z3ppWDhMUjdqaERFaTU1SVR0YTVLXzV5YkdIR09yRFN2ZllDQ0VlQnlaMXM1WlNFSlE?oc=5",
-    "words": [
-     "TGE"
-    ]
-   },
-   "refute": "",
-   "refuted": false,
-   "signal": "news",
-   "title": "뉴스: Lighter TGE Date & Points Farming Guide | How to Maximize Airdrop Rewards - Bitget",
-   "ts": 1795043311,
-   "venue": "lighter-rh",
-   "venue_name": "Lighter RH"
-  },
-  {
-   "detail": "https://x.com/Lighter_xyz/status/2123189198786327019",
-   "family": "S2",
-   "grade": "WATCH",
-   "id": "13f61cc9a367",
-   "ref": {
-    "label": "공식 X",
-    "text": "Since TGE, the Lighter protocol has programmatically bought back 20MM LIT tokens, representing 8% of the circulating supply..",
-    "url": "https://x.com/Lighter_xyz/status/2123189198786327019",
-    "words": [
-     "TGE"
-    ]
-   },
-   "refute": "",
-   "refuted": false,
-   "signal": "x_post",
-   "title": "Lighter RH 공식 X: Since TGE, the Lighter protocol has programmatically bought back 20MM LIT tokens, representing 8% of the circulating sup",
-   "ts": 1795042726,
-   "venue": "lighter-rh",
-   "venue_name": "Lighter RH"
-  },
-  {
-   "detail": "Affiliate-owned challenge leaderboard: Return challenge configuration, prize pool, payouts, and each participant's maker volume, taker volume, PnL, and score. Only the challenge's affiliates can read ",
-   "family": "S2",
-   "grade": "WATCH",
-   "id": "078a3bdaa4e5",
-   "ref": {
-    "name": "문서 전체 목록",
-    "url": "https://docs.qfex.com/llms.txt"
-   },
-   "refute": "",
-   "refuted": false,
-   "signal": "doc_change",
-   "title": "공식 문서 '문서 전체 목록' 문구 변경",
-   "ts": 1795033792,
-   "venue": "qfex",
-   "venue_name": "QFEX"
-  },
-  {
-   "detail": "API Update",
-   "family": "S2",
-   "grade": "WATCH",
-   "id": "2b9520258ae3",
-   "ref": {
-    "added": [
-     "API Update",
-     "**Multiple affiliates can share a trading challenge leaderboard.**",
-     "Endpoints: `GET /affiliate-challenges/owned`, `GET /affiliate-challenges/{challenge_id}/owner-leaderboard`.",
-     "Each configured affiliate can list the shared challenge and fetch its merged referral standings and prize pool. Responses include additional\\_affiliate\\_user\\_ids alongside the existing primary affiliate\\_user\\_id.",
-     "**18th November 2026**"
-    ],
-    "name": "변경 기록",
-    "removed": 0,
-    "url": "https://docs.qfex.com/websocket/changelog.md"
-   },
-   "refute": "",
-   "refuted": false,
-   "signal": "doc_change",
-   "title": "공식 문서 '변경 기록' 문구 변경",
-   "ts": 1795033792,
-   "venue": "qfex",
-   "venue_name": "QFEX"
-  },
-  {
-   "detail": "will-pacifica-launch-a-token-by-june-30-2027",
-   "family": "S4",
-   "grade": "WATCH",
-   "id": "fd0bb3b2592f",
-   "ref": {
-    "url": "https://polymarket.com/market/will-pacifica-launch-a-token-by-june-30-2027"
-   },
-   "refute": "",
-   "refuted": false,
-   "signal": "polymarket",
-   "title": "Polymarket: Will Pacifica launch a token by June 30, 2027? 32% → 59%",
-   "ts": 1795033792,
-   "venue": "pacifica",
-   "venue_name": "Pacifica"
-  },
-  {
-   "detail": "0x4a4aaa01 → 0x03ffb8cc",
-   "family": "S1",
-   "grade": "WATCH",
-   "id": "8ac9201bb061",
-   "ref": {
-    "amount": 2585690.69,
-    "chain": "eth",
-    "from": "0x4a4aaa0155237881fbd5c34bfae16e985a7b068d",
-    "to": "0x03ffb8cc16499d20cf79261ebc7064f72984330e",
-    "tx": "0x756d329627ed00dcb71179802e2e210713684e4e6cb9425e6197238acec7af95"
-   },
-   "refute": "72시간 안에 받은 지갑에서 보낸 지갑으로 되돌아오면 해제",
-   "refuted": false,
-   "signal": "eth_large",
-   "title": "이더리움 LIT 2.59M개 대량 이동",
-   "ts": 1795014335,
-   "venue": "lighter-rh",
-   "venue_name": "Lighter RH"
-  },
-  {
-   "detail": "0x03ffb8cc → 0x4a4aaa01",
-   "family": "S1",
-   "grade": "WATCH",
-   "id": "714f5f06373e",
-   "ref": {
-    "amount": 2358123.14,
-    "chain": "eth",
-    "from": "0x03ffb8cc16499d20cf79261ebc7064f72984330e",
-    "to": "0x4a4aaa0155237881fbd5c34bfae16e985a7b068d",
-    "tx": "0xb3770907e17a8808d0e3e1b16ffd109065fa5ec5879700db4e7eb3f39650b776"
-   },
-   "refute": "72시간 안에 받은 지갑에서 보낸 지갑으로 되돌아오면 해제",
-   "refuted": false,
-   "signal": "eth_large",
-   "title": "이더리움 LIT 2.36M개 대량 이동",
-   "ts": 1795011431,
-   "venue": "lighter-rh",
-   "venue_name": "Lighter RH"
-  },
-  {
-   "detail": "Latest (125 pages), Public leverage limits",
-   "family": "S2",
-   "grade": "WATCH",
-   "id": "e234992997c2",
-   "ref": {
-    "moved": [],
-    "name": "문서 전체 목록",
-    "new": [
-     "Latest (125 pages) — https://docs.qfex.com/_llms/en/latest.txt",
-     "Public leverage limits — https://docs.qfex.com/api-reference/rest/2026-10-29/market-data/public-leverage-limits.md"
-    ],
-    "removed": [
-     "About QFEX — https://docs.qfex.com/qfex/about.md",
-     "Market Makers — https://docs.qfex.com/qfex/market-makers.md",
-     "FAQ — https://docs.qfex.com/qfex/faq.md",
-     "Bank Transfer — https://docs.qfex.com/qfex/bank-transfer.md",
-     "Stablecoins — https://docs.qfex.com/qfex/stablecoins.md",
-     "Builder Codes — https://docs.qfex.com/qfex/builder-code.md",
-     "Referral and Affiliate Program — https://docs.qfex.com/qfex/referral.md",
-     "Quantitative Managed Account — https://docs.qfex.com/qfex/managed-account.md",
-     "Agentic Trading — https://docs.qfex.com/qfex/agentic-trading.md",
-     "Definitions and Formulae — https://docs.qfex.com/qfex/definitions.md"
-    ],
-    "url": "https://docs.qfex.com/llms.txt"
-   },
-   "refute": "",
-   "refuted": false,
-   "signal": "index_change",
-   "title": "공식 문서 목록 변경: 새 문서 2개 · 삭제 124개",
-   "ts": 1795000112,
-   "venue": "qfex",
-   "venue_name": "QFEX"
-  },
-  {
-   "detail": "18th November 2026",
-   "family": "S2",
-   "grade": "WATCH",
-   "id": "d051750d863c",
-   "ref": {
-    "added": [
-     "**18th November 2026**",
-     "New Endpoint",
-     "**Publish default-account leverage tiers, position notional caps and margin-mode availability through a dedicated public leverage endpoint.**",
-     "Endpoints: `GET /leverage`.",
-     "GET /leverage accepts an optional ticker filter and publishes only the configured default margin group's schedule. Each symbol includes risk\\_limits\\_available and margin\\_mode. When available, max\\_leverage, max\\_position\\_notional, max\\_position\\_notional\\_at\\_max\\_leverage, position\\_limit\\_currency, risk\\_limits\\_scope and leverage\\_tiers describe exact leverage-dependent limits. Position notionals are precise decimal strings in quote-currency units and include same-side open-order exposure. Unavailable or invalid margin data omits numeric risk fields. Custom groups and account overrides remain private. GET /refdata and its legacy default\\_max\\_leverage behavior are unchanged."
-    ],
-    "name": "변경 기록",
-    "removed": 53,
-    "url": "https://docs.qfex.com/websocket/changelog.md"
-   },
-   "refute": "",
-   "refuted": false,
-   "signal": "doc_change",
-   "title": "공식 문서 '변경 기록' 문구 변경",
-   "ts": 1795000112,
-   "venue": "qfex",
-   "venue_name": "QFEX"
-  },
-  {
-   "detail": "Risk Limits: Per-symbol leverage tiers, position limits, and margin modes.",
-   "family": "S2",
-   "grade": "WATCH",
-   "id": "7d42e3f75a0d",
-   "ref": {
-    "name": "문서 전체 목록",
-    "url": "https://docs.qfex.com/llms.txt"
-   },
-   "refute": "",
-   "refuted": false,
-   "signal": "doc_change",
-   "title": "공식 문서 '문서 전체 목록' 문구 변경",
-   "ts": 1794994705,
-   "venue": "qfex",
-   "venue_name": "QFEX"
-  },
-  {
-   "detail": "/docs/risex/faq",
-   "family": "S2",
-   "grade": "WATCH",
-   "id": "364acdfbdf9b",
-   "ref": {
-    "name": "문서 사이트 지도",
-    "url": "https://docs.risechain.com/sitemap.xml"
-   },
-   "refute": "",
-   "refuted": false,
-   "signal": "doc_change",
-   "title": "공식 문서 '문서 사이트 지도' 문구 변경",
-   "ts": 1794974906,
-   "venue": "risex",
-   "venue_name": "RISEx"
   }
  ],
  "runs": [
-  [
-   1796652751,
-   "s"
-  ],
   [
    1796681318,
    "d"
@@ -5264,6 +5226,10 @@
   [
    1796733520,
    "d"
+  ],
+  [
+   1796759230,
+   "s"
   ]
  ],
  "venues": [
@@ -5319,37 +5285,37 @@
    "site": "https://app.arcus.xyz/rewards",
    "sources": {
     "api": {
-     "at": 1796733520,
+     "at": 1796759230,
      "note": "항목 19개",
      "ok": true
     },
     "blog": {
-     "at": 1796733520,
-     "note": "28건",
+     "at": 1796759230,
+     "note": "29건",
      "ok": true
     },
     "docs": {
-     "at": 1796733520,
+     "at": 1796759230,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796733520,
+     "at": 1796759230,
      "note": "33건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796733520,
+     "at": 1796759230,
      "note": "열린 시장 0개",
      "ok": true
     },
     "telegram": {
-     "at": 1796733520,
+     "at": 1796759230,
      "note": "20건",
      "ok": true
     },
     "x:arcus_xyz": {
-     "at": 1796733520,
+     "at": 1796759230,
      "note": "19건",
      "ok": true
     }
@@ -5362,6 +5328,134 @@
   {
    "api_watch": null,
    "events": [
+    {
+     "detail": "",
+     "family": "S3",
+     "grade": "WATCH",
+     "id": "efacc28096dc",
+     "ref": {
+      "name": "XVerifiedBadge"
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "fe_chunk",
+     "title": "앱에 새 화면 모듈: XVerifiedBadge",
+     "ts": 1796759230,
+     "venue": "lighter-rh"
+    },
+    {
+     "detail": "",
+     "family": "S3",
+     "grade": "WATCH",
+     "id": "6832c29be7fa",
+     "ref": {
+      "name": "/api/v1/operatorMarkets"
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "fe_path",
+     "title": "앱에 새 API 경로: /api/v1/operatorMarkets",
+     "ts": 1796759230,
+     "venue": "lighter-rh"
+    },
+    {
+     "detail": "",
+     "family": "S3",
+     "grade": "WATCH",
+     "id": "b30ae0a9a58c",
+     "ref": {
+      "name": "/api/v1/strategy/finished"
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "fe_path",
+     "title": "앱에 새 API 경로: /api/v1/strategy/finished",
+     "ts": 1796759230,
+     "venue": "lighter-rh"
+    },
+    {
+     "detail": "",
+     "family": "S3",
+     "grade": "WATCH",
+     "id": "549983524d49",
+     "ref": {
+      "name": "/api/v1/strategy/heartbeat"
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "fe_path",
+     "title": "앱에 새 API 경로: /api/v1/strategy/heartbeat",
+     "ts": 1796759230,
+     "venue": "lighter-rh"
+    },
+    {
+     "detail": "",
+     "family": "S3",
+     "grade": "WATCH",
+     "id": "fcda0a21aba8",
+     "ref": {
+      "name": "/api/v1/strategy/heartbeat/finish"
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "fe_path",
+     "title": "앱에 새 API 경로: /api/v1/strategy/heartbeat/finish",
+     "ts": 1796759230,
+     "venue": "lighter-rh"
+    },
+    {
+     "detail": "",
+     "family": "S3",
+     "grade": "WATCH",
+     "id": "1f69fb1c4381",
+     "ref": {
+      "name": "/api/v1/strategy/heartbeat/ping"
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "fe_path",
+     "title": "앱에 새 API 경로: /api/v1/strategy/heartbeat/ping",
+     "ts": 1796759230,
+     "venue": "lighter-rh"
+    },
+    {
+     "detail": "0xf89d7b9c → 0xb829e684",
+     "family": "S1",
+     "grade": "WATCH",
+     "id": "81257215005e",
+     "ref": {
+      "amount": 1000000.0,
+      "chain": "eth",
+      "from": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
+      "to": "0xb829e684df8e31b402a4d4aedf3bbc18a52e7589",
+      "tx": "0xda6768e4a55c4ae81be74386809ca87958d3dc4c731eab9e69ac99891c743122"
+     },
+     "refute": "72시간 안에 받은 지갑에서 보낸 지갑으로 되돌아오면 해제",
+     "refuted": false,
+     "signal": "eth_large",
+     "title": "이더리움 LIT 1.00M개 대량 이동",
+     "ts": 1796742443,
+     "venue": "lighter-rh"
+    },
+    {
+     "detail": "0x073f5644 → 0x91d40e48",
+     "family": "S1",
+     "grade": "WATCH",
+     "id": "14451a1cfa86",
+     "ref": {
+      "amount": 1719826.58,
+      "chain": "eth",
+      "from": "0x073f564419b625a45d8aea3bb0de4d5647113ad7",
+      "to": "0x91d40e4818f4d4c57b4578d9eca6afc92ac8debe",
+      "tx": "0x63ef49a460e0447e8f0f3681421ae46f5527c7af5ff6a11137c95dc6216edf5a"
+     },
+     "refute": "72시간 안에 받은 지갑에서 보낸 지갑으로 되돌아오면 해제",
+     "refuted": false,
+     "signal": "eth_large",
+     "title": "이더리움 LIT 1.72M개 대량 이동",
+     "ts": 1796736095,
+     "venue": "lighter-rh"
+    },
     {
      "detail": "About Lighter, Trading, Security",
      "family": "S2",
@@ -5838,11 +5932,6 @@
    ],
    "id": "lighter-rh",
    "lb_hist": [
-    [
-     1795662518,
-     335756.993,
-     86200.06
-    ],
     [
      1795664302,
      335773.144,
@@ -7837,6 +7926,11 @@
      1796733520,
      376253.708,
      102976.03
+    ],
+    [
+     1796759230,
+     376431.874,
+     103075.08
     ]
    ],
    "level": "ALERT",
@@ -7844,10 +7938,6 @@
    "name": "Lighter RH",
    "odds": "",
    "rh_supply_hist": [
-    [
-     1795544336,
-     518712.93
-    ],
     [
      1795561461,
      519033.69
@@ -9531,62 +9621,66 @@
     [
      1796733520,
      544359.87
+    ],
+    [
+     1796759230,
+     544359.87
     ]
    ],
    "site": "https://robinhoodchain.lighter.xyz",
    "sources": {
     "ann": {
-     "at": 1796733520,
+     "at": 1796759230,
      "note": "21건",
      "ok": true
     },
     "board": {
-     "at": 1796733520,
-     "note": "상위 10명 합계 376,254",
+     "at": 1796759230,
+     "note": "상위 10명 합계 376,432",
      "ok": true
     },
     "docs": {
-     "at": 1796733520,
+     "at": 1796759230,
      "note": "4/4 페이지",
      "ok": true
     },
     "eth_transfers": {
-     "at": 1796733520,
-     "note": "149블록 · 대량 0건",
+     "at": 1796759230,
+     "note": "2117블록 · 대량 2건",
      "ok": true
     },
     "frontend": {
-     "at": 1796733520,
-     "note": "모듈 179 · API 154",
+     "at": 1796759230,
+     "note": "모듈 180 · API 159",
      "ok": true
     },
     "news": {
-     "at": 1796733520,
-     "note": "132건",
+     "at": 1796759230,
+     "note": "130건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796733520,
+     "at": 1796759230,
      "note": "열린 시장 0개",
      "ok": true
     },
     "rh_supply": {
-     "at": 1796733520,
+     "at": 1796759230,
      "note": "544,360 LIT",
      "ok": true
     },
     "rh_transfers": {
-     "at": 1796733520,
+     "at": 1796759230,
      "note": "대량 0건",
      "ok": true
     },
     "x:Lighter_xyz": {
-     "at": 1796733520,
+     "at": 1796759230,
      "note": "15건",
      "ok": true
     },
     "x:vnovakovski": {
-     "at": 1796733520,
+     "at": 1796759230,
      "note": "20건",
      "ok": true
     }
@@ -9599,6 +9693,46 @@
   {
    "api_watch": null,
    "events": [
+    {
+     "detail": "Funding Historic: Return historic funding rates for a symbol over a time range with forward filling. Requests exceeding the server's time bucket limit (10,000 by default) return HTTP 400.",
+     "family": "S2",
+     "grade": "WATCH",
+     "id": "718a1a499752",
+     "ref": {
+      "name": "문서 전체 목록",
+      "url": "https://docs.qfex.com/llms.txt"
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "doc_change",
+     "title": "공식 문서 '문서 전체 목록' 문구 변경",
+     "ts": 1796759230,
+     "venue": "qfex"
+    },
+    {
+     "detail": "Breaking Change",
+     "family": "S2",
+     "grade": "WATCH",
+     "id": "24add1475f48",
+     "ref": {
+      "added": [
+       "Breaking Change",
+       "**Market history requests are limited to 10,000 time buckets by default.**",
+       "Endpoints: `GET /funding/{symbol}`, `GET /open-interest/{symbol}`, `GET /taker-volume/{symbol}`.",
+       "The API counts the requested buckets at the selected interval and returns HTTP 400 when the request exceeds the limit.",
+       "**Migration:** Use a larger interval or split your date range into shorter requests."
+      ],
+      "name": "변경 기록",
+      "removed": 0,
+      "url": "https://docs.qfex.com/websocket/changelog.md"
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "doc_change",
+     "title": "공식 문서 '변경 기록' 문구 변경",
+     "ts": 1796759230,
+     "venue": "qfex"
+    },
     {
      "detail": "8th December 2026",
      "family": "S2",
@@ -9850,28 +9984,28 @@
    "site": "https://www.qfex.com",
    "sources": {
     "docs": {
-     "at": 1796733520,
+     "at": 1796759230,
      "note": "3/3 페이지",
      "ok": true
     },
     "feed": {
-     "at": 1796733520,
+     "at": 1796759230,
      "note": "18건",
      "ok": true
     },
     "news": {
-     "at": 1796733520,
-     "note": "22건",
+     "at": 1796759230,
+     "note": "23건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796733520,
+     "at": 1796759230,
      "note": "열린 시장 11개",
      "ok": true
     },
     "x:QFEX": {
-     "at": 1796733520,
-     "note": "20건",
+     "at": 1796759230,
+     "note": "21건",
      "ok": true
     }
    },
@@ -9883,6 +10017,26 @@
   {
    "api_watch": null,
    "events": [
+    {
+     "detail": "https://t.me/extended_updates/417",
+     "family": "S2",
+     "grade": "ALERT",
+     "id": "0a7da30016d0",
+     "ref": {
+      "label": "공식 텔레그램",
+      "text": "The Extended Affiliate Programme: Introducing the Staking League Multiplier Affiliates on Extended can now increase their earnings by staking XTEN, with no additional referred volume required. Following the XTEN TGE, the Extended affiliate programme combines two components: a base revenue share determined by referred trading volume, and a multiplier based on the affiliate's Staking League tier. At.",
+      "url": "https://t.me/extended_updates/417",
+      "words": [
+       "TGE"
+      ]
+     },
+     "refute": "토큰·에어드랍과 무관한 이벤트 안내로 확인되면 해제",
+     "refuted": false,
+     "signal": "telegram_post",
+     "title": "Extended 공식 텔레그램: The Extended Affiliate Programme: Introducing the Staking League Multiplier Affiliates on Extended can now increase thei",
+     "ts": 1796750032,
+     "venue": "extended"
+    },
     {
      "detail": "ABOUT EXTENDED, GETTING STARTED, TRADING",
      "family": "S2",
@@ -10052,10 +10206,12 @@
      "venue": "extended"
     }
    ],
-   "groups": [],
+   "groups": [
+    "post"
+   ],
    "id": "extended",
    "lb_hist": null,
-   "level": "WATCH",
+   "level": "ALERT",
    "links": {},
    "name": "Extended",
    "odds": "",
@@ -10063,29 +10219,29 @@
    "site": "https://app.extended.exchange",
    "sources": {
     "docs": {
-     "at": 1796733520,
+     "at": 1796759230,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796733520,
-     "note": "56건",
+     "at": 1796759230,
+     "note": "54건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796733520,
+     "at": 1796759230,
      "note": "열린 시장 6개",
      "ok": true
     },
     "telegram": {
-     "at": 1796733520,
+     "at": 1796759230,
      "note": "20건",
      "ok": true
     },
     "x:extendedapp": {
-     "at": 1796733520,
-     "err": "X 수집 실패: https://xcancel.com/extendedapp/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/extendedapp/statuses → HTTP 404",
-     "ok": false
+     "at": 1796759230,
+     "note": "19건",
+     "ok": true
     }
    },
    "sources_all": 2,
@@ -10357,89 +10513,48 @@
      "title": "뉴스: Variational Opens VAR Airdrop Registration in Omni - The Defiant",
      "ts": 1796162912,
      "venue": "variational"
-    },
-    {
-     "detail": "https://t.me/variational_io/472",
-     "family": "S2",
-     "grade": "ALERT",
-     "id": "4c5820796f3a",
-     "ref": {
-      "label": "공식 텔레그램",
-      "text": "New announcement from 0xmgb in Discord: The VAR Airdrop Program Terms and Conditions are now live in the Omni app. The VAR Airdrop Program Terms and Conditions and registration process are available from December 1, 2026 to 00:00 UTC on February 27, 2027. VAR will be distributed in two waves: ➡️ At TGE: complete the registration process and sign before the initial cutoff to receive your tokens at.",
-      "url": "https://t.me/variational_io/472",
-      "words": [
-       "TGE"
-      ]
-     },
-     "refute": "토큰·에어드랍과 무관한 이벤트 안내로 확인되면 해제",
-     "refuted": false,
-     "signal": "telegram_post",
-     "title": "Variational 공식 텔레그램: New announcement from 0xmgb in Discord: The VAR Airdrop Program Terms and Conditions are now live in the Omni app. The V",
-     "ts": 1796150696,
-     "venue": "variational"
-    },
-    {
-     "detail": "https://x.com/variational_io/status/2127836109665353740",
-     "family": "S2",
-     "grade": "ALERT",
-     "id": "439baa11f3f9",
-     "ref": {
-      "label": "공식 X",
-      "text": "The VAR Airdrop Program Terms and Conditions are now live in the Omni app. The VAR Airdrop Program Terms and Conditions and registration process are available from December 1, 2026 to 00:00 UTC on February 27, 2027. VAR will be distributed in two waves: ➡️ At TGE: complete the registration process and sign before the initial cutoff to receive your tokens at TGE. We'll share the first cutoff date a.",
-      "url": "https://x.com/variational_io/status/2127836109665353740",
-      "words": [
-       "TGE"
-      ]
-     },
-     "refute": "토큰·에어드랍과 무관한 이벤트 안내로 확인되면 해제",
-     "refuted": false,
-     "signal": "x_post",
-     "title": "Variational 공식 X: The VAR Airdrop Program Terms and Conditions are now live in the Omni app. The VAR Airdrop Program Terms and Conditions ",
-     "ts": 1796150636,
-     "venue": "variational"
     }
    ],
    "groups": [
-    "docs",
-    "post"
+    "docs"
    ],
    "id": "variational",
    "lb_hist": null,
-   "level": "IMMINENT",
+   "level": "ALERT",
    "links": {},
    "name": "Variational",
-   "odds": "토큰 출시 확률 12/31까지 81%",
+   "odds": "토큰 출시 확률 12/31까지 83%",
    "rh_supply_hist": null,
    "site": "https://omni.variational.io",
    "sources": {
     "api_watch": {
-     "at": 1796733520,
+     "at": 1796759230,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1796733520,
+     "at": 1796759230,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796733520,
-     "note": "24건",
+     "at": 1796759230,
+     "note": "25건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796733520,
+     "at": 1796759230,
      "note": "열린 시장 12개",
      "ok": true
     },
     "telegram": {
-     "at": 1796733520,
+     "at": 1796759230,
      "note": "20건",
      "ok": true
     },
     "x:variational_io": {
-     "at": 1796733520,
-     "note": "18건",
+     "at": 1796759230,
+     "note": "19건",
      "ok": true
     }
    },
@@ -10526,32 +10641,32 @@
    "level": "WATCH",
    "links": {},
    "name": "Pacifica",
-   "odds": "토큰 출시 확률 12/31까지 2% · 27년 3/31까지 26% · 27년 6/30까지 50%",
+   "odds": "토큰 출시 확률 12/31까지 2% · 27년 3/31까지 32% · 27년 6/30까지 50%",
    "rh_supply_hist": null,
    "site": "https://app.pacifica.fi",
    "sources": {
     "ann": {
-     "at": 1796733520,
+     "at": 1796759230,
      "note": "3건",
      "ok": true
     },
     "docs": {
-     "at": 1796733520,
+     "at": 1796759230,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796733520,
-     "note": "25건",
+     "at": 1796759230,
+     "note": "26건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796733520,
+     "at": 1796759230,
      "note": "열린 시장 13개",
      "ok": true
     },
     "x:pacifica_fi": {
-     "at": 1796733520,
+     "at": 1796759230,
      "note": "19건",
      "ok": true
     }
@@ -10608,27 +10723,27 @@
    "site": "https://app.txflow.com",
    "sources": {
     "api_watch": {
-     "at": 1796733520,
+     "at": 1796759230,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1796733520,
+     "at": 1796759230,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796733520,
-     "note": "14건",
+     "at": 1796759230,
+     "note": "16건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796733520,
+     "at": 1796759230,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:TxFlow_L1": {
-     "at": 1796733520,
+     "at": 1796759230,
      "note": "19건",
      "ok": true
     }
@@ -10695,23 +10810,23 @@
    "site": "https://www.hello.trade",
    "sources": {
     "docs": {
-     "at": 1796733520,
+     "at": 1796759230,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796733520,
-     "note": "6건",
-     "ok": true
+     "at": 1796759230,
+     "err": "수집 0건",
+     "ok": false
     },
     "polymarket": {
-     "at": 1796733520,
+     "at": 1796759230,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:hellotradeapp": {
-     "at": 1796733520,
-     "note": "21건",
+     "at": 1796759230,
+     "note": "20건",
      "ok": true
     }
    },
@@ -10734,17 +10849,17 @@
    "site": "https://titanx.cc",
    "sources": {
     "docs": {
-     "at": 1796733520,
+     "at": 1796759230,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796733520,
+     "at": 1796759230,
      "note": "6건",
      "ok": true
     },
     "x:TitanExchange_": {
-     "at": 1796733520,
+     "at": 1796759230,
      "note": "9건",
      "ok": true
     }
@@ -10757,6 +10872,22 @@
   {
    "api_watch": null,
    "events": [
+    {
+     "detail": "/docs/cookbook/deploy-erc20-token",
+     "family": "S2",
+     "grade": "WATCH",
+     "id": "51850faaa16d",
+     "ref": {
+      "name": "문서 사이트 지도",
+      "url": "https://docs.risechain.com/sitemap.xml"
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "doc_change",
+     "title": "공식 문서 '문서 사이트 지도' 문구 변경",
+     "ts": 1796759230,
+     "venue": "risex"
+    },
     {
      "detail": "https://news.google.com/rss/articles/CBMidEFVX3lxTE84b3NhWksyc1BueGJmQkZyVzlsRF9VNDRTdU0zU1dCeWh1b3c2aFNRa2ZLM3hITlZ4cU5jQXRJbmpzbGNjYm1ka2FwR3dnNDdoX1Q1Q2hQa2J",
      "family": "S4",
@@ -10881,24 +11012,24 @@
    "site": "https://www.rise.trade",
    "sources": {
     "docs": {
-     "at": 1796733520,
+     "at": 1796759230,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796733520,
-     "note": "23건",
+     "at": 1796759230,
+     "note": "21건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796733520,
+     "at": 1796759230,
      "note": "열린 시장 3개",
      "ok": true
     },
     "x:risextrade": {
-     "at": 1796733520,
-     "err": "X 수집 실패: https://xcancel.com/risextrade/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/risextrade/statuses → HTTP 404",
-     "ok": false
+     "at": 1796759230,
+     "note": "21건",
+     "ok": true
     }
    },
    "sources_all": 1,
