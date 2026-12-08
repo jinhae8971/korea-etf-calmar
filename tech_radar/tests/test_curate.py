@@ -218,6 +218,7 @@ class InboxTest(unittest.TestCase):
                     "2,73.24%,Claude-Sonnet-4-5-20250929 (FC),81.13%,88.65%,61.37%,Anthropic,Proprietary\n"
                     "1,77.47%,Claude-Opus-4-5-20251101 (FC),79.79%,88.58%,68.38%,Anthropic,Proprietary\n"
                     "34,46.68%,xLAM-2-8b-fc-r (FC),67.95%,84.58%,70.00%,Salesforce,cc-by-nc-4.0\n"
+                    "40,42.44%,ToolACE-2-8B (FC),77.42%,87.10%,38.38%,Huawei Noah & USTC,Apache-2.0\n"
                     "x,N/A,Broken Row,,,,,\n")
         topic = {"id": "tools", "reference": {"kind": "bfcl", "url": "https://gorilla.cs.berkeley.edu/data_overall.csv",
                                               "updated_url": "https://gorilla.cs.berkeley.edu/leaderboard.html", "top": 1}}
@@ -225,7 +226,12 @@ class InboxTest(unittest.TestCase):
                       ("leaderboard.html", b"<b><i>Last Updated:\n      2026-04-12 &nbsp; <a href='x'>[Change Log]</a>")])
         ref = curate.load_reference(topic, h)
         self.assertEqual([r["name"] for r in ref["rows"]],
-                         ["Claude-Opus-4-5-20251101 (FC)", "Claude-Sonnet-4-5-20250929 (FC)", "xLAM-2-8b-fc-r (FC)"])
+                         ["Claude-Opus-4-5-20251101 (FC)", "Claude-Sonnet-4-5-20250929 (FC)", "xLAM-2-8b-fc-r (FC)",
+                          "ToolACE-2-8B (FC)"])
+        generic = curate.reference_block(ref, "GraphToolBench: Benchmarking LLMs for Tool Learning with MCP Function Calls")
+        self.assertNotIn("같은 계열", generic)                  # 'tool'·'function' 같은 일반어로 ToolACE 를 붙이지 않는다
+        self.assertIn("(이 항목은 기준표에 아직 없음)", generic)
+        self.assertIn("ToolACE-2-8B", curate.reference_block(ref, "Team-ACE/ToolACE-3-8B"))   # 진짜 같은 계열은 그대로
         self.assertEqual(ref["updated"], "2026-04-12")
         self.assertEqual(curate.ref_headline(ref),
                          "기준표: BFCL 1위 Claude-Opus-4-5-20251101 (FC) Overall Acc 77.47% (04/12 갱신)")

@@ -41,7 +41,11 @@ LABELS = {
 NO_BENCH = "공개 벤치 수치 없음"
 STOP_TOKENS = {"model", "models", "release", "released", "router", "routing", "semantic", "project", "labs", "document",
                "documents", "parse", "parsing", "parser", "core", "base", "large", "small", "mini", "nano", "compact",
-               "github", "readme", "llm", "llms", "vision", "language", "technical", "report", "with", "from", "for"}
+               "github", "readme", "llm", "llms", "vision", "language", "technical", "report", "with", "from", "for",
+               # 2026-12-09 tools(BFCL) — 'tool·agent·function' 같은 일반어가 ToolACE·Arch-Agent 행을 '같은 계열'로 잘못 붙이지 않게
+               "tool", "tools", "toolkit", "toolkits", "agent", "agents", "agentic", "function", "functions", "calling",
+               "calls", "bench", "benchmark", "benchmarks", "benchmarking", "learning", "server", "servers", "protocol",
+               "serving", "enterprise"}
 
 
 # ---------------- 텍스트 다듬기 ----------------
