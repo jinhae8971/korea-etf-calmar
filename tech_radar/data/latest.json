@@ -1,62 +1,174 @@
 {
- "as_of_kst": "2026-12-10 07:42",
- "candidates": 308,
- "inbox": {
-  "l2": [
-   "arxiv:2612.12473"
-  ],
-  "ocr": [
-   "arxiv:2612.12515",
-   "gh-rel:opendatalab/MinerU@mineru-4.4.1-released"
-  ],
-  "swarm": [
-   "arxiv:2612.12681",
-   "arxiv:2612.13022",
-   "arxiv:2612.13552",
-   "arxiv:2612.12514",
-   "gh-rel:google/adk-python@v2.16.1",
-   "gh-rel:openai/openai-agents-python@v0.27.0"
-  ],
-  "tools": [
-   "arxiv:2612.12523",
-   "arxiv:2612.11826",
-   "arxiv:2612.12533",
-   "arxiv:2612.13448",
-   "arxiv:2612.12367",
-   "arxiv:2612.13684",
-   "arxiv:2612.12131",
-   "arxiv:2612.07560",
-   "arxiv:2612.04768",
-   "arxiv:2612.04691",
-   "arxiv:2612.03735",
-   "arxiv:2612.02283"
-  ],
-  "vlm": [
-   "arxiv:2612.12423"
-  ]
- },
- "mode": "normal",
- "stage": "collect",
- "status": {
-  "arxiv": {
-   "errors": [],
-   "fail": 0,
-   "ok": 6
+ "as_of_kst": "2026-12-10 08:06",
+ "brief": {
+  "l2": {
+   "dropped": [],
+   "kept": [
+    [
+     "arxiv:2612.12473",
+     3
+    ]
+   ],
+   "pending": []
   },
-  "github": {
-   "errors": [],
-   "fail": 0,
-   "ok": 31
+  "ocr": {
+   "dropped": [
+    [
+     "gh-rel:opendatalab/MinerU@mineru-4.4.1-released",
+     "WebUI 버그 수정"
+    ]
+   ],
+   "kept": [
+    [
+     "arxiv:2612.12515",
+     4
+    ]
+   ],
+   "pending": []
   },
-  "hf": {
-   "errors": [],
-   "fail": 0,
-   "ok": 57
+  "swarm": {
+   "dropped": [
+    [
+     "arxiv:2612.13022",
+     "잠재 통신 분석 연구"
+    ],
+    [
+     "gh-rel:google/adk-python@v2.16.1",
+     "인증·호환 패치"
+    ],
+    [
+     "gh-rel:openai/openai-agents-python@v0.27.0",
+     "버그 수정 위주"
+    ]
+   ],
+   "kept": [
+    [
+     "arxiv:2612.13552",
+     4
+    ],
+    [
+     "arxiv:2612.12681",
+     3
+    ],
+    [
+     "arxiv:2612.12514",
+     3
+    ]
+   ],
+   "pending": []
   },
-  "papers": {
-   "errors": [],
-   "fail": 0,
-   "ok": 0
+  "tools": {
+   "dropped": [
+    [
+     "arxiv:2612.11826",
+     "정확도 낮은 예비 보고"
+    ],
+    [
+     "arxiv:2612.13684",
+     "음성 대화 에이전트"
+    ],
+    [
+     "arxiv:2612.12131",
+     "음성 에이전트 벤치"
+    ],
+    [
+     "arxiv:2612.04691",
+     "다국어 데이터 합성"
+    ],
+    [
+     "arxiv:2612.03735",
+     "지구관측 특화 벤치"
+    ]
+   ],
+   "kept": [
+    [
+     "arxiv:2612.13448",
+     5
+    ],
+    [
+     "arxiv:2612.12523",
+     4
+    ],
+    [
+     "arxiv:2612.12533",
+     4
+    ],
+    [
+     "arxiv:2612.12367",
+     3
+    ],
+    [
+     "arxiv:2612.07560",
+     3
+    ],
+    [
+     "arxiv:2612.04768",
+     3
+    ],
+    [
+     "arxiv:2612.02283",
+     3
+    ]
+   ],
+   "pending": [
+    "arxiv:2612.10222",
+    "arxiv:2612.09365",
+    "arxiv:2612.09011",
+    "arxiv:2612.03203",
+    "arxiv:2612.02678",
+    "arxiv:2612.01860",
+    "arxiv:2612.10857",
+    "arxiv:2612.10809",
+    "arxiv:2612.10637",
+    "arxiv:2612.05225"
+   ]
+  },
+  "vlm": {
+   "dropped": [],
+   "kept": [
+    [
+     "arxiv:2612.12423",
+     3
+    ]
+   ],
+   "pending": []
   }
- }
+ },
+ "briefs_by": "claude-scheduled",
+ "inbox_date": "2026-12-10",
+ "messages": [
+  "<b>OCR·문서 파싱 신기술</b> · 12/10(목)\n후보 2건 중 1건 선별\n기준표: OmniDocBench v1.6_full 1위 PaddleOCR-VL-1.8 Overall 97.43 (12/07 갱신)\n\n<b>1. Stockmark-OCR: Failure-Driven Render-as-Annotation Synthesis with Verifiable Preference and Policy Optimizati…</b> · 발표 12/08 · cs.CL · document parsing · OmniDocBench\n무엇 — Stockmark의 0.8B 일본어 문서 구조화 OCR, 세로쓰기·다단·양면 펼침·손글씨 페이지를 읽기 순서와 함께 구조화 출력\nSOTA 대비 — 일본어판 OmniDocBench-JASyn Overall 93.58·편집거리 0.0579로 비교 모델 중 최고, VJRODa CER 0.0628 최저(자체 발표)\n핵심 차이 — 페이지를 코드로 기술·렌더링해 라벨을 자동으로 얻는 실패 기반 합성(약 600K쪽)과 디지털 PDF 텍스트층을 정답으로 쓰는 DPO→DAPO\n우리 과제 — 일본어 전용이고 가중치는 아직 HF에 없어 직접 쓰긴 어렵지만, 사람 전사 없이 한국어 스캔 문서 OCR을 학습하는 레시피로 참고\n<a href=\"https://arxiv.org/abs/2612.12515\">논문</a>\n\n제외 1건: MinerU mineru-4.4.1-released(WebUI 버그 수정)",
+  "<b>L2 시맨틱 라우팅 신기술</b> · 12/10(목)\n후보 1건 중 1건 선별\n기준표: RouterArena 1위 Divyam Acc-Cost Arena 77.19\n\n<b>1. FactorRoute: Cost-Aware Conformal Routing of Large Language Models</b> · 발표 12/08 · cs.AI · RouterBench\n무엇 — 기존 라우터의 모델별 실패 확률에 질의 난이도 copula를 결합해 여러 LLM의 호출 순서·깊이를 정하는 위험 통제형 라우팅(FactorRoute)\nSOTA 대비 — RouterBench 15쌍 중 14쌍에서 독립 가정보다 평균 비용이 낮고 1쌍 동률, RACER-G 대비 비용은 전 쌍에서 낮고 흔히 약 절반(자체 발표)\n핵심 차이 — 질의별 모델 간 동시 실패를 모델당 파라미터 1개로 반영하고, 추정이 틀려도 conformal 보정으로 위험 보장을 유지\n우리 과제 — 사내 L2 라우터의 실패 확률 위에 얹어 오류율 보장 아래 다중 호출 비용을 줄이는 계층으로 참고, 보정용 라벨 데이터가 필요\n<a href=\"https://arxiv.org/abs/2612.12473\">논문</a>",
+  "<b>특화 VLM 신기술</b> · 12/10(목)\n후보 1건 중 1건 선별\n\n<b>1. Vista: A Detect-then-Verify Framework for Zero-Shot Multivariate Time Series Anomaly Detection</b> · 발표 12/08 · cs.LG · anomaly detection\n무엇 — 통계 탐지기 묶음이 이상 후보를 넓게 찾고 LLM이 국소·교차 채널 근거로 검증하는 학습 불필요 다변량 시계열 이상 탐지(Vista)\nSOTA 대비 — 실제 모니터링 스트림에서 과금 API 비용 80.2% 절감, 이벤트 위치·교차 채널 결함 탐지에서 제로샷 LLM·VLM 탐지기보다 우수(자체 발표)\n핵심 차이 — LLM이 긴 정상 구간을 다 훑지 않고 후보만 묶어 검증해 채널 수에 비례하던 호출을 줄이고 이벤트 경계·관련 채널을 확정\n우리 과제 — 설비 센서 시계열 이상 탐지는 시계열을 이미지로 그려 VLM에 넣기보다 통계 탐지+LLM 검증이 싸고 정확할 수 있다는 비교 근거\n<a href=\"https://arxiv.org/abs/2612.12423\">논문</a>",
+  "<b>스웜 에이전트 오케스트레이션 신기술</b> · 12/10(목)\n후보 7건 중 3건 선별\n\n<b>1. Training Language Models to Orchestrate Their Own Exploration</b> · 발표 12/09 · cs.LG · orchestration · orchestrator\n무엇 — 오케스트레이터 LLM이 탐색 방향을 정하고 병렬 에이전트가 실행하도록 합성 롤아웃 중간학습+다중 턴 RL로 훈련하는 LOrE(9B·27B)\nSOTA 대비 — 공개 벤치 수치 없음\n핵심 차이 — 기존 LLM 오케스트레이터는 직접 풀기·중복 방향·조기 종료로 CoT 대비 이득이 작음을 보이고, 학습 후 1M 토큰 넘게 늘려도 성능 상승\n우리 과제 — 사내 감독자 에이전트는 프롬프트만으로는 병렬 위임을 잘 못하니 9B·27B급 오케스트레이터 전용 학습이 필요하다는 근거\n<a href=\"https://arxiv.org/abs/2612.13552\">논문</a>\n\n<b>2. LatentShield: Composable Latent Multi-Agent Systems with Decision-Boundary Monitoring</b> · 발표 12/08 · cs.AI · multi-agent system · handoff\n무엇 — 잠재 표현으로 소통하는 멀티에이전트를 결정 단위(MDU)로 나누고, 단위 출력 직전 잠재 궤적으로 유해 응답 위험을 감시하는 LatentShield\nSOTA 대비 — 백본 5종에서 잠재 감시 방법 중 평균 실패율 최저, Qwen3-4B에서 무방비 LatentMAS 대비 평균 실패율 36.2% 감소(자체 발표)\n핵심 차이 — 단위 안은 잠재 통신, 경계는 토큰 메시지로 두고 학습형 readout을 고정 Llama Guard에 맞춰 판정, 다른 MDU 구조에 재학습 없이 전이\n우리 과제 — 사내 스웜에 KV·잠재 통신을 들이면 텍스트 핸드오프 감시가 사라지므로 경계만 토큰으로 남겨 감시하는 설계로 참고\n<a href=\"https://arxiv.org/abs/2612.12681\">논문</a>\n\n<b>3. Beyond Correctness: Learning from Evolving Analyses for Multi-Agent Failure Attribution</b> · 발표 12/08 · cs.AI · multi-agent system\n무엇 — 멀티에이전트 실패의 책임 에이전트·결정적 오류 단계를 찾는 귀인에서, 초기·검토 후 분석의 변화로 재사용 지침을 학습하는 LEAF\nSOTA 대비 — TraceElephant·Who&amp;When에서 단계 단위·결합 귀인 정확도 모두 비교 방법 중 최고, 경험 학습 기준선 대비 1.54~7.27pp 높음(자체 발표)\n핵심 차이 — 판단이 바뀌지 않아도 초기·검토 분석을 비교해 경험을 뽑고, 원 사례와 대조 검증한 뒤에만 새 조사에 일반화\n우리 과제 — 사내 스웜에서 오류가 에이전트 사이로 번진 사고의 원인 에이전트·단계를 자동 추적하는 관측성 기능 설계에 참고\n<a href=\"https://arxiv.org/abs/2612.12514\">논문</a>\n\n제외 3건: Encode Alone, Compose Together: Priva…(잠재 통신 분석 연구) · adk-python v2.16.1(인증·호환 패치) · openai-agents-python v0.27.0(버그 수정 위주)",
+  "<b>연구개발·사무 특화 툴 신기술</b> · 12/10(목)\n후보 22건 중 7건 선별\n기준표: BFCL 1위 Claude-Opus-4-5-20251101 (FC) Overall Acc 77.47% (04/12 갱신)\n\n<b>1. [주목] OfficeRL: Training Office-Editing Agents via Verified Task Synthesis</b> · 발표 12/09 · cs.AI · spreadsheet · Excel\n무엇 — Word·Excel·PowerPoint 편집 에이전트를 OOXML 규칙 675개로 검증 보상 RL하는 공개 환경과 Qwen3.5-9B 기반 OfficeRL-9B\nSOTA 대비 — 기반 대비 PPT-Eval +20.0%p·SpreadsheetBench Verified +18.8점, 4개 벤치에서 Qwen3.5-35B-A3B 상회(자체 발표)\n핵심 차이 — 앱별 과제 대신 세 앱의 편집 효과를 저장 파일에서 검증하는 규칙으로 통일하고, 규칙을 조합해 다목표 편집 과제를 합성\n우리 과제 — 사내 문서·시트·슬라이드 편집 에이전트를 사내 모델로 RL할 공개 환경, 코드 Apache·가중치는 Qwen3.5 라이선스, 한국어 문서는 미검증\n<a href=\"https://arxiv.org/abs/2612.13448\">논문</a>\n\n<b>2. Tool-Prune: Calibrated Schema Pruning, Sub-Millisecond Offline Quantized Retrieval, and Confidence-Gated Tool…</b> · 발표 12/08 · cs.AI · tool selection · BFCL\n무엇 — MCP·SDK 툴 카탈로그를 질의별로 줄이는 오픈소스 JS·Python 라이브러리, 오프라인 양자화 검색·온디바이스 판정·클라우드 보정 선택 3단\nSOTA 대비 — BFCL_v3_multiple 443개 툴 Top-5 재현율 96.5~97.5%(Jev 99.5%), Gemma 3 1B 정확도 15.2%→96.2%(자체 발표)\n핵심 차이 — 확신도가 0.85를 넘으면 LLM 없이 바로 툴을 호출하고 도메인 밖 대화엔 후보를 비워 프롬프트 토큰·캐시 비용을 줄임\n우리 과제 — 수백 개 MCP 툴을 붙인 사내 소형 모델의 툴 선택·토큰 비용 개선에 시험할 만함, 클라우드 단계(Jev)는 자체 호스팅 가능 여부 확인 필요\n<a href=\"https://arxiv.org/abs/2612.12523\">논문</a>\n\n<b>3. AnyTool-Agent: API-Guided Tool Use for Data-Scarce Ecosystems via Execution-Grounded Policy Optimization</b> · 발표 12/08 · cs.AI · BFCL\n무엇 — API 명세와 샌드박스 실행으로 새 API 생태계용 툴 사용 과제를 합성하고 SFT·RL(EGPO)로 에이전트를 적응시키는 AnyTool-Agent\nSOTA 대비 — GRPO 대비 BFCL 멀티턴 +3.81~7.38%p·AppWorld +2.53~6.60%p, SFT는 APIGen-MT 대비 +10.26%p(자체 발표)\n핵심 차이 — 모든 롤아웃이 실패해도 참조 API 일치·실행 결과로 행동별 점수를 매겨 필요한·중복·오류 호출을 구분해 보상\n우리 과제 — 시연 데이터가 없는 사내 API·사내 시스템 툴에 사내 모델을 적응시키는 데이터 합성+RL 레시피로 바로 참고할 만함\n<a href=\"https://arxiv.org/abs/2612.12533\">논문</a>\n\n<b>4. MaxSail: Navigating the Sea of Web Information with Agentic Search</b> · 발표 12/08 · cs.AI · tool call · tool-call\n무엇 — 답부터 정하는 지식 그래프 구축으로 검증 가능한 과제를 만들어 중간학습·SFT·RL한 오픈웹 에이전트 검색 시스템(MaxSail, 4B·9B·35B-A3B)\nSOTA 대비 — 35B-A3B+VeriMax가 BrowseComp 86.9%·DeepSearchQA F1 90.7, 비교 에이전트 중 툴 사용 라운드 최소(자체 발표)\n핵심 차이 — 답 검증으로 추론 중 탐색을 이끄는 문맥 관리(VeriMax)를 두고, RL이 SFT보다 검색 라운드·툴 호출 수를 함께 줄임\n우리 과제 — 사내 문헌·특허 조사 에이전트의 검색 정확도·호출 효율 기준으로 참고, 가중치·라이선스 공개 여부는 확인 필요\n<a href=\"https://arxiv.org/abs/2612.12367\">논문</a>\n\n<b>5. Learning an Independent Repair Agent from Counterfactual Rollouts</b> · 발표 12/04 · cs.AI · function call · BFCL\n무엇 — 고정된 실행 에이전트 옆에서 핵심 상태를 찾아 대체 행동을 만들고 결과를 예측해 선택적으로 고치는 독립 수리 에이전트(CORA)\nSOTA 대비 — 공개 벤치 수치 없음\n핵심 차이 — 오류 교정을 실행기 재학습이나 외부 채점이 아닌 별도 능력으로 두고, 반사실 롤아웃의 실제 결과로 이로운 수리만 학습\n우리 과제 — 다중 턴 툴 호출에서 한 번의 오류가 전체를 망치는 문제에 실행 모델 교체 없이 수리 에이전트를 붙이는 오류 복구 설계로 참고\n<a href=\"https://arxiv.org/abs/2612.07560\">논문</a>\n\n<b>6. QS-Graph: Query-Shot Augmentation and Graph Hyperlink Expansion for Large-Scale Tool Retrieval</b> · 발표 12/03 · cs.CL · tool retrieval · ToolBench\n무엇 — 예시 질의를 의도 프로토타입으로 묶고 툴 간 계층·협업 관계로 확장해 인덱스에 반영하는 학습 불필요 대규모 툴 검색(QS-Graph)\nSOTA 대비 — 공개 벤치 수치 없음\n핵심 차이 — 보강을 인덱스 시점에 끝내 온라인은 질의 임베딩 1회·벡터 검색뿐이고, 임베딩 미세조정 없이 ToolBench 지도학습 SOTA와 대등\n우리 과제 — 사내 툴 카탈로그 검색에 임베딩 재학습·LLM 호출 없이 붙일 수 있는 저지연 방식이라 툴 게이트웨이 검색 설계에 참고\n<a href=\"https://arxiv.org/abs/2612.04768\">논문</a>\n\n<b>7. Anchor: Amortized KV-Cache Compaction for Procedural Skills</b> · 발표 12/02 · cs.AI · tool call · tool-call\n무엇 — 툴 스키마·호출 지침을 담은 긴 절차 스킬 프롬프트를 한 번의 순전파로 압축 KV 접두로 바꾸는 방출 네트워크(ANCHOR)\nSOTA 대비 — 4배 압축에서 백본 2종 기준 전체 문맥 대비 툴 사용 충실도 65.1%·58.9% 회복 vs 기존 방법 4종 5.5~45.0%(자체 발표)\n핵심 차이 — 재구성·툴 호출 목표를 순차 학습하면 앞 단계가 지워지는 anchoring 효과를 찾고, 저가중치 재구성 목표를 붙인 on-policy 증류로 해결\n우리 과제 — 스킬·툴 스키마 프롬프트의 토큰 비용을 줄이는 방향이나 회복률이 전체 문맥에 못 미쳐 사내 적용은 이르고 평가 설계만 참고\n<a href=\"https://arxiv.org/abs/2612.02283\">논문</a>\n\n제외 5건: Orthogonal Scaling in Agentic AI: Why…(정확도 낮은 예비 보고) · AmphionLive: An Open-Source Full-Dupl…(음성 대화 에이전트) · Cekura Bench: Benchmarking Realtime V…(음성 에이전트 벤치) · DataSmith: Synthesizing Multilingual…(다국어 데이터 합성) 외 1건\n요약 보류 10건 — 다음 실행에서 다시 살펴요"
+ ],
+ "sent": [
+  {
+   "at_kst": "08:06:11",
+   "message_id": 23,
+   "topic": "ocr"
+  },
+  {
+   "at_kst": "08:06:11",
+   "message_id": 24,
+   "topic": "l2"
+  },
+  {
+   "at_kst": "08:06:12",
+   "message_id": 25,
+   "topic": "vlm"
+  },
+  {
+   "at_kst": "08:06:12",
+   "message_id": 26,
+   "topic": "swarm"
+  },
+  {
+   "at_kst": "08:06:13",
+   "message_id": 27,
+   "topic": "tools"
+  }
+ ],
+ "stage": "send"
 }
