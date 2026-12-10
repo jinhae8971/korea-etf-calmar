@@ -1,5 +1,5 @@
 {
- "generated_at": 1796944111,
+ "generated_at": 1796945904,
  "name": "퍼프덱스 레이더",
  "recent_all": [
   {
@@ -125,6 +125,48 @@
    "venue_name": "Extended"
   },
   {
+   "detail": "https://x.com/extendedapp/status/2131095564767183080",
+   "family": "S2",
+   "grade": "WATCH",
+   "id": "b5d1e849ba8c",
+   "ref": {
+    "label": "공식 X",
+    "text": "100,000,000 XTEN staked. That's roughly 35.7% of the circulating supply in the 11 days since staking went live. Staked XTEN sets your League tier, from Pawn at 500 XTEN to King at 5,000,000 XTEN. Your tier sets your trading fee discount, Vault Extra Yield Boost and affiliate multiplier. Staked XTEN accrues rewards daily..",
+    "url": "https://x.com/extendedapp/status/2131095564767183080",
+    "words": [
+     "rewards"
+    ]
+   },
+   "refute": "",
+   "refuted": false,
+   "signal": "x_post",
+   "title": "Extended 공식 X: 100,000,000 XTEN staked. That's roughly 35.7% of the circulating supply in the 11 days since staking went live. Staked X",
+   "ts": 1796927751,
+   "venue": "extended",
+   "venue_name": "Extended"
+  },
+  {
+   "detail": "https://x.com/extendedapp/status/2131095566637736028",
+   "family": "S2",
+   "grade": "WATCH",
+   "id": "8c7c5b60a6a0",
+   "ref": {
+    "label": "공식 X",
+    "text": "R to @extendedapp: Beware of fake XTEN tokens and fake claim sites. The only official XTEN contract on Arc is 0x10DEDcBc9601aeC2A941EDbB4D13FcA7Fc820f38. Crypto-asset marketing communication. XTEN white paper: http://docs.extended.exchange/extended-resources/xten/issuer-and-white-paper. Offeror: Extended Ecosystem Limited, legal@extended.exchange, +1 284 394 4030. This crypto-asset marketing commu.",
+    "url": "https://x.com/extendedapp/status/2131095566637736028",
+    "words": [
+     "claim"
+    ]
+   },
+   "refute": "",
+   "refuted": false,
+   "signal": "x_post",
+   "title": "Extended 공식 X: R to @extendedapp: Beware of fake XTEN tokens and fake claim sites. The only official XTEN contract on Arc is 0x10DEDcBc",
+   "ts": 1796927751,
+   "venue": "extended",
+   "venue_name": "Extended"
+  },
+  {
    "detail": "https://t.me/extended_updates/421",
    "family": "S2",
    "grade": "WATCH",
@@ -143,6 +185,48 @@
    "signal": "telegram_post",
    "title": "Extended 공식 텔레그램: Extended x Circle Strategic Partnership Extended and Circle have formalised a strategic partnership. The agreement cover",
    "ts": 1796922160,
+   "venue": "extended",
+   "venue_name": "Extended"
+  },
+  {
+   "detail": "https://x.com/extendedapp/status/2131071547700056079",
+   "family": "S2",
+   "grade": "WATCH",
+   "id": "2e40a512fe90",
+   "ref": {
+    "label": "공식 X",
+    "text": "R to @extendedapp: XTEN purchases are subject to conditions as set out in the disclosure: https://docs.extended.exchange/extended-resources/xten/issuer-and-white-paper Beware of fake XTEN tokens and fake claim sites. The only official XTEN contract on Arc is 0x10DEDcBc9601aeC2A941EDbB4D13FcA7Fc820f38. Crypto-asset marketing communication. XTEN white paper: http://docs.extended.exchange/extended-re.",
+    "url": "https://x.com/extendedapp/status/2131071547700056079",
+    "words": [
+     "claim"
+    ]
+   },
+   "refute": "",
+   "refuted": false,
+   "signal": "x_post",
+   "title": "Extended 공식 X: R to @extendedapp: XTEN purchases are subject to conditions as set out in the disclosure: https://docs.extended.exchange",
+   "ts": 1796922025,
+   "venue": "extended",
+   "venue_name": "Extended"
+  },
+  {
+   "detail": "https://x.com/extendedapp/status/2131071545028296885",
+   "family": "S2",
+   "grade": "WATCH",
+   "id": "21aa69b272c7",
+   "ref": {
+    "label": "공식 X",
+    "text": "Extended and @circle are partnering: Settlement: Extended has settled on @arc since 22 October 2026. Collateral: Traders on Extended are able to post margin in Circle-issued assets, starting with USDC, EURC and cirBTC. XTEN: XTEN, the native token of the Extended exchange, was minted and distributed on Arc with native support for Circle's Cross-Chain Transfer Protocol (CCTP), the first third-party.",
+    "url": "https://x.com/extendedapp/status/2131071545028296885",
+    "words": [
+     "distributed"
+    ]
+   },
+   "refute": "",
+   "refuted": false,
+   "signal": "x_post",
+   "title": "Extended 공식 X: Extended and @circle are partnering: Settlement: Extended has settled on @arc since 22 October 2026. Collateral: Traders",
+   "ts": 1796922024,
    "venue": "extended",
    "venue_name": "Extended"
   },
@@ -5019,100 +5103,9 @@
    "ts": 1795368240,
    "venue": "qfex",
    "venue_name": "QFEX"
-  },
-  {
-   "detail": "Private-order API reference",
-   "family": "S2",
-   "grade": "WATCH",
-   "id": "d27e4a48dc91",
-   "ref": {
-    "added": [
-     "Private-order API reference",
-     "Private orders now use one optional JSON boolean, `dark`, defaulting to `false`. For `LIMIT GTC` and `ALO GTC`, `true` makes resting quantity private. For `LIMIT IOC`, `LIMIT FOK` and `MARKET IOC/FOK`, it selects only private passive liquidity. Private FOK fills completely or cancels without fills. There is no displayed-BBO comparison, quote requirement or displayed fallback.",
-     "Individual trade publication depends only on the passive order: displayed passives publish; private passives do not. A private GTC can produce public entry fills and private passive fills after resting. Funding, marks, candles, volume and authenticated execution records still include all activity.",
-     "Order responses and active-order queries return `dark: true` for private instructions and omit default `false`. Modifications preserve the flag. The earlier draft fields `visibility` and `liquidity_pool` are retired and ignored in add-order requests; migrate those requests to `dark`. Private-order entry must be enabled by the exchange before `dark: true` requests are accepted.",
-     "See [Private-order API](https://docs.qfex.com/api-reference/private-orders.md), [Add order](https://docs.qfex.com/websocket/channels/trade/add_order.md), [Order responses](https://docs.qfex.com/websocket/channels/trade/order.md#private-order-fields) and [Private flag](https://docs.qfex.com/api-reference/enums.md#darkflag)."
-    ],
-    "name": "변경 기록",
-    "removed": 0,
-    "url": "https://docs.qfex.com/websocket/changelog.md"
-   },
-   "refute": "",
-   "refuted": false,
-   "signal": "doc_change",
-   "title": "공식 문서 '변경 기록' 문구 변경",
-   "ts": 1795368240,
-   "venue": "qfex",
-   "venue_name": "QFEX"
-  },
-  {
-   "detail": "0x073f5644 → 0x91d40e48",
-   "family": "S1",
-   "grade": "WATCH",
-   "id": "8a2f2b06aef0",
-   "ref": {
-    "amount": 2007715.79,
-    "chain": "eth",
-    "from": "0x073f564419b625a45d8aea3bb0de4d5647113ad7",
-    "to": "0x91d40e4818f4d4c57b4578d9eca6afc92ac8debe",
-    "tx": "0x1bcf6326bb85d979e9ffbec11828a304a6aafebb8db104dcb3eb9dbf8c0ab67c"
-   },
-   "refute": "72시간 안에 받은 지갑에서 보낸 지갑으로 되돌아오면 해제",
-   "refute_kind": "data",
-   "refute_reason": "이동한 LIT가 72시간 안에 원래 지갑으로 돌아왔어요",
-   "refuted": true,
-   "refuted_at": 1795428120,
-   "signal": "eth_large",
-   "title": "이더리움 LIT 2.01M개 대량 이동",
-   "ts": 1795353707,
-   "venue": "lighter-rh",
-   "venue_name": "Lighter RH"
-  },
-  {
-   "detail": "0x91d40e48 → 0x073f5644",
-   "family": "S1",
-   "grade": "WATCH",
-   "id": "08445c23274b",
-   "ref": {
-    "amount": 1960747.03,
-    "chain": "eth",
-    "from": "0x91d40e4818f4d4c57b4578d9eca6afc92ac8debe",
-    "to": "0x073f564419b625a45d8aea3bb0de4d5647113ad7",
-    "tx": "0x68307414611ae15ac8565ee9370420db513a5e83aab6fc9cee22ab1b033581de"
-   },
-   "refute": "72시간 안에 받은 지갑에서 보낸 지갑으로 되돌아오면 해제",
-   "refute_kind": "data",
-   "refute_reason": "이동한 LIT가 72시간 안에 원래 지갑으로 돌아왔어요",
-   "refuted": true,
-   "refuted_at": 1795368240,
-   "signal": "eth_large",
-   "title": "이더리움 LIT 1.96M개 대량 이동",
-   "ts": 1795316015,
-   "venue": "lighter-rh",
-   "venue_name": "Lighter RH"
-  },
-  {
-   "detail": "will-risex-launch-a-token-by-december-31-2027-20260708174012706",
-   "family": "S4",
-   "grade": "WATCH",
-   "id": "9fed61bba2d4",
-   "ref": {
-    "url": "https://polymarket.com/market/will-risex-launch-a-token-by-december-31-2027-20260708174012706"
-   },
-   "refute": "",
-   "refuted": false,
-   "signal": "polymarket",
-   "title": "Polymarket: Will RISEx launch a token by December 31, 2027? 56% → 71%",
-   "ts": 1795306110,
-   "venue": "risex",
-   "venue_name": "RISEx"
   }
  ],
  "runs": [
-  [
-   1796857714,
-   "d"
-  ],
   [
    1796859505,
    "d"
@@ -5232,6 +5225,10 @@
   [
    1796944111,
    "d"
+  ],
+  [
+   1796945904,
+   "d"
   ]
  ],
  "venues": [
@@ -5249,37 +5246,37 @@
    "site": "https://app.arcus.xyz/rewards",
    "sources": {
     "api": {
-     "at": 1796944111,
+     "at": 1796945904,
      "note": "항목 19개",
      "ok": true
     },
     "blog": {
-     "at": 1796944111,
+     "at": 1796945904,
      "note": "30건",
      "ok": true
     },
     "docs": {
-     "at": 1796944111,
+     "at": 1796945904,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796944111,
+     "at": 1796945904,
      "note": "31건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796944111,
+     "at": 1796945904,
      "note": "열린 시장 0개",
      "ok": true
     },
     "telegram": {
-     "at": 1796944111,
+     "at": 1796945904,
      "note": "20건",
      "ok": true
     },
     "x:arcus_xyz": {
-     "at": 1796944111,
+     "at": 1796945904,
      "err": "X 수집 실패: https://xcancel.com/arcus_xyz/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/arcus_xyz/statuses → HTTP 404",
      "ok": false
     }
@@ -5868,11 +5865,6 @@
    ],
    "id": "lighter-rh",
    "lb_hist": [
-    [
-     1795840712,
-     356841.978,
-     93225.484
-    ],
     [
      1795842504,
      356848.276,
@@ -7867,6 +7859,11 @@
      1796944111,
      377588.005,
      103725.45
+    ],
+    [
+     1796945904,
+     377602.15,
+     103733.836
     ]
    ],
    "level": "ALERT",
@@ -7874,10 +7871,6 @@
    "name": "Lighter RH",
    "odds": "",
    "rh_supply_hist": [
-    [
-     1795734516,
-     528568.26
-    ],
     [
      1795736311,
      528568.26
@@ -9649,64 +9642,68 @@
     [
      1796944111,
      546359.87
+    ],
+    [
+     1796945904,
+     546359.87
     ]
    ],
    "site": "https://robinhoodchain.lighter.xyz",
    "sources": {
     "ann": {
-     "at": 1796944111,
+     "at": 1796945904,
      "note": "21건",
      "ok": true
     },
     "board": {
-     "at": 1796944111,
-     "note": "상위 10명 합계 377,588",
+     "at": 1796945904,
+     "note": "상위 10명 합계 377,602",
      "ok": true
     },
     "docs": {
-     "at": 1796944111,
+     "at": 1796945904,
      "note": "4/4 페이지",
      "ok": true
     },
     "eth_transfers": {
-     "at": 1796944111,
-     "note": "150블록 · 대량 0건",
+     "at": 1796945904,
+     "note": "148블록 · 대량 0건",
      "ok": true
     },
     "frontend": {
-     "at": 1796944111,
+     "at": 1796945904,
      "note": "모듈 180 · API 159",
      "ok": true
     },
     "news": {
-     "at": 1796944111,
+     "at": 1796945904,
      "note": "143건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796944111,
+     "at": 1796945904,
      "note": "열린 시장 0개",
      "ok": true
     },
     "rh_supply": {
-     "at": 1796944111,
+     "at": 1796945904,
      "note": "546,360 LIT",
      "ok": true
     },
     "rh_transfers": {
-     "at": 1796944111,
+     "at": 1796945904,
      "note": "대량 0건",
      "ok": true
     },
     "x:Lighter_xyz": {
-     "at": 1796944111,
+     "at": 1796945904,
      "err": "X 수집 실패: https://xcancel.com/Lighter_xyz/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/Lighter_xyz/statuses → HTTP 404",
      "ok": false
     },
     "x:vnovakovski": {
-     "at": 1796944111,
-     "err": "X 수집 실패: https://xcancel.com/vnovakovski/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/vnovakovski/statuses → HTTP 404",
-     "ok": false
+     "at": 1796945904,
+     "note": "20건",
+     "ok": true
     }
    },
    "sources_all": 7,
@@ -9973,29 +9970,29 @@
    "site": "https://www.qfex.com",
    "sources": {
     "docs": {
-     "at": 1796944111,
+     "at": 1796945904,
      "note": "3/3 페이지",
      "ok": true
     },
     "feed": {
-     "at": 1796944111,
+     "at": 1796945904,
      "note": "18건",
      "ok": true
     },
     "news": {
-     "at": 1796944111,
+     "at": 1796945904,
      "note": "22건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796944111,
+     "at": 1796945904,
      "note": "열린 시장 11개",
      "ok": true
     },
     "x:QFEX": {
-     "at": 1796944111,
-     "err": "X 수집 실패: https://xcancel.com/QFEX/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/QFEX/statuses → HTTP 404",
-     "ok": false
+     "at": 1796945904,
+     "note": "20건",
+     "ok": true
     }
    },
    "sources_all": 2,
@@ -10028,6 +10025,46 @@
      "venue": "extended"
     },
     {
+     "detail": "https://x.com/extendedapp/status/2131095564767183080",
+     "family": "S2",
+     "grade": "WATCH",
+     "id": "b5d1e849ba8c",
+     "ref": {
+      "label": "공식 X",
+      "text": "100,000,000 XTEN staked. That's roughly 35.7% of the circulating supply in the 11 days since staking went live. Staked XTEN sets your League tier, from Pawn at 500 XTEN to King at 5,000,000 XTEN. Your tier sets your trading fee discount, Vault Extra Yield Boost and affiliate multiplier. Staked XTEN accrues rewards daily..",
+      "url": "https://x.com/extendedapp/status/2131095564767183080",
+      "words": [
+       "rewards"
+      ]
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "x_post",
+     "title": "Extended 공식 X: 100,000,000 XTEN staked. That's roughly 35.7% of the circulating supply in the 11 days since staking went live. Staked X",
+     "ts": 1796927751,
+     "venue": "extended"
+    },
+    {
+     "detail": "https://x.com/extendedapp/status/2131095566637736028",
+     "family": "S2",
+     "grade": "WATCH",
+     "id": "8c7c5b60a6a0",
+     "ref": {
+      "label": "공식 X",
+      "text": "R to @extendedapp: Beware of fake XTEN tokens and fake claim sites. The only official XTEN contract on Arc is 0x10DEDcBc9601aeC2A941EDbB4D13FcA7Fc820f38. Crypto-asset marketing communication. XTEN white paper: http://docs.extended.exchange/extended-resources/xten/issuer-and-white-paper. Offeror: Extended Ecosystem Limited, legal@extended.exchange, +1 284 394 4030. This crypto-asset marketing commu.",
+      "url": "https://x.com/extendedapp/status/2131095566637736028",
+      "words": [
+       "claim"
+      ]
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "x_post",
+     "title": "Extended 공식 X: R to @extendedapp: Beware of fake XTEN tokens and fake claim sites. The only official XTEN contract on Arc is 0x10DEDcBc",
+     "ts": 1796927751,
+     "venue": "extended"
+    },
+    {
      "detail": "https://t.me/extended_updates/421",
      "family": "S2",
      "grade": "WATCH",
@@ -10046,6 +10083,46 @@
      "signal": "telegram_post",
      "title": "Extended 공식 텔레그램: Extended x Circle Strategic Partnership Extended and Circle have formalised a strategic partnership. The agreement cover",
      "ts": 1796922160,
+     "venue": "extended"
+    },
+    {
+     "detail": "https://x.com/extendedapp/status/2131071547700056079",
+     "family": "S2",
+     "grade": "WATCH",
+     "id": "2e40a512fe90",
+     "ref": {
+      "label": "공식 X",
+      "text": "R to @extendedapp: XTEN purchases are subject to conditions as set out in the disclosure: https://docs.extended.exchange/extended-resources/xten/issuer-and-white-paper Beware of fake XTEN tokens and fake claim sites. The only official XTEN contract on Arc is 0x10DEDcBc9601aeC2A941EDbB4D13FcA7Fc820f38. Crypto-asset marketing communication. XTEN white paper: http://docs.extended.exchange/extended-re.",
+      "url": "https://x.com/extendedapp/status/2131071547700056079",
+      "words": [
+       "claim"
+      ]
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "x_post",
+     "title": "Extended 공식 X: R to @extendedapp: XTEN purchases are subject to conditions as set out in the disclosure: https://docs.extended.exchange",
+     "ts": 1796922025,
+     "venue": "extended"
+    },
+    {
+     "detail": "https://x.com/extendedapp/status/2131071545028296885",
+     "family": "S2",
+     "grade": "WATCH",
+     "id": "21aa69b272c7",
+     "ref": {
+      "label": "공식 X",
+      "text": "Extended and @circle are partnering: Settlement: Extended has settled on @arc since 22 October 2026. Collateral: Traders on Extended are able to post margin in Circle-issued assets, starting with USDC, EURC and cirBTC. XTEN: XTEN, the native token of the Extended exchange, was minted and distributed on Arc with native support for Circle's Cross-Chain Transfer Protocol (CCTP), the first third-party.",
+      "url": "https://x.com/extendedapp/status/2131071545028296885",
+      "words": [
+       "distributed"
+      ]
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "x_post",
+     "title": "Extended 공식 X: Extended and @circle are partnering: Settlement: Extended has settled on @arc since 22 October 2026. Collateral: Traders",
+     "ts": 1796922024,
      "venue": "extended"
     },
     {
@@ -10332,29 +10409,29 @@
    "site": "https://app.extended.exchange",
    "sources": {
     "docs": {
-     "at": 1796944111,
+     "at": 1796945904,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796944111,
+     "at": 1796945904,
      "note": "58건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796944111,
+     "at": 1796945904,
      "note": "열린 시장 6개",
      "ok": true
     },
     "telegram": {
-     "at": 1796944111,
+     "at": 1796945904,
      "note": "20건",
      "ok": true
     },
     "x:extendedapp": {
-     "at": 1796944111,
-     "err": "X 수집 실패: https://xcancel.com/extendedapp/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/extendedapp/statuses → HTTP 404",
-     "ok": false
+     "at": 1796945904,
+     "note": "20건",
+     "ok": true
     }
    },
    "sources_all": 2,
@@ -10502,37 +10579,37 @@
    "level": "WATCH",
    "links": {},
    "name": "Variational",
-   "odds": "토큰 출시 확률 12/31까지 75%",
+   "odds": "토큰 출시 확률 12/31까지 69%",
    "rh_supply_hist": null,
    "site": "https://omni.variational.io",
    "sources": {
     "api_watch": {
-     "at": 1796944111,
+     "at": 1796945904,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1796944111,
+     "at": 1796945904,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796944111,
-     "note": "27건",
+     "at": 1796945904,
+     "note": "26건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796944111,
+     "at": 1796945904,
      "note": "열린 시장 12개",
      "ok": true
     },
     "telegram": {
-     "at": 1796944111,
+     "at": 1796945904,
      "note": "20건",
      "ok": true
     },
     "x:variational_io": {
-     "at": 1796944111,
+     "at": 1796945904,
      "err": "X 수집 실패: https://xcancel.com/variational_io/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/variational_io/statuses → HTTP 404",
      "ok": false
     }
@@ -10612,29 +10689,29 @@
    "site": "https://app.pacifica.fi",
    "sources": {
     "ann": {
-     "at": 1796944111,
+     "at": 1796945904,
      "note": "3건",
      "ok": true
     },
     "docs": {
-     "at": 1796944111,
+     "at": 1796945904,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796944111,
-     "note": "23건",
+     "at": 1796945904,
+     "note": "24건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796944111,
+     "at": 1796945904,
      "note": "열린 시장 13개",
      "ok": true
     },
     "x:pacifica_fi": {
-     "at": 1796944111,
-     "err": "X 수집 실패: https://xcancel.com/pacifica_fi/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/pacifica_fi/statuses → HTTP 404",
-     "ok": false
+     "at": 1796945904,
+     "note": "20건",
+     "ok": true
     }
    },
    "sources_all": 2,
@@ -10681,27 +10758,27 @@
    "site": "https://app.txflow.com",
    "sources": {
     "api_watch": {
-     "at": 1796944111,
+     "at": 1796945904,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1796944111,
+     "at": 1796945904,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796944111,
+     "at": 1796945904,
      "note": "18건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796944111,
+     "at": 1796945904,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:TxFlow_L1": {
-     "at": 1796944111,
+     "at": 1796945904,
      "err": "X 수집 실패: https://xcancel.com/TxFlow_L1/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/TxFlow_L1/statuses → HTTP 404",
      "ok": false
     }
@@ -10768,22 +10845,22 @@
    "site": "https://www.hello.trade",
    "sources": {
     "docs": {
-     "at": 1796944111,
+     "at": 1796945904,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796944111,
-     "note": "7건",
+     "at": 1796945904,
+     "note": "6건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796944111,
+     "at": 1796945904,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:hellotradeapp": {
-     "at": 1796944111,
+     "at": 1796945904,
      "err": "X 수집 실패: https://xcancel.com/hellotradeapp/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/hellotradeapp/statuses → HTTP 404",
      "ok": false
     }
@@ -10807,17 +10884,17 @@
    "site": "https://titanx.cc",
    "sources": {
     "docs": {
-     "at": 1796944111,
+     "at": 1796945904,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796944111,
+     "at": 1796945904,
      "note": "5건",
      "ok": true
     },
     "x:TitanExchange_": {
-     "at": 1796944111,
+     "at": 1796945904,
      "err": "X 수집 실패: https://xcancel.com/TitanExchange_/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/TitanExchange_/statuses → HTTP 404",
      "ok": false
     }
@@ -10941,27 +11018,27 @@
    "level": "ALERT",
    "links": {},
    "name": "RISEx",
-   "odds": "토큰 출시 확률 12/31까지 2% · 27년 6/30까지 44% · 27년 12/31까지 60%",
+   "odds": "토큰 출시 확률 12/31까지 2% · 27년 6/30까지 42% · 27년 12/31까지 60%",
    "rh_supply_hist": null,
    "site": "https://www.rise.trade",
    "sources": {
     "docs": {
-     "at": 1796944111,
+     "at": 1796945904,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796944111,
+     "at": 1796945904,
      "note": "21건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796944111,
+     "at": 1796945904,
      "note": "열린 시장 3개",
      "ok": true
     },
     "x:risextrade": {
-     "at": 1796944111,
+     "at": 1796945904,
      "err": "X 수집 실패: https://xcancel.com/risextrade/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/risextrade/statuses → HTTP 404",
      "ok": false
     }
