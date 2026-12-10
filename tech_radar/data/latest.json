@@ -1,55 +1,127 @@
 {
- "as_of_kst": "2026-12-11 07:43",
- "candidates": 304,
- "inbox": {
-  "l2": [
-   "arxiv:2612.15189"
-  ],
-  "ocr": [
-   "arxiv:2612.14386",
-   "arxiv:2612.14922",
-   "arxiv:2612.14284",
-   "gh-pr:vllm-project/vllm#73404",
-   "gh-rel:docling-project/docling@v2.158.0",
-   "gh-rel:opendatalab/MinerU@mineru-4.4.3-released"
-  ],
-  "swarm": [
-   "arxiv:2612.14735",
-   "arxiv:2612.14827",
-   "arxiv:2612.14393",
-   "gh-rel:langchain-ai/langgraph@1.3.2"
-  ],
-  "tools": [
-   "arxiv:2612.14029",
-   "arxiv:2612.15274",
-   "arxiv:2612.15271"
-  ],
-  "vlm": [
-   "arxiv:2612.14091"
-  ]
- },
- "mode": "normal",
- "stage": "collect",
- "status": {
-  "arxiv": {
-   "errors": [],
-   "fail": 0,
-   "ok": 6
+ "as_of_kst": "2026-12-11 08:01",
+ "brief": {
+  "l2": {
+   "dropped": [],
+   "kept": [
+    [
+     "arxiv:2612.15189",
+     4
+    ]
+   ],
+   "pending": []
   },
-  "github": {
-   "errors": [],
-   "fail": 0,
-   "ok": 31
+  "ocr": {
+   "dropped": [
+    [
+     "gh-pr:vllm-project/vllm#73404",
+     "SM12x 한정 속도 개선"
+    ],
+    [
+     "gh-rel:docling-project/docling@v2.158.0",
+     "버그 수정 위주"
+    ],
+    [
+     "gh-rel:opendatalab/MinerU@mineru-4.4.3-released",
+     "글꼴 매핑 버그 수정"
+    ]
+   ],
+   "kept": [
+    [
+     "arxiv:2612.14386",
+     4
+    ],
+    [
+     "arxiv:2612.14922",
+     4
+    ],
+    [
+     "arxiv:2612.14284",
+     3
+    ]
+   ],
+   "pending": []
   },
-  "hf": {
-   "errors": [],
-   "fail": 0,
-   "ok": 57
+  "swarm": {
+   "dropped": [
+    [
+     "arxiv:2612.14735",
+     "정확도 이점 없음"
+    ],
+    [
+     "arxiv:2612.14827",
+     "앱 사용 예측 특화"
+    ],
+    [
+     "arxiv:2612.14393",
+     "공중전 RL 정책"
+    ],
+    [
+     "gh-rel:langchain-ai/langgraph@1.3.2",
+     "소규모 기능·수정"
+    ]
+   ],
+   "kept": [],
+   "pending": []
   },
-  "papers": {
-   "errors": [],
-   "fail": 0,
-   "ok": 0
+  "tools": {
+   "dropped": [],
+   "kept": [
+    [
+     "arxiv:2612.15274",
+     4
+    ],
+    [
+     "arxiv:2612.15271",
+     4
+    ],
+    [
+     "arxiv:2612.14029",
+     3
+    ]
+   ],
+   "pending": []
+  },
+  "vlm": {
+   "dropped": [],
+   "kept": [
+    [
+     "arxiv:2612.14091",
+     3
+    ]
+   ],
+   "pending": []
   }
- }
+ },
+ "briefs_by": "claude-scheduled",
+ "inbox_date": "2026-12-11",
+ "messages": [
+  "<b>OCR·문서 파싱 신기술</b> · 12/11(금)\n후보 7건 중 3건 선별\n기준표: OmniDocBench v1.6_full 1위 PaddleOCR-VL-1.8 Overall 97.43 (12/07 갱신)\n\n<b>1. UniTabBank: A Large Scale Multi-Lingual, Multi-Layout, Multi-Type, Multi-Format Dataset for Table Detection</b> · 발표 12/09 · cs.CV · page image\n무엇 — 28개 언어·스캔·촬영·PDF 문서 55,443쪽에 표 82,114개를 주석한 표 검출 데이터셋 UniTabBank와 YOLO 기반 검출기 UniTabDet\nSOTA 대비 — UniTabDet가 표 검출 벤치 9개 중 8개에서 기존 SOTA 방법을 앞섬, 초록에 점수 없음(자체 발표)\n핵심 차이 — 언어·레이아웃·문서 종류·형식을 한 데이터셋에 섞어, 교차 벤치 평가에서 기존 데이터셋보다 일반화가 높음을 보임\n우리 과제 — 한국어가 포함되고 HF 데이터셋이 Apache 라이선스라 사내 레이아웃 검출기의 한국어 표 검출 학습·평가에 쓸 만함, 검출기 코드 라이선스는 확인 필요\n<a href=\"https://arxiv.org/abs/2612.14386\">논문</a>\n\n<b>2. CzurDoc: A Two-Stage Multitask Pipeline for Document Rectification and Mode-Conditioned Enhancement</b> · 발표 12/09 · cs.CV · OmniDocBench · page image\n무엇 — 문서 사진의 휘어짐·조명·손가락 가림을 예측해 펴고 보정하는 2단계 OCR 전처리 CzurDoc(DocPriorNet+CMUNet), Small 모델 공개\nSOTA 대비 — Wild-OmniDocBench에서 시험한 OCR 모두 상승, PaddleOCR-VL-1.8+CzurDoc 91.81로 v1.5 기준 공개 방법 1위(자체 발표)\n핵심 차이 — 기하·조명·손가락 사전정보를 한 번에 예측해 원본에 정렬하고, sparse MoE로 OCR용·열람용 렌더링 모드를 한 모델에서 전환\n우리 과제 — 사진·휘어진 스캔 문서를 OCR 모델 교체 없이 앞단에서 보정해 정확도를 올리는 방식, 모델 라이선스·한국어 문서 효과는 확인 필요\n<a href=\"https://arxiv.org/abs/2612.14922\">논문</a>\n\n<b>3. Layout Complexity Does Not Predict Extraction Loss: A Pre-Registered Test of a Routing Signal for Small and L…</b> · 발표 12/09 · cs.AI · Docling\n무엇 — PDF를 텍스트 추출+SLM 경로와 OCR·VLM 경로로 나눌 때 레이아웃 복잡도가 라우팅 신호가 되는지 사전 등록 실험으로 검증(PDF 90개)\nSOTA 대비 — MSRI 레이아웃 점수는 사람 판정 kappa 0.38(3B VLM 0.06)이나 pdfplumber 텍스트 손실과 rho -0.22로 예측 실패(자체 발표)\n핵심 차이 — arXiv 논문은 단어 사이 공백 누락으로 텍스트 중앙값 51%를 잃는 등 손실이 복잡도와 무관해, 추출 품질을 직접 재는 신호를 먼저 쓰자고 제안\n우리 과제 — 사내 문서 파이프라인에서 텍스트층 추출과 OCR·VLM 경로를 가를 때 레이아웃 복잡도 대신 추출 결과 품질 검사를 기준으로 둬야 한다는 근거\n<a href=\"https://arxiv.org/abs/2612.14284\">논문</a>\n\n제외 3건: vllm #73404 [Perf][Kernel] Prefer Tri…(SM12x 한정 속도 개선) · docling v2.158.0(버그 수정 위주) · MinerU mineru-4.4.3-released(글꼴 매핑 버그 수정)",
+  "<b>L2 시맨틱 라우팅 신기술</b> · 12/11(금)\n후보 1건 중 1건 선별\n기준표: RouterArena 1위 Divyam Acc-Cost Arena 77.19\n\n<b>1. CoSTA: Conversation State-Aware Routing for Multi-Turn Assistants</b> · 발표 12/10 · cs.CL · model routing\n무엇 — 현재 메시지·이전 턴 요약·툴 사용 이력·턴 수를 입력으로 LoRA 미세조정한 오픈웨이트 라우터가 4단계 모델 티어를 고르는 CoSTA\nSOTA 대비 — 배포 라우터 2종 오프라인 재생에서 미조정 운영 라우터보다 티어 정확도 16.7%p 높고 CARS는 높고 추정 비용은 낮음(자체 발표)\n핵심 차이 — 최신 메시지만 보는 라우터와 달리 대화 상태를 넣어 15개 모델 중 13개에서 정확도가 오르고, 가격 척도 불변 지표 CARS로 오류·비용을 함께 평가\n우리 과제 — 멀티턴 사내 에이전트용 L2 라우터에 대화 요약·툴 이력을 입력으로 넣는 설계 근거, 공개 벤치 6,000건·모델 3종의 라이선스·한국어 성능은 확인 필요\n<a href=\"https://arxiv.org/abs/2612.15189\">논문</a>",
+  "<b>특화 VLM 신기술</b> · 12/11(금)\n후보 1건 중 1건 선별\n\n<b>1. CompActAD: Composition-Activated Nearest-Neighbor Matching for Language-Free Few-Shot Visual Anomaly Detection</b> · 발표 12/09 · cs.CV · anomaly detection · industrial inspection\n무엇 — 정상 이미지 몇 장만 쓰는 few-shot 이상 탐지에서 패치 최근접 매칭을 bag-of-visual-words로 넓힌 언어·학습 없는 CompActAD\nSOTA 대비 — AnomalyAgent 벤치 4-shot AUROC 79.83·F1-max 80.30, MLLM 기반 AnomalyAgent보다 +4.4%·+0.7%(자체 발표)\n핵심 차이 — 구조 이상용 패치 매칭에 논리 이상용 시각 단어 조합을 composition-activated gate로 더해, 프롬프트·텍스트 없이 MLLM 기반 방법을 앞섬\n우리 과제 — VLM을 쓰지 않는 기준선이지만 정상 샘플 몇 장으로 MLLM 에이전트를 앞서, 사내 검사용 특화 VLM이 넘어야 할 비교 기준으로 쓸 만함, 코드는 공개 예정\n<a href=\"https://arxiv.org/abs/2612.14091\">논문</a>",
+  "<b>연구개발·사무 특화 툴 신기술</b> · 12/11(금)\n후보 3건 중 3건 선별\n기준표: BFCL 1위 Claude-Opus-4-5-20251101 (FC) Overall Acc 77.47% (04/12 갱신)\n\n<b>1. Authorizing Agent Tool Calls on Clean Model State</b> · 발표 12/10 · cs.CR · tool call\n무엇 — LLM 서빙 계층에서 입력 토큰마다 출처를 태깅하고, 비신뢰 데이터를 읽은 뒤의 부작용 툴 호출은 깨끗한 상태가 같은 대상을 고를 때만 실행하는 Escrow\nSOTA 대비 — AgentDojo·AgentDyn(적응 공격 포함)에서 매 호출 확인과 같은 과제 완료, 공격자 대상 무승인 실행 없음, 확인 요청 15~19% 감소(자체 발표)\n핵심 차이 — 프레임워크를 신뢰 기반에서 빼고 서빙 엔진의 토큰 단위 호출만 써 SGLang·vLLM·llama.cpp에서 수정 없이 동작, 처리량은 최강 기준선 12% 이내\n우리 과제 — 메일·문서를 읽는 사내 사무 에이전트의 간접 프롬프트 인젝션 방어를 vLLM 서빙 계층에 둘 수 있는 설계, 코드 공개 여부는 확인 필요\n<a href=\"https://arxiv.org/abs/2612.15274\">논문</a>\n\n<b>2. Cooperation Bench: Tools Are Easy, People Are Hard</b> · 발표 12/10 · cs.AI · tool call · office work\n무엇 — Scale AI의 사무 에이전트 벤치, 부재 직원 계정으로 실시간 응답하는 동료에게 묻고·기다리고·알려야 끝나는 과제 75개(공개 25개)\nSOTA 대비 — 여러 제공사 모델을 과제당 3회 돌려 최고 모델도 38.7%만 안정적으로 해결, 통과 런의 툴 호출 중앙값 217회(자체 발표)\n핵심 차이 — 툴 호출이 아니라 묻기·기다리기·알리기를 채점하고, 75개 중 69개 과제에서 가장 흔한 실패는 묻지 않는 것\n우리 과제 — 사내 사무 에이전트(메일·결재·일정) 평가에 툴 호출 성공률 외에 담당자 문의·대기·통보 단계를 넣어야 한다는 근거, 공개 과제 25개는 HF에 있음\n<a href=\"https://arxiv.org/abs/2612.15271\">논문</a>\n\n<b>3. DecodingTrust-Lab: A Unified Red-Teaming Platform for Scientific LLM Agents</b> · 발표 12/09 · cs.AI · Model Context Protocol · scientific tool\n무엇 — 실제 오픈소스 과학 툴 113개를 MCP 서버로 붙이고 CBRN 위험 정책 221개·과제 612개로 과학 에이전트를 레드팀하는 플랫폼·벤치 DT-Lab\nSOTA 대비 — 적응형 레드팀 에이전트로 프런티어 모델 4종 공격 성공률 16.2~60.1%, 연구 무결성 공격이 직접 위해보다 최대 3.2배 성공(자체 발표)\n핵심 차이 — 실제 DB 질의 기반 고특이 과제 423개와 시도마다 전략을 고치는 적응형 공격자를 두고, 공격 궤적 8,280개·레드팀 스킬 87개를 공개\n우리 과제 — 사내 연구개발 에이전트에 MCP 과학 툴을 붙일 때 연구 기록 위조 같은 무결성 공격까지 보안 점검 항목에 넣어야 한다는 근거\n<a href=\"https://arxiv.org/abs/2612.14029\">논문</a>"
+ ],
+ "sent": [
+  {
+   "at_kst": "08:01:17",
+   "message_id": 28,
+   "topic": "ocr"
+  },
+  {
+   "at_kst": "08:01:17",
+   "message_id": 29,
+   "topic": "l2"
+  },
+  {
+   "at_kst": "08:01:18",
+   "message_id": 30,
+   "topic": "vlm"
+  },
+  {
+   "at_kst": "08:01:18",
+   "message_id": 31,
+   "topic": "tools"
+  }
+ ],
+ "stage": "send"
 }
