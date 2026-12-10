@@ -1,7 +1,7 @@
 {
- "generated_at": 1796886516,
+ "generated_at": 1796888307,
  "levels": {
-  "arcus": "WATCH",
+  "arcus": "NONE",
   "extended": "ALERT",
   "hellotrade": "WATCH",
   "lighter-rh": "ALERT",
@@ -148,6 +148,10 @@
   [
    1796886516,
    "d"
+  ],
+  [
+   1796888307,
+   "d"
   ]
  ],
  "status": {
@@ -158,14 +162,14 @@
    "news": true,
    "polymarket": true,
    "telegram": true,
-   "x:arcus_xyz": false
+   "x:arcus_xyz": true
   },
   "extended": {
    "docs": true,
    "news": true,
    "polymarket": true,
    "telegram": true,
-   "x:extendedapp": false
+   "x:extendedapp": true
   },
   "hellotrade": {
    "docs": true,
@@ -184,14 +188,14 @@
    "rh_supply": true,
    "rh_transfers": true,
    "x:Lighter_xyz": true,
-   "x:vnovakovski": false
+   "x:vnovakovski": true
   },
   "pacifica": {
    "ann": true,
    "docs": true,
    "news": true,
    "polymarket": true,
-   "x:pacifica_fi": false
+   "x:pacifica_fi": true
   },
   "qfex": {
    "docs": true,
@@ -212,8 +216,8 @@
    "x:TitanExchange_": true
   },
   "txflow": {
-   "api_watch": true,
-   "docs": true,
+   "api_watch": false,
+   "docs": false,
    "news": true,
    "polymarket": true,
    "x:TxFlow_L1": true
