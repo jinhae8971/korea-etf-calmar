@@ -1,13 +1,23 @@
 {
  "fail_streak": 0,
  "heartbeat": "2026-12",
- "outbox": null,
- "outbox_log": [],
+ "outbox": {
+  "created": 1796956712,
+  "id": "18491caa1f78",
+  "kind": "alert",
+  "level": "ALERT",
+  "text": "🟡 <b>퍼프덱스 레이더 · Arcus 경보</b>\n12/11(금) 11:38 감지 · 공식 문서\n알려진 상태: 토큰 없음(공식 FAQ) · 시즌1 진행 중(주 25만 pt, 종료일 미정 — 늦어도 2027 상반기) · 시즌0 포인트는 배분됐지만 비공개\n\n<b>무슨 일</b>\n공식 문서 '토큰 FAQ' 답변이 바뀜\n  <i>“---”</i>\n\n<b>의미</b>\n전환·TGE 일정이 공식 문서에 들어가기 시작했다는 뜻일 수 있어요.\n다른 종류 근거(온체인·공식 문서·공식 발표·리더보드·앱 중)가 7일 안에 하나 더 나오면 '임박'으로 올려요.\n\n<b>해제 조건</b>\n토큰·일정과 무관한 문구 수정으로 확인되면 해제\n\n<a href=\"https://help.arcus.xyz/faq/general-faq/general/does-arcus-have-a-token\">원문</a> · <a href=\"https://jinhae8971.github.io/korea-etf-calmar/perp-dex-radar/\">대시보드</a>"
+ },
+ "outbox_log": [
+  {
+   "created": 1796956712,
+   "id": "18491caa1f78",
+   "kind": "alert",
+   "level": "ALERT",
+   "text": "🟡 <b>퍼프덱스 레이더 · Arcus 경보</b>\n12/11(금) 11:38 감지 · 공식 문서\n알려진 상태: 토큰 없음(공식 FAQ) · 시즌1 진행 중(주 25만 pt, 종료일 미정 — 늦어도 2027 상반기) · 시즌0 포인트는 배분됐지만 비공개\n\n<b>무슨 일</b>\n공식 문서 '토큰 FAQ' 답변이 바뀜\n  <i>“---”</i>\n\n<b>의미</b>\n전환·TGE 일정이 공식 문서에 들어가기 시작했다는 뜻일 수 있어요.\n다른 종류 근거(온체인·공식 문서·공식 발표·리더보드·앱 중)가 7일 안에 하나 더 나오면 '임박'으로 올려요.\n\n<b>해제 조건</b>\n토큰·일정과 무관한 문구 수정으로 확인되면 해제\n\n<a href=\"https://help.arcus.xyz/faq/general-faq/general/does-arcus-have-a-token\">원문</a> · <a href=\"https://jinhae8971.github.io/korea-etf-calmar/perp-dex-radar/\">대시보드</a>"
+  }
+ ],
  "runs": [
-  [
-   1796783908,
-   "d"
-  ],
   [
    1796785714,
    "d"
@@ -247,6 +257,10 @@
   [
    1796954914,
    "d"
+  ],
+  [
+   1796956712,
+   "d"
   ]
  ],
  "scope": [
@@ -290,14 +304,14 @@
     "tiers.3": "Silver",
     "tiers.4": "Bronze"
    },
-   "calm_since": 1796888307,
+   "calm_since": null,
    "cursors": {},
    "doc_moves": {},
    "docs": {
     "https://help.arcus.xyz/faq/general-faq/general/does-arcus-have-a-token.md": {
-     "changed": 1792803347,
-     "hash": "bdab141504acfa90",
-     "text": "# Does Arcus have a token?\n\nNo, Arcus does not currently have a token.",
+     "changed": 1796956712,
+     "hash": "6ba841c6fd7994a2",
+     "text": "---\nagent:\n  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.\n  endpoint: https://help.arcus.xyz/.well-known/search?q={query}\n  method: GET\n  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/\n---\n\n# Does Arcus have a token?\n\nNo, Arcus does not currently have a token.",
      "url": "https://help.arcus.xyz/faq/general-faq/general/does-arcus-have-a-token.md"
     },
     "https://help.arcus.xyz/llms.txt": {
@@ -419,14 +433,39 @@
      "title": "뉴스: Arcus Airdrop Guide: How to Prepare for the Token Launch - UseTheBitcoin",
      "ts": 1796281718,
      "venue": "arcus"
+    },
+    {
+     "detail": "---",
+     "family": "S2",
+     "grade": "ALERT",
+     "id": "50daf7fd8697",
+     "ref": {
+      "added": [
+       "---",
+       "agent:",
+       "instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown."
+      ],
+      "name": "토큰 FAQ",
+      "url": "https://help.arcus.xyz/faq/general-faq/general/does-arcus-have-a-token.md",
+      "watch_any": true,
+      "words": []
+     },
+     "refute": "토큰·일정과 무관한 문구 수정으로 확인되면 해제",
+     "refuted": false,
+     "signal": "doc_keyword",
+     "title": "공식 문서 '토큰 FAQ' 답변이 바뀜",
+     "ts": 1796956712,
+     "venue": "arcus"
     }
    ],
    "frontend": null,
-   "groups": [],
+   "groups": [
+    "docs"
+   ],
    "js": null,
    "large_hist": [],
    "lb_hist": [],
-   "level": "NONE",
+   "level": "ALERT",
    "news_seen": [
     "00b1be05fd19",
     "01ecea61dd4a",
@@ -530,9 +569,11 @@
     "fa3b87e04b3a",
     "fb506e9ce2da"
    ],
-   "notified": "NONE",
-   "notified_at": null,
-   "notified_ids": [],
+   "notified": "ALERT",
+   "notified_at": 1796956712,
+   "notified_ids": [
+    "50daf7fd8697"
+   ],
    "odds": {},
    "odds_titles": {},
    "pm_seen": [],
@@ -786,37 +827,37 @@
    },
    "status": {
     "api": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "항목 19개",
      "ok": true
     },
     "blog": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "30건",
      "ok": true
     },
     "docs": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796954914,
-     "note": "31건",
+     "at": 1796956712,
+     "note": "32건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "열린 시장 0개",
      "ok": true
     },
     "telegram": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "20건",
      "ok": true
     },
     "x:arcus_xyz": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "18건",
      "ok": true
     }
@@ -2878,10 +2919,6 @@
     ],
     "extended-listed-on-bybit-within-30-days-of-tge": [
      [
-      1795747109,
-      40.0
-     ],
-     [
       1795765113,
       40.5
      ],
@@ -3675,10 +3712,6 @@
      ]
     ],
     "extended-listed-on-coinbase-within-30-days-of-tge": [
-     [
-      1795747109,
-      60.0
-     ],
      [
       1795748906,
       62.0
@@ -5152,10 +5185,6 @@
     ],
     "extended-listed-on-revolut-within-30-days-of-tge": [
      [
-      1795747109,
-      7.7
-     ],
-     [
       1795748906,
       7.6
      ],
@@ -6522,27 +6551,27 @@
    },
    "status": {
     "docs": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "56건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "열린 시장 6개",
      "ok": true
     },
     "telegram": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "20건",
      "ok": true
     },
     "x:extendedapp": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "20건",
      "ok": true
     }
@@ -6743,24 +6772,24 @@
    },
    "status": {
     "docs": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796954914,
-     "note": "6건",
+     "at": 1796956712,
+     "note": "7건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:hellotradeapp": {
-     "at": 1796954914,
-     "err": "X 수집 실패: https://xcancel.com/hellotradeapp/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/hellotradeapp/statuses → HTTP 404",
-     "ok": false
+     "at": 1796956712,
+     "note": "20건",
+     "ok": true
     }
    }
   },
@@ -7179,8 +7208,8 @@
    "api_flat": null,
    "calm_since": null,
    "cursors": {
-    "eth": 26603880,
-    "rh": 135177366
+    "eth": 26604030,
+    "rh": 135194082
    },
    "doc_moves": {
     "https://docs.lighter.xyz/points-program.md": {
@@ -10961,11 +10990,6 @@
     }
    ],
    "lb_hist": [
-    [
-     1794641899,
-     298744.625,
-     72823.68
-    ],
     [
      1794643706,
      298764.465,
@@ -14960,6 +14984,11 @@
      1796954914,
      377666.617,
      103762.25
+    ],
+    [
+     1796956712,
+     377673.649,
+     103766.44
     ]
    ],
    "level": "ALERT",
@@ -15304,10 +15333,6 @@
    "odds_titles": {},
    "pm_seen": [],
    "rh_supply_hist": [
-    [
-     1795747109,
-     528568.26
-    ],
     [
      1795748906,
      528568.26
@@ -17075,6 +17100,10 @@
     [
      1796954914,
      546359.87
+    ],
+    [
+     1796956712,
+     546359.87
     ]
    ],
    "seeded": true,
@@ -17260,57 +17289,57 @@
    },
    "status": {
     "ann": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "21건",
      "ok": true
     },
     "board": {
-     "at": 1796954914,
-     "note": "상위 10명 합계 377,667",
+     "at": 1796956712,
+     "note": "상위 10명 합계 377,674",
      "ok": true
     },
     "docs": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "4/4 페이지",
      "ok": true
     },
     "eth_transfers": {
-     "at": 1796954914,
-     "note": "149블록 · 대량 0건",
+     "at": 1796956712,
+     "note": "150블록 · 대량 0건",
      "ok": true
     },
     "frontend": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "모듈 180 · API 159",
      "ok": true
     },
     "news": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "143건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "열린 시장 0개",
      "ok": true
     },
     "rh_supply": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "546,360 LIT",
      "ok": true
     },
     "rh_transfers": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "대량 0건",
      "ok": true
     },
     "x:Lighter_xyz": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "13건",
      "ok": true
     },
     "x:vnovakovski": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "20건",
      "ok": true
     }
@@ -18263,6 +18292,10 @@
      [
       1796951314,
       2.2
+     ],
+     [
+      1796956712,
+      2.1
      ]
     ],
     "pacifica-fdv-above-1b-one-day-after-launch-995-562": [
@@ -22983,13 +23016,13 @@
      [
       1796954914,
       70.5
+     ],
+     [
+      1796956712,
+      70.0
      ]
     ],
     "will-pacifica-launch-a-token-by-june-30-2027": [
-     [
-      1795747109,
-      54.5
-     ],
      [
       1795770510,
       53.5
@@ -24754,34 +24787,35 @@
      "df22602ecc5f",
      "336338f521cc",
      "712e56c5f5dc",
-     "4e0d2e9db1cb"
+     "4e0d2e9db1cb",
+     "bfe502ed13c8"
     ]
    },
    "status": {
     "ann": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "3건",
      "ok": true
     },
     "docs": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796954914,
-     "note": "23건",
+     "at": 1796956712,
+     "note": "24건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "열린 시장 13개",
      "ok": true
     },
     "x:pacifica_fi": {
-     "at": 1796954914,
-     "err": "X 수집 실패: https://xcancel.com/pacifica_fi/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/pacifica_fi/statuses → HTTP 404",
-     "ok": false
+     "at": 1796956712,
+     "note": "20건",
+     "ok": true
     }
    }
   },
@@ -28008,6 +28042,10 @@
      [
       1796954914,
       28.5
+     ],
+     [
+      1796956712,
+      28.0
      ]
     ],
     "qfex-fdv-above-50m-one-day-after-launch": [
@@ -29540,6 +29578,10 @@
      [
       1796953114,
       63.0
+     ],
+     [
+      1796956712,
+      65.5
      ]
     ],
     "will-qfex-launch-a-token-by-december-31-2026": [
@@ -30866,6 +30908,10 @@
      [
       1796953114,
       35.5
+     ],
+     [
+      1796956712,
+      35.0
      ]
     ],
     "will-qfex-launch-a-token-by-march-31-2027": [
@@ -31359,10 +31405,6 @@
      ]
     ],
     "will-qfex-launch-a-token-by-september-30-2027": [
-     [
-      1795747109,
-      37.0
-     ],
      [
       1795748906,
       36.0
@@ -32138,6 +32180,10 @@
      [
       1796954914,
       33.5
+     ],
+     [
+      1796956712,
+      33.0
      ]
     ]
    },
@@ -32311,27 +32357,27 @@
    },
    "status": {
     "docs": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "3/3 페이지",
      "ok": true
     },
     "feed": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "18건",
      "ok": true
     },
     "news": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "22건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "열린 시장 11개",
      "ok": true
     },
     "x:QFEX": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "20건",
      "ok": true
     }
@@ -34135,24 +34181,24 @@
    },
    "status": {
     "docs": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "22건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "열린 시장 3개",
      "ok": true
     },
     "x:risextrade": {
-     "at": 1796954914,
-     "err": "X 수집 실패: https://xcancel.com/risextrade/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/risextrade/statuses → HTTP 404",
-     "ok": false
+     "at": 1796956712,
+     "note": "20건",
+     "ok": true
     }
    }
   },
@@ -35648,19 +35694,19 @@
    },
    "status": {
     "docs": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "5건",
      "ok": true
     },
     "x:TitanExchange_": {
-     "at": 1796954914,
-     "err": "X 수집 실패: https://xcancel.com/TitanExchange_/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/TitanExchange_/statuses → HTTP 404",
-     "ok": false
+     "at": 1796956712,
+     "note": "9건",
+     "ok": true
     }
    }
   },
@@ -35671,7 +35717,7 @@
    "api_watch": {
     "pages": {
      "https://docs.txflow.com/api/exchange.md": {
-      "at": 1796953114,
+      "at": 1796956712,
       "state": "closed"
      }
     },
@@ -36046,29 +36092,29 @@
    },
    "status": {
     "api_watch": {
-     "at": 1796954914,
-     "err": "공식 문서를 읽지 못했어요",
-     "ok": false
+     "at": 1796956712,
+     "note": "아직 공개 전",
+     "ok": true
     },
     "docs": {
-     "at": 1796954914,
-     "err": "전 페이지 실패",
-     "ok": false
+     "at": 1796956712,
+     "note": "3/3 페이지",
+     "ok": true
     },
     "news": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "17건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:TxFlow_L1": {
-     "at": 1796954914,
-     "err": "X 수집 실패: https://xcancel.com/TxFlow_L1/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/TxFlow_L1/statuses → HTTP 404",
-     "ok": false
+     "at": 1796956712,
+     "note": "20건",
+     "ok": true
     }
    }
   },
@@ -36079,11 +36125,11 @@
    "api_watch": {
     "pages": {
      "https://docs.variational.io/technical-documentation/api.md": {
-      "at": 1796954914,
+      "at": 1796956712,
       "state": "closed"
      },
      "https://help.variational.io/en/articles/14766804-variational-api-access": {
-      "at": 1796954914,
+      "at": 1796956712,
       "state": "closed"
      }
     },
@@ -37529,6 +37575,10 @@
      [
       1796954914,
       98.5
+     ],
+     [
+      1796956712,
+      98.9
      ]
     ],
     "variational-fdv-above-1b-one-day-after-launch-636-229-681": [
@@ -40417,13 +40467,13 @@
      [
       1796951314,
       3.1
+     ],
+     [
+      1796956712,
+      3.2
      ]
     ],
     "variational-fdv-above-4b-one-day-after-launch-174-657-695": [
-     [
-      1795747109,
-      3.7
-     ],
      [
       1795757913,
       3.6
@@ -41143,10 +41193,6 @@
     ],
     "variational-fdv-above-800m-one-day-after-launch-842-835-884": [
      [
-      1795747109,
-      72.5
-     ],
-     [
       1795770510,
       72.5
      ],
@@ -41584,10 +41630,6 @@
      ]
     ],
     "will-variational-launch-a-token-by-december-31-2026-577-621": [
-     [
-      1796171901,
-      80.1
-     ],
      [
       1796175514,
       79.1
@@ -42383,6 +42425,10 @@
      [
       1796953114,
       67.9
+     ],
+     [
+      1796956712,
+      67.0
      ]
     ]
    },
@@ -42671,34 +42717,34 @@
    },
    "status": {
     "api_watch": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "26건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "열린 시장 12개",
      "ok": true
     },
     "telegram": {
-     "at": 1796954914,
+     "at": 1796956712,
      "note": "20건",
      "ok": true
     },
     "x:variational_io": {
-     "at": 1796954914,
-     "err": "X 수집 실패: https://xcancel.com/variational_io/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/variational_io/statuses → HTTP 404",
-     "ok": false
+     "at": 1796956712,
+     "note": "20건",
+     "ok": true
     }
    }
   }
