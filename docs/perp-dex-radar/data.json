@@ -1,7 +1,32 @@
 {
- "generated_at": 1796981906,
+ "generated_at": 1796983712,
  "name": "퍼프덱스 레이더",
  "recent_all": [
+  {
+   "detail": "Effective volume combines maker/taker credits and product weights. Each trade side contributes:",
+   "family": "S2",
+   "grade": "WATCH",
+   "id": "645d9cea11e5",
+   "ref": {
+    "added": [
+     "Effective volume combines maker/taker credits and product weights. Each trade side contributes:",
+     "* **100% of notional** for nonzero-fee taker fills",
+     "* **20% of notional** for nonzero-fee maker fills",
+     "* **0%** for zero-fee trade sides",
+     "Product weights then apply to that credited volume:"
+    ],
+    "name": "수수료·보상",
+    "removed": 4,
+    "url": "https://docs.qfex.com/qfex/fees.md"
+   },
+   "refute": "",
+   "refuted": false,
+   "signal": "doc_change",
+   "title": "공식 문서 '수수료·보상' 문구 변경",
+   "ts": 1796983712,
+   "venue": "qfex",
+   "venue_name": "QFEX"
+  },
   {
    "detail": "0x073f5644 → 0x91d40e48",
    "family": "S1",
@@ -5125,42 +5150,9 @@
    "ts": 1795471708,
    "venue": "lighter-rh",
    "venue_name": "Lighter RH"
-  },
-  {
-   "detail": "Fix",
-   "family": "S2",
-   "grade": "WATCH",
-   "id": "5efadb1cf407",
-   "ref": {
-    "added": [
-     "Fix",
-     "**Return the withdrawable balance when an older balance snapshot is current.**",
-     "Endpoints: `GET /user/withdrawable-balance`.",
-     "The endpoint can now calculate the amount from a current balance snapshot that does not include a precomputed withdrawable balance. Missing or stale snapshots still return HTTP 503.",
-     "**23rd November 2026**"
-    ],
-    "name": "변경 기록",
-    "removed": 0,
-    "url": "https://docs.qfex.com/websocket/changelog.md"
-   },
-   "refute": "",
-   "refuted": false,
-   "signal": "doc_change",
-   "title": "공식 문서 '변경 기록' 문구 변경",
-   "ts": 1795471708,
-   "venue": "qfex",
-   "venue_name": "QFEX"
   }
  ],
  "runs": [
-  [
-   1796895514,
-   "d"
-  ],
-  [
-   1796897311,
-   "d"
-  ],
   [
    1796898145,
    "s"
@@ -5280,6 +5272,10 @@
   [
    1796981906,
    "d"
+  ],
+  [
+   1796983712,
+   "d"
   ]
  ],
  "venues": [
@@ -5323,39 +5319,39 @@
    "site": "https://app.arcus.xyz/rewards",
    "sources": {
     "api": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "항목 19개",
      "ok": true
     },
     "blog": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "30건",
      "ok": true
     },
     "docs": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796981906,
-     "note": "30건",
+     "at": 1796983712,
+     "note": "31건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "열린 시장 0개",
      "ok": true
     },
     "telegram": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "20건",
      "ok": true
     },
     "x:arcus_xyz": {
-     "at": 1796981906,
-     "err": "X 수집 실패: https://xcancel.com/arcus_xyz/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/arcus_xyz/statuses → HTTP 404",
-     "ok": false
+     "at": 1796983712,
+     "note": "18건",
+     "ok": true
     }
    },
    "sources_all": 4,
@@ -5927,11 +5923,6 @@
    ],
    "id": "lighter-rh",
    "lb_hist": [
-    [
-     1795909103,
-     357079.074,
-     93362.195
-    ],
     [
      1795910916,
      357085.151,
@@ -7926,6 +7917,11 @@
      1796981906,
      377780.876,
      103827.88
+    ],
+    [
+     1796983712,
+     377791.5,
+     103833.55
     ]
    ],
    "level": "ALERT",
@@ -9704,62 +9700,66 @@
     [
      1796981906,
      546359.87
+    ],
+    [
+     1796983712,
+     546359.87
     ]
    ],
    "site": "https://robinhoodchain.lighter.xyz",
    "sources": {
     "ann": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "21건",
      "ok": true
     },
     "board": {
-     "at": 1796981906,
-     "note": "상위 10명 합계 377,781",
+     "at": 1796983712,
+     "note": "상위 10명 합계 377,792",
      "ok": true
     },
     "docs": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "4/4 페이지",
      "ok": true
     },
     "eth_transfers": {
-     "at": 1796981906,
-     "note": "149블록 · 대량 0건",
+     "at": 1796983712,
+     "note": "151블록 · 대량 0건",
      "ok": true
     },
     "frontend": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "모듈 180 · API 159",
      "ok": true
     },
     "news": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "143건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "열린 시장 0개",
      "ok": true
     },
     "rh_supply": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "546,360 LIT",
      "ok": true
     },
     "rh_transfers": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "대량 0건",
      "ok": true
     },
     "x:Lighter_xyz": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "13건",
      "ok": true
     },
     "x:vnovakovski": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "20건",
      "ok": true
     }
@@ -9772,6 +9772,30 @@
   {
    "api_watch": null,
    "events": [
+    {
+     "detail": "Effective volume combines maker/taker credits and product weights. Each trade side contributes:",
+     "family": "S2",
+     "grade": "WATCH",
+     "id": "645d9cea11e5",
+     "ref": {
+      "added": [
+       "Effective volume combines maker/taker credits and product weights. Each trade side contributes:",
+       "* **100% of notional** for nonzero-fee taker fills",
+       "* **20% of notional** for nonzero-fee maker fills",
+       "* **0%** for zero-fee trade sides",
+       "Product weights then apply to that credited volume:"
+      ],
+      "name": "수수료·보상",
+      "removed": 4,
+      "url": "https://docs.qfex.com/qfex/fees.md"
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "doc_change",
+     "title": "공식 문서 '수수료·보상' 문구 변경",
+     "ts": 1796983712,
+     "venue": "qfex"
+    },
     {
      "detail": "---",
      "family": "S2",
@@ -10116,27 +10140,27 @@
    "site": "https://www.qfex.com",
    "sources": {
     "docs": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "3/3 페이지",
      "ok": true
     },
     "feed": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "18건",
      "ok": true
     },
     "news": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "21건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "열린 시장 11개",
      "ok": true
     },
     "x:QFEX": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "20건",
      "ok": true
     }
@@ -10555,27 +10579,27 @@
    "site": "https://app.extended.exchange",
    "sources": {
     "docs": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "56건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "열린 시장 6개",
      "ok": true
     },
     "telegram": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "20건",
      "ok": true
     },
     "x:extendedapp": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "20건",
      "ok": true
     }
@@ -10725,37 +10749,37 @@
    "level": "WATCH",
    "links": {},
    "name": "Variational",
-   "odds": "토큰 출시 확률 12/31까지 68%",
+   "odds": "토큰 출시 확률 12/31까지 65%",
    "rh_supply_hist": null,
    "site": "https://omni.variational.io",
    "sources": {
     "api_watch": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796981906,
-     "note": "27건",
+     "at": 1796983712,
+     "note": "26건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "열린 시장 12개",
      "ok": true
     },
     "telegram": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "20건",
      "ok": true
     },
     "x:variational_io": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "20건",
      "ok": true
     }
@@ -10883,27 +10907,27 @@
    "site": "https://app.pacifica.fi",
    "sources": {
     "ann": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "3건",
      "ok": true
     },
     "docs": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "23건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "열린 시장 13개",
      "ok": true
     },
     "x:pacifica_fi": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "20건",
      "ok": true
     }
@@ -10952,33 +10976,33 @@
    "site": "https://app.txflow.com",
    "sources": {
     "api_watch": {
-     "at": 1796981906,
-     "err": "공식 문서를 읽지 못했어요",
-     "ok": false
+     "at": 1796983712,
+     "note": "아직 공개 전",
+     "ok": true
     },
     "docs": {
-     "at": 1796981906,
-     "err": "전 페이지 실패",
-     "ok": false
+     "at": 1796983712,
+     "note": "3/3 페이지",
+     "ok": true
     },
     "news": {
-     "at": 1796981906,
-     "note": "19건",
+     "at": 1796983712,
+     "note": "18건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:TxFlow_L1": {
-     "at": 1796981906,
-     "err": "X 수집 실패: https://xcancel.com/TxFlow_L1/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/TxFlow_L1/statuses → HTTP 404",
-     "ok": false
+     "at": 1796983712,
+     "note": "20건",
+     "ok": true
     }
    },
    "sources_all": 1,
-   "sources_ok": 0,
+   "sources_ok": 1,
    "status_note": "자체 L1 퍼프·예측시장 · 토큰·TGE 미발표 · **시즌1 포인트 진행 중**(10/12~, 트레이더 몫 매주 125만 pt · 월요일 마감·화요일 지급, 늦어도 2027년 1분기까지) · 공식 약관: 포인트는 향후 토큰 배분의 한 요소 · 거래 API는 빌더 화이트리스트만(개인 미공개) — 공개 감시 중",
    "upcoming": []
   },
@@ -11039,24 +11063,24 @@
    "site": "https://www.hello.trade",
    "sources": {
     "docs": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "6건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:hellotradeapp": {
-     "at": 1796981906,
-     "err": "X 수집 실패: https://xcancel.com/hellotradeapp/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/hellotradeapp/statuses → HTTP 404",
-     "ok": false
+     "at": 1796983712,
+     "note": "20건",
+     "ok": true
     }
    },
    "sources_all": 1,
@@ -11078,19 +11102,19 @@
    "site": "https://titanx.cc",
    "sources": {
     "docs": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "5건",
      "ok": true
     },
     "x:TitanExchange_": {
-     "at": 1796981906,
-     "err": "X 수집 실패: https://xcancel.com/TitanExchange_/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/TitanExchange_/statuses → HTTP 404",
-     "ok": false
+     "at": 1796983712,
+     "note": "9건",
+     "ok": true
     }
    },
    "sources_all": 1,
@@ -11217,24 +11241,24 @@
    "site": "https://www.rise.trade",
    "sources": {
     "docs": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "22건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796981906,
+     "at": 1796983712,
      "note": "열린 시장 3개",
      "ok": true
     },
     "x:risextrade": {
-     "at": 1796981906,
-     "err": "X 수집 실패: https://xcancel.com/risextrade/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/risextrade/statuses → HTTP 404",
-     "ok": false
+     "at": 1796983712,
+     "note": "20건",
+     "ok": true
     }
    },
    "sources_all": 1,
