@@ -19,10 +19,6 @@
  ],
  "runs": [
   [
-   1796819910,
-   "d"
-  ],
-  [
    1796852612,
    "s"
   ],
@@ -265,6 +261,10 @@
   [
    1796992709,
    "d"
+  ],
+  [
+   1797022055,
+   "s"
   ]
  ],
  "scope": [
@@ -831,39 +831,39 @@
    },
    "status": {
     "api": {
-     "at": 1796992709,
+     "at": 1797022055,
      "note": "항목 19개",
      "ok": true
     },
     "blog": {
-     "at": 1796992709,
+     "at": 1797022055,
      "note": "30건",
      "ok": true
     },
     "docs": {
-     "at": 1796992709,
+     "at": 1797022055,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796992709,
+     "at": 1797022055,
      "note": "31건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796992709,
+     "at": 1797022055,
      "note": "열린 시장 0개",
      "ok": true
     },
     "telegram": {
-     "at": 1796992709,
+     "at": 1797022055,
      "note": "20건",
      "ok": true
     },
     "x:arcus_xyz": {
-     "at": 1796992709,
-     "note": "18건",
-     "ok": true
+     "at": 1797022055,
+     "err": "X 수집 실패: https://xcancel.com/arcus_xyz/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/arcus_xyz/statuses → HTTP 404",
+     "ok": false
     }
    }
   },
@@ -895,154 +895,6 @@
     }
    },
    "events": [
-    {
-     "detail": "extended-resources/legal/xten-community-distribution-terms",
-     "family": "S2",
-     "grade": "ALERT",
-     "id": "dea06eec8af9",
-     "ref": {
-      "added": [
-       "XTEN Community Distribution Terms — https://docs.extended.exchange/extended-resources/legal/xten-community-distribution-terms.md"
-      ],
-      "name": "XTEN Community Distribution Terms",
-      "url": "https://docs.extended.exchange/extended-resources/legal/xten-community-distribution-terms.md",
-      "words": [
-       "Distribution"
-      ]
-     },
-     "refute": "전환·청구와 무관한 문서로 확인되면 해제",
-     "refuted": false,
-     "signal": "index_keyword",
-     "title": "공식 문서에 새 페이지 'XTEN Community Distribution Terms'",
-     "ts": 1794418023,
-     "venue": "extended"
-    },
-    {
-     "detail": "Points distributions have ended. The final snapshot was taken at 00:00 UTC on 6 November 2026.",
-     "family": "S2",
-     "grade": "IMMINENT",
-     "id": "b0992ca7e8d1",
-     "ref": {
-      "added": [
-       "**Points distributions have ended. The final snapshot was taken at 00:00 UTC on 6 November 2026.**",
-       "Weekly points distributions have ended. As of 5 November 2026, all 70,000,000 points out of 70 million total points have been distributed under the program."
-      ],
-      "name": "포인트 프로그램",
-      "url": "https://docs.extended.exchange/extended-resources/points-program.md",
-      "words": [
-       "ended"
-      ]
-     },
-     "refute": "일정·비율이 아닌 일반 설명·약관 정정으로 확인되면 해제",
-     "refuted": false,
-     "signal": "doc_keyword",
-     "title": "공식 문서 '포인트 프로그램'에 전환·TGE 관련 문구 추가",
-     "ts": 1794418023,
-     "venue": "extended"
-    },
-    {
-     "detail": "This competition has ended.",
-     "family": "S2",
-     "grade": "WATCH",
-     "id": "ab5a900d426c",
-     "ref": {
-      "added": [
-       "**This competition has ended.**",
-       "The Competition ran for four weeks **from** **7 October 2026, 00:00 UTC until 3 November 2026, 00:00 UTC.**"
-      ],
-      "name": "Final Arc 대회",
-      "removed": 1,
-      "url": "https://docs.extended.exchange/extended-resources/trading-competitions/the-final-arc-trading-competition.md"
-     },
-     "refute": "",
-     "refuted": false,
-     "signal": "doc_change",
-     "title": "공식 문서 'Final Arc 대회' 문구 변경",
-     "ts": 1794418023,
-     "venue": "extended"
-    },
-    {
-     "detail": "https://t.me/extended_updates/398",
-     "family": "S2",
-     "grade": "ALERT",
-     "id": "58206d9f9889",
-     "ref": {
-      "label": "공식 텔레그램",
-      "text": "XTEN Allocation Checker and T&Cs The XTEN allocation checker and Community Distribution Terms and Conditions are now live. Eligible Xpoints holders can now sign the Terms to see their XTEN allocations in the Extended app. Allocations are calculated from final Xpoints balances, at approximately 4.2857 XTEN per Xpoint. Figures in the app may be rounded for display. The TGE date will be announced sep.",
-      "url": "https://t.me/extended_updates/398",
-      "words": [
-       "TGE"
-      ]
-     },
-     "refute": "토큰·에어드랍과 무관한 이벤트 안내로 확인되면 해제",
-     "refuted": false,
-     "signal": "telegram_post",
-     "title": "Extended 공식 텔레그램: XTEN Allocation Checker and T&Cs The XTEN allocation checker and Community Distribution Terms and Conditions are now liv",
-     "ts": 1794415973,
-     "venue": "extended"
-    },
-    {
-     "detail": "https://x.com/extendedapp/status/2120559559513129130",
-     "family": "S2",
-     "grade": "ALERT",
-     "id": "6490d5117372",
-     "ref": {
-      "label": "공식 X",
-      "text": "The XTEN allocation checker and T&Cs are now live.\n\nEligible Xpoints holders can sign the Terms in the Extended app to see their XTEN allocation.\n\nSigning window: 11 November 2026 to 31 December 2026, 23:59 UTC.\n\nStarknet accounts must nominate a self-custodial EVM wallet with an active Extended account to receive XTEN. The TGE date will be announced separately.\n\nSign only in the Extended app: htt.",
-      "url": "https://x.com/extendedapp/status/2120559559513129130",
-      "words": [
-       "TGE"
-      ]
-     },
-     "refute": "토큰·에어드랍과 무관한 이벤트 안내로 확인되면 해제",
-     "refuted": false,
-     "signal": "x_post",
-     "title": "Extended 공식 X: The XTEN allocation checker and T&Cs are now live. Eligible Xpoints holders can sign the Terms in the Extended app to se",
-     "ts": 1794415771,
-     "venue": "extended"
-    },
-    {
-     "detail": "https://x.com/extendedapp/status/2120559562151313881",
-     "family": "S2",
-     "grade": "WATCH",
-     "id": "49e135daf894",
-     "ref": {
-      "label": "공식 X",
-      "text": "Full details: https://docs.extended.exchange/extended-resources/xten/airdrop-distribution.",
-      "url": "https://x.com/extendedapp/status/2120559562151313881",
-      "words": [
-       "airdrop",
-       "distribution"
-      ]
-     },
-     "refute": "",
-     "refuted": false,
-     "signal": "x_post",
-     "title": "Extended 공식 X: Full details: https://docs.extended.exchange/extended-resources/xten/airdrop-distribution",
-     "ts": 1794415772,
-     "venue": "extended"
-    },
-    {
-     "detail": "https://x.com/extendedapp/status/2120559564332339357",
-     "family": "S2",
-     "grade": "WATCH",
-     "id": "82d0baa193a9",
-     "ref": {
-      "label": "공식 X",
-      "text": "XTEN allocations are subject to eligibility requirements, applicable compliance checks and acceptance of the Community Distribution Terms and Conditions. XTEN may lose some or all of its value and may not always be liquid or transferable.\n\nThe offeror of XTEN is Extended Ecosystem Limited, whose contact details are as follows: legal@extended.exchange | +1 284 394 4030.\n\nThe XTEN crypto-asset white.",
-      "url": "https://x.com/extendedapp/status/2120559564332339357",
-      "words": [
-       "allocations",
-       "Distribution"
-      ]
-     },
-     "refute": "",
-     "refuted": false,
-     "signal": "x_post",
-     "title": "Extended 공식 X: XTEN allocations are subject to eligibility requirements, applicable compliance checks and acceptance of the Community D",
-     "ts": 1794415772,
-     "venue": "extended"
-    },
     {
      "detail": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE0yQUpsMmFDXzFqa0lqM0JNZzBvT2pLZkhyODBhQXpPZHVxRGtPRXRzVE5Fc0tkT0NXTnhrLUlLVHFTbFluNFFsTWV1MmY1LVdmcnc?oc=5",
      "family": "S4",
@@ -2343,6 +2195,26 @@
      "title": "Extended 공식 X: R to @extendedapp: XTEN purchases are subject to conditions as set out in the disclosure: https://docs.extended.exchange",
      "ts": 1796922025,
      "venue": "extended"
+    },
+    {
+     "detail": "https://t.me/extended_updates/424",
+     "family": "S2",
+     "grade": "WATCH",
+     "id": "1b2e44cb41d0",
+     "ref": {
+      "label": "공식 텔레그램",
+      "text": "Validator Activation XTEN validators go live on Monday. From then, you can delegate your staked XTEN to the validator of your choice. Things to Know • Validators go live on 14 December, and delegation opens on the Staking page. • Staking rewards move from the default vault to validators over five days. The default vault's rewards step down by 20 percentage points a day from 15 December and reach z.",
+      "url": "https://t.me/extended_updates/424",
+      "words": [
+       "rewards"
+      ]
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "telegram_post",
+     "title": "Extended 공식 텔레그램: Validator Activation XTEN validators go live on Monday. From then, you can delegate your staked XTEN to the validator of",
+     "ts": 1797016229,
+     "venue": "extended"
     }
    ],
    "frontend": null,
@@ -2919,13 +2791,13 @@
      [
       1796985512,
       3.0
+     ],
+     [
+      1797022055,
+      3.0
      ]
     ],
     "extended-listed-on-bybit-within-30-days-of-tge": [
-     [
-      1795837987,
-      52.0
-     ],
      [
       1795840712,
       52.5
@@ -3721,13 +3593,13 @@
      [
       1796992709,
       11.5
+     ],
+     [
+      1797022055,
+      13.5
      ]
     ],
     "extended-listed-on-coinbase-within-30-days-of-tge": [
-     [
-      1795787295,
-      63.0
-     ],
      [
       1795817097,
       63.0
@@ -4394,6 +4266,10 @@
      ],
      [
       1796985512,
+      12.0
+     ],
+     [
+      1797022055,
       12.0
      ]
     ],
@@ -5141,13 +5017,13 @@
      [
       1796985512,
       9.0
+     ],
+     [
+      1797022055,
+      9.0
      ]
     ],
     "extended-listed-on-revolut-within-30-days-of-tge": [
-     [
-      1795787295,
-      22.5
-     ],
      [
       1795817097,
       21.2
@@ -5795,6 +5671,10 @@
      [
       1796985512,
       9.8
+     ],
+     [
+      1797022055,
+      8.8
      ]
     ],
     "extended-listed-on-upbit-within-30-days-of-tge": [
@@ -6249,6 +6129,10 @@
      [
       1796990914,
       5.2
+     ],
+     [
+      1797022055,
+      5.5
      ]
     ]
    },
@@ -6345,7 +6229,9 @@
      "f90175316c7f",
      "251e49d8f6db",
      "8e1506fc2dbd",
-     "3682a9a6f9bf"
+     "3682a9a6f9bf",
+     "26cdb89c9f96",
+     "3989bdb1c3b8"
     ],
     "x:extendedapp": [
      "201b3f784cc4",
@@ -6479,29 +6365,29 @@
    },
    "status": {
     "docs": {
-     "at": 1796992709,
+     "at": 1797022055,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796992709,
-     "note": "57건",
+     "at": 1797022055,
+     "note": "55건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796992709,
+     "at": 1797022055,
      "note": "열린 시장 6개",
      "ok": true
     },
     "telegram": {
-     "at": 1796992709,
+     "at": 1797022055,
      "note": "20건",
      "ok": true
     },
     "x:extendedapp": {
-     "at": 1796992709,
-     "note": "20건",
-     "ok": true
+     "at": 1797022055,
+     "err": "X 수집 실패: https://xcancel.com/extendedapp/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/extendedapp/statuses → HTTP 404",
+     "ok": false
     }
    }
   },
@@ -6700,22 +6586,22 @@
    },
    "status": {
     "docs": {
-     "at": 1796992709,
+     "at": 1797022055,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796992709,
-     "note": "6건",
+     "at": 1797022055,
+     "note": "7건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796992709,
+     "at": 1797022055,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:hellotradeapp": {
-     "at": 1796992709,
+     "at": 1797022055,
      "err": "X 수집 실패: https://xcancel.com/hellotradeapp/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/hellotradeapp/statuses → HTTP 404",
      "ok": false
     }
@@ -7136,8 +7022,8 @@
    "api_flat": null,
    "calm_since": null,
    "cursors": {
-    "eth": 26607019,
-    "rh": 135526111
+    "eth": 26609460,
+    "rh": 135812842
    },
    "doc_moves": {
     "https://docs.lighter.xyz/points-program.md": {
@@ -7167,9 +7053,9 @@
      "url": "https://docs.lighter.xyz/llms.txt"
     },
     "https://docs.lighter.xyz/programs/lighter-on-robinhood-chain-points.md": {
-     "changed": 1796940529,
-     "hash": "94ba621a2e8b0598",
-     "text": "# Lighter on Robinhood Chain Points\n\nThe Lighter Points Program on the Robinhood Chain is a way to recognize eligible users for participating in the trading platform and reward them for the value they bring.\n\nPoints are calculated and awarded in real time based on eligible activity, with an additional weekly points drop every Friday (first weekly drop on Fri Aug 21). The way points are calculated may change over time as we continue improving the program and rewarding meaningful participation while keeping things fair for everyone.\n\n### Live & Weekly Points\n\nThe live points are distributed in real time based on factors like volume, positions held, fees paid, using assets other than USDG as collateral and margin, and others. Most markets have the same weight.\n\nWeekly points are based on the activity from the previous Friday (incl.) to Thursday (incl.), are distributed every Friday, and are fine-tuned depending on the week’s activity.\n\nFor both point types, standard-to-standard activity is not rewarded.\n\n### Boosts\n\nThere are several ways for a user to boost their points. Some apply to both live and weekly points; others apply only to weekly points.\n\n#### Robinhood Wallet Mobile boost\n\nThe mobile boost is linear and ranges from 1x for a user with only non-RH wallet mobile app volume to 2x for a user with only RH wallet volume. The volume is considered coming from the plaftorm that the order was placed from.\n\nThe boost influences both live and weekly points.\n\n#### Referral boost\n\nIf you refer a trader, you get 10% of their points (live + weekly).\n\nReferred traders get a 10% boost for their weekly points.\n\n#### Market boosts\n\nSome markets generate more points than others. Some do so for live points, some for the weekly, some for both.\n\nA notable current boost is the earnings boost for weekly points: if an RWA market is tied to a company that does its earnings call in the interval the weekly points are calculated for, that market is boosted.\n\nPre IPO markets and new listings may also get boosts.\n\n#### Hedge boost\n\nThe hedge boost allows traders to hedge all or some of their Lighter RH positions on Lighter Core and get more points for it. For each market present on both venues, the 2.5x boost only applies to one pair of directions (e.g. long Core, short RH) out of the two.\n\nStarting Friday, December 11th 00:00 UTC, the direction is determined for each hour separately based on the direction which closes the funding gap between the two venues at the end of the hour (when funding is paid).\n\nA partial hedge also counts: if your position on Lighter RH is $100, but you're only hedged for $50 on Lighter Core, you will get a 1.75x boost. Otherwise, if the (opposing) position on Core is the same or larger, you get the complete boost.\n\nThe hedge boost only applies to weekly points.\n\n### Support\n\nIf you have any questions about this program, please open a ticket in the Lighter Discord server.\n\nLighter Discord server: <https://discord.gg/lighterxyz>\n\n### Terms and Conditions\n\n<details>\n\n<summary>You can read the Terms and Conditions of this points program here.</summary>\n\nEffective Date: Monday, Aug 10th 2026\n\nThese Terms govern eligibility for the Lighter on the Robinhood Chain Points Program (the \"Program\"). By participating in the Program, you agree to these Terms.\n\nThe purpose of the Program is to reward genuine participation on Lighter on the Robinhood Chain. Points are intended to recognize authentic trading activity and meaningful participation in the ecosystem—not activity designed to manipulate or exploit the Program.\n\n### 1. General Eligibility\n\nLighter on the Robinhood Chain determines, in its sole discretion, whether activity is eligible to earn points.\n\n### 2. Ineligible Activity\n\nThe following activities are not eligible to receive points and may result in point adjustments, disqualification, or removal from the Program.\n\n#### A. Market Manipulation\n\nThis includes, but is not limited to:\n\n* Wash trading.\n* Self-trading or trading between commonly controlled accounts.\n* Artificially inflating trading volume or liquidity.\n* Coordinated trading intended to manipulate markets or Program metrics.\n* Spoofing, layering, quote stuffing, or other deceptive trading practices.\n* Any activity intended to create artificial or misleading market activity.\n\n#### B. Sybil Activity\n\nThis includes, but is not limited to:\n\n* Operating or controlling multiple accounts to earn additional points.\n* Splitting activity across multiple accounts to increase rewards.\n* Creating, purchasing, renting, borrowing, or otherwise controlling accounts for the purpose of farming points.\n* Any attempt to disguise common ownership or coordinated control of accounts.\n\n#### C. Referral Abuse\n\nThis includes, but is not limited to:\n\n* Self-referrals.\n* Circular or reciprocal referral schemes.\n* Creating accounts solely to generate referral rewards.\n* Artificially inflating referral activity or referral-based rewards.\n\n#### D. Automated or Artificial Participation\n\nThis includes, but is not limited to:\n\n* Activity primarily intended to farm points rather than participate in markets.\n* Using bots, scripts, or automated systems to manipulate Program metrics.\n* Coordinated behavior designed to exploit the Program or its scoring methodology.\n\n#### E. Abuse of Program Mechanics\n\nThis includes, but is not limited to:\n\n* Exploiting bugs, vulnerabilities, or unintended behavior.\n* Circumventing Program rules or safeguards.\n* Manipulating snapshots, scoring methodologies, or eligibility calculations.\n* Any activity intended to obtain points in a manner inconsistent with the purpose of the Program.\n\n#### F. Fraudulent or Unlawful Conduct\n\nThis includes, but is not limited to:\n\n* Fraud, deception, impersonation, or identity abuse.\n* Providing false, misleading, or inaccurate information.\n* Using stolen, compromised, or unauthorized accounts.\n* Activity that violates applicable law or the Terms of Service of Lighter on the Robinhood Chain.\n\n### 3. Ongoing Integrity Reviews\n\nTo protect the integrity of the Program, \\*\\*Lighter \\*\\* continuously performs automated and manual reviews, including Sybil detection, fraud detection, behavioral analysis, and other integrity checks.\n\nThese reviews may occur at any time during the Program or after it has concluded.\n\nThe fact that points have been awarded or remain visible in an account does not mean they have been permanently approved or are no longer subject to review.\n\n### 4. Point Adjustments and Enforcement\n\nIf Lighter determines that an account has engaged in fraudulent, abusive, manipulative, or otherwise ineligible activity, Lighter may, at any time and in its sole discretion:\n\n* Remove or reduce points.\n* Reverse previously awarded points.\n* Disqualify specific transactions or activity from earning points.\n* Suspend or permanently remove an account from the Program.\n* Exclude an account from future rewards, distributions, or Program benefits.\n\nThese actions may be taken before, during, or after points have been awarded, including after the conclusion of the Program if subsequent reviews identify activity that is determined to be fraudulent, abusive, manipulative, or otherwise ineligible.\n\n### 5. Final Determination\n\nLighter on the Robinhood Chain reserves the right to interpret these Terms and determine Program eligibility in its sole discretion.\n\nThe examples listed in these Terms are illustrative and not exhaustive. Any activity that Lighter on the Robinhood Chain reasonably believes undermines the fairness, integrity, or intended purpose of the Program may be deemed ineligible, even if not specifically described above.\n\nParticipation in the Program constitutes acceptance of these Terms and any updates or modifications published by Lighter on the Robinhood Chain.\n\n### 6. Restricted Regions\n\nFor both the Points Program and perpetual futures trading on Lighter on Robinhood Chain, the following countries and regions are restricted:\n\n* Belarus (BY)\n* Canada (CA)\n* China (CN)\n* Cuba (CU)\n* Iran (IR)\n* Myanmar (MM)\n* North Korea (KP)\n* Russia (RU)\n* Singapore (SG)\n* South Sudan (SS)\n* Sudan (SD)\n* Switzerland (CH)\n* Syria (SY)\n* Ukraine (UA)\n* United Arab Emirates (AE)\n* United Kingdom (GB)\n* United States (US)\n* Venezuela (VE)\n\n</details>",
+     "changed": 1797022055,
+     "hash": "68d6d6559205430d",
+     "text": "# Lighter on Robinhood Chain Points\n\nThe Lighter Points Program on the Robinhood Chain is a way to recognize eligible users for participating in the trading platform and reward them for the value they bring.\n\nPoints are calculated and awarded in real time based on eligible activity, with an additional weekly points drop every Friday (first weekly drop on Fri Aug 21). The way points are calculated may change over time as we continue improving the program and rewarding meaningful participation while keeping things fair for everyone.\n\n### Live & Weekly Points\n\nThe live points are distributed in real time based on factors like volume, positions held, fees paid, using assets other than USDG as collateral and margin, and others. Most markets have the same weight.\n\nWeekly points are based on the activity from the previous Friday (incl.) to Thursday (incl.), are distributed every Friday, and are fine-tuned depending on the week’s activity.\n\nFor both point types, standard-to-standard activity is not rewarded.\n\n### Boosts\n\nThere are several ways for a user to boost their points. Some apply to both live and weekly points; others apply only to weekly points.\n\n#### Robinhood Wallet Mobile boost\n\nThe mobile boost is linear and ranges from 1x for a user with only non-RH wallet mobile app volume to 2x for a user with only RH wallet volume. The volume is considered coming from the plaftorm that the order was placed from.\n\nThe boost influences both live and weekly points.\n\n#### Referral boost\n\nIf you refer a trader, you get 10% of their points (live + weekly).\n\nReferred traders get a 10% boost for their weekly points.\n\n#### Market boosts\n\nSome markets generate more points than others. Some do so for live points, some for the weekly, some for both.\n\nA notable current boost is the earnings boost for weekly points: if an RWA market is tied to a company that does its earnings call in the interval the weekly points are calculated for, that market is boosted.\n\nPre IPO markets and new listings may also get boosts.\n\n#### Hedge boost\n\nThe hedge boost allows traders to hedge all or some of their Lighter RH positions on Lighter Core and get more points for it. For each market present on both venues, the 2.5x boost only applies to at most one pair of directions (e.g. long Core, short RH) out of the two.\n\nStarting Friday, December 11th 00:00 UTC, the direction is determined for each hour separately based on the direction which closes the funding gap between the two venues at the end of the hour (when funding is paid). If the funding rate is the exact same, no boost is applied for the activity in the hour.\n\nA partial hedge also counts: if your position on Lighter RH is $100, but you're only hedged for $50 on Lighter Core, you will get a 1.75x boost. Otherwise, if the (opposing) position on Core is the same or larger, you get the complete boost.\n\nThe hedge boost only applies to weekly points.\n\n### Support\n\nIf you have any questions about this program, please open a ticket in the Lighter Discord server.\n\nLighter Discord server: <https://discord.gg/lighterxyz>\n\n### Terms and Conditions\n\n<details>\n\n<summary>You can read the Terms and Conditions of this points program here.</summary>\n\nEffective Date: Monday, Aug 10th 2026\n\nThese Terms govern eligibility for the Lighter on the Robinhood Chain Points Program (the \"Program\"). By participating in the Program, you agree to these Terms.\n\nThe purpose of the Program is to reward genuine participation on Lighter on the Robinhood Chain. Points are intended to recognize authentic trading activity and meaningful participation in the ecosystem—not activity designed to manipulate or exploit the Program.\n\n### 1. General Eligibility\n\nLighter on the Robinhood Chain determines, in its sole discretion, whether activity is eligible to earn points.\n\n### 2. Ineligible Activity\n\nThe following activities are not eligible to receive points and may result in point adjustments, disqualification, or removal from the Program.\n\n#### A. Market Manipulation\n\nThis includes, but is not limited to:\n\n* Wash trading.\n* Self-trading or trading between commonly controlled accounts.\n* Artificially inflating trading volume or liquidity.\n* Coordinated trading intended to manipulate markets or Program metrics.\n* Spoofing, layering, quote stuffing, or other deceptive trading practices.\n* Any activity intended to create artificial or misleading market activity.\n\n#### B. Sybil Activity\n\nThis includes, but is not limited to:\n\n* Operating or controlling multiple accounts to earn additional points.\n* Splitting activity across multiple accounts to increase rewards.\n* Creating, purchasing, renting, borrowing, or otherwise controlling accounts for the purpose of farming points.\n* Any attempt to disguise common ownership or coordinated control of accounts.\n\n#### C. Referral Abuse\n\nThis includes, but is not limited to:\n\n* Self-referrals.\n* Circular or reciprocal referral schemes.\n* Creating accounts solely to generate referral rewards.\n* Artificially inflating referral activity or referral-based rewards.\n\n#### D. Automated or Artificial Participation\n\nThis includes, but is not limited to:\n\n* Activity primarily intended to farm points rather than participate in markets.\n* Using bots, scripts, or automated systems to manipulate Program metrics.\n* Coordinated behavior designed to exploit the Program or its scoring methodology.\n\n#### E. Abuse of Program Mechanics\n\nThis includes, but is not limited to:\n\n* Exploiting bugs, vulnerabilities, or unintended behavior.\n* Circumventing Program rules or safeguards.\n* Manipulating snapshots, scoring methodologies, or eligibility calculations.\n* Any activity intended to obtain points in a manner inconsistent with the purpose of the Program.\n\n#### F. Fraudulent or Unlawful Conduct\n\nThis includes, but is not limited to:\n\n* Fraud, deception, impersonation, or identity abuse.\n* Providing false, misleading, or inaccurate information.\n* Using stolen, compromised, or unauthorized accounts.\n* Activity that violates applicable law or the Terms of Service of Lighter on the Robinhood Chain.\n\n### 3. Ongoing Integrity Reviews\n\nTo protect the integrity of the Program, \\*\\*Lighter \\*\\* continuously performs automated and manual reviews, including Sybil detection, fraud detection, behavioral analysis, and other integrity checks.\n\nThese reviews may occur at any time during the Program or after it has concluded.\n\nThe fact that points have been awarded or remain visible in an account does not mean they have been permanently approved or are no longer subject to review.\n\n### 4. Point Adjustments and Enforcement\n\nIf Lighter determines that an account has engaged in fraudulent, abusive, manipulative, or otherwise ineligible activity, Lighter may, at any time and in its sole discretion:\n\n* Remove or reduce points.\n* Reverse previously awarded points.\n* Disqualify specific transactions or activity from earning points.\n* Suspend or permanently remove an account from the Program.\n* Exclude an account from future rewards, distributions, or Program benefits.\n\nThese actions may be taken before, during, or after points have been awarded, including after the conclusion of the Program if subsequent reviews identify activity that is determined to be fraudulent, abusive, manipulative, or otherwise ineligible.\n\n### 5. Final Determination\n\nLighter on the Robinhood Chain reserves the right to interpret these Terms and determine Program eligibility in its sole discretion.\n\nThe examples listed in these Terms are illustrative and not exhaustive. Any activity that Lighter on the Robinhood Chain reasonably believes undermines the fairness, integrity, or intended purpose of the Program may be deemed ineligible, even if not specifically described above.\n\nParticipation in the Program constitutes acceptance of these Terms and any updates or modifications published by Lighter on the Robinhood Chain.\n\n### 6. Restricted Regions\n\nFor both the Points Program and perpetual futures trading on Lighter on Robinhood Chain, the following countries and regions are restricted:\n\n* Belarus (BY)\n* Canada (CA)\n* China (CN)\n* Cuba (CU)\n* Iran (IR)\n* Myanmar (MM)\n* North Korea (KP)\n* Russia (RU)\n* Singapore (SG)\n* South Sudan (SS)\n* Sudan (SD)\n* Switzerland (CH)\n* Syria (SY)\n* Ukraine (UA)\n* United Arab Emirates (AE)\n* United Kingdom (GB)\n* United States (US)\n* Venezuela (VE)\n\n</details>",
      "url": "https://docs.lighter.xyz/programs/lighter-on-robinhood-chain-points.md"
     },
     "https://docs.lighter.xyz/programs/readme.md": {
@@ -7180,44 +7066,6 @@
     }
    },
    "events": [
-    {
-     "detail": "0x7fdafde5 → 0x96381b9f",
-     "family": "S1",
-     "grade": "WATCH",
-     "id": "ebc8b9b8546d",
-     "ref": {
-      "amount": 1649875.0,
-      "chain": "eth",
-      "from": "0x7fdafde5cfb5465924316eced2d3715494c517d1",
-      "to": "0x96381b9f1e73cba58ffdf5c4d9754e32d0d9d343",
-      "tx": "0xe5065c5851628e146b5190601c46eaff27be3ef9082e327f4bdbe45ada09cad1"
-     },
-     "refute": "72시간 안에 받은 지갑에서 보낸 지갑으로 되돌아오면 해제",
-     "refuted": false,
-     "signal": "eth_large",
-     "title": "이더리움 LIT 1.65M개 대량 이동",
-     "ts": 1794408539,
-     "venue": "lighter-rh"
-    },
-    {
-     "detail": "0x96381b9f → 0x260b364f",
-     "family": "S1",
-     "grade": "WATCH",
-     "id": "ef80fbef6e80",
-     "ref": {
-      "amount": 1649875.0,
-      "chain": "eth",
-      "from": "0x96381b9f1e73cba58ffdf5c4d9754e32d0d9d343",
-      "to": "0x260b364fe0d3d37e6fd3cda0fa50926a06c54cea",
-      "tx": "0xf4c5efbaaf0955609f73b4058037db8024918021dd2dfec3c909c7608d367abc"
-     },
-     "refute": "72시간 안에 받은 지갑에서 보낸 지갑으로 되돌아오면 해제",
-     "refuted": false,
-     "signal": "eth_large",
-     "title": "이더리움 LIT 1.65M개 대량 이동",
-     "ts": 1794409583,
-     "venue": "lighter-rh"
-    },
     {
      "detail": "Guild field updates — review preview",
      "family": "S2",
@@ -10383,6 +10231,61 @@
      "title": "이더리움 LIT 1.48M개 대량 이동",
      "ts": 1796975027,
      "venue": "lighter-rh"
+    },
+    {
+     "detail": "0x073f5644 → 0x91d40e48",
+     "family": "S1",
+     "grade": "WATCH",
+     "id": "a4da26f79617",
+     "ref": {
+      "amount": 1711520.43,
+      "chain": "eth",
+      "from": "0x073f564419b625a45d8aea3bb0de4d5647113ad7",
+      "to": "0x91d40e4818f4d4c57b4578d9eca6afc92ac8debe",
+      "tx": "0xe88f6b3d8ef67e40f57d0d71902ec9f5950b99c5e85d3c95941d13726f8060f0"
+     },
+     "refute": "72시간 안에 받은 지갑에서 보낸 지갑으로 되돌아오면 해제",
+     "refuted": false,
+     "signal": "eth_large",
+     "title": "이더리움 LIT 1.71M개 대량 이동",
+     "ts": 1797000551,
+     "venue": "lighter-rh"
+    },
+    {
+     "detail": "The hedge boost allows traders to hedge all or some of their Lighter RH positions on Lighter Core and get more points for it. For each market present on both venues, the 2.5x boost only applies to at most one pair of directions (e.g. long Core, short RH) out of the two.",
+     "family": "S2",
+     "grade": "WATCH",
+     "id": "b75feba1d757",
+     "ref": {
+      "added": [
+       "The hedge boost allows traders to hedge all or some of their Lighter RH positions on Lighter Core and get more points for it. For each market present on both venues, the 2.5x boost only applies to at most one pair of directions (e.g. long Core, short RH) out of the two.",
+       "Starting Friday, December 11th 00:00 UTC, the direction is determined for each hour separately based on the direction which closes the funding gap between the two venues at the end of the hour (when funding is paid). If the funding rate is the exact same, no boost is applied for the activity in the hour."
+      ],
+      "name": "로빈후드 체인 포인트 안내",
+      "removed": 2,
+      "url": "https://docs.lighter.xyz/programs/lighter-on-robinhood-chain-points.md"
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "doc_change",
+     "title": "공식 문서 '로빈후드 체인 포인트 안내' 문구 변경",
+     "ts": 1797022055,
+     "venue": "lighter-rh"
+    },
+    {
+     "detail": "",
+     "family": "S3",
+     "grade": "WATCH",
+     "id": "3eca805340e6",
+     "ref": {
+      "name": "useZkLighterL1"
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "fe_chunk",
+     "title": "앱에 새 화면 모듈: useZkLighterL1",
+     "ts": 1797022055,
+     "venue": "lighter-rh"
     }
    ],
    "frontend": {
@@ -10744,6 +10647,7 @@
      "useSignMessagesMutation",
      "useTierNaming",
      "useTokenCategories",
+     "useZkLighterL1",
      "util",
      "utils",
      "vendor-charts",
@@ -10760,14 +10664,6 @@
    ],
    "js": null,
    "large_hist": [
-    {
-     "amount": 1356691.23,
-     "block": 26557072,
-     "from": "0x073f564419b625a45d8aea3bb0de4d5647113ad7",
-     "to": "0x91d40e4818f4d4c57b4578d9eca6afc92ac8debe",
-     "ts": 1796390711,
-     "tx": "0x25177644d7802d641bc19b07f06ec0a4a44435f31b6fcfdb8e3339017a60b4b6"
-    },
     {
      "amount": 2400000.0,
      "block": 26560230,
@@ -10959,14 +10855,17 @@
      "to": "0x91d40e4818f4d4c57b4578d9eca6afc92ac8debe",
      "ts": 1796975027,
      "tx": "0xed726d3548dec21675abb52b1064e7f6ecc3d75e3fe9ea3e2a84b14f84849254"
+    },
+    {
+     "amount": 1711520.43,
+     "block": 26607675,
+     "from": "0x073f564419b625a45d8aea3bb0de4d5647113ad7",
+     "to": "0x91d40e4818f4d4c57b4578d9eca6afc92ac8debe",
+     "ts": 1797000551,
+     "tx": "0xe88f6b3d8ef67e40f57d0d71902ec9f5950b99c5e85d3c95941d13726f8060f0"
     }
    ],
    "lb_hist": [
-    [
-     1794710303,
-     300092.144,
-     73329.195
-    ],
     [
      1794712108,
      300131.345,
@@ -14961,6 +14860,11 @@
      1796992709,
      377839.265,
      103857.914
+    ],
+    [
+     1797022055,
+     393059.203,
+     111215.69
     ]
    ],
    "level": "ALERT",
@@ -15305,10 +15209,6 @@
    "odds_titles": {},
    "pm_seen": [],
    "rh_supply_hist": [
-    [
-     1795787295,
-     523568.26
-    ],
     [
      1795817097,
      523568.26
@@ -17076,6 +16976,10 @@
     [
      1796992709,
      546359.87
+    ],
+    [
+     1797022055,
+     546359.87
     ]
    ],
    "seeded": true,
@@ -17114,7 +17018,8 @@
      "1795029830:New Perp Listing",
      "1795114806:New Spot Listing",
      "1795645717:New Deposit Options",
-     "1796226299:New Perp Listings"
+     "1796226299:New Perp Listings",
+     "1797007101:Network Upgrade"
     ],
     "x:Lighter_xyz": [
      "76a086e555b1",
@@ -17261,59 +17166,59 @@
    },
    "status": {
     "ann": {
-     "at": 1796992709,
-     "note": "21건",
+     "at": 1797022055,
+     "note": "22건",
      "ok": true
     },
     "board": {
-     "at": 1796992709,
-     "note": "상위 10명 합계 377,839",
+     "at": 1797022055,
+     "note": "상위 10명 합계 393,059",
      "ok": true
     },
     "docs": {
-     "at": 1796992709,
+     "at": 1797022055,
      "note": "4/4 페이지",
      "ok": true
     },
     "eth_transfers": {
-     "at": 1796992709,
-     "note": "150블록 · 대량 0건",
+     "at": 1797022055,
+     "note": "2441블록 · 대량 1건",
      "ok": true
     },
     "frontend": {
-     "at": 1796992709,
+     "at": 1797022055,
      "note": "모듈 180 · API 159",
      "ok": true
     },
     "news": {
-     "at": 1796992709,
-     "note": "140건",
+     "at": 1797022055,
+     "note": "139건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796992709,
+     "at": 1797022055,
      "note": "열린 시장 0개",
      "ok": true
     },
     "rh_supply": {
-     "at": 1796992709,
+     "at": 1797022055,
      "note": "546,360 LIT",
      "ok": true
     },
     "rh_transfers": {
-     "at": 1796992709,
+     "at": 1797022055,
      "note": "대량 0건",
      "ok": true
     },
     "x:Lighter_xyz": {
-     "at": 1796992709,
-     "note": "13건",
-     "ok": true
+     "at": 1797022055,
+     "err": "X 수집 실패: https://xcancel.com/Lighter_xyz/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/Lighter_xyz/statuses → HTTP 404",
+     "ok": false
     },
     "x:vnovakovski": {
-     "at": 1796992709,
-     "note": "20건",
-     "ok": true
+     "at": 1797022055,
+     "err": "X 수집 실패: https://xcancel.com/vnovakovski/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/vnovakovski/statuses → HTTP 404",
+     "ok": false
     }
    }
   },
@@ -18297,6 +18202,10 @@
      [
       1796987314,
       2.2
+     ],
+     [
+      1797022055,
+      2.0
      ]
     ],
     "pacifica-fdv-above-1b-one-day-after-launch-995-562": [
@@ -18786,6 +18695,10 @@
      ],
      [
       1796985512,
+      1.1
+     ],
+     [
+      1797022055,
       1.1
      ]
     ],
@@ -19341,6 +19254,10 @@
      [
       1796990914,
       1.7
+     ],
+     [
+      1797022055,
+      1.9
      ]
     ],
     "pacifica-fdv-above-2b-one-day-after-launch-382-482": [
@@ -19798,6 +19715,10 @@
      ],
      [
       1796987314,
+      2.0
+     ],
+     [
+      1797022055,
       2.0
      ]
     ],
@@ -20341,13 +20262,13 @@
      [
       1796992709,
       2.1
+     ],
+     [
+      1797022055,
+      2.1
      ]
     ],
     "pacifica-fdv-above-3b-one-day-after-launch-755-395": [
-     [
-      1795833514,
-      1.2
-     ],
      [
       1795835307,
       1.3
@@ -21143,6 +21064,10 @@
      [
       1796990914,
       1.1
+     ],
+     [
+      1797022055,
+      1.1
      ]
     ],
     "pacifica-fdv-above-500m-one-day-after-launch-171-173": [
@@ -21445,6 +21370,10 @@
      [
       1796971110,
       1.3
+     ],
+     [
+      1797022055,
+      1.4
      ]
     ],
     "pacifica-fdv-above-50m-one-day-after-launch": [
@@ -21843,13 +21772,13 @@
      [
       1796980114,
       1.5
+     ],
+     [
+      1797022055,
+      1.4
      ]
     ],
     "pacifica-fdv-above-800m-one-day-after-launch-685-634": [
-     [
-      1795787295,
-      2.7
-     ],
      [
       1795817097,
       2.6
@@ -22305,6 +22234,10 @@
      [
       1796985512,
       1.7
+     ],
+     [
+      1797022055,
+      1.8
      ]
     ],
     "will-pacifica-launch-a-token-by-december-31-2026": [
@@ -22667,6 +22600,10 @@
      [
       1796978318,
       3.1
+     ],
+     [
+      1797022055,
+      3.3
      ]
     ],
     "will-pacifica-launch-a-token-by-december-31-2027": [
@@ -23013,13 +22950,13 @@
      [
       1796990914,
       72.0
+     ],
+     [
+      1797022055,
+      70.5
      ]
     ],
     "will-pacifica-launch-a-token-by-june-30-2027": [
-     [
-      1795787295,
-      53.0
-     ],
      [
       1795817097,
       53.5
@@ -23727,13 +23664,13 @@
      [
       1796989112,
       44.0
+     ],
+     [
+      1797022055,
+      44.0
      ]
     ],
     "will-pacifica-launch-a-token-by-march-31-2027": [
-     [
-      1796031508,
-      38.5
-     ],
      [
       1796035109,
       40.0
@@ -24529,6 +24466,10 @@
      [
       1796989112,
       43.5
+     ],
+     [
+      1797022055,
+      43.0
      ]
     ]
    },
@@ -24778,27 +24719,27 @@
    },
    "status": {
     "ann": {
-     "at": 1796992709,
+     "at": 1797022055,
      "note": "3건",
      "ok": true
     },
     "docs": {
-     "at": 1796992709,
+     "at": 1797022055,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796992709,
-     "note": "23건",
+     "at": 1797022055,
+     "note": "22건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796992709,
+     "at": 1797022055,
      "note": "열린 시장 13개",
      "ok": true
     },
     "x:pacifica_fi": {
-     "at": 1796992709,
+     "at": 1797022055,
      "err": "X 수집 실패: https://xcancel.com/pacifica_fi/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/pacifica_fi/statuses → HTTP 404",
      "ok": false
     }
@@ -25815,6 +25756,21 @@
      "title": "공식 문서 '수수료·보상' 문구 변경",
      "ts": 1796983712,
      "venue": "qfex"
+    },
+    {
+     "detail": "will-qfex-launch-a-token-by-june-30-2027",
+     "family": "S4",
+     "grade": "WATCH",
+     "id": "142a8fcda5d5",
+     "ref": {
+      "url": "https://polymarket.com/market/will-qfex-launch-a-token-by-june-30-2027"
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "polymarket",
+     "title": "Polymarket: Will QFEX launch a token by June 30, 2027? 12% → 33%",
+     "ts": 1797022055,
+     "venue": "qfex"
     }
    ],
    "frontend": null,
@@ -26665,6 +26621,10 @@
      [
       1796990914,
       56.0
+     ],
+     [
+      1797022055,
+      56.5
      ]
     ],
     "qfex-fdv-above-200m-one-day-after-launch": [
@@ -27219,13 +27179,13 @@
      [
       1796990914,
       48.0
+     ],
+     [
+      1797022055,
+      46.5
      ]
     ],
     "qfex-fdv-above-300m-one-day-after-launch": [
-     [
-      1795787295,
-      44.5
-     ],
      [
       1795817097,
       44.0
@@ -27657,6 +27617,10 @@
      [
       1796987314,
       43.5
+     ],
+     [
+      1797022055,
+      44.0
      ]
     ],
     "qfex-fdv-above-500m-one-day-after-launch": [
@@ -28142,6 +28106,10 @@
      ],
      [
       1796990914,
+      25.5
+     ],
+     [
+      1797022055,
       25.5
      ]
     ],
@@ -28869,13 +28837,13 @@
      [
       1796983712,
       67.5
+     ],
+     [
+      1797022055,
+      67.0
      ]
     ],
     "qfex-fdv-above-80m-one-day-after-launch": [
-     [
-      1795840712,
-      58.0
-     ],
      [
       1795862320,
       58.0
@@ -29671,6 +29639,10 @@
      [
       1796992709,
       67.0
+     ],
+     [
+      1797022055,
+      66.5
      ]
     ],
     "will-qfex-launch-a-token-by-december-31-2026": [
@@ -29848,6 +29820,10 @@
      ],
      [
       1796971110,
+      0.6
+     ],
+     [
+      1797022055,
       0.6
      ]
     ],
@@ -30475,13 +30451,13 @@
      [
       1796974714,
       63.5
+     ],
+     [
+      1797022055,
+      66.0
      ]
     ],
     "will-qfex-launch-a-token-by-june-30-2027": [
-     [
-      1795787295,
-      20.5
-     ],
      [
       1795817097,
       26.0
@@ -31025,6 +31001,10 @@
      [
       1796992709,
       35.5
+     ],
+     [
+      1797022055,
+      33.0
      ]
     ],
     "will-qfex-launch-a-token-by-march-31-2027": [
@@ -31539,13 +31519,13 @@
      [
       1796992709,
       1.9
+     ],
+     [
+      1797022055,
+      1.8
      ]
     ],
     "will-qfex-launch-a-token-by-september-30-2027": [
-     [
-      1795787295,
-      36.0
-     ],
      [
       1795817097,
       37.0
@@ -32317,6 +32297,10 @@
      [
       1796990914,
       32.5
+     ],
+     [
+      1797022055,
+      28.5
      ]
     ]
    },
@@ -32490,29 +32474,29 @@
    },
    "status": {
     "docs": {
-     "at": 1796992709,
+     "at": 1797022055,
      "note": "3/3 페이지",
      "ok": true
     },
     "feed": {
-     "at": 1796992709,
+     "at": 1797022055,
      "note": "18건",
      "ok": true
     },
     "news": {
-     "at": 1796992709,
-     "note": "20건",
+     "at": 1797022055,
+     "note": "21건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796992709,
+     "at": 1797022055,
      "note": "열린 시장 11개",
      "ok": true
     },
     "x:QFEX": {
-     "at": 1796992709,
-     "note": "20건",
-     "ok": true
+     "at": 1797022055,
+     "err": "X 수집 실패: https://xcancel.com/QFEX/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/QFEX/statuses → HTTP 404",
+     "ok": false
     }
    }
   },
@@ -33434,6 +33418,10 @@
      [
       1796978318,
       1.9
+     ],
+     [
+      1797022055,
+      1.8
      ]
     ],
     "will-risex-launch-a-token-by-december-31-2027-20260708174012706": [
@@ -33723,6 +33711,10 @@
      ],
      [
       1796985512,
+      59.5
+     ],
+     [
+      1797022055,
       59.5
      ]
     ],
@@ -34122,6 +34114,10 @@
      [
       1796989112,
       39.5
+     ],
+     [
+      1797022055,
+      40.5
      ]
     ]
    },
@@ -34324,22 +34320,22 @@
    },
    "status": {
     "docs": {
-     "at": 1796992709,
+     "at": 1797022055,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796992709,
-     "note": "21건",
+     "at": 1797022055,
+     "note": "20건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796992709,
+     "at": 1797022055,
      "note": "열린 시장 3개",
      "ok": true
     },
     "x:risextrade": {
-     "at": 1796992709,
+     "at": 1797022055,
      "err": "X 수집 실패: https://xcancel.com/risextrade/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/risextrade/statuses → HTTP 404",
      "ok": false
     }
@@ -35837,17 +35833,17 @@
    },
    "status": {
     "docs": {
-     "at": 1796992709,
+     "at": 1797022055,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796992709,
+     "at": 1797022055,
      "note": "5건",
      "ok": true
     },
     "x:TitanExchange_": {
-     "at": 1796992709,
+     "at": 1797022055,
      "err": "X 수집 실패: https://xcancel.com/TitanExchange_/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/TitanExchange_/statuses → HTTP 404",
      "ok": false
     }
@@ -35860,7 +35856,7 @@
    "api_watch": {
     "pages": {
      "https://docs.txflow.com/api/exchange.md": {
-      "at": 1796992709,
+      "at": 1797022055,
       "state": "closed"
      }
     },
@@ -36236,27 +36232,27 @@
    },
    "status": {
     "api_watch": {
-     "at": 1796992709,
+     "at": 1797022055,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1796992709,
+     "at": 1797022055,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796992709,
-     "note": "17건",
+     "at": 1797022055,
+     "note": "18건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796992709,
+     "at": 1797022055,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:TxFlow_L1": {
-     "at": 1796992709,
+     "at": 1797022055,
      "err": "X 수집 실패: https://xcancel.com/TxFlow_L1/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/TxFlow_L1/statuses → HTTP 404",
      "ok": false
     }
@@ -36269,11 +36265,11 @@
    "api_watch": {
     "pages": {
      "https://docs.variational.io/technical-documentation/api.md": {
-      "at": 1796992709,
+      "at": 1797022055,
       "state": "closed"
      },
      "https://help.variational.io/en/articles/14766804-variational-api-access": {
-      "at": 1796992709,
+      "at": 1797022055,
       "state": "closed"
      }
     },
@@ -36311,59 +36307,6 @@
     }
    },
    "events": [
-    {
-     "detail": "https://news.google.com/rss/articles/CBMickFVX3lxTE9IYmNLbU1XYnplM2Izak5GT3VLTVV0ZEZELUZYMVZmOHZZb19yYl85U2haWTZablRUVGRyc0VHUzN0NTJSdkVTSnkxNWlrcXJqdWZ1eTdha3R",
-     "family": "S4",
-     "grade": "WATCH",
-     "id": "f2a50e417041",
-     "ref": {
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9IYmNLbU1XYnplM2Izak5GT3VLTVV0ZEZELUZYMVZmOHZZb19yYl85U2haWTZablRUVGRyc0VHUzN0NTJSdkVTSnkxNWlrcXJqdWZ1eTdha3RyN25pQjNtcUFabUh0SGVvVlhxQmZsWGZhUQ?oc=5",
-      "words": [
-       "launches"
-      ]
-     },
-     "refute": "",
-     "refuted": false,
-     "signal": "news",
-     "title": "뉴스: Variational launches on mainnet ahead of $VAR token event - Crypto Briefing",
-     "ts": 1794418023,
-     "venue": "variational"
-    },
-    {
-     "detail": "will-variational-launch-a-token-by-november-30-2026",
-     "family": "S4",
-     "grade": "WATCH",
-     "id": "256747fcc983",
-     "ref": {
-      "url": "https://polymarket.com/market/will-variational-launch-a-token-by-november-30-2026"
-     },
-     "refute": "",
-     "refuted": false,
-     "signal": "polymarket",
-     "title": "Polymarket: Will Variational launch a token by November 30, 2026? 2% → 18%",
-     "ts": 1794418023,
-     "venue": "variational"
-    },
-    {
-     "detail": "[x] Omni public mainnet launch",
-     "family": "S2",
-     "grade": "WATCH",
-     "id": "470b88acde6e",
-     "ref": {
-      "added": [
-       "* [x] Omni public mainnet launch"
-      ],
-      "name": "로드맵",
-      "removed": 1,
-      "url": "https://docs.variational.io/getting-started/roadmap.md"
-     },
-     "refute": "",
-     "refuted": false,
-     "signal": "doc_change",
-     "title": "공식 문서 '로드맵' 문구 변경",
-     "ts": 1794428071,
-     "venue": "variational"
-    },
     {
      "detail": "Trading Competition",
      "family": "S2",
@@ -36968,6 +36911,27 @@
      "signal": "news",
      "title": "뉴스: Variational raises $110 million as traders weigh token airdrop potential - Traders Union",
      "ts": 1796852612,
+     "venue": "variational"
+    },
+    {
+     "detail": "https://t.me/variational_io/483",
+     "family": "S2",
+     "grade": "WATCH",
+     "id": "012b3406fd1b",
+     "ref": {
+      "label": "공식 텔레그램",
+      "text": "New announcement from 0xmgb in Discord: Welcome back to the Variational biweekly update! Product • The most recent mainnet release was v0.42.2 ◦ Optimized mobile/tablet trading experience ◦ Scale order improvements: max order limit increase to 25 ◦ Miscellaneous trading API improvements Community • We launched the VAR Airdrop Program Terms and Conditions for eligible users to sign. • The first Omn.",
+      "url": "https://t.me/variational_io/483",
+      "words": [
+       "Airdrop",
+       "launched"
+      ]
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "telegram_post",
+     "title": "Variational 공식 텔레그램: New announcement from 0xmgb in Discord: Welcome back to the Variational biweekly update! Product • The most recent mainn",
+     "ts": 1797004827,
      "venue": "variational"
     }
    ],
@@ -37783,13 +37747,13 @@
      [
       1796992709,
       98.9
+     ],
+     [
+      1797022055,
+      98.8
      ]
     ],
     "variational-fdv-above-1b-one-day-after-launch-636-229-681": [
-     [
-      1795787295,
-      61.5
-     ],
      [
       1795817097,
       59.5
@@ -38285,6 +38249,10 @@
      [
       1796992709,
       33.5
+     ],
+     [
+      1797022055,
+      33.0
      ]
     ],
     "variational-fdv-above-1pt5b-one-day-after-launch": [
@@ -38715,6 +38683,10 @@
      [
       1796983712,
       10.5
+     ],
+     [
+      1797022055,
+      12.0
      ]
     ],
     "variational-fdv-above-200m-one-day-after-launch-918": [
@@ -39297,6 +39269,10 @@
      [
       1796985512,
       96.5
+     ],
+     [
+      1797022055,
+      97.0
      ]
     ],
     "variational-fdv-above-2b-one-day-after-launch-713-376-681": [
@@ -39835,6 +39811,10 @@
      [
       1796990914,
       9.4
+     ],
+     [
+      1797022055,
+      9.2
      ]
     ],
     "variational-fdv-above-300m-one-day-after-launch-777-637": [
@@ -40209,13 +40189,13 @@
      [
       1796992709,
       95.9
+     ],
+     [
+      1797022055,
+      95.9
      ]
     ],
     "variational-fdv-above-3b-one-day-after-launch-846-887-175": [
-     [
-      1795787295,
-      6.9
-     ],
      [
       1795817097,
       7.1
@@ -40703,6 +40683,10 @@
      [
       1796980114,
       3.1
+     ],
+     [
+      1797022055,
+      2.9
      ]
     ],
     "variational-fdv-above-4b-one-day-after-launch-174-657-695": [
@@ -40973,6 +40957,10 @@
      [
       1796978318,
       3.1
+     ],
+     [
+      1797022055,
+      2.5
      ]
     ],
     "variational-fdv-above-500m-one-day-after-launch-547-272": [
@@ -41215,6 +41203,10 @@
      [
       1796985512,
       86.5
+     ],
+     [
+      1797022055,
+      86.5
      ]
     ],
     "variational-fdv-above-5b-one-day-after-launch-995-724-585": [
@@ -41421,6 +41413,10 @@
      [
       1796985512,
       0.9
+     ],
+     [
+      1797022055,
+      1.1
      ]
     ],
     "variational-fdv-above-800m-one-day-after-launch-842-835-884": [
@@ -41875,13 +41871,13 @@
      [
       1796990914,
       58.0
+     ],
+     [
+      1797022055,
+      58.0
      ]
     ],
     "will-variational-launch-a-token-by-december-31-2026-577-621": [
-     [
-      1796211519,
-      75.8
-     ],
      [
       1796212330,
       76.4
@@ -42677,6 +42673,10 @@
      [
       1796992709,
       72.5
+     ],
+     [
+      1797022055,
+      68.2
      ]
     ]
    },
@@ -42782,7 +42782,8 @@
      "d9a75ddb6749",
      "c01e84286c03",
      "8295fac83575",
-     "00b811cd2dfb"
+     "00b811cd2dfb",
+     "3b1596d04322"
     ],
     "x:variational_io": [
      "21f25f747f75",
@@ -42965,32 +42966,32 @@
    },
    "status": {
     "api_watch": {
-     "at": 1796992709,
+     "at": 1797022055,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1796992709,
+     "at": 1797022055,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796992709,
-     "note": "27건",
+     "at": 1797022055,
+     "note": "26건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796992709,
+     "at": 1797022055,
      "note": "열린 시장 12개",
      "ok": true
     },
     "telegram": {
-     "at": 1796992709,
+     "at": 1797022055,
      "note": "20건",
      "ok": true
     },
     "x:variational_io": {
-     "at": 1796992709,
+     "at": 1797022055,
      "err": "X 수집 실패: https://xcancel.com/variational_io/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/variational_io/statuses → HTTP 404",
      "ok": false
     }
