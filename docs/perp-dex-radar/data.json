@@ -1,7 +1,49 @@
 {
- "generated_at": 1796951314,
+ "generated_at": 1796953114,
  "name": "퍼프덱스 레이더",
  "recent_all": [
+  {
+   "detail": "Withdrawable Balance: Returns Clearing House's published withdrawable balance for the authenticated user's primary account from the latest balance snapshot. API keys require View Balance permission an",
+   "family": "S2",
+   "grade": "WATCH",
+   "id": "f1384fb91dc1",
+   "ref": {
+    "name": "문서 전체 목록",
+    "url": "https://docs.qfex.com/llms.txt"
+   },
+   "refute": "",
+   "refuted": false,
+   "signal": "doc_change",
+   "title": "공식 문서 '문서 전체 목록' 문구 변경",
+   "ts": 1796953114,
+   "venue": "qfex",
+   "venue_name": "QFEX"
+  },
+  {
+   "detail": "11th December 2026",
+   "family": "S2",
+   "grade": "WATCH",
+   "id": "40c979a2bf88",
+   "ref": {
+    "added": [
+     "**11th December 2026**",
+     "Fix",
+     "**Account ownership lookup failures return 503.**",
+     "Endpoints: `POST /user/transfer`.",
+     "Account ownership lookup failures return HTTP 503 instead of HTTP 500."
+    ],
+    "name": "변경 기록",
+    "removed": 0,
+    "url": "https://docs.qfex.com/websocket/changelog.md"
+   },
+   "refute": "",
+   "refuted": false,
+   "signal": "doc_change",
+   "title": "공식 문서 '변경 기록' 문구 변경",
+   "ts": 1796953114,
+   "venue": "qfex",
+   "venue_name": "QFEX"
+  },
   {
    "detail": "Guilds, System, status",
    "family": "S2",
@@ -5079,59 +5121,9 @@
    "ts": 1795398535,
    "venue": "qfex",
    "venue_name": "QFEX"
-  },
-  {
-   "detail": "23rd November 2026",
-   "family": "S2",
-   "grade": "WATCH",
-   "id": "bcb7c6562744",
-   "ref": {
-    "added": [
-     "**23rd November 2026**",
-     "API Update",
-     "**Confirm leverage changes in Kafka before returning success.**",
-     "Endpoints: `POST /user/leverage`.",
-     "If confirmation takes too long, the request returns HTTP 503 and the change may still complete. Check the current leverage before retrying. New exposure and isolated collateral removals for the position are blocked until confirmation."
-    ],
-    "name": "변경 기록",
-    "removed": 0,
-    "url": "https://docs.qfex.com/websocket/changelog.md"
-   },
-   "refute": "",
-   "refuted": false,
-   "signal": "doc_change",
-   "title": "공식 문서 '변경 기록' 문구 변경",
-   "ts": 1795398535,
-   "venue": "qfex",
-   "venue_name": "QFEX"
-  },
-  {
-   "detail": "0x91d40e48 · 6건",
-   "family": "S1",
-   "grade": "ALERT",
-   "id": "fdf26f663ba6",
-   "ref": {
-    "from": "0x91d40e4818f4d4c57b4578d9eca6afc92ac8debe",
-    "total": 10627824.629999999
-   },
-   "refute": "누적분이 원래 지갑으로 돌아오면 해제",
-   "refuted": false,
-   "signal": "eth_pool_cumulative",
-   "title": "같은 지갑에서 7일간 LIT 10.63M개 출금 (포인트 풀 규모)",
-   "ts": 1795368240,
-   "venue": "lighter-rh",
-   "venue_name": "Lighter RH"
   }
  ],
  "runs": [
-  [
-   1796864915,
-   "d"
-  ],
-  [
-   1796866704,
-   "d"
-  ],
   [
    1796868515,
    "d"
@@ -5247,6 +5239,10 @@
   [
    1796951314,
    "d"
+  ],
+  [
+   1796953114,
+   "d"
   ]
  ],
  "venues": [
@@ -5264,39 +5260,39 @@
    "site": "https://app.arcus.xyz/rewards",
    "sources": {
     "api": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "항목 19개",
      "ok": true
     },
     "blog": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "30건",
      "ok": true
     },
     "docs": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796951314,
-     "note": "32건",
+     "at": 1796953114,
+     "note": "31건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "열린 시장 0개",
      "ok": true
     },
     "telegram": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "20건",
      "ok": true
     },
     "x:arcus_xyz": {
-     "at": 1796951314,
-     "note": "18건",
-     "ok": true
+     "at": 1796953114,
+     "err": "X 수집 실패: https://xcancel.com/arcus_xyz/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/arcus_xyz/statuses → HTTP 404",
+     "ok": false
     }
    },
    "sources_all": 4,
@@ -5933,11 +5929,6 @@
    ],
    "id": "lighter-rh",
    "lb_hist": [
-    [
-     1795847912,
-     356866.135,
-     93240.09
-    ],
     [
      1795849706,
      356875.269,
@@ -7932,6 +7923,11 @@
      1796951314,
      377637.831,
      103752.22
+    ],
+    [
+     1796953114,
+     377653.803,
+     103756.086
     ]
    ],
    "level": "ALERT",
@@ -7939,10 +7935,6 @@
    "name": "Lighter RH",
    "odds": "",
    "rh_supply_hist": [
-    [
-     1795743508,
-     528568.26
-    ],
     [
      1795745301,
      528568.26
@@ -9710,62 +9702,66 @@
     [
      1796951314,
      546359.87
+    ],
+    [
+     1796953114,
+     546359.87
     ]
    ],
    "site": "https://robinhoodchain.lighter.xyz",
    "sources": {
     "ann": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "21건",
      "ok": true
     },
     "board": {
-     "at": 1796951314,
-     "note": "상위 10명 합계 377,638",
+     "at": 1796953114,
+     "note": "상위 10명 합계 377,654",
      "ok": true
     },
     "docs": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "4/4 페이지",
      "ok": true
     },
     "eth_transfers": {
-     "at": 1796951314,
-     "note": "147블록 · 대량 0건",
+     "at": 1796953114,
+     "note": "146블록 · 대량 0건",
      "ok": true
     },
     "frontend": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "모듈 180 · API 159",
      "ok": true
     },
     "news": {
-     "at": 1796951314,
-     "note": "143건",
+     "at": 1796953114,
+     "note": "142건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "열린 시장 0개",
      "ok": true
     },
     "rh_supply": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "546,360 LIT",
      "ok": true
     },
     "rh_transfers": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "대량 0건",
      "ok": true
     },
     "x:Lighter_xyz": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "13건",
      "ok": true
     },
     "x:vnovakovski": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "20건",
      "ok": true
     }
@@ -9778,6 +9774,46 @@
   {
    "api_watch": null,
    "events": [
+    {
+     "detail": "Withdrawable Balance: Returns Clearing House's published withdrawable balance for the authenticated user's primary account from the latest balance snapshot. API keys require View Balance permission an",
+     "family": "S2",
+     "grade": "WATCH",
+     "id": "f1384fb91dc1",
+     "ref": {
+      "name": "문서 전체 목록",
+      "url": "https://docs.qfex.com/llms.txt"
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "doc_change",
+     "title": "공식 문서 '문서 전체 목록' 문구 변경",
+     "ts": 1796953114,
+     "venue": "qfex"
+    },
+    {
+     "detail": "11th December 2026",
+     "family": "S2",
+     "grade": "WATCH",
+     "id": "40c979a2bf88",
+     "ref": {
+      "added": [
+       "**11th December 2026**",
+       "Fix",
+       "**Account ownership lookup failures return 503.**",
+       "Endpoints: `POST /user/transfer`.",
+       "Account ownership lookup failures return HTTP 503 instead of HTTP 500."
+      ],
+      "name": "변경 기록",
+      "removed": 0,
+      "url": "https://docs.qfex.com/websocket/changelog.md"
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "doc_change",
+     "title": "공식 문서 '변경 기록' 문구 변경",
+     "ts": 1796953114,
+     "venue": "qfex"
+    },
     {
      "detail": "Japanese (82 pages)",
      "family": "S2",
@@ -10029,32 +10065,32 @@
    "level": "WATCH",
    "links": {},
    "name": "QFEX",
-   "odds": "토큰 출시 확률 12/31까지 1% · 27년 3/31까지 6% · 27년 6/30까지 35%",
+   "odds": "토큰 출시 확률 12/31까지 1% · 27년 3/31까지 6% · 27년 6/30까지 36%",
    "rh_supply_hist": null,
    "site": "https://www.qfex.com",
    "sources": {
     "docs": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "3/3 페이지",
      "ok": true
     },
     "feed": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "18건",
      "ok": true
     },
     "news": {
-     "at": 1796951314,
-     "note": "22건",
+     "at": 1796953114,
+     "note": "21건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "열린 시장 11개",
      "ok": true
     },
     "x:QFEX": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "20건",
      "ok": true
     }
@@ -10473,27 +10509,27 @@
    "site": "https://app.extended.exchange",
    "sources": {
     "docs": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "56건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "열린 시장 6개",
      "ok": true
     },
     "telegram": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "20건",
      "ok": true
     },
     "x:extendedapp": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "20건",
      "ok": true
     }
@@ -10648,34 +10684,34 @@
    "site": "https://omni.variational.io",
    "sources": {
     "api_watch": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "26건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "열린 시장 12개",
      "ok": true
     },
     "telegram": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "20건",
      "ok": true
     },
     "x:variational_io": {
-     "at": 1796951314,
-     "note": "20건",
-     "ok": true
+     "at": 1796953114,
+     "err": "X 수집 실패: https://xcancel.com/variational_io/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/variational_io/statuses → HTTP 404",
+     "ok": false
     }
    },
    "sources_all": 2,
@@ -10753,29 +10789,29 @@
    "site": "https://app.pacifica.fi",
    "sources": {
     "ann": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "3건",
      "ok": true
     },
     "docs": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "24건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "열린 시장 13개",
      "ok": true
     },
     "x:pacifica_fi": {
-     "at": 1796951314,
-     "note": "20건",
-     "ok": true
+     "at": 1796953114,
+     "err": "X 수집 실패: https://xcancel.com/pacifica_fi/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/pacifica_fi/statuses → HTTP 404",
+     "ok": false
     }
    },
    "sources_all": 2,
@@ -10822,29 +10858,29 @@
    "site": "https://app.txflow.com",
    "sources": {
     "api_watch": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "17건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:TxFlow_L1": {
-     "at": 1796951314,
-     "note": "20건",
-     "ok": true
+     "at": 1796953114,
+     "err": "X 수집 실패: https://xcancel.com/TxFlow_L1/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/TxFlow_L1/statuses → HTTP 404",
+     "ok": false
     }
    },
    "sources_all": 1,
@@ -10909,24 +10945,24 @@
    "site": "https://www.hello.trade",
    "sources": {
     "docs": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796951314,
-     "note": "7건",
+     "at": 1796953114,
+     "note": "6건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:hellotradeapp": {
-     "at": 1796951314,
-     "note": "20건",
-     "ok": true
+     "at": 1796953114,
+     "err": "X 수집 실패: https://xcancel.com/hellotradeapp/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/hellotradeapp/statuses → HTTP 404",
+     "ok": false
     }
    },
    "sources_all": 1,
@@ -10948,19 +10984,19 @@
    "site": "https://titanx.cc",
    "sources": {
     "docs": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "5건",
      "ok": true
     },
     "x:TitanExchange_": {
-     "at": 1796951314,
-     "note": "9건",
-     "ok": true
+     "at": 1796953114,
+     "err": "X 수집 실패: https://xcancel.com/TitanExchange_/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/TitanExchange_/statuses → HTTP 404",
+     "ok": false
     }
    },
    "sources_all": 1,
@@ -11087,24 +11123,24 @@
    "site": "https://www.rise.trade",
    "sources": {
     "docs": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "22건",
      "ok": true
     },
     "polymarket": {
-     "at": 1796951314,
+     "at": 1796953114,
      "note": "열린 시장 3개",
      "ok": true
     },
     "x:risextrade": {
-     "at": 1796951314,
-     "note": "20건",
-     "ok": true
+     "at": 1796953114,
+     "err": "X 수집 실패: https://xcancel.com/risextrade/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/risextrade/statuses → HTTP 404",
+     "ok": false
     }
    },
    "sources_all": 1,
