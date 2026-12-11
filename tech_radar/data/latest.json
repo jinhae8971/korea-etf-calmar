@@ -1,63 +1,163 @@
 {
- "as_of_kst": "2026-12-12 07:42",
- "candidates": 303,
- "inbox": {
-  "domain": [
-   "arxiv:2612.15841",
-   "arxiv:2612.17157",
-   "arxiv:2612.15368"
-  ],
-  "l2": [
-   "arxiv:2612.16328"
-  ],
-  "ocr": [
-   "hf:iw4p/ketab-ocr",
-   "gh-rel:opendatalab/MinerU@mineru-4.4.4-released"
-  ],
-  "swarm": [
-   "arxiv:2612.17124",
-   "arxiv:2612.16953",
-   "arxiv:2612.17067",
-   "arxiv:2612.16188",
-   "arxiv:2612.15688",
-   "arxiv:2612.16525",
-   "arxiv:2612.15769",
-   "gh-rel:crewAIInc/crewAI@1.15.52",
-   "gh-rel:langchain-ai/langgraph@cli==0.5.1"
-  ],
-  "tools": [
-   "arxiv:2612.17231",
-   "arxiv:2612.16751"
-  ],
-  "vlm": [
-   "arxiv:2612.16158",
-   "arxiv:2612.15686",
-   "arxiv:2612.16722",
-   "arxiv:2612.16321"
-  ]
- },
- "mode": "normal",
- "stage": "collect",
- "status": {
-  "arxiv": {
-   "errors": [],
-   "fail": 0,
-   "ok": 6
+ "as_of_kst": "2026-12-12 08:02",
+ "brief": {
+  "domain": {
+   "dropped": [],
+   "kept": [
+    [
+     "arxiv:2612.15841",
+     4
+    ],
+    [
+     "arxiv:2612.17157",
+     3
+    ],
+    [
+     "arxiv:2612.15368",
+     3
+    ]
+   ],
+   "pending": []
   },
-  "github": {
-   "errors": [],
-   "fail": 0,
-   "ok": 31
+  "l2": {
+   "dropped": [],
+   "kept": [
+    [
+     "arxiv:2612.16328",
+     3
+    ]
+   ],
+   "pending": []
   },
-  "hf": {
-   "errors": [],
-   "fail": 0,
-   "ok": 57
+  "ocr": {
+   "dropped": [
+    [
+     "hf:iw4p/ketab-ocr",
+     "페르시아어 전용"
+    ],
+    [
+     "gh-rel:opendatalab/MinerU@mineru-4.4.4-released",
+     "버그 수정 위주"
+    ]
+   ],
+   "kept": [],
+   "pending": []
   },
-  "papers": {
-   "errors": [],
-   "fail": 0,
-   "ok": 0
+  "swarm": {
+   "dropped": [
+    [
+     "arxiv:2612.17067",
+     "통제 실험서 이점 없음"
+    ],
+    [
+     "gh-rel:langchain-ai/langgraph@cli==0.5.1",
+     "CLI 버그·의존성"
+    ]
+   ],
+   "kept": [
+    [
+     "arxiv:2612.17124",
+     4
+    ],
+    [
+     "arxiv:2612.16953",
+     4
+    ],
+    [
+     "arxiv:2612.15769",
+     4
+    ],
+    [
+     "arxiv:2612.16188",
+     3
+    ],
+    [
+     "arxiv:2612.15688",
+     3
+    ],
+    [
+     "arxiv:2612.16525",
+     3
+    ],
+    [
+     "gh-rel:crewAIInc/crewAI@1.15.52",
+     3
+    ]
+   ],
+   "pending": []
+  },
+  "tools": {
+   "dropped": [],
+   "kept": [
+    [
+     "arxiv:2612.17231",
+     4
+    ],
+    [
+     "arxiv:2612.16751",
+     3
+    ]
+   ],
+   "pending": []
+  },
+  "vlm": {
+   "dropped": [],
+   "kept": [
+    [
+     "arxiv:2612.16158",
+     4
+    ],
+    [
+     "arxiv:2612.15686",
+     3
+    ],
+    [
+     "arxiv:2612.16722",
+     3
+    ],
+    [
+     "arxiv:2612.16321",
+     3
+    ]
+   ],
+   "pending": []
   }
- }
+ },
+ "briefs_by": "claude-scheduled",
+ "inbox_date": "2026-12-12",
+ "messages": [
+  "<b>L2 시맨틱 라우팅 신기술</b> · 12/12(토)\n후보 1건 중 1건 선별\n기준표: RouterArena 1위 Divyam Acc-Cost Arena 77.19\n\n<b>1. HarnessWeaver: Continual Self-Improvement through Task-Conditioned Harness Composition and Model Routing</b> · 발표 12/10 · cs.AI · model routing\n무엇 — 누적 실행 근거로 과제마다 실행 모델과 하네스(계획·툴 사용·실행 제어)를 함께 고르는, 파라미터 학습 없는 자기개선 프레임워크 HarnessWeaver\nSOTA 대비 — ALFWorld·Omni-MATH 첫 시도 성공률 평균 56.8% vs ACE(기본 9B 실행 모델) 39.1%·적응 전 31.5%(자체 발표)\n핵심 차이 — 실패 원인별 모델·하네스 수정을 검증 후 반영, Omni-MATH 토큰 Harness-only보다 65.5%·Model-only보다 21.9% 절감(자체 발표)\n우리 과제 — 질의 의미만 보는 L2 라우터에 실행 결과로 모델 선택을 고치는 피드백 루프를 더하는 설계 참고, 모델 학습이 필요 없음\n<a href=\"https://arxiv.org/abs/2612.16328\">논문</a>",
+  "<b>도메인 특화 sLLM 신기술</b> · 12/12(토)\n후보 3건 중 3건 선별\n\n<b>1. VeriTune: Synthesis-Driven Preference Alignment for LLM-Based RTL Code Generation</b> · 발표 12/10 · cs.AI · chip design · Verilog\n무엇 — 합성 엔진의 통과·실패 판정을 검증 가능한 보상으로 써서 LLM이 합성 가능한 RTL을 내도록 선호 정렬하는 VeriTune\nSOTA 대비 — 7~8B 오픈 모델 3종에 적용해 대규모 벤치 합성 통과율 최대 96.0%·VerilogEval 98.7%, 기존 방법 수치는 초록에 없음(자체 발표)\n핵심 차이 — 기능 정확도·설계 품질이 아닌 합성 가능성을 직접 최적화하고, 다른 오픈 모델의 합성 실패 경험까지 교차 전이해 감독을 넓힘\n우리 과제 — 합성 툴 판정을 검증 신호로 쓰는 정렬이라 사내 RTL sLLM의 RLVR 단계에 옮기기 쉬움, Llama는 규모 제한 라이선스라 Qwen 기반이 현실적\n<a href=\"https://arxiv.org/abs/2612.15841\">논문</a>\n\n<b>2. Do LLMs &#x27;Speak&#x27; RTL? A Report on RTL Interpretation and Logic Synthesis Reasoning</b> · 발표 12/11 · cs.AR · chip design · RTL\n무엇 — 프런티어 LLM 4종이 RTL 관용구의 합성 결과(플립플롭 추론·클록 게이팅·토글 전파·리셋 방식)를 맞히는지 Cadence Genus와 대조한 보고서\nSOTA 대비 — GPT-5.6 Sol만 반례 열 개 중 여섯에서 Genus와 일치, 2048비트 RSA 코어는 4종 중 3종이 플립플롭 수를 11배 넘게 과대 추정(자체 발표)\n핵심 차이 — RTL 작성이 아닌 합성 의미 이해를 직접 재는 반례 세트·암호 코어 8종과 프롬프트·결과를 모두 공개\n우리 과제 — 범용 모델은 합성 의미를 모른다는 근거라 사내 RTL sLLM에 합성 리포트 기반 CPT·SFT가 필요함을 뒷받침, 공개 반례는 평가 세트로 활용 가능\n<a href=\"https://arxiv.org/abs/2612.17157\">논문</a>\n\n<b>3. HyperLean: Beyond Isolated Proofs via Multi-Corpus Proof Hypergraphs</b> · 발표 12/10 · cs.CL · continual pretraining\n무엇 — Lean 4 저장소 72개 빌드를 선언 17.24M개·증명-전제 기록 164.3M개의 AND-OR 하이퍼그래프로 묶어 증명기 CPT에 쓰는 HyperLean\nSOTA 대비 — Qwen3.5-9B를 CPT 1에폭의 18.6%만 학습해 pass@1 6.60% vs 학습 전 0.20%, 하이퍼그래프 검색 시 12.30%(자체 발표)\n핵심 차이 — 일반 Lean 파일과 툴 응답 토큰을 손실에서 가린 검색 궤적을 50/50으로 섞은 CPT로, SFT·RL 없이 전제 검색·조합을 익힘\n우리 과제 — 수학 증명 도메인이지만 사내 문서 원문과 검색 툴 사용 궤적을 섞는 CPT 혼합 비율·손실 마스킹 설계는 제조 지식 주입에 참고할 만함\n<a href=\"https://arxiv.org/abs/2612.15368\">논문</a>",
+  "<b>특화 VLM 신기술</b> · 12/12(토)\n후보 4건 중 4건 선별\n\n<b>1. AutoMind-DCAD: Precise Geometric Question Answering on Engineering Drawings with DXF-Native Geometric Underst…</b> · 발표 12/10 · cs.CV · engineering drawing · CAD\n무엇 — 도면 이미지와 원본 DXF 엔티티(base-1000 지오 토큰)를 함께 입력해 치수·형상 질의에 답하는 엔지니어링 도면 특화 VLM AutoMind-DCAD\nSOTA 대비 — DeepGeoCAD(실도면 904장) 290문항 82.1% vs 같은 백본 DXF 텍스트 미세조정 79.0%·Qwen3.8-Max 제로샷 67.2%(자체 발표)\n핵심 차이 — 래스터만 보는 범용 VLM과 달리 DXF 벡터 정보를 GeoEncoder 게이트 교차 어텐션으로 주입하고, 8단계 커리큘럼으로 수치 해독부터 학습\n우리 과제 — 사내 설계 도면은 DXF 원본이 있어 같은 구조로 치수·형상 QA 특화 VLM을 만들 수 있음, 모델·벤치 공개와 라이선스는 확인 필요\n<a href=\"https://arxiv.org/abs/2612.16158\">논문</a>\n\n<b>2. Knowledge-Guided Geometric Adaptation of Vision-Language Models</b> · 발표 12/10 · cs.CV · domain-specialized · specialized VLM\n무엇 — 구조화된 도메인 지식의 관계를 목표 기하로 바꿔 고정된 VLM 표현을 재정렬하는 학습 없는 적응 기법 KGAlign\nSOTA 대비 — 기능 어포던스 그라운딩 정확도가 같은 추론 조건의 기본 CLIP보다 11.68%p 높고, 생물 벤치 7종·원격탐사 2종도 향상(자체 발표)\n핵심 차이 — 라벨된 대상 이미지나 인코더 갱신 없이 지식 그래프의 관계 구조만으로 표현 공간을 조정, 무작위 지식 대조로 관계 구조의 기여를 확인\n우리 과제 — 결함 유형 분류체계 같은 사내 지식으로 라벨 없이 CLIP 계열 검색·분류를 맞추는 보조 수단, 생성형 VLM 미세조정을 대체하진 못함\n<a href=\"https://arxiv.org/abs/2612.15686\">논문</a>\n\n<b>3. Mitigating Numerical Hallucinations in LVLMs via Counting-Sensitive Visual Enhancement</b> · 발표 12/10 · cs.CV · chart understanding\n무엇 — SAM 인스턴스 마스크로 개수 단서에 민감한 어텐션 헤드를 찾아 추론 때 해당 영역 어텐션을 키우는 학습 없는 수치 환각 완화 기법 CSVE\nSOTA 대비 — 공개 벤치 수치 없음\n핵심 차이 — 물체 환각 완화 기법과 달리 중후반 레이어의 수량 집계 근거에 어텐션을 모으며, 재학습 없이 여러 LVLM 구조에 적용\n우리 과제 — 부품·결함 개수 세기와 차트 수치 읽기 오류를 재학습 없이 줄일 추론 단계 기법, SAM 추가 실행에 따른 지연 증가는 확인 필요\n<a href=\"https://arxiv.org/abs/2612.16722\">논문</a>\n\n<b>4. JoyAI-Retail-VL: E-Commerce Native Multimodal Foundation Models</b> · 발표 12/10 · cs.CV · quality inspection · domain-adaptive\n무엇 — 전자상거래용 VLM 제품군 JoyAI-Retail-VL(27B Dense·35B-A3B MoE·저지연용 4B Dense), 수십 개 사업부에 배치\nSOTA 대비 — 자체 벤치(59개 세트·13,109문항)에서 27B가 thinking·non-thinking 모두 종합 1위, 점수는 초록에 없음(자체 발표)\n핵심 차이 — 도메인 적응 중간학습→반복 SFT→RL→사업부별 on-policy 증류 순서로 새 능력을 더하면서 기존·범용 능력 유지를 노린 학습 레시피\n우리 과제 — 여러 사업부 시각 과제를 한 모델에 합칠 때 망각을 줄이는 증류 레시피 참고용, 가중치 공개·라이선스는 초록에 없어 확인 필요\n<a href=\"https://arxiv.org/abs/2612.16321\">논문</a>",
+  "<b>스웜 에이전트 오케스트레이션 신기술</b> · 12/12(토)\n후보 9건 중 7건 선별\n\n<b>1. RoMem: Role-Owned Memory with Collaboration Traces for Multi-Agent Systems</b> · 발표 12/11 · cs.AI · multi-agent system · handoff\n무엇 — 에이전트별 소유 기록 풀과 협업 흔적 그래프(SegmentGraph)로 MAS 메모리를 짜고 반복 패턴을 개인·쌍·서브팀 인사이트로 쌓는 RoMem\nSOTA 대비 — MultiAgentBench·G-Memory 종합 평균 67.94로 최강 기준선보다 5.69점 높고, AutoGen 등 9개 설정 중 8개 1위(자체 발표)\n핵심 차이 — 과제·에피소드 단위 공유 메모리와 달리 원본 기록은 소유 에이전트만 보고, 다른 역할엔 그래프 홉으로 범위를 제한한 뷰·인사이트만 노출\n우리 과제 — 기존 프레임워크 위에 얹는 메모리 계층이라 사내 에이전트 플랫폼의 역할별 메모리 권한·협업 이력 재사용 설계에 참고할 만함\n<a href=\"https://arxiv.org/abs/2612.17124\">논문</a>\n\n<b>2. Reliability Must Be A Protocol-Level Requirement of the Agentic Web</b> · 발표 12/11 · cs.AI · agent communication · A2A\n무엇 — MCP·A2A의 무상태 요청-응답을 보완해 지속 컨텍스트 핸들·구조화된 오류 신호·결정적 작업 한도를 둔 세션 계층 프로토콜 ACP(개념 증명)\nSOTA 대비 — 툴 출력에 의미 잡음을 넣은 4개 벤치에서 오답 확정률(FCR) ACP 0.000 vs MCP 0.27~1.00, MCP는 잡음이 없어도 오답 확정(자체 발표)\n핵심 차이 — 전송 계층 검증을 통과한 오염 툴 응답을 프로토콜에서 걸러내며, GPT-4o-mini·Claude Haiku 4.5·Gemini 2.5 Flash 모두 같은 경향\n우리 과제 — 사내 에이전트 툴 호출을 MCP로 표준화해도 응답 검증·구조화 오류·작업 한도를 별도 계층으로 둬야 한다는 근거, ACP 코드 공개는 확인 필요\n<a href=\"https://arxiv.org/abs/2612.16953\">논문</a>\n\n<b>3. Portable Units of Knowledge for Framework-Free Scientific Agent Systems</b> · 발표 12/10 · cs.MA · orchestration · multi-agent system\n무엇 — 과학 에이전트에 필요한 툴·절차·도메인 지식을 프레임워크와 무관하게 바로 호출하도록 묶는 Portable Units of Knowledge(PUK)\nSOTA 대비 — 기존 과학 MAS 4종(원자 시뮬레이션 3·방사광 빔라인 1)의 PUK를 단일 코딩 에이전트에 주자 원래 오케스트레이션 없이 결과 재현(자체 발표)\n핵심 차이 — 계획·툴 선택·오류 복구는 코딩 에이전트에 맡기고 지식 패키징에 개발을 집중하자는 주장, 감독 수준별 PUK 자동 구축도 실험\n우리 과제 — 사내 연구개발 에이전트는 맞춤 오케스트레이션보다 시뮬레이션 절차·툴을 재사용 가능한 지식 패키지로 만드는 쪽이 효율적일 수 있다는 근거\n<a href=\"https://arxiv.org/abs/2612.15769\">논문</a>\n\n<b>4. Retaining Truth while Correcting Errors: Pareto-Frontier Communication Topologies for LLM-Based Multi-Agent S…</b> · 발표 12/10 · cs.MA · multi-agent system · agent communication\n무엇 — 멀티에이전트 토론의 정답 유지(TR)·오류 교정(EC) 과정 지표로 통신 DAG를 이중 목적 최적화해 상보적 토폴로지 집합을 고르는 기법\nSOTA 대비 — 12개 데이터셋에서 최고 전략이 일반 기준선 대비 전체 정확도를 최대 36.4% 높임(자체 발표)\n핵심 차이 — 최종 정확도만 보던 토폴로지 탐색과 달리 성향이 다른 DAG를 함께 쓰며, 관찰·연산 예산에 따른 활용 방식 4가지를 제시\n우리 과제 — 에이전트 간 검토·교정 구조를 고를 때 오류 전파와 정답 유지를 따로 재는 지표로 쓸 만함, 토론형 추론 과제 중심이라 업무 적용은 검증 필요\n<a href=\"https://arxiv.org/abs/2612.16188\">논문</a>\n\n<b>5. AgentsOS: A Bare-Metal Rust OS Kernel for Multi-Agent Systems</b> · 발표 12/10 · cs.OS · multi-agent system\n무엇 — 수천 개 이벤트 기반 에이전트를 한 머신에서 돌리도록 에이전트 중심으로 다시 짠 bare-metal Rust OS 커널 AgentsOS\nSOTA 대비 — Terminal-Bench 128병렬에서 Codex·Claude Code 대비 피크 메모리 3.4~9.9배·CPU 1.7~5.4배 절감(자체 발표)\n핵심 차이 — 에이전트를 커널 중심 단위로 두고 생성 코드를 네이티브 실행에 바로 이어 붙여, 에이전트 10,000개를 643MB로 구동(자체 발표)\n우리 과제 — 커널 교체가 전제라 사내 플랫폼에 바로 쓰긴 어렵고, 에이전트 수 확장 시 기존 CLI 하네스의 메모리·CPU 부담을 가늠하는 참고치\n<a href=\"https://arxiv.org/abs/2612.15688\">논문</a>\n\n<b>6. M-Claw: Synthesizing High-Quality Multilingual Instruction Data through Expert-Guided Multi-Agent Collaborati…</b> · 발표 12/10 · cs.CL · multi-agent collaboration\n무엇 — 품질 관리·수정·계획·일반화 4개 에이전트가 피드백 루프로 협업해 시드 지시문에서 다국어 지시 데이터를 합성하는 M-Claw\nSOTA 대비 — 27,000건·9개 언어 데이터의 도메인 포괄성 89.79% vs 단일 직접 생성 58.30%, 전문가 블라인드 평가 품질 최대 8.0% 높음(자체 발표)\n핵심 차이 — 샘플 단위 결함 검사·수정과 데이터셋 단위 누락 과제 탐색·생성을 역할로 나눠, 고정 정제 파이프라인과 달리 후단 발견을 재생성에 반영\n우리 과제 — 사내 sLLM용 한국어 지시 데이터를 합성할 때 쓸 역할 분담 패턴, 대상 9개 언어에 한국어가 있는지와 코드 공개는 확인 필요\n<a href=\"https://arxiv.org/abs/2612.16525\">논문</a>\n\n<b>7. crewAI 1.15.52</b> · 발표 12/12\n무엇 — crewAI 1.15.52: 대화형 에이전트·에이전트 프로젝트를 실험 단계에서 정식화, 결정 조건 가드레일과 호스팅 툴 검색(비동기 실행) 추가\n성능 변화 — 공개 벤치 수치 없음\n핵심 변경 — 저장된 플로우 상태의 목록·조회·결정적 비교 추가, JevDecisionTool 비동기 실행·Jev Choice 신뢰도 기반 경로 선택 지원\n우리 과제 — MIT 라이선스라 사내 도입 제약이 없고, 플로우 상태 조회·비교는 멀티에이전트 실행 재현·관측에 쓸 만함\n<a href=\"https://github.com/crewAIInc/crewAI/releases/tag/1.15.52\">릴리스 노트</a>\n\n제외 2건: Consensus-Gated Lateral Prompting for…(통제 실험서 이점 없음) · langgraph cli==0.5.1(CLI 버그·의존성)",
+  "<b>연구개발·사무 특화 툴 신기술</b> · 12/12(토)\n후보 2건 중 2건 선별\n기준표: BFCL 1위 Claude-Opus-4-5-20251101 (FC) Overall Acc 77.47% (04/12 갱신)\n\n<b>1. Typed Plans, Lightweight Judges: Rethinking Representation and Verification in Tool-Calling Agents</b> · 발표 12/11 · cs.AI · tool-call · BFCL\n무엇 — Qwen3-4B 플래너가 데이터 참조·반환 타입·위험 태그를 담은 타입 IR로 툴 호출 계획을 쓰고, 경량 판정기 JEV가 실행 전후를 걸러내는 구조\nSOTA 대비 — BFCL Non-Live relevance 91.2 vs GPT-4o+o3-mini 리뷰어 91.8·GPT-4o 단독 90.9, LoRA 후 94.9(자체 발표)\n핵심 차이 — 판정기가 문제를 짚을 때만 27B 편집·판정 모델을 불러 리뷰어 호출 9.5배 감소, 해로운 수정 0.6% vs 11.7%(자체 발표)\n우리 과제 — 사내 vLLM 소형 모델로 툴 호출 계획을 세우고 큰 모델은 예외 때만 부르는 저비용 구조, 위험 태그는 결재·메일 같은 부작용 툴 통제에 활용 가능\n<a href=\"https://arxiv.org/abs/2612.17231\">논문</a>\n\n<b>2. The Knowledge-Context Protocol for Chemistry</b> · 발표 12/10 · cs.AI · Model Context Protocol\n무엇 — 온톨로지를 검색·질의·추론 툴과 함께 호출 가능한 카트리지로 묶어 주장 근거를 추론 중 추적·검증하게 한 MCP 기반 형식 KCP\nSOTA 대비 — 모델 9종·화학 문항 440개(산염기 짝·반응 분류)에서 KCP 사용 시 기준선보다 정확도가 뚜렷이 오름, 점수는 초록에 없음(자체 발표)\n핵심 차이 — 흩어진 텍스트를 주는 RAG와 달리 정답에 필요한 온톨로지 개체에 도달했는지 툴 사용 기록으로 확인되고, 온톨로지에서 벤치를 자동 생성\n우리 과제 — 사내 소재·공정 온톨로지를 MCP 툴로 노출해 연구개발 에이전트 답의 근거를 검증하는 방식으로 쓸 만함, 화학 외 도메인 검증은 아직 없음\n<a href=\"https://arxiv.org/abs/2612.16751\">논문</a>"
+ ],
+ "sent": [
+  {
+   "at_kst": "08:02:48",
+   "message_id": 32,
+   "topic": "l2"
+  },
+  {
+   "at_kst": "08:02:49",
+   "message_id": 33,
+   "topic": "domain"
+  },
+  {
+   "at_kst": "08:02:50",
+   "message_id": 34,
+   "topic": "vlm"
+  },
+  {
+   "at_kst": "08:02:50",
+   "message_id": 35,
+   "topic": "swarm"
+  },
+  {
+   "at_kst": "08:02:51",
+   "message_id": 36,
+   "topic": "tools"
+  }
+ ],
+ "stage": "send"
 }
