@@ -14,6 +14,10 @@
   ② 요약(예약 Claude 작업 07:52): BRIEF_RULES.md 대로 data/briefs.json 을 쓰고 tech_radar/.run 을 "send" 로 push.
   ③ 발송(이 스크립트, send): 근거에 없는 숫자는 지우고 중요도 3 이상만 '무엇·SOTA 대비·핵심 차이·우리 과제'로 보낸다.
      요약이 없는 항목은 보내지 않고 다음 날 다시. 요약 단계가 이틀 연속 비면 경보 1회.
+     보낸 항목은 검증된 요약과 함께 data/archive.json 에 쌓는다(주간 요약 재료, 21일 보관).
+  ④ 주간 요약(2026-12-14 영길님 요청 "매주 월요일에는 직전 한주 요약해서 가장 중요한 정보들만 모아서 다시 한번 보내줘"):
+     월요일 예약 Claude 작업이 WEEKLY_RULES.md 대로 지난주(월~일) 보관분에서 핵심을 골라 data/weekly.json 을 쓰고
+     tech_radar/.run 을 "weekly" 로 push → 이 스크립트(weekly)가 검증해 보낸다. 같은 주는 한 번만, 결과는 data/weekly_latest.json.
 규칙: 발송 창 KST 07:00~12:00 의 첫 실행만 수집(하루 1회), 보낼 항목이 없으면 보내지 않음,
       매월 첫 월요일에 보낸 것이 없으면 생존 신고 1회, 수집이 이틀 연속 전부 실패하면 그때만 경보.
 아침 실행은 Brief Conductor 가 07:41 에 workflow_dispatch 로 깨운다(이 계정 cron 은 몇 시간씩 밀림 — cron 은 예비).
@@ -21,7 +25,8 @@
 모드: normal(기본 — 수집해 inbox 저장, 상태 파일이 없으면 bootstrap) · dry_run(수집 미리보기, 저장 없음) ·
       bootstrap(첫 알림 — 최근 며칠 치를 모으고, 발송 때 지금 보이는 항목을 전부 '본 것'으로 기록) ·
       force(창·하루 1회 무시하고 수집) · redo(force + 오늘 이미 본 항목도 다시 모음 — 오늘 치를 다시 받을 때) ·
-      redo_dry(redo 미리보기) · send(inbox+briefs → 검증·선별·발송) · check(briefs 점검만, 네트워크 없음)
+      redo_dry(redo 미리보기) · send(inbox+briefs → 검증·선별·발송) · check(briefs 점검만, 네트워크 없음) ·
+      weekly(지난주 보관분 + weekly.json → 주간 요약 발송) · weekly_check(주간 후보 목록·weekly.json 점검·미리보기, 네트워크 없음)
 메시지 머리줄: 항목마다 '발표 MM/DD'(KST)를 맨 앞에 붙인다(2026-12-04 영길님 지적 "발표날짜를 꼭 표시해줘").
 """
 from __future__ import annotations
@@ -50,7 +55,7 @@ STATE = os.path.join(HERE, "data", "state.json")
 LATEST = os.path.join(HERE, "data", "latest.json")
 INBOX = os.path.join(HERE, "data", "inbox.json")
 BRIEFS = os.path.join(HERE, "data", "briefs.json")
-MODES = ("normal", "dry_run", "bootstrap", "force", "redo", "redo_dry", "send", "check")
+MODES = ("normal", "dry_run", "bootstrap", "force", "redo", "redo_dry", "send", "check", "weekly", "weekly_check")
 UA = "tech-radar/1.0 (+https://github.com/jinhae8971/korea-etf-calmar)"
 ATOM = "{http://www.w3.org/2005/Atom}"
 ARX = "{http://arxiv.org/schemas/atom}"
@@ -590,6 +595,10 @@ def run(mode: str, http: Http, env: dict, now: datetime, cfg: dict | None = None
     cfg = cfg or load_json(SETTINGS)
     if mode == "check":
         return run_check(inbox_path, briefs_path, out)
+    if mode == "weekly_check":
+        return run_weekly_check(now, cfg, state_path, out)
+    if mode == "weekly":
+        return run_weekly(http, env, now, cfg, state_path, out)
     if mode == "send":
         return run_send(http, env, now, cfg, state_path, latest_path, out, inbox_path, briefs_path)
     return run_collect(mode, http, env, now, cfg, state_path, latest_path, out, inbox_path)
@@ -771,6 +780,8 @@ def run_send(http: Http, env: dict, now: datetime, cfg: dict, state_path: str, l
             out(f"::error::[telegram] 발송 실패 ({tid}): {e}")
             code = 1
             break
+    if sent_topics:                                       # 주간 요약 재료 — 실제로 보낸 메시지에 실린 항목만
+        archive_sent(results, {tid: text for tid, _, text in msgs if tid in sent_topics}, day, now, cfg, state_path, out)
     keep_after = (now - timedelta(days=cfg["seen_keep_days"])).strftime("%Y-%m-%d")
     seen = {k: v for k, v in st["seen"].items() if v >= keep_after}
     retry = {k: v for k, v in st.get("retry", {}).items() if k not in seen}
@@ -797,6 +808,99 @@ def run_send(http: Http, env: dict, now: datetime, cfg: dict, state_path: str, l
                             "pending": [i.id for i in br.failed + br.skipped]} for _, t, br in results},
         "sent": sent, "messages": [m[2] for m in msgs]})
     return code
+
+
+def weekly_paths(state_path: str) -> tuple[str, str, str]:
+    """주간 요약 파일은 상태 파일과 같은 폴더(data/)에 둔다 — 보관분 · 주간 선별 · 주간 결과."""
+    d = os.path.dirname(os.path.abspath(state_path))
+    return os.path.join(d, "archive.json"), os.path.join(d, "weekly.json"), os.path.join(d, "weekly_latest.json")
+
+
+def archive_sent(results: list, sent_texts: dict, day: str, now: datetime, cfg: dict, state_path: str, out) -> None:
+    """일일 발송이 실제로 보낸 항목을 검증된 요약과 함께 archive.json 에 쌓는다. 실패해도 발송 기록은 막지 않는다.
+    메시지 길이 때문에 '중요도 낮아 생략'으로 빠진 항목은 링크가 메시지에 없으므로 보관하지 않는다."""
+    try:
+        arc_path = weekly_paths(state_path)[0]
+        wc = curate.weekly_cfg(cfg)
+        entries = [curate.archive_entry(day, t["id"], it, s)
+                   for _, t, br in results if t["id"] in sent_texts for it, s in br.kept
+                   if curate.esc(it.url) in sent_texts[t["id"]]]
+        keep_after = (now - timedelta(days=int(wc["archive_keep_days"]))).strftime("%Y-%m-%d")
+        save_json(arc_path, curate.archive_add(load_json(arc_path, None), entries, keep_after))
+        out(f"[보관] 주간 요약용 {len(entries)}건 ({day})")
+    except Exception as e:  # noqa: BLE001
+        out(f"::warning::주간 요약용 보관 실패: {e}")
+
+
+def run_weekly(http: Http, env: dict, now: datetime, cfg: dict, state_path: str, out) -> int:
+    """④ 주간 요약 — 지난주(월~일) 일일 발송분 중 핵심을 다시 보낸다. 같은 주는 한 번만.
+    weekly.json(예약 Claude 작업)이 없거나 틀리면 중요도 순 기본 선별. state.json 은 건드리지 않는다(일일 흐름과 분리)."""
+    arc_path, wk_path, wl_path = weekly_paths(state_path)
+    start, end = curate.last_week(now)
+    prev = load_json(wl_path, None) or {}
+    if prev.get("week_start") == start and prev.get("ok"):
+        out(f"{start}~{end} 주간 요약은 이미 처리함 — 종료")
+        return 0
+    wc = curate.weekly_cfg(cfg)
+    order = [t["id"] for t in cfg["topics"]]
+    cands = curate.weekly_candidates(load_json(arc_path, None), start, end)
+    picks, summary, by = curate.apply_weekly(cands, load_json(wk_path, None), start, wc, order, out)
+    msgs = curate.build_weekly(picks, summary, cands, start, end, cfg["topics"], by=by, limit=MSG_LIMIT) if picks else []
+    out(f"[주간] {start}~{end} 발송분 {len(cands)}건 → 핵심 {len(picks)}건 (선별 {by}) · 메시지 {len(msgs)}통")
+    for m in msgs:
+        out("----- 주간 메시지 -----\n" + m)
+    token = env.get("WORK_BOT_TOKEN") or ""
+    chat = env.get("WORK_CHAT_ID") or env.get("TELEGRAM_CHAT_ID") or ""
+    if msgs and not (token and chat):
+        out("::warning::WORK_BOT_TOKEN 또는 TELEGRAM_CHAT_ID 시크릿이 없어 주간 요약 발송을 건너뜀 — 다시 weekly 하면 보냄")
+        return 0
+    code, sent = 0, []
+    for text in msgs:
+        try:
+            mid = send_telegram(http, token, chat, text)
+            out(f"[telegram] 주간 요약 발송 완료 (message_id {mid})")
+            sent.append({"message_id": mid, "at_kst": datetime.now(KST).strftime("%H:%M:%S")})
+        except SendError as e:
+            out(f"::error::[telegram] 주간 요약 발송 실패: {e}")
+            code = 1
+            break
+    save_json(wl_path, {
+        "as_of_kst": now.strftime("%Y-%m-%d %H:%M"), "stage": "weekly", "week_start": start, "week_end": end,
+        "by": by, "ok": code == 0, "n_candidates": len(cands),
+        "picks": [[e["item"]["id"], e["topic"], e["s"].get("importance")] for e in picks],
+        "summary": summary, "sent": sent, "messages": msgs})
+    return code
+
+
+def run_weekly_check(now: datetime, cfg: dict, state_path: str, out) -> int:
+    """주간 선별 점검(예약 Claude 작업이 push 전에 돌림) — 지난주 후보를 보여 주고 weekly.json 을 점검한다.
+    문제가 없으면 보낼 메시지를 미리 보여 준다. 네트워크·상태 변경 없음."""
+    arc_path, wk_path, _ = weekly_paths(state_path)
+    start, end = curate.last_week(now)
+    wc = curate.weekly_cfg(cfg)
+    order = [t["id"] for t in cfg["topics"]]
+    cands = curate.weekly_candidates(load_json(arc_path, None), start, end)
+    out(f"[후보] {start}~{end} 일일 발송분 {len(cands)}건 — 상한 {wc['max_picks']}건 · 주제당 {wc['max_per_topic']}건")
+    for e in sorted(cands, key=lambda e: (curate._topic_idx(order, e["topic"]), -curate._imp(e), e["date"])):
+        it = curate.item_from_dict(e["item"])
+        out(f"- [{e['topic']}] 중요도 {e['s'].get('importance')} · 발송 {e['date'][5:]} · {it.id} · "
+            f"{curate.display_name(it)} ({curate.KIND_KO.get(it.kind, it.kind)})")
+        for k, lab in zip(curate.FIELDS, curate.LABELS.get(it.kind, curate.LABELS["model"])):
+            if e["s"].get(k):
+                out(f"    {lab} — {e['s'][k]}")
+    if not cands:
+        out("점검 결과: 지난주 발송분 없음 — 주간 요약을 보내지 않습니다")
+        return 0
+    weekly = load_json(wk_path, None)
+    probs = curate.check_weekly(cands, weekly, start, wc)
+    for p in probs:
+        out("문제: " + p)
+    out(f"점검 결과: 후보 {len(cands)}건 · 문제 {len(probs)}개" + (" — 그대로 push 하면 됩니다" if not probs else ""))
+    if not probs:
+        picks, summary, by = curate.apply_weekly(cands, weekly, start, wc, order, out)
+        for m in curate.build_weekly(picks, summary, cands, start, end, cfg["topics"], by=by, limit=MSG_LIMIT):
+            out("----- 미리보기 -----\n" + m)
+    return 1 if probs else 0
 
 
 def main(argv=None) -> int:

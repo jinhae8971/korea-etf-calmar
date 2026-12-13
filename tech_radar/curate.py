@@ -10,6 +10,9 @@
      data/briefs.json 에 쓰고 `radar.py --mode check` 로 점검한 뒤 tech_radar/.run 을 "send" 로 바꿔 push 한다.
   3. 발송(Actions, send) — 근거에 없는 숫자가 든 문장은 지우고(반올림만 허용), 중요도 3 이상만 보낸다(5 는 [주목]).
      나머지는 '제외 N건: 이름(사유)' 한 줄. 요약이 없는 항목은 나열해서 보내지 않고 다음 날 다시 다룬다.
+  4. 주간 요약(2026-12-14 영길님 요청 "매주 월요일에는 직전 한주 요약해서 가장 중요한 정보들만 모아서 다시 한번 보내줘")
+     — 발송한 항목(검증된 요약 그대로)을 data/archive.json 에 쌓고, 월요일 예약 Claude 작업이 WEEKLY_RULES.md 대로
+     지난주(월~일) 항목 중 핵심을 골라 data/weekly.json 을 쓰면 Actions(weekly)가 다시 검증해 보낸다.
 (처음엔 GitHub Models 로 요약하려 했으나 2026-07-30 서비스가 종료돼 이 구조로 바꿈 — 새 시크릿 없음.)
 """
 from __future__ import annotations
@@ -20,8 +23,9 @@ import html
 import io
 import json
 import re
+from collections import Counter
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
 
 KST = timezone(timedelta(hours=9))
@@ -758,3 +762,215 @@ def build_brief(topic: dict, br: Brief, n_cand: int, ref: dict | None, now, note
 def clip(s: str, n: int) -> str:
     s = re.sub(r"\s+", " ", s or "").strip()
     return s if len(s) <= n else s[: n - 1].rstrip() + "…"
+
+
+# ---------------- 주간 요약 (2026-12-14 영길님 요청) ----------------
+# "지금처럼 매일 발행하는거에 더해서, 매주 월요일에는 직전 한주 요약해서 가장 중요한 정보들만 모아서 다시 한번 보내줘"
+#   · 보관: 일일 send 가 실제로 보낸 항목(중요도 3 이상)과 그 검증된 요약을 data/archive.json 에 쌓는다(send 만 쓴다).
+#   · 선별: 월요일 예약 Claude 작업이 지난주(월~일) 보관분에서 핵심을 골라 data/weekly.json(picks·주제별 한 줄)을 쓴다.
+#   · 발송: weekly 모드가 다시 검증해 보낸다. weekly.json 이 없거나 틀리면 중요도 순 기본 선별 — 요약은 일일 문장 그대로라
+#     선별·정제 없는 목록이 되지 않는다. 결과는 data/weekly_latest.json 에만 쓴다(state.json 은 일일 흐름 몫).
+ARCHIVE_EXTRA = ("repo", "arxiv", "published")
+WEEKLY_DEFAULTS = {"max_picks": 10, "max_per_topic": 3, "min_importance": 4, "archive_keep_days": 21}
+WD_KO = "월화수목금토일"
+
+
+def weekly_cfg(cfg: dict) -> dict:
+    return {**WEEKLY_DEFAULTS, **(cfg.get("weekly") or {})}
+
+
+def archive_entry(day: str, topic_id: str, it, s: dict) -> dict:
+    """발송한 항목 하나 → 보관 행. 메시지를 다시 만들 수 있을 만큼만(태그·본문은 뺀다)."""
+    d = item_to_dict(it)
+    d["extra"] = {k: v for k, v in d["extra"].items() if k in ARCHIVE_EXTRA}
+    return {"date": day, "topic": topic_id, "item": d, "s": {k: s.get(k, "") for k in ("importance",) + FIELDS}}
+
+
+def archive_add(archive: dict | None, entries: list, keep_after: str) -> dict:
+    """같은 항목 id 는 하나만(나중 것) 남기고 keep_after(YYYY-MM-DD) 이전 행은 접는다."""
+    by_id = {e["item"]["id"]: e for e in (archive or {}).get("items", [])}
+    for e in entries:
+        by_id[e["item"]["id"]] = e
+    items = sorted((e for e in by_id.values() if e.get("date", "") >= keep_after),
+                   key=lambda e: (e["date"], e["topic"], e["item"]["id"]))
+    return {"version": 1, "items": items}
+
+
+def last_week(now) -> tuple[str, str]:
+    """now(KST)가 속한 주의 바로 앞 주(월~일). 월요일에 돌면 지난 월~일이고, 그 주 안에서 다시 돌아도 같은 주다."""
+    d = now.astimezone(KST).date()
+    start = d - timedelta(days=d.weekday() + 7)
+    return start.isoformat(), (start + timedelta(days=6)).isoformat()
+
+
+def week_label(start: str, end: str) -> str:
+    s, e = date.fromisoformat(start), date.fromisoformat(end)
+    return f"{s:%m/%d}({WD_KO[s.weekday()]})~{e:%m/%d}({WD_KO[e.weekday()]})"
+
+
+def weekly_candidates(archive: dict | None, start: str, end: str) -> list:
+    return [e for e in (archive or {}).get("items", []) if start <= e.get("date", "") <= end]
+
+
+def _imp(e) -> int:
+    try:
+        return int(e["s"].get("importance", 0))
+    except (TypeError, ValueError):
+        return 0
+
+
+def _topic_idx(order: list, tid: str) -> int:
+    return order.index(tid) if tid in order else len(order)
+
+
+def _cap(entries: list, wc: dict, out=None) -> list:
+    """앞에서부터 주제당·전체 상한까지만."""
+    kept, per = [], Counter()
+    for e in entries:
+        if len(kept) >= int(wc["max_picks"]) or per[e["topic"]] >= int(wc["max_per_topic"]):
+            if out:
+                out(f"[주간] 상한 밖이라 뺌: {e['item']['id']}")
+            continue
+        kept.append(e)
+        per[e["topic"]] += 1
+    return kept
+
+
+def default_picks(cands: list, wc: dict, order: list) -> list:
+    """weekly.json 이 없을 때의 기본 선별 — 중요도 4 이상을 중요도·주제·종류 순으로, 없으면 상위 3건."""
+    rank = sorted(cands, key=lambda e: (-_imp(e), _topic_idx(order, e["topic"]),
+                                        KIND_ORDER.get(e["item"].get("kind"), 9), e.get("date", "")))
+    strong = [e for e in rank if _imp(e) >= int(wc["min_importance"])]
+    return _cap(strong or rank[:3], wc)
+
+
+def pick_pool(entries: list) -> set:
+    """주간 한 줄에 쓸 수 있는 숫자 — 고른 항목의 이름·정보·요약(이미 근거로 검증된 문장)에 있는 것만."""
+    texts = []
+    for e in entries:
+        texts += [e["item"].get("title", ""), " ".join(str(f) for f in e["item"].get("facts", []))]
+        texts += [str(e["s"].get(k, "")) for k in FIELDS]
+    return number_pool(*texts)
+
+
+def check_weekly(cands: list, weekly: dict | None, start: str, wc: dict, max_len: int = 110) -> list[str]:
+    """예약 Claude 작업이 push 하기 전에 돌리는 주간 선별 점검. 문제가 없으면 빈 목록."""
+    if not cands:
+        return []
+    if not weekly:
+        return ["weekly.json 없음"]
+    probs = []
+    if weekly.get("week") != start:
+        probs.append(f"week({weekly.get('week')})가 지난주 월요일({start})과 다름")
+    by_id = {e["item"]["id"]: e for e in cands}
+    picks = weekly.get("picks") if isinstance(weekly.get("picks"), list) else []
+    if not picks:
+        probs.append("picks 가 비어 있음")
+    for p in picks:
+        if p not in by_id:
+            probs.append(f"{p}: 지난주 발송분에 없는 항목")
+    if len(set(picks)) != len(picks):
+        probs.append("picks 에 같은 항목이 두 번 있음")
+    valid = [by_id[p] for p in dict.fromkeys(picks) if p in by_id]
+    if len(valid) > int(wc["max_picks"]):
+        probs.append(f"picks {len(valid)}건 — {wc['max_picks']}건 이내로")
+    for tid, n in Counter(e["topic"] for e in valid).items():
+        if n > int(wc["max_per_topic"]):
+            probs.append(f"{tid}: {n}건 — 주제당 {wc['max_per_topic']}건 이내로")
+    summary = weekly.get("summary") or {}
+    if not isinstance(summary, dict):
+        return probs + ["summary 는 {주제 id: 한 문장} 형식"]
+    for tid, line in summary.items():
+        tp = [e for e in valid if e["topic"] == tid]
+        if not tp:
+            probs.append(f"summary.{tid}: picks 에 이 주제 항목이 없음")
+            continue
+        line = str(line or "")
+        if len(line) > max_len:
+            probs.append(f"summary.{tid} {len(line)}자 — {max_len}자 이내로")
+        bad = [n for n in numbers(line) if not supported(n, pick_pool(tp))]
+        if bad:
+            probs.append(f"summary.{tid} 의 숫자 {bad} 가 고른 항목의 요약에 없음")
+    return probs
+
+
+def apply_weekly(cands: list, weekly: dict | None, start: str, wc: dict, order: list, out=print):
+    """weekly.json → (picks, summary, by). 틀린 항목·상한 밖은 빼고, 남는 게 없으면 기본 선별.
+    주제 순서(settings)로 묶되 주제 안에서는 picks 순서를 지킨다. 근거 없는 숫자가 든 한 줄은 지운다."""
+    by_id = {e["item"]["id"]: e for e in cands}
+    picks, summary, by = [], {}, "auto"
+    if weekly and weekly.get("week") == start:
+        for pid in dict.fromkeys(weekly.get("picks") or []):
+            if pid in by_id:
+                picks.append(by_id[pid])
+            else:
+                out(f"[주간] 지난주 발송분에 없는 항목이라 뺌: {pid}")
+        picks = _cap(picks, wc, out)
+        if picks:
+            by = str(weekly.get("by") or "claude")
+            summary = weekly.get("summary") if isinstance(weekly.get("summary"), dict) else {}
+    elif weekly:
+        out(f"::warning::weekly.json 의 week({weekly.get('week')})가 지난주({start})와 달라 기본 선별로")
+    if not picks:
+        picks, summary = default_picks(cands, wc, order), {}
+    picks = sorted(picks, key=lambda e: _topic_idx(order, e["topic"]))
+    clean = {}
+    for tid, line in summary.items():
+        tp = [e for e in picks if e["topic"] == tid]
+        line = re.sub(r"\s+", " ", str(line or "")).strip()[:160]
+        if not tp or not line:
+            continue
+        bad = [n for n in numbers(line) if not supported(n, pick_pool(tp))]
+        if bad:
+            out(f"[검증] 주간 한 줄({tid})에 근거 없는 수치 {bad} → 지움")
+            continue
+        clean[tid] = line
+    return picks, clean, by
+
+
+def build_weekly(picks: list, summary: dict, cands: list, start: str, end: str, topics: list, by: str = "",
+                 limit: int = 3800) -> list[str]:
+    """주간 요약 메시지(텔레그램 HTML) 목록. 항목 줄은 일일 메시지와 같은 모양(item_block)이고 번호는 이어서 매긴다.
+    길면 항목 경계에서 나눠 여러 통으로 보내고 머리줄에 (1/2) 를 단다."""
+    tmeta = {t["id"]: t for t in topics}
+    order = [t["id"] for t in topics]
+    cnt = Counter(e["topic"] for e in cands)
+    per = " · ".join(f"{tmeta.get(t, {}).get('short') or t} {cnt[t]}" for t in order + sorted(set(cnt) - set(order))
+                     if cnt.get(t))
+    intro = [f"지난주 발송 {len(cands)}건({per}) 중 핵심 {len(picks)}건"]
+    if by == "auto":
+        intro.append("주간 선별 단계가 비어 중요도 순으로 골랐어요")
+    blocks, n = [], 0
+    for tid in order + sorted({e["topic"] for e in picks} - set(order)):
+        tp = [e for e in picks if e["topic"] == tid]
+        if not tp:
+            continue
+        head = [f"<b>■ {esc(tmeta.get(tid, {}).get('title') or tid)}</b>"]
+        if summary.get(tid):
+            head.append(f"이번 주 — {esc(summary[tid])}")
+        items = []
+        for e in tp:
+            n += 1
+            items.append(item_block(n, item_from_dict(e["item"]), e["s"]))
+        blocks.append((head, items))
+
+    def size(lines):
+        return len(re.sub(r"<[^>]+>", "", "\n".join(lines)))
+
+    budget = limit - 12                                    # 머리줄 (i/n) 몫
+    msgs, cur, has_item = [], [""] + [esc(x) for x in intro], False
+    for head, items in blocks:
+        for j, lines in enumerate(items):
+            lead = [""] + head if j == 0 else []
+            if has_item and size(cur + lead + [""] + lines) > budget:
+                msgs.append(cur)
+                cur, has_item = [""], False
+                if j > 0:
+                    lead = ["", head[0] + " (이어서)"]
+            cur += lead + [""] + lines
+            has_item = True
+    msgs.append(cur)
+    title = f"<b>기술 레이더 주간 요약</b> · {week_label(start, end)}"
+    for i, m in enumerate(msgs, 1):
+        m[0] = title + (f" ({i}/{len(msgs)})" if len(msgs) > 1 else "")
+    return ["\n".join(m) for m in msgs]

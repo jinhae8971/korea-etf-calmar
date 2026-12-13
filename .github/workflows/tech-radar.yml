@@ -9,6 +9,10 @@ name: Tech Radar
 #   ① 이 워크플로(normal, 07:41)가 새 항목·원문·공식 리더보드 기준표(OmniDocBench·RouterArena)를 tech_radar/data/inbox.json 에 올린다.
 #   ② 예약 Claude 작업(07:52)이 tech_radar/BRIEF_RULES.md 대로 요약(briefs.json)을 쓰고 tech_radar/.run 을 "send" 로 push.
 #   ③ 그 push 로 이 워크플로가 send 모드로 돌아 수치 검증·중요도 선별 후 발송한다. 새 시크릿 없음.
+#      보낸 항목은 검증된 요약과 함께 tech_radar/data/archive.json 에 쌓인다(주간 요약 재료).
+# 2026-12-14 영길님 요청("매주 월요일에는 직전 한주 요약해서 가장 중요한 정보들만 모아서 다시 한번 보내줘"):
+#   ④ 월요일 예약 Claude 작업이 tech_radar/WEEKLY_RULES.md 대로 지난주 핵심을 골라 data/weekly.json 을 쓰고
+#      tech_radar/.run 을 "weekly" 로 push → 이 워크플로가 weekly 모드로 검증·발송(같은 주 1회, 결과 data/weekly_latest.json).
 # 아침 실행은 Brief Conductor 가 07:41 에 workflow_dispatch 로 깨운다(이 계정 cron 은 몇 시간씩 밀림 — 아래 cron 은 예비).
 # 규칙: 발송 창 KST 07:00~12:00 의 첫 실행만 처리(하루 1회) · 새 항목 없으면 안 보냄 · 매월 첫 월요일 생존 신고 1회.
 # 시크릿: WORK_BOT_TOKEN(@work_assi_my_bot) + 기존 TELEGRAM_CHAT_ID. 공개 레포라 실행 비용 없음.
@@ -22,13 +26,13 @@ on:
       - "tech_radar/settings.json"
       - "tech_radar/tests/**"
       - ".github/workflows/tech-radar.yml"
-      - "tech_radar/.run"     # 원격 세션용 실행 경로 — 첫 단어(normal·force·redo·redo_dry·dry_run·send)로 1회 실행
+      - "tech_radar/.run"     # 원격 세션용 실행 경로 — 첫 단어(normal·force·redo·redo_dry·dry_run·send·weekly)로 1회 실행
   workflow_dispatch:
     inputs:
       mode:
-        description: "normal(기본, 수집→inbox) · dry_run(수집 미리보기) · bootstrap(첫 알림) · force(창 무시 수집) · redo(오늘 치 다시 수집) · redo_dry(redo 미리보기) · send(inbox+요약 발송)"
+        description: "normal(기본, 수집→inbox) · dry_run(수집 미리보기) · bootstrap(첫 알림) · force(창 무시 수집) · redo(오늘 치 다시 수집) · redo_dry(redo 미리보기) · send(inbox+요약 발송) · weekly(지난주 핵심 주간 요약 발송)"
         type: choice
-        options: [normal, dry_run, bootstrap, force, redo, redo_dry, send]
+        options: [normal, dry_run, bootstrap, force, redo, redo_dry, send, weekly]
         default: normal
 
 permissions:
@@ -62,7 +66,7 @@ jobs:
           if git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -qx "tech_radar/.run"; then
             m="$(head -c 64 tech_radar/.run | awk 'NR==1{print $1}')"
             case "$m" in
-              normal|force|redo|redo_dry|dry_run|send) echo "MODE=$m" >> "$GITHUB_ENV"; echo "실행 파일 → 모드 $m" ;;
+              normal|force|redo|redo_dry|dry_run|send|weekly) echo "MODE=$m" >> "$GITHUB_ENV"; echo "실행 파일 → 모드 $m" ;;
               *) echo "::warning::tech_radar/.run 의 모드 '$m' 는 허용되지 않음 — dry_run 으로" ;;
             esac
           fi

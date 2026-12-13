@@ -545,6 +545,233 @@ class RunTest(unittest.TestCase):
     def test_bad_mode(self):
         self.assertEqual(self.go("rm -rf", FakeHttp([]), datetime(2026, 12, 1, 7, 45, tzinfo=KST)), 2)
 
+    def test_send_archives_sent_items_for_weekly(self):
+        """일일 발송분(중요도 3 이상)만 검증된 요약과 함께 보관되고, 다음 월요일 주간 요약의 재료가 된다."""
+        self.day(datetime(2026, 12, 1, 7, 45, tzinfo=KST))
+        arc = radar.load_json(radar.weekly_paths(self.state)[0])
+        ids = {e["item"]["id"]: e for e in arc["items"]}
+        self.assertIn("hf:ibm-granite/granite-docling-v2-2b", ids)
+        self.assertIn("arxiv:2611.40002", ids)
+        self.assertNotIn("hf:davanstrien/ocr-decision-0.8b", ids)             # 제외(중요도 2)는 보관 안 함
+        g = ids["hf:ibm-granite/granite-docling-v2-2b"]
+        self.assertEqual((g["date"], g["topic"], g["s"]["importance"]), ("2026-12-01", "ocr", 5))
+        self.assertEqual(g["s"]["what"], "IBM 의 2B 문서 변환 VLM")
+        self.assertNotIn("tags", g["item"]["extra"])                            # 메시지에 안 쓰는 태그는 뺀다
+        self.assertEqual(g["item"]["extra"].get("arxiv"), ["2611.37727"])       # 논문 링크용은 남긴다
+        h = FakeHttp([])
+        self.assertEqual(self.go("weekly", h, datetime(2026, 12, 7, 8, 45, tzinfo=KST)), 0)
+        self.assertEqual(len(h.sent), 1)
+        self.assertIn("기술 레이더 주간 요약</b> · 11/30(월)~12/06(일)", h.sent[0])
+        self.assertIn("지난주 발송 4건(OCR 2 · L2 2) 중 핵심 3건", h.sent[0])      # weekly.json 없음 → 중요도 4 이상
+        self.assertIn("<b>1. [주목] ibm-granite/granite-docling-v2-2b</b>", h.sent[0])
+        self.assertIn('<a href="https://arxiv.org/abs/2611.37727">논문</a>', h.sent[0])
+        self.assertNotIn("semantic-router v0.4.0", h.sent[0])                   # 중요도 3 은 기본 선별에서 빠짐
+
+    def test_send_failure_does_not_archive(self):
+        d = datetime(2026, 12, 1, 7, 45, tzinfo=KST)
+        self.go("normal", FakeHttp(routes_day1()), d)
+        self.summarize()
+        self.go("send", FakeHttp([], send_fail=(500, {"description": "boom"})), d)
+        self.assertIsNone(radar.load_json(radar.weekly_paths(self.state)[0], None))
+
+
+def arc(day, topic, iid, imp, kind="paper", title=None, what="무엇", perf="공개 벤치 수치 없음", diff="", for_us="",
+        facts=()):
+    return {"date": day, "topic": topic,
+            "item": {"id": iid, "topic": topic, "kind": kind, "title": title or iid, "url": f"https://example.com/{iid}",
+                     "when": f"{day}T01:00:00+00:00", "score": 0, "facts": list(facts), "extra": {}},
+            "s": {"importance": imp, "what": what, "perf": perf, "diff": diff, "for_us": for_us}}
+
+
+class WeeklyTest(unittest.TestCase):
+    """주간 요약(2026-12-14 요청) — 지난주 일일 발송분에서 핵심만 다시 보낸다."""
+    ENV = {"WORK_BOT_TOKEN": "T", "TELEGRAM_CHAT_ID": "1"}
+    MON = datetime(2026, 12, 14, 8, 45, tzinfo=KST)
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.state = os.path.join(self.tmp, "state.json")
+        self.archive, self.weekly, self.wlatest = radar.weekly_paths(self.state)
+        self.log = []
+
+    def go(self, mode, http, now=None, env=None):
+        return radar.run(mode, http, env if env is not None else self.ENV, now or self.MON, CFG, self.state,
+                         os.path.join(self.tmp, "latest.json"), out=self.log.append,
+                         inbox_path=os.path.join(self.tmp, "inbox.json"), briefs_path=os.path.join(self.tmp, "briefs.json"))
+
+    def seed(self, rows=None):
+        rows = rows if rows is not None else [
+            arc("2026-12-06", "ocr", "arxiv:old", 5, title="Older week paper"),          # 지지난주 — 후보 아님
+            arc("2026-12-08", "ocr", "hf:org/ocr-a", 5, kind="model", what="OCR A 0.9B 모델",
+                perf="OmniDocBench Overall 97.43 vs PaddleOCR-VL-1.6 96.34 (공식 리더보드)", facts=["0.9B"]),
+            arc("2026-12-09", "ocr", "arxiv:ocr-b", 4, what="OCR B 논문"),
+            arc("2026-12-10", "ocr", "arxiv:ocr-c", 4, what="OCR C 논문"),
+            arc("2026-12-11", "ocr", "arxiv:ocr-d", 4, what="OCR D 논문"),
+            arc("2026-12-11", "ocr", "arxiv:ocr-e", 3, what="OCR E 논문"),
+            arc("2026-12-12", "swarm", "gh-rel:org/fw@v2", 4, kind="release", title="org/fw v2", what="프레임워크 v2"),
+            arc("2026-12-13", "tools", "arxiv:tool-a", 3, what="툴 논문"),
+            arc("2026-12-14", "l2", "arxiv:this-week", 5, title="This week paper"),       # 이번 주 — 후보 아님
+        ]
+        radar.save_json(self.archive, {"version": 1, "items": rows})
+
+    def write_weekly(self, **kw):
+        w = {"week": "2026-12-07", "by": "claude-scheduled",
+             "picks": ["gh-rel:org/fw@v2", "hf:org/ocr-a", "arxiv:ocr-c"],
+             "summary": {"ocr": "OmniDocBench 97.43 급 0.9B 모델이 나온 한 주", "swarm": "프레임워크 메이저 갱신"}}
+        w.update(kw)
+        radar.save_json(self.weekly, w)
+        return w
+
+    def test_last_week(self):
+        lw = radar.curate.last_week
+        self.assertEqual(lw(self.MON), ("2026-12-07", "2026-12-13"))
+        self.assertEqual(lw(datetime(2026, 12, 15, 9, 0, tzinfo=KST)), ("2026-12-07", "2026-12-13"))   # 화요일에 다시 돌아도
+        self.assertEqual(lw(datetime(2026, 12, 20, 23, 0, tzinfo=KST)), ("2026-12-07", "2026-12-13"))
+        self.assertEqual(lw(datetime(2026, 12, 21, 0, 5, tzinfo=KST)), ("2026-12-14", "2026-12-20"))
+
+    def test_weekly_with_claude_picks(self):
+        self.seed()
+        self.write_weekly()
+        h = FakeHttp([])
+        self.assertEqual(self.go("weekly", h), 0)
+        self.assertEqual(len(h.sent), 1)
+        m = h.sent[0]
+        self.assertTrue(m.startswith("<b>기술 레이더 주간 요약</b> · 12/07(월)~12/13(일)\n"))
+        self.assertIn("지난주 발송 7건(OCR 5 · 스웜 에이전트 1 · 특화 툴 1) 중 핵심 3건", m)
+        self.assertNotIn("Older week", m)
+        self.assertNotIn("This week paper", m)
+        self.assertNotIn("중요도 순으로 골랐어요", m)
+        # 주제 순서(OCR → 스웜)로 묶고 주제 안에서는 picks 순서, 번호는 이어서
+        self.assertLess(m.index("<b>■ OCR·문서 파싱</b>"), m.index("<b>■ 스웜 에이전트 오케스트레이션</b>"))
+        self.assertIn("<b>1. [주목] hf:org/ocr-a</b>", m)
+        self.assertIn("<b>2. arxiv:ocr-c</b>", m)
+        self.assertIn("<b>3. fw v2</b>", m)                                  # 릴리스는 저장소 소유자 생략
+        self.assertIn("이번 주 — OmniDocBench 97.43 급 0.9B 모델이 나온 한 주", m)
+        self.assertIn("SOTA 대비 — OmniDocBench Overall 97.43 vs PaddleOCR-VL-1.6 96.34 (공식 리더보드)", m)
+        self.assertIn("성능 변화 — 공개 벤치 수치 없음", m)                       # 릴리스 이름표
+        self.assertIn("발표 12/08", m)
+        wl = radar.load_json(self.wlatest)
+        self.assertEqual((wl["stage"], wl["week_start"], wl["week_end"], wl["ok"], wl["by"]),
+                         ("weekly", "2026-12-07", "2026-12-13", True, "claude-scheduled"))
+        self.assertEqual([p[0] for p in wl["picks"]], ["hf:org/ocr-a", "arxiv:ocr-c", "gh-rel:org/fw@v2"])
+        self.assertEqual([s["message_id"] for s in wl["sent"]], [101])
+        self.assertEqual(wl["messages"], h.sent)
+        self.assertIsNone(radar.load_json(self.state, None))                    # 일일 상태 파일은 건드리지 않는다
+        h2 = FakeHttp([])                                                        # 같은 주 다시 → 안 보냄
+        self.assertEqual(self.go("weekly", h2, self.MON + timedelta(days=1)), 0)
+        self.assertEqual(h2.sent, [])
+
+    def test_weekly_default_when_missing_or_stale(self):
+        self.seed()
+        for stale in (None, {"week": "2026-11-30", "picks": ["arxiv:old"]}):
+            if stale:
+                radar.save_json(self.weekly, stale)
+            if os.path.exists(self.wlatest):
+                os.remove(self.wlatest)
+            h = FakeHttp([])
+            self.assertEqual(self.go("weekly", h), 0)
+            m = h.sent[0]
+            self.assertIn("중요도 순으로 골랐어요", m)
+            self.assertIn("핵심 4건", m)                                          # 중요도 4 이상 · OCR 은 3건까지
+            for frag in ("hf:org/ocr-a", "arxiv:ocr-b", "arxiv:ocr-c", "fw v2"):
+                self.assertIn(frag, m)
+            for frag in ("arxiv:ocr-d", "arxiv:ocr-e", "arxiv:tool-a"):
+                self.assertNotIn(frag, m)
+            self.assertEqual(radar.load_json(self.wlatest)["by"], "auto")
+
+    def test_weekly_drops_unknown_picks_and_unsupported_numbers(self):
+        self.seed()
+        self.write_weekly(picks=["arxiv:old", "hf:org/ocr-a", "arxiv:ocr-b", "arxiv:ocr-c", "arxiv:ocr-d"],
+                          summary={"ocr": "OmniDocBench 99.9 로 1위", "tools": "툴 소식"})
+        h = FakeHttp([])
+        self.assertEqual(self.go("weekly", h), 0)
+        m = h.sent[0]
+        self.assertNotIn("Older week", m)                                        # 지난주 발송분이 아닌 항목
+        self.assertNotIn("arxiv:ocr-d", m)                                       # 주제당 3건 상한
+        self.assertNotIn("99.9", m)                                              # 근거 없는 숫자가 든 한 줄은 지움
+        self.assertNotIn("툴 소식", m)                                            # picks 에 없는 주제의 한 줄
+        self.assertIn("핵심 3건", m)
+        joined = "\n".join(self.log)
+        self.assertIn("근거 없는 수치 ['99.9']", joined)
+
+    def test_weekly_check_mode(self):
+        self.seed()
+        self.assertEqual(self.go("weekly_check", FakeHttp([])), 1)              # weekly.json 없음
+        joined = "\n".join(self.log)
+        self.assertIn("[후보] 2026-12-07~2026-12-13 일일 발송분 7건", joined)
+        self.assertIn("weekly.json 없음", joined)
+        self.assertIn("SOTA 대비 — OmniDocBench Overall 97.43", joined)        # 후보마다 요약을 보여 준다
+        self.write_weekly()
+        self.log.clear()
+        self.assertEqual(self.go("weekly_check", FakeHttp([])), 0)
+        joined = "\n".join(self.log)
+        self.assertIn("문제 0개", joined)
+        self.assertIn("----- 미리보기 -----", joined)
+        self.write_weekly(week="2026-12-14", picks=["arxiv:old", "hf:org/ocr-a", "hf:org/ocr-a", "arxiv:ocr-b",
+                                                     "arxiv:ocr-c", "arxiv:ocr-d"],
+                          summary={"ocr": "가" * 120 + " 99.9", "l2": "라우팅"})
+        self.log.clear()
+        self.assertEqual(self.go("weekly_check", FakeHttp([])), 1)
+        joined = "\n".join(self.log)
+        for frag in ("week(2026-12-14)", "arxiv:old: 지난주 발송분에 없는 항목", "두 번", "ocr: 4건", "summary.ocr 1",
+                     "['99.9']", "summary.l2: picks 에 이 주제 항목이 없음"):
+            self.assertIn(frag, joined)
+
+    def test_weekly_nothing_last_week(self):
+        self.seed([arc("2026-12-14", "ocr", "arxiv:this-week", 5)])
+        h = FakeHttp([])
+        self.assertEqual(self.go("weekly", h), 0)
+        self.assertEqual(h.sent, [])
+        wl = radar.load_json(self.wlatest)
+        self.assertEqual((wl["ok"], wl["messages"], wl["n_candidates"]), (True, [], 0))
+        self.log.clear()
+        self.assertEqual(self.go("weekly_check", FakeHttp([])), 0)
+        self.assertIn("지난주 발송분 없음", "\n".join(self.log))
+
+    def test_weekly_splits_long_digest(self):
+        long = "가나다라마바사아자차카타파하 " * 6
+        rows = [arc(f"2026-12-{8 + i % 5:02d}", t, f"arxiv:{t}-{i}", 5, what=long, perf=long, diff=long, for_us=long)
+                for i, t in enumerate(["ocr", "l2", "domain", "vlm", "swarm", "tools"] * 2)]
+        self.seed(rows)
+        self.write_weekly(picks=[r["item"]["id"] for r in rows], summary={})
+        h = FakeHttp([])
+        self.assertEqual(self.go("weekly", h), 0)
+        self.assertGreater(len(h.sent), 1)
+        for i, m in enumerate(h.sent, 1):
+            self.assertIn(f"({i}/{len(h.sent)})", m.split("\n", 1)[0])
+            self.assertLessEqual(len(radar.re.sub(r"<[^>]+>", "", m)), radar.MSG_LIMIT)
+        body = "\n".join(h.sent)
+        for n in range(1, 11):
+            self.assertIn(f"<b>{n}. [주목] ", body)                               # 번호는 메시지를 넘어 이어진다
+        self.assertEqual(body.count("[주목]"), 10)                                # 상한 10건
+
+    def test_weekly_send_failure_retries(self):
+        self.seed()
+        self.write_weekly()
+        self.assertEqual(self.go("weekly", FakeHttp([], send_fail=(500, {"description": "boom"}))), 1)
+        self.assertFalse(radar.load_json(self.wlatest)["ok"])
+        h = FakeHttp([])
+        self.assertEqual(self.go("weekly", h), 0)                                # 실패한 주는 다시 보낼 수 있다
+        self.assertEqual(len(h.sent), 1)
+
+    def test_archive_skips_items_trimmed_from_message(self):
+        """일일 메시지에서 길이 때문에 '생략'된 항목(링크 없음)은 보관하지 않는다."""
+        from types import SimpleNamespace
+        a = radar.curate.item_from_dict(arc("2026-12-08", "ocr", "arxiv:shown", 4)["item"])
+        b = radar.curate.item_from_dict(arc("2026-12-08", "ocr", "arxiv:trimmed", 3)["item"])
+        s = {"importance": 4, "what": "x", "perf": "공개 벤치 수치 없음", "diff": "", "for_us": ""}
+        br = SimpleNamespace(kept=[(a, s), (b, dict(s, importance=3))])
+        text = f'<a href="{a.url}">논문</a>\n제외 1건: arxiv:trimmed(중요도 낮아 생략)'
+        radar.archive_sent([({}, {"id": "ocr"}, br)], {"ocr": text}, "2026-12-08", self.MON, CFG, self.state,
+                           self.log.append)
+        ids = [e["item"]["id"] for e in radar.load_json(self.archive)["items"]]
+        self.assertEqual(ids, ["arxiv:shown"])
+
+    def test_weekly_missing_secret(self):
+        self.seed()
+        self.assertEqual(self.go("weekly", FakeHttp([]), env={}), 0)
+        self.assertIsNone(radar.load_json(self.wlatest, None))                  # 다음에 다시 보낼 수 있게 기록 안 함
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)

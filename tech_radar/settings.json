@@ -14,6 +14,12 @@
     "fail_alert_days": 2,
     "pending_max_days": 2
   },
+  "weekly": {
+    "max_picks": 10,
+    "max_per_topic": 3,
+    "min_importance": 4,
+    "archive_keep_days": 21
+  },
   "derivative_re": "(gguf|awq|gptq|mlx|onnx|exl2|bnb|nvfp4|fp8|fp4|int4|int8|w4a16|w8a8|4bit|8bit|bf16|fp16|q4_k_m|q8_0|autoround|llm-compressor|quantized|abliterat|torch)",
   "topics": [
     {

@@ -9,6 +9,8 @@
 2. 예약 작업(07:52)이 이 규칙대로 `tech_radar/data/briefs.json` 을 쓰고 점검한 뒤 `tech_radar/.run` 을 `send <날짜>` 로 바꿔 push 한다.
 3. 그 push 로 Actions 가 send 모드로 돌아 숫자를 다시 검증하고, 중요도 3 이상만 텔레그램(@work_assi_my_bot)으로 보낸다.
    텔레그램은 Actions 만 보낸다. 요약 작업은 직접 보내지 않는다.
+4. 보낸 항목은 요약 문장 그대로 `data/archive.json` 에 쌓여 월요일 주간 요약(`WEEKLY_RULES.md`, 2026-12-14 요청)의 후보가 된다.
+   그래서 요약은 그날 하루만이 아니라 주간 요약에서 다시 읽혀도 맞는 문장으로 쓴다.
 
 ## inbox.json 읽는 법
 

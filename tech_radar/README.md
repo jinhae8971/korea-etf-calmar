@@ -47,6 +47,14 @@
      항목마다 머리줄 맨 앞에 `발표 MM/DD`(KST)를 붙인다(2026-12-04 지적) — 논문=arXiv 게재 · 릴리스=공개 · PR=등록 ·
      모델=지켜보는 조직은 마지막 수정 시각(비공개로 만들고 나중에 공개하는 일이 많아서), 그 밖은 생성 시각.
   - 요약이 없으면 나열해서 보내지 않는다. 요약이 빠진 항목은 이틀까지 다시 다루고 접는다. 요약 단계가 이틀 연속 비면 경보 1회.
+- **주간 요약** (2026-12-14 요청 "매주 월요일에는 직전 한주 요약해서 가장 중요한 정보들만 모아서 다시 한번 보내줘") — 일일 발송은 그대로.
+  1. 보관(Actions `send`) — 실제로 보낸 항목(중요도 3 이상)을 검증된 요약 그대로 `data/archive.json` 에 쌓는다(21일 보관).
+  2. 선별(예약 Claude 작업 "기술 레이더 주간 요약", 월요일 아침) — [`WEEKLY_RULES.md`](WEEKLY_RULES.md) 대로 지난주(월~일)
+     보관분에서 핵심(최대 10건·주제당 3건)과 주제별 이번 주 한 줄을 `data/weekly.json` 에 쓰고 `radar.py --mode weekly_check` 로
+     점검한 뒤 `tech_radar/.run` 을 `weekly <날짜>` 로 push 한다.
+  3. 발송(Actions `weekly`) — picks·한 줄을 다시 검증해(지난주 발송분이 아닌 항목·상한 밖·근거 없는 숫자는 뺌) 보낸다.
+     항목 줄은 일일 메시지와 같은 모양, 길면 여러 통(1/2). weekly.json 이 없거나 틀리면 중요도 순 기본 선별로 보내고 그렇다고 적는다.
+     같은 주는 한 번만. 결과는 `data/weekly_latest.json` 에만 쓴다(일일 상태 파일과 분리). 메일 사본은 예약 작업이 보낸다.
   - 새 시크릿 없음. (GitHub Models 로 요약하려 했으나 2026-07-30 서비스가 종료돼 이 구조로 바꿈.)
 - **규칙**: 발송 창 KST 07:00~12:00 의 첫 실행만 처리(하루 1회) · 주제별 별도 메시지 · 보낼 항목 없으면 안 보냄 ·
   매월 첫 월요일에 보낸 것이 없으면 생존 신고 1회 · 수집이 2회 연속 전부 실패할 때만 경보.
@@ -54,10 +62,11 @@
   공개 레포라 Actions 비용 없음. 시크릿 `WORK_BOT_TOKEN` + 기존 `TELEGRAM_CHAT_ID`.
 - **모드**(Run workflow 또는 `tech_radar/.run` 첫 단어): `normal`(수집→inbox) · `dry_run`(수집 미리보기) · `bootstrap`(첫 알림) ·
   `force`(창 무시 수집) · `redo`(오늘 본 항목도 다시 모아 오늘 치를 다시 받을 때) · `redo_dry` · `send`(inbox+요약 → 발송) ·
-  `check`(요약 점검, 로컬 전용).
+  `check`(요약 점검, 로컬 전용) · `weekly`(지난주 보관분+weekly.json → 주간 요약 발송) · `weekly_check`(주간 후보·점검·미리보기, 로컬 전용).
 - **조정**: 키워드·조직·저장소, 선별 기준(`brief.min_importance`)·요약 대상 상한·우리 과제 설명(`focus`)·기준표(`reference`)는
   `settings.json`, 요약 문체·규칙은 `BRIEF_RULES.md` 만 고치면 된다.
 - **산출**: `data/inbox.json`(오늘 요약 재료) · `data/briefs.json`(요약) · `data/state.json`(본 항목·처리일·발송 기록·요약 재시도) ·
-  `data/latest.json`(마지막 단계 결과 — send 면 선별 결과·메시지·message_id)
+  `data/latest.json`(마지막 단계 결과 — send 면 선별 결과·메시지·message_id) · `data/archive.json`(발송분 보관, 주간 요약 재료) ·
+  `data/weekly.json`(주간 선별) · `data/weekly_latest.json`(주간 발송 결과 — 주·선별·메시지·message_id)
 - **로컬 점검**: `python tech_radar/radar.py --mode dry_run --now 2026-12-02T07:45` ·
   테스트 `python -m unittest discover -s tech_radar/tests`
