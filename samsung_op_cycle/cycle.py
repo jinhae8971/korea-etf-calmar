@@ -204,28 +204,45 @@ def won(v):
     return "—" if v is None else f"{v:,.0f}원"
 
 
+def _m(s: str) -> str:
+    return s.replace("-", "−")
+
+
 def build_message(a: dict, price: float, wk_chg, date_s: str, url: str) -> str:
-    lp, lc = a["live_pivot"], a["last_confirmed"]
-    L = [f"<b>삼성전자 영업이익 사이클</b> · {date_s}",
-         f"주가 <b>{price:,.0f}원</b>" + (f" (주간 {wk_chg:+.1f}%)" if wk_chg is not None else "") +
-         (f" · {lc['ym'][2:].replace('-', '.')} 고점 {lc['price']:,.0f}원 대비 {(price / lc['price'] - 1) * 100:+.0f}%" if lc and lc["kind"] == "H" else ""),
-         f"국면 <b>{a['phase_name']}</b>: {a['phase_desc'].replace(' — ', '. ')}",
-         f"{a['last_q']} 영업이익 {a['op_now']:.1f}조 · 증가율(YoY) {pct(a['yoy_prev'])} → <b>{pct(a['yoy_now'])}</b>" +
-         (f" → {a['est_q'][0]} 추정 {pct(a['yoy_next'])}" if a["yoy_next"] is not None else ""),
-         f"P/OP 배수 <b>{a['mult_now']:.1f}배</b> (최근 4분기 {a['ttm']:.0f}조 기준) · 과거 주가 저점 때 {a['low_mults'][0]:.1f}~{a['low_mults'][-1]:.1f}배(중앙 {med(a['low_mults']):.1f})"]
+    """텔레그램 본문 — 국면 → 주가 → 이익 → 가격대 → 저점 시점 순서로 묶어 한눈에 읽히게 한다(2026-12-13 가시성 개선 요청)."""
+    lc = a["last_confirmed"]
+    lc_px = lc["price"] if lc else None
+    imp_ratio = (a["implied_ttm"] / a["run_rate"]) if a.get("implied_ttm") else None
+    s_rate = a["scenarios"][-1]["rate"]
+    head, _, tail = a["phase_desc"].partition(" — ")
+    L = [f"<b>삼성전자 영업이익 사이클</b> · {date_s}", "",
+         f"<b>국면: {a['phase_name']}</b>", f"{head}이에요." + (f" {tail}." if tail else ""), "",
+         f"<b>주가</b> {price:,.0f}원" + (f" (주간 {_m(f'{wk_chg:+.1f}')}%)" if wk_chg is not None else "")]
+    if lc and lc["kind"] == "H":
+        L.append(f"· {int(lc['ym'][5:7])}월 고점 {lc['price']:,.0f}원 대비 {_m(f'{(price / lc_px - 1) * 100:+.0f}')}%")
+    elif lc:
+        L.append(f"· {lc['ym'][:4]}년 {int(lc['ym'][5:7])}월 저점 {lc['price']:,.0f}원 대비 {_m(f'{(price / lc_px - 1) * 100:+.0f}')}%")
+    L += ["", f"<b>이익</b> {a['last_q']} {a['op_now']:.1f}조",
+          "· 증가율(YoY) " + _m(f"{pct(a['yoy_prev'])} → {pct(a['yoy_now'])}") +
+          (_m(f" → {a['est_q'][0][5:]}분기 추정 {pct(a['yoy_next'])}") if a["yoy_next"] is not None else ""),
+          "", f"<b>가격대</b> P/OP {a['mult_now']:.1f}배"]
+    if a["low_mults"]:
+        L.append(f"· 과거 저점 때 {a['low_mults'][0]:.1f}~{a['low_mults'][-1]:.1f}배(중앙 {med(a['low_mults']):.1f}배)")
     b = a["band_now"]
     if b["low"]:
-        L.append(f"저점 배수 밴드(현 이익 기준) {b['low'][0]:,.0f}~{b['low'][1]:,.0f}원")
+        L.append(f"· 저점 밴드 {b['low'][0]:,.0f}~{b['low'][1]:,.0f}원 (현 이익 기준)")
     if a.get("implied_ttm"):
-        L.append(f"현 주가가 반영한 이익(저점 중앙 배수 기준) 연 {a['implied_ttm']:.0f}조 — 최근 분기 연환산 {a['run_rate']:.0f}조 대비 {(a['implied_ttm'] / a['run_rate'] - 1) * 100:+.0f}%")
+        L.append(f"· 현 주가가 반영한 이익 연 {a['implied_ttm']:.0f}조 (최근 분기 연환산 {a['run_rate']:.0f}조 대비 {_m(f'{(imp_ratio - 1) * 100:+.0f}')}%)")
     s = a["scenarios"][-1]
-    t = f"이익이 {s['name']}으로 줄면: 증가율 저점 {s['yoy_trough_q'] or '범위 밖'}"
+    L += ["", f"<b>저점 시점 가늠</b> (이익이 분기 {_m(f'{s_rate * 100:+.0f}')}%씩 {'줄' if s_rate < 0 else '늘' if s_rate > 0 else '유지될'} 때)"]
+    t = f"· 증가율 저점 {s['yoy_trough_q'] or '범위 밖'}"
     if s.get("low_window"):
-        t += f" → 주가 저점 구간 {s['low_window'][0]}~{s['low_window'][1]}"
-    if s.get("low_band"):
-        t += f", 밴드 {s['low_band'][0]:,.0f}~{s['low_band'][1]:,.0f}원"
+        t += f" → 주가 저점 구간 {s['low_window'][0]}~{s['low_window'][1][4:]}"
     L.append(t)
-    L.append(f"과거 {len(a['pivots'])}번의 고·저점 기준 참고 자료예요(예측 아님). <a href=\"{url}\">대시보드</a>")
+    if s.get("low_band"):
+        L.append(f"· 그때 밴드 {s['low_band'][0]:,.0f}~{s['low_band'][1]:,.0f}원")
+    nh, nl = len(a["high_mults"]), len(a["low_mults"])
+    L += ["", f"과거 고점 {nh}회·저점 {nl}회 기준 참고 자료예요. <a href=\"{url}\">대시보드</a>"]
     return "\n".join(L)
 
 
