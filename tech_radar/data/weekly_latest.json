@@ -1,0 +1,83 @@
+{
+ "as_of_kst": "2026-12-14 08:34",
+ "by": "claude-scheduled",
+ "messages": [
+  "<b>기술 레이더 주간 요약</b> · 12/07(월)~12/13(일) (1/2)\n지난주 발송 85건(OCR 9 · L2 6 · 특화 sLLM 9 · 특화 VLM 18 · 스웜 에이전트 24 · 특화 툴 19) 중 핵심 10건\n\n<b>■ OCR·문서 파싱</b>\n이번 주 — PaddleOCR-VL-1.8(Apache)이 Overall 97.43 공식 1위로 PoC 기준 모델 1순위, KIE는 기간계 대조 후처리로 보강 가능\n\n<b>1. [주목] OmniDocBench 리더보드 갱신</b> · 발표 12/07\n무엇 — OmniDocBench 공식 리더보드에 Baidu의 0.9B 문서 파싱 VLM PaddleOCR-VL-1.8 결과 추가\n순위 변화 — PaddleOCR-VL-1.8이 Overall 97.43으로 1위, 직전 1위 Ki-OCR 97.27 2위·Sangfor-OCR 97.12 3위(공식 리더보드)\n핵심 — 직전 VL-1.6(10위) Overall 96.34 → 97.43, TableTEDS 94.76 → 96.63, 상위 3개 중 최소 0.9B(공식 리더보드)\n우리 과제 — Apache 라이선스 모델이 공식 1위로 확인돼 사내 OCR PoC 기준 모델 1순위, 한국어 스캔 문서 TEDS·KIE는 자체 측정 필요\n<a href=\"https://github.com/opendatalab/OmniDocBench/commit/c849439f3cb8c9193019f16437232a32fb7e5462\">변경 내역</a>\n\n<b>2. Self-Correcting Extraction from Handwritten Forms via External Verifiers</b> · 발표 12/06 · cs.CL · page image\n무엇 — 보험 손글씨 양식의 핵심 필드를 외부 검증기와 대조하며 다시 읽는 검증 유도 추출 루프(Self-Correcting IDP)\nSOTA 대비 — 모델 백엔드 5종에서 필드 exact match 93.2~97.6% vs 단일 패스 최대 76.2%, 실운영 파일럿 자동 처리율 29%p 증가(자체 발표)\n핵심 차이 — 검증에 실패한 필드만 페이지 이미지에서 다시 읽어 후보 판독값을 만들고, 저장값을 드러내지 않는 기간계 일치 여부로 확정\n우리 과제 — 모델을 바꾸지 않고 사내 기간계·마스터 데이터 대조로 KIE 필드 정확도를 올리는 후처리 패턴이라 OCR 에이전트 설계에 참고\n<a href=\"https://arxiv.org/abs/2612.09404\">논문</a>\n\n<b>■ L2 시맨틱 라우팅</b>\n이번 주 — Relay-Router가 통과율 -0.5%에 실비용 약 42% 절감, 턴마다가 아닌 세션 초반 1회 전환이 vLLM 프리픽스 캐시와 맞는 설계\n\n<b>3. Relay-Router: A Model Routing System for Real-World Agents</b> · 발표 12/07 · cs.AI · model routing · RouterBench\n무엇 — 실제 에이전트용 라우팅 시스템, 미세조정한 4B 판별 라우터가 모델 카드와 같은 쌍의 과거 결과로 약한·강한 모델을 배정\nSOTA 대비 — 강한 모델 대비 통과율 -0.5%(최악 -2.1%)·실비용 약 42% 절감, 동일 비용 랜덤 대비 +3.0% vs 차점 R2-Router 2.4%(자체 발표)\n핵심 차이 — 프리픽스 캐시 과금·약한 모델의 스텝 증가까지 반영한 실비용으로 상대 모델 선정, 강한 모델로 처음 3스텝 후 한 번만 전환\n우리 과제 — vLLM 프리픽스 캐시를 쓰는 사내 에이전트 서빙에서 턴마다 모델을 바꾸지 않고 세션 초반 한 번만 넘기는 L2 설계 근거\n<a href=\"https://arxiv.org/abs/2612.10269\">논문</a>\n\n<b>■ 도메인 특화 sLLM</b>\n이번 주 — SiliconCoder 27B가 반도체 설계 코딩 평균 70.93%(기반 52.47%), 지식 트리 기반 검증 과제 합성이 도메인 특화 레시피\n\n<b>4. [주목] SiliconCoder: Learning to Code Professionally across the Semiconductor Design Flow</b> · 발표 12/06 · cs.CL · semiconductor · RTL\n무엇 — 반도체 설계 흐름(RTL·VHDL·Python HDL·SPICE 넷리스트·디자인 룰 스크립트)용 27B 코드 LLM\nSOTA 대비 — 코딩 벤치 10종 평균 70.93% vs 기반 모델 52.47%, 2.8T 교사 Kimi K3와 대등하고 Claude Sonnet 5.0보다 높음(자체 발표)\n핵심 차이 — 산업 SW 패키지 함수를 지식 트리로 정리해 빈틈을 찾고 검증 가능한 과제를 합성, 교사 증류 후 자기 검증 응답·정답 기반 수정 궤적 학습\n우리 과제 — ChipNeMo와 같은 설계 도메인 사례로, 사내 설계·공정 스크립트를 지식 트리로 묶어 검증 과제를 합성하는 방식 참고, 가중치·라이선스는 초록에 없음\n<a href=\"https://arxiv.org/abs/2612.09384\">논문</a>\n\n<b>■ 특화 VLM</b>\n이번 주 — 검사는 학습 없는 경량 판정기(GPU 1장 초당 25장), 도면은 DXF 원본을 넣은 특화 VLM(82.1%)이 실용적인 흐름\n\n<b>5. DecisionAD: Training-Free Anomaly Detection with Consistent Answers and Visual Evidence</b> · 발표 11/30 · cs.CV · anomaly detection · defect\n무엇 — 질문 극성만 읽고 고정 비전·텍스트 인코더로 결함 확률과 근거 맵을 내는 학습 없는 이상 탐지기(DecisionAD)\nSOTA 대비 — 산업 데이터셋 5종 평균 이미지 AUROC 88.2로 ZSAD 12종·상용 결정 모델 7종 중 최고, 순차 요청 기준 약 15배 빠름(자체 발표)\n핵심 차이 — 이상/정상 질문에 같은 결함 확률을 주고(상용 모델은 평균 최대 0.38 차이) 근거 패치를 표시, GPU 1장에서 초당 25장 처리\n우리 과제 — API형 대형 VLM 대신 현장 GPU에서 돌리는 경량 판정기라, 사내 검사에서 특화 VLM 앞단 1차 선별기로 시험할 만함\n<a href=\"https://arxiv.org/abs/2611.41111\">논문</a>\n\n<b>6. AutoMind-DCAD: Precise Geometric Question Answering on Engineering Drawings with DXF-Native Geometric Underst…</b> · 발표 12/10 · cs.CV · engineering drawing · CAD\n무엇 — 도면 이미지와 원본 DXF 엔티티(base-1000 지오 토큰)를 함께 입력해 치수·형상 질의에 답하는 엔지니어링 도면 특화 VLM AutoMind-DCAD\nSOTA 대비 — DeepGeoCAD(실도면 904장) 290문항 82.1% vs 같은 백본 DXF 텍스트 미세조정 79.0%·Qwen3.8-Max 제로샷 67.2%(자체 발표)\n핵심 차이 — 래스터만 보는 범용 VLM과 달리 DXF 벡터 정보를 GeoEncoder 게이트 교차 어텐션으로 주입하고, 8단계 커리큘럼으로 수치 해독부터 학습\n우리 과제 — 사내 설계 도면은 DXF 원본이 있어 같은 구조로 치수·형상 QA 특화 VLM을 만들 수 있음, 모델·벤치 공개와 라이선스는 확인 필요\n<a href=\"https://arxiv.org/abs/2612.16158\">논문</a>",
+  "<b>기술 레이더 주간 요약</b> · 12/07(월)~12/13(일) (2/2)\n\n<b>■ 스웜 에이전트 오케스트레이션</b>\n이번 주 — CoMO는 에이전트 4개 학습으로 512개 스웜까지 일반화했지만 핸드오프 검증에선 단일 에이전트가 최저 비용, 단일 기준선 비교가 선결\n\n<b>7. [주목] How to Train Your Swarm: Counterfactual Credit for Scalable Communication</b> · 발표 12/07 · cs.LG · orchestrator · orchestrated\n무엇 — 스웜 에이전트가 서로 돕는 메시지를 쓰도록 반사실적 메시지 보상으로 사후학습하는 CoMO, 기존 GRPO 롤아웃을 그대로 재사용\nSOTA 대비 — 에이전트 4개로 학습한 27B가 512개 스웜·4M 토큰까지 일반화, 미학습 4M 토큰 과제에서 최강 기준선보다 13점 높음(자체 발표)\n핵심 차이 — 협업을 프롬프트·오케스트레이터 학습에 맡기지 않고 구성원의 소통 능력을 직접 학습, 오케스트레이터 사후학습 대비 이득 4배\n우리 과제 — 사내 sLLM을 스웜 구성원으로 쓸 때 소통 능력을 GRPO 사후학습으로 키울 수 있다는 근거라 특화 sLLM 학습 계획과 묶어 검토\n<a href=\"https://arxiv.org/abs/2612.10834\">논문</a>\n\n<b>8. What Survives Preregistered Testing in Multi-Agent Handoffs?</b> · 발표 12/03 · cs.AI · orchestrator · handoff\n무엇 — 오케스트레이터가 요청을 병렬 서브에이전트로 나눌 때 어떤 핸드오프 설계가 요구사항을 지키는지 사전등록으로 검증한 연구\nSOTA 대비 — 워크플로 8,000개 이상·모델 9종에서 핸드오프 방식 효과가 재현되지 않음, 단일 에이전트가 모든 모델에서 최저 비용(자체 발표)\n핵심 차이 — LLM 심판 없이 정확 채점, 부분별로는 통과해도 병합하면 규칙을 깨는 실패를 요청 공유·구조화 반환·병합 재독 조건별로 측정\n우리 과제 — 스웜 도입 전 단일 컨텍스트 에이전트를 기준선으로 두고 여러 과제셋에서 비용·품질을 비교해야 한다는 근거, 사내 평가 설계에 반영\n<a href=\"https://arxiv.org/abs/2612.04274\">논문</a>\n\n<b>■ 연구개발·사무 특화 툴</b>\n이번 주 — MCP 게이트웨이 툴 검색 Hit@1 36% vs 86%, Office 편집 RL 9B는 PPT-Eval +20.0%p로 사내 툴·사무 에이전트에 바로 적용 가능\n\n<b>9. [주목] Ranking Beyond Retrieval: Bounded Personalization, LLM Reranking and Exact-Name Resolution for Enterprise MCP…</b> · 발표 12/04 · cs.IR · MCP server · Model Context Protocol\n무엇 — MCP 서버 255개(툴 3,021개)를 한 엔드포인트로 묶은 기업 게이트웨이의 툴 검색 개선, 사용 이력 가중 제한·LLM 재순위·정확 이름 호출\nSOTA 대비 — Hit@1 36% vs 74%(이력 가중 제한) vs 86%(LLM 재순위 융합), 2,264개 전체 직접 탐색은 57%에 토큰 약 100배(자체 발표)\n핵심 차이 — 검색 상위 20개에만 이력 가중(최고 점수의 6% 상한)을 주고 예/아니오 재순위를 RRF로 융합, 툴 설명은 바이트 단위로 고정\n우리 과제 — 툴 수천 개 규모의 사내 툴 게이트웨이에서 툴 선택 정확도를 올리는 실운영 레시피라 특화 툴 카탈로그·검색 설계에 바로 적용 가능\n<a href=\"https://arxiv.org/abs/2612.06553\">논문</a>\n\n<b>10. [주목] OfficeRL: Training Office-Editing Agents via Verified Task Synthesis</b> · 발표 12/09 · cs.AI · spreadsheet · Excel\n무엇 — Word·Excel·PowerPoint 편집 에이전트를 OOXML 규칙 675개로 검증 보상 RL하는 공개 환경과 Qwen3.5-9B 기반 OfficeRL-9B\nSOTA 대비 — 기반 대비 PPT-Eval +20.0%p·SpreadsheetBench Verified +18.8점, 4개 벤치에서 Qwen3.5-35B-A3B 상회(자체 발표)\n핵심 차이 — 앱별 과제 대신 세 앱의 편집 효과를 저장 파일에서 검증하는 규칙으로 통일하고, 규칙을 조합해 다목표 편집 과제를 합성\n우리 과제 — 사내 문서·시트·슬라이드 편집 에이전트를 사내 모델로 RL할 공개 환경, 코드 Apache·가중치는 Qwen3.5 라이선스, 한국어 문서는 미검증\n<a href=\"https://arxiv.org/abs/2612.13448\">논문</a>"
+ ],
+ "n_candidates": 85,
+ "ok": true,
+ "picks": [
+  [
+   "gh-readme:opendatalab/OmniDocBench@c849439f3cb8",
+   "ocr",
+   5
+  ],
+  [
+   "arxiv:2612.09404",
+   "ocr",
+   4
+  ],
+  [
+   "arxiv:2612.10269",
+   "l2",
+   4
+  ],
+  [
+   "arxiv:2612.09384",
+   "domain",
+   5
+  ],
+  [
+   "arxiv:2611.41111",
+   "vlm",
+   4
+  ],
+  [
+   "arxiv:2612.16158",
+   "vlm",
+   4
+  ],
+  [
+   "arxiv:2612.10834",
+   "swarm",
+   5
+  ],
+  [
+   "arxiv:2612.04274",
+   "swarm",
+   4
+  ],
+  [
+   "arxiv:2612.06553",
+   "tools",
+   5
+  ],
+  [
+   "arxiv:2612.13448",
+   "tools",
+   5
+  ]
+ ],
+ "sent": [
+  {
+   "at_kst": "08:34:19",
+   "message_id": 37
+  },
+  {
+   "at_kst": "08:34:20",
+   "message_id": 38
+  }
+ ],
+ "stage": "weekly",
+ "summary": {
+  "domain": "SiliconCoder 27B가 반도체 설계 코딩 평균 70.93%(기반 52.47%), 지식 트리 기반 검증 과제 합성이 도메인 특화 레시피",
+  "l2": "Relay-Router가 통과율 -0.5%에 실비용 약 42% 절감, 턴마다가 아닌 세션 초반 1회 전환이 vLLM 프리픽스 캐시와 맞는 설계",
+  "ocr": "PaddleOCR-VL-1.8(Apache)이 Overall 97.43 공식 1위로 PoC 기준 모델 1순위, KIE는 기간계 대조 후처리로 보강 가능",
+  "swarm": "CoMO는 에이전트 4개 학습으로 512개 스웜까지 일반화했지만 핸드오프 검증에선 단일 에이전트가 최저 비용, 단일 기준선 비교가 선결",
+  "tools": "MCP 게이트웨이 툴 검색 Hit@1 36% vs 86%, Office 편집 RL 9B는 PPT-Eval +20.0%p로 사내 툴·사무 에이전트에 바로 적용 가능",
+  "vlm": "검사는 학습 없는 경량 판정기(GPU 1장 초당 25장), 도면은 DXF 원본을 넣은 특화 VLM(82.1%)이 실용적인 흐름"
+ },
+ "week_end": "2026-12-13",
+ "week_start": "2026-12-07"
+}
