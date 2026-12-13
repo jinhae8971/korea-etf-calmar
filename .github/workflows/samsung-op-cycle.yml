@@ -1,0 +1,75 @@
+name: Samsung OP Cycle
+
+# 삼성전자 영업이익 사이클 — 주가·분기 영업이익·영업이익 증가율(YoY)로 주가 고점·저점 구간을 가늠한다. 2026-12-13 영길님 요청(주 1회 텔레그램).
+# Yahoo Finance(주가)·네이버 금융(분기 실적·컨센서스)으로 samsung_op_cycle/data/latest.json(message·photos·state)과
+# docs/samsung-op-cycle/(대시보드·차트)를 커밋한다. 발송은 Brief Hub(on_change, 08:20 이후) — 매주 월요일 정기,
+# 그리고 국면이 바뀌거나 새 분기 실적·추정이 들어온 날 즉시. 아침 실행은 Brief Conductor가 깨운다. 아래 cron은 예비.
+on:
+  schedule:
+    - cron: "19 22 * * *"      # KST 07:19 (예비)
+  push:
+    branches: [main]
+    paths:
+      - "samsung_op_cycle/*.py"
+      - "samsung_op_cycle/settings.json"
+      - "samsung_op_cycle/data/op_seed.json"
+      - "samsung_op_cycle/requirements.txt"
+      - "samsung_op_cycle/tests/**"
+      - ".github/workflows/samsung-op-cycle.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: samsung-op-cycle
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # 차트(PNG)만 matplotlib·한글 글꼴 필요 — 실패해도 계산·본문은 만들고, 글꼴이 없으면 차트를 영어 라벨로 그린다.
+      - name: Install deps
+        continue-on-error: true
+        run: |
+          pip install -q -r samsung_op_cycle/requirements.txt
+          sudo apt-get update -q >/dev/null && sudo apt-get install -y -q fonts-noto-cjk >/dev/null
+
+      - name: Test gate
+        run: python -m unittest discover -s samsung_op_cycle/tests
+
+      - name: Collect
+        env:
+          TZ: "Asia/Seoul"
+        run: python samsung_op_cycle/cycle.py
+
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add samsung_op_cycle/data docs/samsung-op-cycle
+          if git diff --cached --quiet; then
+            echo "변경 없음 — 커밋 생략"
+            exit 0
+          fi
+          AS_OF=$(python -c "import json;print(json.load(open('samsung_op_cycle/data/latest.json'))['as_of_kst'])" 2>/dev/null || date +%FT%T)
+          git commit -m "data(samsung-op-cycle): ${AS_OF} KST"
+          for i in 1 2 3; do
+            if python3 "$GITHUB_WORKSPACE/.github/scripts/verified_push.py"; then exit 0; fi
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            sleep $((i * 5))
+          done
+          echo "::error::3회 시도 후에도 푸시 실패"; exit 1

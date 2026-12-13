@@ -131,7 +131,7 @@ class DayTest(unittest.TestCase):
         w, c = run_day(datetime(2026, 11, 26, 7, 41, tzinfo=KST), fresh={"ai_credit"})
         collects = {wf for t, wf in w.dispatches if t.startswith("07:41") and wf != bc.HUB_WORKFLOW}
         self.assertEqual(collects, {"kospi-levels.yml", "top-signal.yml", "btc-macro.yml",
-                                    "onchain-liquidity.yml", "hood-chainrev.yml", "ai-dc-power.yml"})
+                                    "onchain-liquidity.yml", "hood-chainrev.yml", "ai-dc-power.yml", "samsung-op-cycle.yml"})
         self.assertIn(("09:01:00", "bear-rally.yml"), w.dispatches)
         self.assertEqual(hub_times(w), ["08:00:30", "08:10:30", "08:20:30", "08:30:30", "08:40:30", "08:50:30", "09:05:30"])
         self.assertIn("ai_dc_power", w.sent)                                               # on_change 도 08:20 에 발송 기회

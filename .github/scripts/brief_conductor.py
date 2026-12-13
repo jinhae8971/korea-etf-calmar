@@ -41,6 +41,7 @@ COLLECTORS = {
     "onchain_liquidity": {"workflow": "onchain-liquidity.yml"},
     "hood_chainrev": {"workflow": "hood-chainrev.yml"},
     "ai_dc_power": {"workflow": "ai-dc-power.yml"},                     # 2026-11-30 추가 (on_change, 08:20)
+    "samsung_op_cycle": {"workflow": "samsung-op-cycle.yml"},           # 2026-12-13 추가 (on_change, 08:20 · 월요일 정기)
     "bear_rally": {"workflow": "bear-rally.yml", "at": "09:01", "attempts": 4},   # 일봉 반영이 늦으면 5분 간격 재시도
 }
 SAME_JOB = {"kospi_wave": "kospi_levels"}
