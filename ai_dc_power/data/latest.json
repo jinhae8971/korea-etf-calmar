@@ -1,31 +1,50 @@
 {
- "as_of_kst": "2026-12-14 18:59",
- "date": "2026-12-14",
- "ratio": 34.77,
- "now_mw": 11313.0,
- "plan_mw": 32541.0,
+ "as_of_kst": "2026-12-15 07:42",
+ "date": "2026-12-15",
+ "ratio": 34.82,
+ "now_mw": 11470.0,
+ "plan_mw": 32940.0,
  "n_sites": 68,
- "base_pp": 23.54,
- "next90_mw": 2528.0,
+ "base_pp": 23.03,
+ "next90_mw": 2729.0,
  "reach": {
-  "50": "2027-09",
+  "50": "2027-08",
   "75": "2028-12",
   "100": "2030-03"
  },
- "state": "34.8|18c4669c",
+ "state": "34.8|9f5c90e0",
  "alert": false,
- "contrib": [],
- "changes_today": [],
+ "contrib": [
+  [
+   "Meta Prometheus",
+   157.0
+  ]
+ ],
+ "changes_today": [
+  {
+   "kind": "advance",
+   "name": "Meta Prometheus",
+   "from": "2028-07-01",
+   "to": "2027-09-30",
+   "days": -275
+  },
+  {
+   "kind": "capacity",
+   "name": "Meta Prometheus",
+   "from_mw": 1022.0,
+   "to_mw": 1421.0
+  }
+ ],
  "epoch": {
-  "version": "bfd7c73e7cf9",
-  "first_seen": "2026-12-12",
-  "updated": "2026-12-12"
+  "version": "9f5c90e070b2",
+  "first_seen": "2026-12-15",
+  "updated": "2026-12-14"
  },
  "pages_url": "https://jinhae8971.github.io/korea-etf-calmar/ai-dc-power/",
  "source": "https://epoch.ai/data/frontier-data-centers",
- "message": "<b>미국 AI 데이터센터 가동률</b> · 12/14(월)\n<b>34.8%</b> (전일 34.8%, -0.0%p) · 가동 11,313 / 계획 32,541 MW · 68곳\n다음 90일 +2,528 MW 예정 · 50% 도달 예정 2027-09 · 연초 대비 +23.5%p\n<a href=\"https://jinhae8971.github.io/korea-etf-calmar/ai-dc-power/\">대시보드</a> · 데이터 Epoch AI(CC BY 4.0)",
+ "message": "<b>미국 AI 데이터센터 가동률</b> · 12/15(화)\n<b>34.8%</b> (전일 34.8%, +0.1%p) · 가동 11,470 / 계획 32,940 MW · 68곳\n가동 +157 MW — Meta Prometheus +157\n계획 전력 32,541 → 32,940 MW · 대상 68 → 68곳\nEpoch 갱신(2026-12-14) 일정 변화 — 앞당김 1 · 용량 변경 1: Meta Prometheus 2028-07→2027-09 · Meta Prometheus 1,022→1,421 MW\n다음 90일 +2,729 MW 예정 · 50% 도달 예정 2027-08 · 연초 대비 +23.0%p\n<a href=\"https://jinhae8971.github.io/korea-etf-calmar/ai-dc-power/\">대시보드</a> · 데이터 Epoch AI(CC BY 4.0)",
  "photos": [
   "docs/ai-dc-power/img/chart.png"
  ],
- "photo_caption": "미국 AI 데이터센터 가동률 34.8% · 12/14"
+ "photo_caption": "미국 AI 데이터센터 가동률 34.8% · 12/15"
 }

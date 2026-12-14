@@ -1,6 +1,6 @@
 {
- "latest": "bfd7c73e7cf9",
- "chg_ver": "18c4669c75c2",
+ "latest": "9f5c90e070b2",
+ "chg_ver": "9f5c90e070b2",
  "log": [
   {
    "hash": "b68613dc872c",
@@ -169,10 +169,32 @@
    "n": 68,
    "plan_mw": 32541.0,
    "changes": []
+  },
+  {
+   "hash": "9f5c90e070b2",
+   "first_seen": "2026-12-15",
+   "epoch_updated": "2026-12-14",
+   "n": 68,
+   "plan_mw": 32940.0,
+   "changes": [
+    {
+     "kind": "advance",
+     "name": "Meta Prometheus",
+     "from": "2028-07-01",
+     "to": "2027-09-30",
+     "days": -275
+    },
+    {
+     "kind": "capacity",
+     "name": "Meta Prometheus",
+     "from_mw": 1022.0,
+     "to_mw": 1421.0
+    }
+   ]
   }
  ],
  "summaries": {
-  "18c4669c75c2": {
+  "bfd7c73e7cf9": {
    "Colossus 2": [
     1776.0,
     "2027-03-05",
@@ -569,7 +591,7 @@
     true
    ]
   },
-  "bfd7c73e7cf9": {
+  "9f5c90e070b2": {
    "Colossus 2": [
     1776.0,
     "2027-03-05",
@@ -580,14 +602,14 @@
     "2026-11-01",
     true
    ],
+   "Meta Prometheus": [
+    1421.0,
+    "2027-09-30",
+    true
+   ],
    "Anthropic-Amazon New Carlisle": [
     1925.0,
     "2028-03-17",
-    true
-   ],
-   "Meta Prometheus": [
-    1022.0,
-    "2028-07-01",
     true
    ],
    "Microsoft Fairwater Atlanta": [
