@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-13 18:18",
+ "as_of": "2026-12-14 18:43",
  "events": [
   {
    "event_date": "2026-12-15",
@@ -7,7 +7,7 @@
    "grade": "A",
    "impact": "INFRA",
    "key": "ethereum/go-ethereum@v1.17.11",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "prerelease": false,
    "registry": {
     "btc_at_detect": 79682,
@@ -31,37 +31,6 @@
    "trust": 0.95,
    "url": "https://github.com/ethereum/go-ethereum/releases/tag/v1.17.11",
    "when": "2026-12-03"
-  },
-  {
-   "event_date": null,
-   "first_seen": "2026-11-28",
-   "grade": "B",
-   "impact": "SUPPLY",
-   "key": "anza-xyz/agave@v4.4.2",
-   "last_seen": "2026-12-08",
-   "prerelease": false,
-   "registry": {
-    "btc_at_detect": 79682,
-    "detected_at": "2026-11-28",
-    "price_at_detect": 105.14,
-    "score_at_detect": 42.8,
-    "t7": 0.0,
-    "t7_at": "2026-12-05"
-   },
-   "score": 42.8,
-   "source": "release",
-   "stage": "ACTIVATED",
-   "stage_history": [
-    {
-     "at": "2026-11-28",
-     "stage": "ACTIVATED"
-    }
-   ],
-   "symbol": "SOL",
-   "title": "agave v4.4.2 — This is stable release recommended for general adoption.",
-   "trust": 0.95,
-   "url": "https://github.com/anza-xyz/agave/releases/tag/v4.4.2",
-   "when": "2026-11-27"
   },
   {
    "event_date": "2026-12-19",
@@ -97,7 +66,7 @@
    "grade": "B",
    "impact": "INFRA",
    "key": "news:canton-network-to-activate-post-quantum-protection-on-mainne",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "registry": {
     "btc_at_detect": 79682,
     "detected_at": "2026-12-11",
@@ -120,12 +89,40 @@
    "when": "Thu, 10 Dec 2026"
   },
   {
+   "event_date": "2026-12-19",
+   "first_seen": "2026-12-14",
+   "grade": "B",
+   "impact": "INFRA",
+   "key": "news:canton-network-to-activate-post-quantum-cryptography-on-main",
+   "last_seen": "2026-12-14",
+   "registry": {
+    "btc_at_detect": 79682,
+    "detected_at": "2026-12-14",
+    "price_at_detect": 0.109916,
+    "score_at_detect": 35.3
+   },
+   "score": 35.3,
+   "source": "news",
+   "stage": "SCHEDULED",
+   "stage_history": [
+    {
+     "at": "2026-12-14",
+     "stage": "SCHEDULED"
+    }
+   ],
+   "symbol": "CC",
+   "title": "Canton Network to activate post-quantum cryptography on MainNet December 19 - TradingView",
+   "trust": 0.35,
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOMS1RdzQtcVdTYldmanEyTUR4d2ZOZGc0WC1ickMzMFpwXzNXSGtYSnBsVGdfd1Z6TV84LVRMZ09EdzFwRExtNldxU1hxR19XcDNkenNEYzZCOWFxNWk4NHJaUjg3Sl9CRkRjdWh5RDd4OXloWFozbk0tcmVmb1drd2JwVDQyQjVUUmZQejhYdmhLR1UwdDJhVmlKZ1Ywb3RfbG8yNW1UMWxTanMwLTJub3hUV3ZSUldyaWhEWUo2a2wwdWp2Q0ZFWDZYaTFmU05sX0NTRg?oc=5",
+   "when": "Wed, 09 Dec 2026"
+  },
+  {
    "event_date": null,
    "first_seen": "2026-12-11",
    "grade": "B",
    "impact": "INFRA",
    "key": "zcash/zips#1545",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "registry": {
     "btc_at_detect": 79682,
     "detected_at": "2026-12-11",
@@ -146,6 +143,35 @@
    "trust": 1.0,
    "updated_at": "2026-12-10T18:18:02Z",
    "url": "https://github.com/zcash/zips/pull/1545",
+   "when": null
+  },
+  {
+   "event_date": null,
+   "first_seen": "2026-12-14",
+   "grade": "B",
+   "impact": "INFRA",
+   "key": "zcash/zips#1569",
+   "last_seen": "2026-12-14",
+   "registry": {
+    "btc_at_detect": 79682,
+    "detected_at": "2026-12-14",
+    "price_at_detect": 1192.89,
+    "score_at_detect": 32.7
+   },
+   "score": 32.7,
+   "source": "proposal",
+   "stage": "PASSED",
+   "stage_history": [
+    {
+     "at": "2026-12-14",
+     "stage": "PASSED"
+    }
+   ],
+   "symbol": "ZEC",
+   "title": "ZIP 280: Set the NU8 Mainnet activation height",
+   "trust": 1.0,
+   "updated_at": "2026-12-13T23:41:19Z",
+   "url": "https://github.com/zcash/zips/pull/1569",
    "when": null
   },
   {
@@ -182,7 +208,7 @@
    "grade": "B",
    "impact": "INFRA",
    "key": "cosmos/gaia@v29.2.0",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "prerelease": false,
    "registry": {
     "btc_at_detect": 79682,
@@ -213,7 +239,7 @@
    "grade": "B",
    "impact": "INFRA",
    "key": "bnb-chain/bsc@pre-v1.8.3-pre-alpha",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "prerelease": false,
    "registry": {
     "btc_at_detect": 79682,
@@ -240,42 +266,11 @@
   },
   {
    "event_date": null,
-   "first_seen": "2026-11-28",
-   "grade": "B",
-   "impact": "INFRA",
-   "key": "anza-xyz/agave@v4.5.0-rc.1",
-   "last_seen": "2026-12-08",
-   "prerelease": false,
-   "registry": {
-    "btc_at_detect": 79682,
-    "detected_at": "2026-11-28",
-    "price_at_detect": 105.14,
-    "score_at_detect": 29.9,
-    "t7": 0.0,
-    "t7_at": "2026-12-05"
-   },
-   "score": 29.9,
-   "source": "release",
-   "stage": "ACTIVATED",
-   "stage_history": [
-    {
-     "at": "2026-11-28",
-     "stage": "ACTIVATED"
-    }
-   ],
-   "symbol": "SOL",
-   "title": "agave v4.5.0-rc.1 — This is Mainnet-beta Upgrade Candidate release recommended for 20% adoption.",
-   "trust": 0.95,
-   "url": "https://github.com/anza-xyz/agave/releases/tag/v4.5.0-rc.1",
-   "when": "2026-11-27"
-  },
-  {
-   "event_date": null,
    "first_seen": "2026-12-04",
    "grade": "B",
    "impact": "INFRA",
    "key": "dfinity/ic@rosetta-icp-2.1.11",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "prerelease": false,
    "registry": {
     "btc_at_detect": 79682,
@@ -306,7 +301,7 @@
    "grade": "B",
    "impact": "INFRA",
    "key": "bnb-chain/bsc@v1.8.2-hotfix",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "prerelease": false,
    "registry": {
     "btc_at_detect": 79682,
@@ -341,7 +336,7 @@
    "grade": "B",
    "impact": "INFRA",
    "key": "MystenLabs/sui@mainnet-v1.85.3",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "prerelease": false,
    "registry": {
     "btc_at_detect": 79682,
@@ -370,7 +365,7 @@
    "grade": "B",
    "impact": "INFRA",
    "key": "cosmos/gaia@v29.2.1",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "prerelease": false,
    "registry": {
     "btc_at_detect": 79682,
@@ -399,7 +394,7 @@
    "grade": "B",
    "impact": "INFRA",
    "key": "anza-xyz/agave@v4.5.0",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "prerelease": false,
    "registry": {
     "btc_at_detect": 79682,
@@ -428,7 +423,7 @@
    "grade": "B",
    "impact": "INFRA",
    "key": "ava-labs/avalanchego@v1.15.4",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "prerelease": false,
    "registry": {
     "btc_at_detect": 79682,
@@ -457,7 +452,7 @@
    "grade": "B",
    "impact": "INFRA",
    "key": "MystenLabs/sui@testnet-v1.86.0",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "prerelease": false,
    "registry": {
     "btc_at_detect": 79682,
@@ -486,7 +481,7 @@
    "grade": "B",
    "impact": "INFRA",
    "key": "near/nearcore@2.15.1",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "prerelease": false,
    "registry": {
     "btc_at_detect": 79682,
@@ -515,7 +510,7 @@
    "grade": "B",
    "impact": "INFRA",
    "key": "filecoin-project/lotus@v1.39.2",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "prerelease": false,
    "registry": {
     "btc_at_detect": 79682,
@@ -544,7 +539,7 @@
    "grade": "B",
    "impact": "FEATURE",
    "key": "cosmoshub:gov:1064",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "registry": {
     "btc_at_detect": 79682,
     "detected_at": "2026-12-10",
@@ -568,40 +563,11 @@
   },
   {
    "event_date": null,
-   "first_seen": "2026-12-08",
-   "grade": "B",
-   "impact": "INFRA",
-   "key": "MystenLabs/sui@devnet-v1.86.0",
-   "last_seen": "2026-12-08",
-   "prerelease": true,
-   "registry": {
-    "btc_at_detect": 79682,
-    "detected_at": "2026-12-08",
-    "price_at_detect": 0.796873,
-    "score_at_detect": 26.9
-   },
-   "score": 26.9,
-   "source": "release",
-   "stage": "SCHEDULED",
-   "stage_history": [
-    {
-     "at": "2026-12-08",
-     "stage": "SCHEDULED"
-    }
-   ],
-   "symbol": "SUI",
-   "title": "sui devnet-v1.86.0 — Sui Protocol Version in this release: `146`",
-   "trust": 0.95,
-   "url": "https://github.com/MystenLabs/sui/releases/tag/devnet-v1.86.0",
-   "when": "2026-12-07"
-  },
-  {
-   "event_date": null,
    "first_seen": "2026-12-09",
    "grade": "B",
    "impact": "INFRA",
    "key": "anza-xyz/agave@v5.0.0-alpha.2",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "prerelease": true,
    "registry": {
     "btc_at_detect": 79682,
@@ -630,7 +596,7 @@
    "grade": "C",
    "impact": "INFRA",
    "key": "news:ethereum-s-glamsterdam-upgrade-set-for-jan-26-yahoo-finance",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "registry": {
     "btc_at_detect": 79682,
     "detected_at": "2026-12-12",
@@ -709,12 +675,40 @@
    "when": "Fri, 11 Dec 2026"
   },
   {
+   "event_date": "2027-01-19",
+   "first_seen": "2026-12-14",
+   "grade": "C",
+   "impact": "INFRA",
+   "key": "news:coinbase-plans-quantum-resistant-bitcoin-cold-wallet-upgrade",
+   "last_seen": "2026-12-14",
+   "registry": {
+    "btc_at_detect": 79682,
+    "detected_at": "2026-12-14",
+    "price_at_detect": 79682,
+    "score_at_detect": 21.2
+   },
+   "score": 21.2,
+   "source": "news",
+   "stage": "SCHEDULED",
+   "stage_history": [
+    {
+     "at": "2026-12-14",
+     "stage": "SCHEDULED"
+    }
+   ],
+   "symbol": "BTC",
+   "title": "Coinbase Plans Quantum-Resistant Bitcoin Cold Wallet Upgrade by January 19 - PrimeXBT",
+   "trust": 0.35,
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNQ05GNXRIU3JpdkFiRFJ1SkVpWTk1QWtWR3BDRGQxZjFpY1JzMC1WeG5qN0F0RWQwS3QycUNxSFpQS2o5X1dWUkFSS0I1MUxaa3ZNM3FEdHN4WERQbUM3VjZ4aUdNZWRiVXRLOXRpbHVMQ3JqX3JLTGZHLTkzeHNnNENiX3hKbUJ4Z2tiZGFwRGw1TmpJV1ZLeDV0Vnl3Q3FKT09r?oc=5",
+   "when": "Sun, 13 Dec 2026"
+  },
+  {
    "event_date": null,
    "first_seen": "2026-12-04",
    "grade": "C",
    "impact": "FEATURE",
    "key": "dfinity/ic@rosetta-icrc-release-1.2.11",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "prerelease": false,
    "registry": {
     "btc_at_detect": 79682,
@@ -745,7 +739,7 @@
    "grade": "C",
    "impact": "FEATURE",
    "key": "XRPLF/rippled@3.5.0",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "prerelease": false,
    "registry": {
     "btc_at_detect": 79682,
@@ -776,7 +770,7 @@
    "grade": "C",
    "impact": "FEATURE",
    "key": "near/nearcore@2.15.0",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "prerelease": false,
    "registry": {
     "btc_at_detect": 79682,
@@ -805,7 +799,7 @@
    "grade": "C",
    "impact": "FEATURE",
    "key": "OffchainLabs/nitro@v3.13.0",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "prerelease": false,
    "registry": {
     "btc_at_detect": 79682,
@@ -858,36 +852,6 @@
   },
   {
    "event_date": null,
-   "first_seen": "2026-12-01",
-   "grade": "C",
-   "impact": "SUPPLY",
-   "key": "news:btw-price-prediction-160-rally-meets-december-2-unlock-bitco",
-   "last_seen": "2026-12-08",
-   "registry": {
-    "btc_at_detect": 79682,
-    "detected_at": "2026-12-01",
-    "price_at_detect": 0.429684,
-    "score_at_detect": 50.4,
-    "t7": 0.0,
-    "t7_at": "2026-12-08"
-   },
-   "score": 17.3,
-   "source": "news",
-   "stage": "SCHEDULED",
-   "stage_history": [
-    {
-     "at": "2026-12-01",
-     "stage": "SCHEDULED"
-    }
-   ],
-   "symbol": "BTW",
-   "title": "BTW Price Prediction: 160% Rally Meets December 2 Unlock - Bitcoin Foundation",
-   "trust": 0.35,
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPd0JhQ0Y3bEZXOGc5YnVCRDZzZGprOGQxTUVDQVY1NWJXa2ZQbTdxY1JMcndaTklRUmRTUDNUaGh1N3NzaldacEVmT2lRcHc2VUo0dndVTlM5alRzTHRDWDhiUlB5UnF1Nk5vVlFTQVRIbHlRYVFBVXdlVVB2UEs3dEc4ZThDTS15WlJrTGdnNUpreWdCSTlLckdZRmxNZUN3TkxkZloxTzdHZw?oc=5",
-   "when": "Mon, 30 Nov 2026"
-  },
-  {
-   "event_date": null,
    "first_seen": "2026-12-07",
    "grade": "C",
    "impact": "SUPPLY",
@@ -897,7 +861,9 @@
     "btc_at_detect": 79682,
     "detected_at": "2026-12-07",
     "price_at_detect": 0.429684,
-    "score_at_detect": 17.3
+    "score_at_detect": 17.3,
+    "t7": 0.0,
+    "t7_at": "2026-12-14"
    },
    "score": 17.3,
    "source": "news",
@@ -1009,7 +975,7 @@
    "grade": "C",
    "impact": "INFRA",
    "key": "ethereum/EIPs#12904",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "registry": {
     "btc_at_detect": 79682,
     "detected_at": "2026-12-11",
@@ -1062,12 +1028,45 @@
    "when": null
   },
   {
+   "event_date": null,
+   "first_seen": "2026-12-10",
+   "grade": "C",
+   "impact": "INFRA",
+   "key": "ethereum/EIPs#12893",
+   "last_seen": "2026-12-14",
+   "registry": {
+    "btc_at_detect": 79682,
+    "detected_at": "2026-12-10",
+    "price_at_detect": 2497.06,
+    "score_at_detect": 11.6
+   },
+   "score": 17.3,
+   "source": "proposal",
+   "stage": "REVIEW",
+   "stage_history": [
+    {
+     "at": "2026-12-10",
+     "stage": "PROPOSED"
+    },
+    {
+     "at": "2026-12-14",
+     "stage": "REVIEW"
+    }
+   ],
+   "symbol": "ETH",
+   "title": "Update EIP-8141: add the SELFDESTRUCT state gas refill to settlement",
+   "trust": 1.0,
+   "updated_at": "2026-12-13T13:09:51Z",
+   "url": "https://github.com/ethereum/EIPs/pull/12893",
+   "when": null
+  },
+  {
    "event_date": "2026-12-11",
    "first_seen": "2026-12-04",
    "grade": "C",
    "impact": "FEATURE",
    "key": "cosmoshub:gov:1063",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "registry": {
     "btc_at_detect": 79682,
     "detected_at": "2026-12-04",
@@ -1101,7 +1100,7 @@
    "grade": "C",
    "impact": "FEATURE",
    "key": "snapshot:0xf376387bd2d625731ed554424a8089c37d65337d7cd8825791ea0feb170c6f5f",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "registry": {
     "btc_at_detect": 79682,
     "detected_at": "2026-12-09",
@@ -1262,7 +1261,7 @@
    "grade": "C",
    "impact": "INFRA",
    "key": "news:bnb-chain-targets-december-8-for-major-token-standard-upgrad",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "registry": {
     "btc_at_detect": 79682,
     "detected_at": "2026-12-06",
@@ -1378,41 +1377,11 @@
   },
   {
    "event_date": null,
-   "first_seen": "2026-12-05",
-   "grade": "C",
-   "impact": "INFRA",
-   "key": "news:hyperliquid-prioritizes-post-quantum-security-upgrade-propos",
-   "last_seen": "2026-12-08",
-   "registry": {
-    "btc_at_detect": 79682,
-    "detected_at": "2026-12-05",
-    "price_at_detect": 86.24,
-    "score_at_detect": 12.1,
-    "t7": 0.0,
-    "t7_at": "2026-12-12"
-   },
-   "score": 12.1,
-   "source": "news",
-   "stage": "SCHEDULED",
-   "stage_history": [
-    {
-     "at": "2026-12-05",
-     "stage": "SCHEDULED"
-    }
-   ],
-   "symbol": "HYPE",
-   "title": "Hyperliquid Prioritizes Post-Quantum Security Upgrade, Proposal Expected in Q1 2027 - Yahoo Finance",
-   "trust": 0.35,
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPLWZELXQyc0NzTG41TjlvOHlFVzVMaldBNWlYT1FhNVJVTVNSaTk1U2hOT3RBNGJNMGZrVDNoNi1EUmc4UG5NLUdQdGx5TU9NNUFQR1RZeHRfTWNkQVhRbEZLNDdkUnRGblNkU3hhN0h3RURLTTdNR1d1aW1ISXFUVzNjbFBKY2dZU3JveDlMLUFuZWdOODJweGd2ZmxzY3dYaWZsbWVWWHVOaE1TWnNN?oc=5",
-   "when": "Fri, 04 Dec 2026"
-  },
-  {
-   "event_date": null,
    "first_seen": "2026-12-08",
    "grade": "C",
    "impact": "INFRA",
    "key": "news:stellar-xlm-quantum-upgrade-for-classic-accounts-moves-up-to",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "registry": {
     "btc_at_detect": 79682,
     "detected_at": "2026-12-08",
@@ -1520,32 +1489,31 @@
   },
   {
    "event_date": null,
-   "first_seen": "2026-12-10",
+   "first_seen": "2026-12-14",
    "grade": "C",
    "impact": "INFRA",
-   "key": "ethereum/EIPs#12893",
-   "last_seen": "2026-12-12",
+   "key": "news:ethereum-eyes-q1-2027-quantum-upgrade-after-vitalik-buterin-",
+   "last_seen": "2026-12-14",
    "registry": {
     "btc_at_detect": 79682,
-    "detected_at": "2026-12-10",
+    "detected_at": "2026-12-14",
     "price_at_detect": 2497.06,
-    "score_at_detect": 11.6
+    "score_at_detect": 12.1
    },
-   "score": 11.6,
-   "source": "proposal",
-   "stage": "PROPOSED",
+   "score": 12.1,
+   "source": "news",
+   "stage": "SCHEDULED",
    "stage_history": [
     {
-     "at": "2026-12-10",
-     "stage": "PROPOSED"
+     "at": "2026-12-14",
+     "stage": "SCHEDULED"
     }
    ],
    "symbol": "ETH",
-   "title": "Update EIP-8141: add the SELFDESTRUCT state gas refill to settlement",
-   "trust": 1.0,
-   "updated_at": "2026-12-11T09:50:32Z",
-   "url": "https://github.com/ethereum/EIPs/pull/12893",
-   "when": null
+   "title": "Ethereum Eyes Q1 2027 Quantum Upgrade After Vitalik Buterin 'Prime Year' Quip - CoinMarketCap",
+   "trust": 0.35,
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPV0ZjQXM0R3pWVWY5Q2hQX0ZDbGhQelp6UUNCMnBVN3E0cnNSemhVeGNPeTA4N2plbE05Qlc3NVNmdTRMN1FUQ0VfSXdlSjh5TjVCWEJ6ZTAtVEJrTzg5eVBabE8xV0NSTmNEUTNJY2ZmNnNrZDRlUkNVSFhDQU5jdldfR0dBamFDdGgwd2pNN0VOU1VYNmoxRDh2MXU2aXlwaTFJ?oc=5",
+   "when": "Mon, 14 Dec 2026"
   },
   {
    "event_date": null,
@@ -1553,7 +1521,7 @@
    "grade": "C",
    "impact": "INFRA",
    "key": "hiero-ledger/hiero-consensus-node@v0.79.4",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "prerelease": false,
    "registry": {
     "btc_at_detect": 79682,
@@ -1584,7 +1552,7 @@
    "grade": "C",
    "impact": "INFRA",
    "key": "hiero-ledger/hiero-consensus-node@v0.79.3",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "prerelease": false,
    "registry": {
     "btc_at_detect": 79682,
@@ -1615,7 +1583,7 @@
    "grade": "C",
    "impact": "INFRA",
    "key": "algorand/go-algorand@v5.1.1-beta",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "prerelease": false,
    "registry": {
     "btc_at_detect": 79682,
@@ -1646,7 +1614,7 @@
    "grade": "C",
    "impact": "INFRA",
    "key": "filecoin-project/lotus@v1.39.1",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "prerelease": false,
    "registry": {
     "btc_at_detect": 79682,
@@ -1712,7 +1680,7 @@
    "grade": "C",
    "impact": "INFRA",
    "key": "ava-labs/avalanchego@v1.15.3",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "prerelease": false,
    "registry": {
     "btc_at_detect": 79682,
@@ -1745,7 +1713,7 @@
    "grade": "C",
    "impact": "INFRA",
    "key": "vechain/thor@v2.5.1",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "prerelease": false,
    "registry": {
     "btc_at_detect": 79682,
@@ -1778,7 +1746,7 @@
    "grade": "C",
    "impact": "INFRA",
    "key": "cosmoshub:gov:1061",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "registry": {
     "btc_at_detect": 79682,
     "detected_at": "2026-11-11",
@@ -1814,7 +1782,7 @@
    "grade": "C",
    "impact": "INFRA",
    "key": "IntersectMBO/cardano-node@11.2.1",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "prerelease": true,
    "registry": {
     "btc_at_detect": 79682,
@@ -1880,7 +1848,7 @@
    "grade": "C",
    "impact": "INFRA",
    "key": "cosmoshub:gov:1059",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "registry": {
     "btc_at_detect": 79682,
     "detected_at": "2026-10-21",
@@ -1952,7 +1920,7 @@
    "grade": "C",
    "impact": "FEATURE",
    "key": "bitcoin/bitcoin@v31.3",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "prerelease": false,
    "registry": {
     "btc_at_detect": 79682,
@@ -1983,7 +1951,7 @@
    "grade": "C",
    "impact": "FEATURE",
    "key": "bitcoin/bitcoin@v30.5",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "prerelease": false,
    "registry": {
     "btc_at_detect": 79682,
@@ -2014,7 +1982,7 @@
    "grade": "C",
    "impact": "FEATURE",
    "key": "OffchainLabs/nitro@v3.12.4",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "prerelease": false,
    "registry": {
     "btc_at_detect": 79682,
@@ -2045,7 +2013,7 @@
    "grade": "C",
    "impact": "FEATURE",
    "key": "algorand/go-algorand@v5.1.1-stable",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "prerelease": false,
    "registry": {
     "btc_at_detect": 79682,
@@ -2069,39 +2037,6 @@
    "trust": 0.95,
    "url": "https://github.com/algorand/go-algorand/releases/tag/v5.1.1-stable",
    "when": "2026-11-19"
-  },
-  {
-   "event_date": null,
-   "first_seen": "2026-10-28",
-   "grade": "C",
-   "impact": "FEATURE",
-   "key": "OffchainLabs/nitro@v3.12.2",
-   "last_seen": "2026-12-08",
-   "prerelease": false,
-   "registry": {
-    "btc_at_detect": 79682,
-    "detected_at": "2026-10-28",
-    "price_at_detect": 0.175026,
-    "score_at_detect": 19.2,
-    "t30": 0.0,
-    "t30_at": "2026-11-27",
-    "t7": 0.0,
-    "t7_at": "2026-11-04"
-   },
-   "score": 4.3,
-   "source": "release",
-   "stage": "ACTIVATED",
-   "stage_history": [
-    {
-     "at": "2026-10-28",
-     "stage": "ACTIVATED"
-    }
-   ],
-   "symbol": "ARB",
-   "title": "nitro v3.12.2 — This release is available as a Docker Image on Docker Hub at `offchainlabs/nitro-node:v3.12.2-5f02f3f`",
-   "trust": 0.95,
-   "url": "https://github.com/OffchainLabs/nitro/releases/tag/v3.12.2",
-   "when": "2026-10-27"
   },
   {
    "event_date": null,
@@ -2140,7 +2075,7 @@
    "grade": "C",
    "impact": "FEATURE",
    "key": "vechain/thor@v2.5.1-rc.2",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "prerelease": true,
    "registry": {
     "btc_at_detect": 79682,
@@ -2173,7 +2108,7 @@
    "grade": "C",
    "impact": "FEATURE",
    "key": "cosmoshub:gov:1060",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "registry": {
     "btc_at_detect": 79682,
     "detected_at": "2026-10-28",
@@ -2209,7 +2144,7 @@
    "grade": "C",
    "impact": "FEATURE",
    "key": "cosmoshub:gov:1058",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "registry": {
     "btc_at_detect": 79682,
     "detected_at": "2026-10-06",
@@ -2245,7 +2180,7 @@
    "grade": "C",
    "impact": "FEATURE",
    "key": "cosmoshub:gov:1057",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "registry": {
     "btc_at_detect": 79682,
     "detected_at": "2026-09-25",
