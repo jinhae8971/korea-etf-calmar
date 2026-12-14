@@ -3,6 +3,7 @@
 2026-12-08 영길님 요청("엔비디아 칩네모같은 특화모델도 추가") — 세 번째 주제 '도메인 특화 sLLM'(settings.json 의 domain).
 2026-12-09 영길님 요청("특화 브이엘엠과 스웜에이전트오케스트레이션도 추가해줘") — '특화 VLM'(vlm)·'스웜 에이전트 오케스트레이션'(swarm).
 2026-12-09 영길님 요청("연구개발 및 사무업무에 특화된 툴도 추가해줘") — '연구개발·사무 특화 툴'(tools, 기준표 BFCL).
+2026-12-15 영길님 요청("임베딩모델도 포함" → "추가해줘") — '임베딩·리랭커'(embed, 기준표 없음 — MTEB 는 정적 표가 없다).
 
 원천을 하루 한 번 확인해 새 항목을 골라 @work_assi_my_bot(시크릿 WORK_BOT_TOKEN)으로 보낸다.
   · arXiv        — 기술보고서가 모델 공개보다 먼저 나오는 경우가 많다(Granite Docling V2: 논문 11/27 → 모델 11/30).
@@ -290,6 +291,15 @@ def family(name: str, deriv_re: str) -> str:
     return name
 
 
+FULL_PRECISION_RE = re.compile(r"[-_.](bf16|fp16|fp32)(?=$|[-_.])", re.I)
+
+
+def is_variant(name: str, deriv: re.Pattern) -> bool:
+    """양자화·포맷 변형인가. 전정밀(BF16·FP16·FP32) 표기만 붙은 이름은 본 모델로 본다 — NVIDIA 는 본 모델을 '-BF16' 으로,
+    양자화본을 '-NVFP4' 로 올려(2026-12-09 Nemotron-3.5-Embed-8B-BF16·-NVFP4) 두 이름이 모두 변형으로 잡혀 계열째 빠졌다."""
+    return bool(deriv.search(FULL_PRECISION_RE.sub("", name)))
+
+
 def model_facts(row: dict) -> list[str]:
     tags = row.get("tags") or []
     lic = next((t.split(":", 1)[1] for t in tags if t.startswith("license:")), "")
@@ -339,7 +349,7 @@ def hf_items(topic: dict, by_author: dict, by_search: dict, now: datetime, cfg: 
     for term, rows in by_search.items():
         for r in rows:
             author, name = (r["id"].split("/", 1) + [""])[:2]
-            if author.lower() in watched or deriv.search(name):
+            if author.lower() in watched or is_variant(name, deriv):
                 continue
             if not re.search(h["search_name_re"], name, re.I):
                 continue
@@ -357,10 +367,11 @@ def hf_items(topic: dict, by_author: dict, by_search: dict, now: datetime, cfg: 
     for (who, fam), rows in fams.items():
         uniq = {r["id"]: (r, t) for r, t in rows}
         rows = list(uniq.values())
-        if all(deriv.search(x[0]["id"].split("/", 1)[-1]) for x in rows):
+        if all(is_variant(x[0]["id"].split("/", 1)[-1], deriv) for x in rows):
             continue                      # 양자화·포맷 변형만 새로 올라온 계열(본 모델은 이미 공개됨)은 알리지 않는다
+        by_likes = sorted(rows, key=lambda x: -(x[0].get("likes") or 0))
         base = [x for x in rows if x[0]["id"].split("/", 1)[-1].lower() == fam] or \
-            sorted(rows, key=lambda x: -(x[0].get("likes") or 0))
+            [x for x in by_likes if not is_variant(x[0]["id"].split("/", 1)[-1], deriv)] or by_likes
         r, t = base[0]
         facts = model_facts(r)
         if len(rows) > 1:

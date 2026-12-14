@@ -204,10 +204,55 @@ class UnitTest(unittest.TestCase):
         self.assertEqual(tl["short"], "특화 툴")
         self.assertEqual(tl["reference"]["kind"], "bfcl")
 
+    def test_embed_topic(self):
+        """2026-12-15 추가 주제 — 임베딩·리랭커 모델 논문은 잡고, 추천 시스템 재순위·모델 라우팅·범용 VLM 은 거른다. 기준표 없음."""
+        em = next(t for t in CFG["topics"] if t["id"] == "embed")
+        emb = dict(aid="2612.80001", pub="2026-12-10T10:00:00Z", cat="cs.CL",
+                   title="A Multilingual Text Embedding Model and Reranker for Technical Documents",
+                   abstract="We train a text embedding model with hard negative mining and a cross-encoder reranker, and report "
+                            "MTEB and BEIR retrieval nDCG@10 with Matryoshka dimensions on Korean and English documents.")
+        rec = dict(aid="2612.80002", pub="2026-12-10T11:00:00Z", cat="cs.IR",
+                   title="Reranking for Sequential Recommendation",
+                   abstract="A reranker for recommender systems improves click-through rate with user embedding features.")
+        ids = [i.id for i in radar.arxiv_items(em, radar.parse_arxiv(feed(emb, rec, SEM_ROUTER, GENERIC_VLM)))]
+        self.assertEqual(ids, ["arxiv:2612.80001"])
+        self.assertEqual(em["short"], "임베딩")
+        self.assertNotIn("reference", em)          # MTEB 는 기계로 읽을 정적 표가 없어 원문 수치(자체 발표)로 쓴다
+        self.assertGreaterEqual(em["reserve_non_paper"], 1)
+
+    def test_embed_hf_watch(self):
+        """지켜보는 조직의 임베딩·리랭커만 잡는다 — 같은 조직의 OCR·LLM 은 빼고, 양자화본만 새로 올라온 계열도 뺀다."""
+        em = next(t for t in CFG["topics"] if t["id"] == "embed")
+        now = datetime(2026, 12, 15, 9, 0, tzinfo=KST)
+        nv = [hf_row("nvidia/Nemotron-3.5-Embed-8B-BF16", "2026-12-08T00:00:00Z", "2026-12-09T09:37:00Z", 49,
+                     ["license:other", "vllm"], "visual-document-retrieval"),
+              hf_row("nvidia/Nemotron-3.5-Embed-8B-NVFP4", "2026-12-08T00:00:00Z", "2026-12-09T09:40:00Z", 9,
+                     pipeline="visual-document-retrieval"),
+              hf_row("nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16", "2026-12-04T00:00:00Z", likes=98, pipeline="text-generation")]
+        ai2 = [hf_row("allenai/specter3-large", "2026-12-09T00:00:00Z", likes=8, tags=["license:apache-2.0"],
+                      pipeline="feature-extraction")]
+        jina = [hf_row("jinaai/jina-ocr-v1", "2026-12-01T00:00:00Z", likes=212),
+                hf_row("jinaai/jina-reranker-v4-GGUF", "2026-12-02T00:00:00Z", likes=5, pipeline="text-ranking")]
+        items = radar.hf_items(em, {"nvidia": nv, "allenai": ai2, "jinaai": jina}, {}, now, CFG, 30)
+        got = {i.id: i for i in items}
+        self.assertEqual(set(got), {"hf:nvidia/Nemotron-3.5-Embed-8B-BF16", "hf:allenai/specter3-large"})
+        self.assertIn("+변형 1", got["hf:nvidia/Nemotron-3.5-Embed-8B-BF16"].facts)   # NVFP4 는 같은 계열로 묶인다
+        self.assertIn("vLLM", got["hf:nvidia/Nemotron-3.5-Embed-8B-BF16"].facts)
+
+    def test_full_precision_is_base_model(self):
+        """본 모델을 '-BF16' 으로 올리는 곳(NVIDIA) — BF16·FP16 표기만 붙은 이름은 변형이 아니다. 양자화 표기가 섞이면 변형."""
+        d = radar.re.compile(CFG["derivative_re"], radar.re.I)
+        self.assertFalse(radar.is_variant("Nemotron-3.5-Embed-8B-BF16", d))
+        self.assertFalse(radar.is_variant("Some-Model-7B-fp16", d))
+        self.assertTrue(radar.is_variant("NVIDIA-Nemotron-3.5-Bolt-E4B-BF16-DFlash-NVFP4", d))
+        self.assertTrue(radar.is_variant("Qwen3-Embedding-0.6B-GGUF", d))
+        self.assertTrue(radar.is_variant("granite-docling-v2-2b-mlx", d))
+        self.assertFalse(radar.is_variant("granite-embedding-311m-multilingual-r2", d))
+
     def test_topics_well_formed(self):
         """주제마다 id·제목·짧은 이름(메일 제목·생존 신고)·우리 과제가 있고, id 는 겹치지 않는다."""
         ids = [t["id"] for t in CFG["topics"]]
-        self.assertEqual(ids, ["ocr", "l2", "domain", "vlm", "swarm", "tools"])  # 겹치는 항목은 앞 주제에 둔다(collect)
+        self.assertEqual(ids, ["ocr", "l2", "domain", "vlm", "swarm", "tools", "embed"])  # 겹치는 항목은 앞 주제에 둔다(collect)
         for t in CFG["topics"]:
             self.assertTrue(t["title"] and t["short"] and t["focus"], t["id"])
             self.assertGreaterEqual(t["arxiv"]["min_strong"], 1, t["id"])
@@ -338,7 +383,10 @@ class RunTest(unittest.TestCase):
         self.assertEqual(self.go("normal", h, d1), 0)                 # 상태 없음 → bootstrap 수집
         self.assertEqual(h.sent, [])                                   # 수집 단계는 소식을 보내지 않는다
         inbox = radar.load_json(self.inbox)
-        self.assertEqual([t["id"] for t in inbox["topics"]], ["ocr", "l2"])
+        self.assertEqual([t["id"] for t in inbox["topics"]], ["ocr", "l2", "embed"])
+        # OCR 이 이름이 안 맞아 뺀 IBM 임베딩 모델은 임베딩 주제(2026-12-15)가 가져간다(막 공개된 지켜보는 조직 모델)
+        self.assertEqual([e["item"]["id"] for e in inbox["topics"][2]["items"]],
+                         ["hf:ibm-granite/granite-embedding-748m-vision-r2"])
         ocr_ids = [e["item"]["id"] for e in inbox["topics"][0]["items"]]
         self.assertEqual(ocr_ids, ["hf:ibm-granite/granite-docling-v2-2b", "hf:davanstrien/ocr-decision-0.8b",
                                    "arxiv:2611.37727"])                # 모델 → 논문 순, 좋아요 순
@@ -376,6 +424,8 @@ class RunTest(unittest.TestCase):
         latest = radar.load_json(self.latest)
         self.assertEqual([x["message_id"] for x in latest["sent"]], [101, 102])  # 발송 확인용 message_id 기록
         self.assertEqual(latest["brief"]["ocr"]["dropped"], [["hf:davanstrien/ocr-decision-0.8b", "소규모 변경"]])
+        self.assertEqual(latest["brief"]["embed"]["kept"], [])            # 선별된 항목이 없는 주제는 메시지를 안 보낸다
+        self.assertIn("hf:ibm-granite/granite-embedding-748m-vision-r2", st["seen"])
         # 같은 날 다시 → 수집도 발송도 안 함
         h2 = FakeHttp(routes_day1())
         self.assertEqual(self.go("normal", h2, d1 + timedelta(hours=1)), 0)
@@ -425,7 +475,9 @@ class RunTest(unittest.TestCase):
         self.assertEqual(self.go("send", h, d), 1)
         st = radar.load_json(self.state)
         self.assertNotIn("sent_inbox_date", st)
-        self.assertEqual(st["seen"], {})
+        # 발송이 실패한 OCR·L2 항목은 본 것으로 남기지 않는다(다음 send 에서 통째로 다시). 메시지가 없던(전부 제외된)
+        # 임베딩 주제의 판정만 남는다.
+        self.assertEqual(st["seen"], {"hf:ibm-granite/granite-embedding-748m-vision-r2": "2026-12-01"})
 
     def test_all_sources_fail_alerts_on_second_day(self):
         radar.save_json(self.state, {"version": 1, "seen": {}, "sent_log": [], "consecutive_fail": 0})

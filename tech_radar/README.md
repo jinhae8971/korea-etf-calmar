@@ -1,4 +1,4 @@
-# OCR·L2 라우팅·도메인 특화 sLLM·특화 VLM·스웜 에이전트·특화 툴 신기술 레이더 (tech_radar)
+# OCR·L2 라우팅·도메인 특화 sLLM·특화 VLM·스웜 에이전트·특화 툴·임베딩 신기술 레이더 (tech_radar)
 
 2026-12-01 요청. OCR(문서 파싱)과 L2(시맨틱) 라우팅의 새 모델·논문·릴리스를 하루 한 번 아침에 텔레그램 **@work_assi_my_bot**으로 보낸다.
 2026-12-08 추가 요청 두 가지:
@@ -17,7 +17,7 @@
   LangGraph·LangGraph Swarm·Microsoft Agent Framework·CrewAI·Google ADK·Strands Agents·A2A·Swarms), Hugging Face
   (orchestrator·swarm·multi-agent 검색)를 본다. MARL·드론 군집·입자 군집 최적화는 거른다.
 - 둘 다 공식 리더보드가 없어 기준표 없이 원문이 비교한 상대로 요약한다. 논문 창 30일(넣은 날은 최근 몇 주 치 중 점수 상위부터 —
-  상한 밖은 다음 날 다시 다루고 이틀 뒤 접는다). 여러 주제에 걸리는 항목은 앞 주제에 둔다(ocr → l2 → domain → vlm → swarm).
+  상한 밖은 다음 날 다시 다루고 이틀 뒤 접는다). 여러 주제에 걸리는 항목은 앞 주제에 둔다(ocr → l2 → domain → vlm → swarm → tools → embed).
   swarm 은 논문이 상한(12)을 매일 채워 프레임워크 릴리스가 밀려 접히지 않도록 `reserve_non_paper: 4`(릴리스·PR·리더보드 몫 4자리).
 - **연구개발·사무 특화 툴**(`tools`, 같은 날 "연구개발 및 사무업무에 특화된 툴도 추가해줘") — 툴 콜링(함수 호출)·MCP 서버·
   툴 검색·툴 보안과 연구개발(시뮬레이션·데이터 분석·문헌 검색·실험 자동화)·사무(문서·스프레드시트·슬라이드·DB 조회) 툴.
@@ -25,6 +25,18 @@
   함수 호출 모델), GitHub 릴리스(MCP Python SDK·MCP 사양·MarkItDown·PaperQA·UFO·Gorilla/BFCL)를 본다. 로봇의 도구 사용은 거른다.
   기준표는 **BFCL** 공식 리더보드(`data_overall.csv`, 갱신일은 리더보드 페이지) — 툴 콜링 정확도와 라이선스를 함께 싣는다.
   릴리스 몫 `reserve_non_paper: 3`.
+
+2026-12-15 추가 요청("임베딩모델도 포함" → "추가해줘") — 일곱 번째 주제:
+- **임베딩·리랭커**(`embed`) — 특화 모델 포트폴리오의 특화 임베딩 백본 선별: 텍스트·멀티모달(문서 이미지) 임베딩, 리랭커,
+  late interaction(ColBERT·ColPali), 도메인 특화 임베딩 학습 방법(대조 학습·하드 네거티브·SPECTER 같은 과학 문헌 임베딩).
+  arXiv(임베딩 모델·문장 임베딩·dense retrieval·리랭커·MTEB/BEIR, 점수 기준 6 — 추천 시스템·그래프·단어 임베딩·음성·의료는 거름),
+  Hugging Face(BAAI·Qwen·intfloat·jina·nomic·Snowflake·Alibaba GTE·NVIDIA·mixedbread·Google·IBM Granite·LightOn·ViDoRe·
+  Salesforce·Microsoft·Tencent·OpenBMB·Ai2·Contextual AI, 한국어 nlpai-lab KURE·dragonkue·telepix PIXIE + embed·rerank·colbert·
+  retriev 검색), GitHub 릴리스(sentence-transformers·text-embeddings-inference·FlagEmbedding·PyLate·colpali-engine)를 본다.
+  공식 MTEB 리더보드는 원시 결과를 앱이 집계하는 구조라 기계로 읽을 정적 표가 없어 기준표 없이 원문 수치(자체 발표)로 요약한다.
+  툴 검색은 tools, 라우터 임베딩은 l2 가 먼저 가져간다. 릴리스 몫 `reserve_non_paper: 2`.
+- 같은 날 고친 것: NVIDIA 처럼 본 모델을 `-BF16`, 양자화본을 `-NVFP4` 로만 올리는 계열(Nemotron-3.5-Embed-8B-BF16)이 '양자화본뿐'으로
+  계열째 빠지던 문제 — 전정밀(BF16·FP16·FP32) 표기만 붙은 이름은 본 모델로 본다(모든 주제 공통).
 
 - **원천**
   - arXiv — 주제별 검색 후 용어 점수로 거름(강한 용어 1개 이상). 기술보고서가 모델 공개보다 먼저 나오는 경우가 많다

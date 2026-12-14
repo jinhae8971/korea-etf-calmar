@@ -15,7 +15,7 @@
 ## inbox.json 읽는 법
 
 - `date`: KST 날짜. 오늘 날짜가 아니면 아직 수집 전이다.
-- `topics[]`: 주제(ocr·l2·domain·vlm·swarm·tools)마다 `focus`(우리 과제), `rules`(아래 규칙과 같음), `reference_headline`, `items[]`.
+- `topics[]`: 주제(ocr·l2·domain·vlm·swarm·tools·embed)마다 `focus`(우리 과제), `rules`(아래 규칙과 같음), `reference_headline`, `items[]`.
   `domain`(도메인 특화 sLLM)은 2026-12-08 영길님 요청("엔비디아 칩네모같은 특화모델도 추가")으로 더한 주제다.
   공식 기준표가 없어 `reference` 가 비어 있다 — perf 는 원문이 비교한 범용 기반 모델·가장 강한 상대와의 도메인 벤치 수치로 쓴다.
   `vlm`(특화 VLM)·`swarm`(스웜 에이전트 오케스트레이션)은 2026-12-09 영길님 요청("특화 브이엘엠과 스웜에이전트오케스트레이션도
@@ -26,6 +26,11 @@
   호출)·MCP 서버·툴 검색과, 연구개발(시뮬레이션·데이터 분석·문헌 검색·실험 자동화)·사무(문서·스프레드시트·슬라이드·DB 조회) 툴을 본다.
   기준표는 BFCL 공식 리더보드(툴 콜링 정확도) — 원문에 BFCL 수치가 있으면 기준표 1위·같은 계열과 나란히 쓰고, 툴·벤치 논문처럼
   BFCL 수치가 없으면 원문이 비교한 가장 강한 상대와의 수치로 쓴다. BFCL 은 갱신이 드물어 머리줄에 갱신일이 함께 나간다.
+  `embed`(임베딩·리랭커)는 2026-12-15 영길님 요청("임베딩모델도 포함" → "추가해줘")으로 더한 주제다. 텍스트·멀티모달(문서 이미지)
+  임베딩, 리랭커, late interaction(ColBERT·ColPali) 검색 모델과 학습·서빙 도구(sentence-transformers·TEI·FlagEmbedding·PyLate·
+  colpali-engine) 릴리스를 본다. 공식 MTEB 리더보드는 기계로 읽을 정적 표가 없어 `reference` 가 비어 있다 — perf 는 모델 카드·
+  논문이 밝힌 MTEB·MMTEB·BEIR·한국어 검색 벤치 수치를 "(자체 발표)"로, 원문이 비교한 가장 강한 상대와 나란히 쓴다. MTEB 는
+  버전·과제 묶음(eng·Multilingual·kor 등)마다 점수가 달라 벤치 이름을 원문 그대로 적는다. 툴 검색은 tools, 라우터 임베딩은 l2 에서 다룬다.
 - `items[]` 항목마다 `item.id`(요약 키), `header`(종류·이름·정보·링크), `evidence`(모델 카드 발췌·초록·릴리스 노트·
   저장소 라이선스·리더보드 변경분), `reference`(공식 리더보드 상위와 같은 계열 행).
 - `covered`(같은 저장소의 이전 릴리스)와 `over_cap`(상한 밖)은 요약하지 않는다.

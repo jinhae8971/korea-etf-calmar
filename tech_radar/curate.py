@@ -79,6 +79,7 @@ def md_to_text(s: str) -> str:
 
 BENCH_RE = re.compile(r"bench|eval|result|perform|accura|leaderboard|compar|speed|throughput|latency|pages?/s|"
                       r"license|omnidoc|olmocr|parsebench|teds|cdm|edit distance|apgr|routerarena|routerbench|"
+                      r"mteb|beir|ndcg|vidore|miracl|"                 # 2026-12-15 임베딩·리랭커 모델 카드의 검색 벤치 절
                       r"성능|평가|비교", re.I)
 SKIP_RE = re.compile(r"citation|bibtex|install|quick ?start|usage|how to use|example|prompt|acknowledg|contact|"
                      r"changelog|faq|troubleshoot|training data|limitations?$|run it|getting started|requirements|"

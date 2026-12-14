@@ -225,6 +225,39 @@
       "reference": {"kind": "bfcl", "url": "https://gorilla.cs.berkeley.edu/data_overall.csv", "updated_url": "https://gorilla.cs.berkeley.edu/leaderboard.html", "top": 10},
       "focus": "연구개발·사무 특화 툴 — 사내 에이전트가 부르는 툴 포트폴리오(연구개발: 시뮬레이션·물성 예측·데이터 분석·문헌·특허 검색·실험 자동화, 사무: 문서·스프레드시트·슬라이드 작성, 메일·일정·결재, 사내 DB 조회(Text2SQL))를 MCP 같은 표준 인터페이스로 구축·선별하고 툴 호출 신뢰성을 높인다. 중요: 툴 콜링 성공률(함수 선택·인자 정확도, BFCL·τ-bench), 대규모 툴 카탈로그에서의 툴 검색·선택, 다중 턴·연쇄 호출 성공률, 지연·토큰 비용, 오류 복구, 보안(권한·프롬프트 인젝션), MCP 호환·자체 호스팅·상업적 이용이 가능한 라이선스(매출·규모 제한이 있는 라이선스는 대기업 사용 불가로 본다), vLLM 사내 모델의 함수 호출 지원, 한국어 업무 문서. BFCL 수치가 있으면 기준표와 비교하고, 툴·벤치 논문은 원문이 비교한 가장 강한 상대와의 수치로 쓴다.",
       "papers_fallback": ["function calling", "tool calling benchmark", "Model Context Protocol", "spreadsheet agent", "laboratory automation agent"]
+    },
+    {
+      "id": "embed",
+      "title": "임베딩·리랭커",
+      "short": "임베딩",
+      "lookback_days": {"paper": 30},
+      "reserve_non_paper": 2,
+      "arxiv": {
+        "query": "(abs:\"text embedding\" OR abs:\"text embeddings\" OR abs:\"embedding model\" OR abs:\"embedding models\" OR abs:\"sentence embedding\" OR abs:\"sentence embeddings\" OR abs:\"universal embedding\" OR abs:\"multimodal embedding\" OR abs:\"multimodal embeddings\" OR abs:\"dense retrieval\" OR abs:\"dense retriever\" OR abs:reranker OR abs:rerankers OR abs:\"late interaction\" OR abs:ColBERT OR abs:ColPali OR abs:MTEB OR abs:MMTEB OR abs:BEIR OR abs:\"visual document retrieval\" OR ti:embedding OR ti:embeddings OR ti:reranking OR ti:retriever) AND (cat:cs.CL OR cat:cs.IR OR cat:cs.LG OR cat:cs.AI OR cat:cs.CV)",
+        "max_results": 100,
+        "strong": ["text embedding", "embedding model", "sentence embedding", "universal embedding", "general-purpose embedding", "multimodal embedding", "multilingual embedding", "embedding benchmark", "MTEB", "MMTEB", "BEIR", "BRIGHT", "ViDoRe", "MIRACL", "reranker", "reranking model", "cross-encoder", "late interaction", "late-interaction", "ColBERT", "ColPali", "ColQwen", "visual document retrieval", "dense retrieval", "dense retriever", "bi-encoder", "Matryoshka", "learned sparse", "SPLADE", "embedding quantization", "binary quantization", "contrastive pre-training", "contrastive pretraining", "hard negative", "instruction-following retrieval", "reasoning-intensive retrieval", "scientific document", "SPECTER", "Qwen3-Embedding", "EmbeddingGemma", "NV-Embed", "BGE-M3", "jina-embeddings"],
+        "weak": ["embedding", "retrieval", "retriever", "rerank", "semantic search", "vector search", "vector database", "RAG", "contrastive", "multilingual", "cross-lingual", "Korean", "long-context", "nDCG", "Recall@", "MRR", "distillation", "quantization", "latency", "throughput", "open-source", "open-weight", "instruction", "domain adaptation", "domain-specific", "scientific", "patent", "technical document"],
+        "negative": ["recommender", "recommendation", "click-through", "CTR prediction", "collaborative filtering", "knowledge graph embedding", "graph embedding", "node embedding", "word embedding", "positional embedding", "position embedding", "speech", "audio", "music", "protein", "molecular", "genomic", "single-cell", "clinical", "patient", "medical", "time series", "trajectory", "text-to-image", "image generation", "video generation"],
+        "min_score": 6,
+        "min_strong": 1
+      },
+      "hf": {
+        "authors": ["BAAI", "Qwen", "intfloat", "jinaai", "nomic-ai", "Snowflake", "Alibaba-NLP", "nvidia", "mixedbread-ai", "google", "ibm-granite", "lightonai", "vidore", "Salesforce", "microsoft", "tencent", "openbmb", "allenai", "ContextualAI", "nlpai-lab", "dragonkue", "telepix"],
+        "author_name_re": "embed|rerank|zerank|retriev|colbert|colpali|colqwen|colsmol|colnomic|bge|(^|[-_.])e5([-_.]|$)|(^|[-_.])gte([-_.]|$)|kure|pixie|splade|specter|clip",
+        "search": ["embed", "rerank", "colbert", "retriev"],
+        "search_name_re": "embed|rerank|colbert|colpali|colqwen|retriev|splade",
+        "exclude_re": "audio|speech|clap|whisper|protein|dna|genom|medical|clinic|sdxl|flux|diffusion|lora",
+        "pipelines": ["sentence-similarity", "feature-extraction", "text-ranking", "text-classification", "visual-document-retrieval", null],
+        "min_likes_other": 20
+      },
+      "github": {
+        "releases": ["UKPLab/sentence-transformers", "huggingface/text-embeddings-inference", "FlagOpen/FlagEmbedding", "lightonai/pylate", "illuin-tech/colpali"],
+        "pr_repos": [],
+        "pr_terms": [],
+        "readme": []
+      },
+      "focus": "임베딩·리랭커 — 특화 LLM·VLM·툴과 함께 특화 모델 포트폴리오의 한 축인 특화 임베딩을 위해, 사내 RAG·기술 문헌·특허·사내 문서 검색과 툴 검색에 쓸 텍스트·멀티모달(문서 이미지) 임베딩·리랭커 백본을 선별해 사내 API로 서빙하고, 도메인 특화 임베딩 학습 방식(대조 학습·하드 네거티브·합성 질의, SPECTER 같은 과학 문헌 임베딩)을 확보한다. 중요: 한국어·영어 기술 문서 검색 정확도(MTEB·MMTEB 검색, 한국어 검색 벤치, nDCG@10·Recall@k), 범용 대비 도메인 미세조정 효과(%p)와 일반 능력 회귀, 리랭커 정확도와 지연, 모델 크기·임베딩 차원·Matryoshka·양자화에 따른 저장·검색 비용, 최대 입력 길이, 문서 이미지 검색(ColPali·ViDoRe), 처리량과 vLLM·TEI 서빙 가능 여부, 상업적 이용이 가능한 라이선스(매출·규모 제한이 있는 라이선스는 대기업 사용 불가로 본다). 공식 MTEB 리더보드는 기계로 읽을 정적 표가 없어 기준표가 없으니 perf 는 원문(모델 카드·논문)이 밝힌 MTEB·검색 벤치 수치를 원문이 비교한 가장 강한 상대와 나란히 쓴다.",
+      "papers_fallback": ["text embedding model", "reranker", "dense retrieval", "multimodal embedding", "late interaction retrieval"]
     }
   ]
 }
