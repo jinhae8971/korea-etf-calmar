@@ -239,6 +239,33 @@ class UnitTest(unittest.TestCase):
         self.assertIn("+변형 1", got["hf:nvidia/Nemotron-3.5-Embed-8B-BF16"].facts)   # NVFP4 는 같은 계열로 묶인다
         self.assertIn("vLLM", got["hf:nvidia/Nemotron-3.5-Embed-8B-BF16"].facts)
 
+    def test_embed_groups_sizes(self):
+        """임베딩 주제(group_sizes)는 크기만 다른 같은 계열을 한 항목으로 묶는다. 다른 주제는 예전처럼 크기별로 둔다."""
+        em = next(t for t in CFG["topics"] if t["id"] == "embed")
+        now = datetime(2026, 12, 15, 9, 0, tzinfo=KST)
+        tc = [hf_row("tencent/WeMM-Embedding-Omni-0.9B", "2026-12-07T00:00:00Z", likes=41),
+              hf_row("tencent/WeMM-Embedding-Omni-9B", "2026-12-07T00:00:00Z", likes=20),
+              hf_row("tencent/WeMM-Embedding-Omni-35B-A3B", "2026-12-07T00:00:00Z", likes=17)]
+        qw = [hf_row("Qwen/Qwen3-Embedding-0.6B", "2026-12-10T00:00:00Z", likes=300),
+              hf_row("Qwen/Qwen3-Embedding-8B", "2026-12-10T00:00:00Z", likes=200),
+              hf_row("Qwen/Qwen3-Reranker-0.6B", "2026-12-10T00:00:00Z", likes=90)]
+        ai2 = [hf_row("allenai/specter3-base", "2026-12-04T00:00:00Z", likes=9),
+               hf_row("allenai/specter3-large", "2026-12-04T00:00:00Z", likes=8),
+               hf_row("allenai/specter3-late", "2026-12-04T00:00:00Z", likes=6)]
+        items = radar.hf_items(em, {"tencent": tc, "Qwen": qw, "allenai": ai2}, {}, now, CFG, 30)
+        got = {i.id: i.facts for i in items}
+        self.assertEqual(set(got), {"hf:tencent/WeMM-Embedding-Omni-0.9B", "hf:Qwen/Qwen3-Embedding-0.6B",
+                                    "hf:Qwen/Qwen3-Reranker-0.6B", "hf:allenai/specter3-base"})
+        self.assertIn("+변형 2", got["hf:tencent/WeMM-Embedding-Omni-0.9B"])    # 대표는 좋아요가 가장 많은 크기
+        self.assertIn("+변형 1", got["hf:Qwen/Qwen3-Embedding-0.6B"])            # 임베딩·리랭커는 다른 계열
+        self.assertEqual(radar.size_family("WeMM-Embedding-Omni-35B-A3B"), "WeMM-Embedding-Omni")
+        self.assertEqual(radar.size_family("KURE-Sparse-nano"), "KURE-Sparse")
+        self.assertEqual(radar.size_family("bge-m3"), "bge-m3")                   # m3 는 크기가 아니다
+        self.assertEqual(radar.size_family("multilingual-e5-large-instruct"), "multilingual-e5-large-instruct")
+        ocr_rows = [hf_row("ibm-granite/granite-docling-v2-2b", "2026-12-10T00:00:00Z", likes=50),
+                    hf_row("ibm-granite/granite-docling-v2-500m", "2026-12-10T00:00:00Z", likes=40)]
+        self.assertEqual(len(radar.hf_items(OCR, {"ibm-granite": ocr_rows}, {}, now, CFG, 30)), 2)   # OCR 은 크기별 그대로
+
     def test_full_precision_is_base_model(self):
         """본 모델을 '-BF16' 으로 올리는 곳(NVIDIA) — BF16·FP16 표기만 붙은 이름은 변형이 아니다. 양자화 표기가 섞이면 변형."""
         d = radar.re.compile(CFG["derivative_re"], radar.re.I)

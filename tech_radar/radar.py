@@ -296,8 +296,21 @@ FULL_PRECISION_RE = re.compile(r"[-_.](bf16|fp16|fp32)(?=$|[-_.])", re.I)
 
 def is_variant(name: str, deriv: re.Pattern) -> bool:
     """양자화·포맷 변형인가. 전정밀(BF16·FP16·FP32) 표기만 붙은 이름은 본 모델로 본다 — NVIDIA 는 본 모델을 '-BF16' 으로,
-    양자화본을 '-NVFP4' 로 올려(2026-12-09 Nemotron-3.5-Embed-8B-BF16·-NVFP4) 두 이름이 모두 변형으로 잡혀 계열째 빠졌다."""
+    양자화본을 '-NVFP4' 로 올려(Nemotron-3.5-Embed-8B-BF16·-NVFP4) 두 이름이 모두 변형으로 잡히면 계열째 빠진다."""
     return bool(deriv.search(FULL_PRECISION_RE.sub("", name)))
+
+
+SIZE_RE = re.compile(r"[-_.](?:\d+(?:\.\d+)?[bmk](?:[-_.]?a\d+(?:\.\d+)?b)?|base|large|small|nano|micro|mini|tiny|medium|"
+                     r"xs|xl|xxl|late)$", re.I)
+
+
+def size_family(name: str) -> str:
+    """크기만 다른 같은 계열(…-0.6B·-8B·-35B-A3B, …-base·-large·-nano)을 한 이름으로 — 주제 설정 group_sizes(2026-12-15 embed).
+    임베딩·리랭커는 한 번에 여러 크기로 나와(WeMM-Embedding-Omni 5종·SPECTER3 4종) 요약 상한을 한 계열이 다 차지했다."""
+    prev = None
+    while prev != name:
+        prev, name = name, SIZE_RE.sub("", name)
+    return name
 
 
 def model_facts(row: dict) -> list[str]:
@@ -331,6 +344,7 @@ def hf_items(topic: dict, by_author: dict, by_search: dict, now: datetime, cfg: 
     win = now - timedelta(days=window_days)
     fams: dict[tuple, list] = {}
     watched = {a.lower() for a in h.get("authors", [])}
+    sized = size_family if topic.get("group_sizes") else (lambda n: n)     # 크기별 모델을 한 계열로(주제 선택 설정)
     for author, rows in by_author.items():
         for r in rows:
             name = r["id"].split("/", 1)[-1]
@@ -345,7 +359,7 @@ def hf_items(topic: dict, by_author: dict, by_search: dict, now: datetime, cfg: 
                 when = m
             else:
                 continue
-            fams.setdefault((author.lower(), family(name, cfg["derivative_re"]).lower()), []).append((r, when))
+            fams.setdefault((author.lower(), sized(family(name, cfg["derivative_re"])).lower()), []).append((r, when))
     for term, rows in by_search.items():
         for r in rows:
             author, name = (r["id"].split("/", 1) + [""])[:2]
@@ -362,7 +376,7 @@ def hf_items(topic: dict, by_author: dict, by_search: dict, now: datetime, cfg: 
             c = parse_ts(r.get("createdAt"))
             if not c:
                 continue
-            fams.setdefault((author.lower(), name.lower()), []).append((r, c))
+            fams.setdefault((author.lower(), sized(name).lower()), []).append((r, c))
     items = []
     for (who, fam), rows in fams.items():
         uniq = {r["id"]: (r, t) for r, t in rows}

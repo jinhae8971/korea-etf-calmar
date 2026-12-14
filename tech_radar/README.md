@@ -35,8 +35,10 @@
   retriev 검색), GitHub 릴리스(sentence-transformers·text-embeddings-inference·FlagEmbedding·PyLate·colpali-engine)를 본다.
   공식 MTEB 리더보드는 원시 결과를 앱이 집계하는 구조라 기계로 읽을 정적 표가 없어 기준표 없이 원문 수치(자체 발표)로 요약한다.
   툴 검색은 tools, 라우터 임베딩은 l2 가 먼저 가져간다. 릴리스 몫 `reserve_non_paper: 2`.
-- 같은 날 고친 것: NVIDIA 처럼 본 모델을 `-BF16`, 양자화본을 `-NVFP4` 로만 올리는 계열(Nemotron-3.5-Embed-8B-BF16)이 '양자화본뿐'으로
-  계열째 빠지던 문제 — 전정밀(BF16·FP16·FP32) 표기만 붙은 이름은 본 모델로 본다(모든 주제 공통).
+  임베딩은 한 번에 여러 크기로 나와(WeMM-Embedding-Omni 5종·SPECTER3 4종) 주제 설정 `group_sizes` 로 크기만 다른 모델을
+  한 항목으로 묶는다(대표는 좋아요가 가장 많은 크기, 나머지는 '+변형 N'). 다른 주제는 예전처럼 크기별로 둔다.
+- 같은 날 고친 것: NVIDIA 처럼 본 모델을 `-BF16`, 양자화본을 `-NVFP4` 로만 올리는 계열(Nemotron-3.5-Embed-8B-BF16)은 두 이름이
+  모두 '양자화본'으로 잡혀 계열째 빠진다 — 전정밀(BF16·FP16·FP32) 표기만 붙은 이름은 본 모델로 본다(모든 주제 공통).
 
 - **원천**
   - arXiv — 주제별 검색 후 용어 점수로 거름(강한 용어 1개 이상). 기술보고서가 모델 공개보다 먼저 나오는 경우가 많다
