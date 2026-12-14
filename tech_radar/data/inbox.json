@@ -1,8 +1,8 @@
 {
  "bootstrap_seen": [],
- "date": "2026-12-14",
+ "date": "2026-12-15",
  "first": false,
- "made_at_kst": "2026-12-14 07:42",
+ "made_at_kst": "2026-12-15 07:42",
  "mode": "normal",
  "note": "",
  "topics": [
@@ -12,31 +12,476 @@
    "id": "ocr",
    "items": [
     {
-     "evidence": "[릴리스 노트]\n- 小尺寸 PDF 渲染。默认 200 DPI 下，如果常规放大后页面长边仍不足 1600 像素，MinerU 会根据矢量内容或整页扫描图的实际分辨率，将符合条件的页面等比放大到长边 1600 像素。已达标页面的分辨率和 Flash 的解析路径保持不变。\n- Apple 芯片上的 OCR。PP-OCRv6 文字检测在 MPS 上复用 Metal 内核，减少处理不同尺寸图片时的重复编译。macOS arm64 的 PyTorch 最低版本升至 `2.14.0`，其他平台的 Torch 扩展仍支持 `2.7.0` 起的版本。\n- 升级说明。DocVortex 依赖更新为 `>=0.8.8, =0.8.8,<0.9`. The `MINERU_PDF_MAX_UPSCALE_DPI` and `DOCVORTEX_PDF_MAX_UPSCALE_DPI` environment variables no longer apply. To retain the 320 DPI limit, pass `max_upscale_dpi=320` to the low-level Python renderer.\n#5876 · Full changelog\n[저장소 라이선스 NOASSERTION 발췌]\n## MinerU Open Source License\nMinerU is licensed under Apache License 2.0 and is subject to the additional terms below. Except to the extent expressly modified or supplemented by these additional terms, your other rights and obligations are governed by Apache License 2.0.\n1. Commercial License and Thresholds\nMinerU may be used for commercial purposes without a separate commercial license. However, if you and your Affiliates, on a consolidated basis, meet either of the following thresholds, you must obtain a separate commercial license from [MinerU Team] before continuing such use:\na. monthly active users (MAU) exceed 100 million; or\nb. total monthly revenue exceeds USD 20 million.\n2. Online Service Attribution Obligation\nIf you provide online services to third parties based on MinerU, you must clearly and prominently indicate, in the relevant product or service interface or in publicly available documentation, that MinerU is used.\n3. Termination\nWhere a separate commercial license is required under Section 1 but is not obtained before continuing such use, or where the attribution obligation under Section 2 is not complied with, this License and all rights granted under this License will terminate automatically, and no further notice from the Licensor is required.\n4. Definitions\nIn these additional terms, “Affiliates” means any legal entity that directly or indirectly controls, ",
-     "header": "종류: 릴리스 | 이름: opendatalab/MinerU mineru-4.4.6-released | 정보: 12/13 | 링크: https://github.com/opendatalab/MinerU/releases/tag/mineru-4.4.6-released",
+     "evidence": "[모델 카드 발췌]\nPleias-OCR\nPleias-OCR is a 28 million parameters MIT-licensed modular OCR system centered on a 2.8M-parameters Latin line recognizer. It sets a new state-of-the-art among the emerging category of tiny OCR models on standard benchmarks like OlmOCR (74%), OmniDocBench or OmniParseBench, with particularly strong performance on math, handwritten and complex document layout types.\nPleias-OCR is fast to run on CPU and ported to onnx for edge inference on the phone. It can also be scaled for massive processing on GPU, attaining more than 50 pages/seconds on a standard H100. Every module is trained from scratch on synthetic documents — partly released under PleIAs/SYNTH-OCR.\nAn additional release, Pleias-OCR-Extended, extends the same system with specialist readers for non-Latin handwriting, sheet music, and historical scripts.\n## 2. High-Throughput GPU Inference (Cross-Page Batched ONNX + CUDA)\nInstall `onnxruntime-gpu` instead of `onnxruntime`:\n```bash\npip install onnxruntime-gpu\npython infer_gpu.py samples/ --batch-size 8 --out out_gpu/\n```\n```python\nfrom pleias_ocr import PleiasOCRGPU\nwith PleiasOCRGPU(\"onnx/\", det_bs=4, cpu_threads=8) as gpu_ocr:\nresults = gpu_ocr.predict_files([\"samples/01_dutch_multicol.jpg\", \"samples/08_english_scientific_math.jpg\"])\n```\n## Evaluation\nAll CPU/modular rows below are evaluated without text-layer shortcut using each benchmark's official scorer.\nModel | Params | Runs on | olmOCR-bench | OmniDocBench v1.6 | OmniParseBench\nModular OCR systems (pure image) | | | | |\nPleias-OCR v2.0.0 | 28.3M | CPU / GPU | 74.2 | 70.9 | 73.5\nOCRia-nano-1.0 | 8.1M | CPU | 54.7 | 51.7 | 30.7\nIndra 1.2 | 17M | CPU | 67.1 | 66.7 | 74.7\nOCRia-nano-1.5 | 32.0M | CPU | 56.4 | 56.8 | 65.1\nNemotron OCR v2 ¹ | 84M | GPU | 29.2 | 29.8 | 24.0\nVision-language models (reference) | | | | |\nGranite-Docling V2 | 540M | GPU | 72.0 | 83.2 | 63.3\nLightOnOCR-3 0.8B | 0.8B | GPU | 74.3 | 88.4 | 48.4\nPaddleOCR-VL 1.8 | 0.99B | GPU | 82.1 | 97.0 | 80.7\n## License\nMIT License.",
+     "header": "종류: 모델 | 이름: PleIAs/Pleias-OCR | 정보: mit(상업 가능) · 좋아요 17 | pipeline: image-to-text | 링크: https://huggingface.co/PleIAs/Pleias-OCR",
      "item": {
       "extra": {
-       "repo": "opendatalab/MinerU"
+       "arxiv": [],
+       "pipeline": "image-to-text",
+       "published": "2026-12-08T21:40:40+00:00",
+       "tags": [
+        "dataset:PleIAs/synth-ocr",
+        "license:mit",
+        "region:us"
+       ]
       },
       "facts": [
-       "12/13"
+       "mit(상업 가능)",
+       "좋아요 17"
       ],
-      "id": "gh-rel:opendatalab/MinerU@mineru-4.4.6-released",
+      "id": "hf:PleIAs/Pleias-OCR",
+      "kind": "model",
+      "score": 17.0,
+      "title": "PleIAs/Pleias-OCR",
+      "topic": "ocr",
+      "url": "https://huggingface.co/PleIAs/Pleias-OCR",
+      "when": "2026-12-08T21:40:40+00:00"
+     },
+     "reference": "[기준표] OmniDocBench v1.6_full 공식 리더보드(2026-12-07 갱신), Overall 순, 전체 43개\n1. PaddleOCR-VL-1.8 (0.9B, Specialized VLMs) Overall 97.43 · TextEdit↓ 0.0259 · FormulaCDM 98.2547 · TableTEDS 96.6264 · ReadOrderEdit↓ 0.1129\n2. Ki-OCR (1.3B, Specialized VLMs) Overall 97.27 · TextEdit↓ 0.0241 · FormulaCDM 97.5894 · TableTEDS 96.6351 · ReadOrderEdit↓ 0.1203\n3. Sangfor-OCR (1.2B, Specialized VLMs) Overall 97.12 · TextEdit↓ 0.0288 · FormulaCDM 98.5932 · TableTEDS 95.6527 · ReadOrderEdit↓ 0.1174\n4. Youtu-Parsing-Omni (5B, Omni-modal Parser) Overall 97.11 · TextEdit↓ 0.026 · FormulaCDM 96.84 · TableTEDS 97.13 · ReadOrderEdit↓ 0.11\n5. OXR-1.0 (1.3B, Specialized VLMs) Overall 97.03 · TextEdit↓ 0.0244 · FormulaCDM 96.93 · TableTEDS 96.61 · ReadOrderEdit↓ 0.1216\n6. TeleOCR (1.2B, Specialized VLMs) Overall 96.91 · TextEdit↓ 0.0267 · FormulaCDM 96.5895 · TableTEDS 96.8183 · ReadOrderEdit↓ 0.1184\n7. OvisOCR3 (0.8B, Specialized VLMs) Overall 96.6861 · TextEdit↓ 0.025846 · FormulaCDM 97.6571 · TableTEDS 94.9858 · ReadOrderEdit↓ 0.113291\n8. OvisOCR2 (0.8B, Specialized VLMs) Overall 96.47 · TextEdit↓ 0.0265 · FormulaCDM 97.4854 · TableTEDS 94.5842 · ReadOrderEdit↓ 0.112\n9. MiniCPM-OCR 1.0 (1.3B, Specialized VLMs) Overall 96.44 · TextEdit↓ 0.0316 · FormulaCDM 98.0814 · TableTEDS 94.3999 · ReadOrderEdit↓ 0.1269\n10. PaddleOCR-VL-1.6 (0.9B, Specialized VLMs) Overall 96.34 · TextEdit↓ 0.0326 · FormulaCDM 97.5304 · TableTEDS 94.7619 · ReadOrderEdit↓ 0.1278\n(이 항목은 기준표에 아직 없음)"
+    },
+    {
+     "evidence": "[PR 본문]\n### Motivation\n`ibm-granite/granite-docling-v2-500m` has a fine connector route for dense pages, with four times as many image tokens per tile. The supported models page says it accepts `fine_route=True` in `--mm-processor-kwargs` or per request, and `examples/generate/multimodal/granite_docling_density_router_online.py` sets `fine_route` on each page from its density router.\nOn main with Transformers 5.27 (the CI version since #72820; `requirements/common.txt` allows ` `. They are read from the request's kwargs, not from those the backend adds for the call.\n- `_get_mm_fields_config`: registers these as `shared` image fields kept on the CPU. `group_and_batch_mm_items` already splits encoder batches where a shared field differs, so one `get_image_features` call never mixes the routes.\n- `_process_image_input`: pops these fields and passes the ones the encoder method names in its signature, as Python values, unless the call already has that argument. The others are dropped.\n`tests/models/transformers/test_backend.py`: `test_processor_kwarg_reaches_the_image_encoder` runs Granite Docling with dummy weights and sends one coarse and one fine request in the same `generate` call. It skips below Transformers 5.27 and runs in the `Basic Models (Other)` CI step.\nI made this generic rather than specific to Granite Docling because the rule is the one Transformers states: a kwarg the processor takes for itself and the model takes too has to reach both. Requests that set no such kwarg take the same path",
+     "header": "종류: 모델 지원 PR | 이름: vllm #74308 [Bugfix][Transformers backend] Fix the engine crash on Granite Docling's fine route | 정보: 12/15 · 열림 | 링크: https://github.com/vllm-project/vllm/pull/74308",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/15",
+       "열림"
+      ],
+      "id": "gh-pr:vllm-project/vllm#74308",
+      "kind": "pr",
+      "score": 0,
+      "title": "vllm #74308 [Bugfix][Transformers backend] Fix the engine crash on Granite Docling's fine route",
+      "topic": "ocr",
+      "url": "https://github.com/vllm-project/vllm/pull/74308",
+      "when": "2026-12-14T15:05:32+00:00"
+     },
+     "reference": "[기준표] OmniDocBench v1.6_full 공식 리더보드(2026-12-07 갱신), Overall 순, 전체 43개\n1. PaddleOCR-VL-1.8 (0.9B, Specialized VLMs) Overall 97.43 · TextEdit↓ 0.0259 · FormulaCDM 98.2547 · TableTEDS 96.6264 · ReadOrderEdit↓ 0.1129\n2. Ki-OCR (1.3B, Specialized VLMs) Overall 97.27 · TextEdit↓ 0.0241 · FormulaCDM 97.5894 · TableTEDS 96.6351 · ReadOrderEdit↓ 0.1203\n3. Sangfor-OCR (1.2B, Specialized VLMs) Overall 97.12 · TextEdit↓ 0.0288 · FormulaCDM 98.5932 · TableTEDS 95.6527 · ReadOrderEdit↓ 0.1174\n4. Youtu-Parsing-Omni (5B, Omni-modal Parser) Overall 97.11 · TextEdit↓ 0.026 · FormulaCDM 96.84 · TableTEDS 97.13 · ReadOrderEdit↓ 0.11\n5. OXR-1.0 (1.3B, Specialized VLMs) Overall 97.03 · TextEdit↓ 0.0244 · FormulaCDM 96.93 · TableTEDS 96.61 · ReadOrderEdit↓ 0.1216\n6. TeleOCR (1.2B, Specialized VLMs) Overall 96.91 · TextEdit↓ 0.0267 · FormulaCDM 96.5895 · TableTEDS 96.8183 · ReadOrderEdit↓ 0.1184\n7. OvisOCR3 (0.8B, Specialized VLMs) Overall 96.6861 · TextEdit↓ 0.025846 · FormulaCDM 97.6571 · TableTEDS 94.9858 · ReadOrderEdit↓ 0.113291\n8. OvisOCR2 (0.8B, Specialized VLMs) Overall 96.47 · TextEdit↓ 0.0265 · FormulaCDM 97.4854 · TableTEDS 94.5842 · ReadOrderEdit↓ 0.112\n9. MiniCPM-OCR 1.0 (1.3B, Specialized VLMs) Overall 96.44 · TextEdit↓ 0.0316 · FormulaCDM 98.0814 · TableTEDS 94.3999 · ReadOrderEdit↓ 0.1269\n10. PaddleOCR-VL-1.6 (0.9B, Specialized VLMs) Overall 96.34 · TextEdit↓ 0.0326 · FormulaCDM 97.5304 · TableTEDS 94.7619 · ReadOrderEdit↓ 0.1278\n(이 항목은 기준표에 아직 없음)"
+    },
+    {
+     "evidence": "[릴리스 노트]\n### Feature\n* service: Create service models for extraction APIs (#4218) (`a6f2a91`)\n### Fix\n* latex: Keep ties, dashes and quotes typed as ~ -- --- `` '' (#5578) (`8020a63`)\n* latex: Decode a source with a byte-order mark in its encoding (#5859) (`0f18def`)\n* latex: Drop index entries and resolve glossary macros (#5750) (`ea2a13c`)\n* latex: Keep an escaped ampersand inside its table cell (#5809) (`6a9013c`)\n* latex: Do not read `\\index` entries as body text (#5748) (`27fbcfa`)\n[저장소 라이선스] MIT",
+     "header": "종류: 릴리스 | 이름: docling-project/docling v2.159.0 | 정보: 12/14 | 링크: https://github.com/docling-project/docling/releases/tag/v2.159.0",
+     "item": {
+      "extra": {
+       "repo": "docling-project/docling"
+      },
+      "facts": [
+       "12/14"
+      ],
+      "id": "gh-rel:docling-project/docling@v2.159.0",
       "kind": "release",
       "score": 0,
-      "title": "opendatalab/MinerU mineru-4.4.6-released",
+      "title": "docling-project/docling v2.159.0",
       "topic": "ocr",
-      "url": "https://github.com/opendatalab/MinerU/releases/tag/mineru-4.4.6-released",
-      "when": "2026-12-13T08:36:14+00:00"
+      "url": "https://github.com/docling-project/docling/releases/tag/v2.159.0",
+      "when": "2026-12-14T09:57:09+00:00"
      },
-     "reference": "[기준표] OmniDocBench v1.6_full 공식 리더보드(2026-12-07 갱신), Overall 순, 전체 43개\n1. PaddleOCR-VL-1.8 (0.9B, Specialized VLMs) Overall 97.43 · TextEdit↓ 0.0259 · FormulaCDM 98.2547 · TableTEDS 96.6264 · ReadOrderEdit↓ 0.1129\n2. Ki-OCR (1.3B, Specialized VLMs) Overall 97.27 · TextEdit↓ 0.0241 · FormulaCDM 97.5894 · TableTEDS 96.6351 · ReadOrderEdit↓ 0.1203\n3. Sangfor-OCR (1.2B, Specialized VLMs) Overall 97.12 · TextEdit↓ 0.0288 · FormulaCDM 98.5932 · TableTEDS 95.6527 · ReadOrderEdit↓ 0.1174\n4. Youtu-Parsing-Omni (5B, Omni-modal Parser) Overall 97.11 · TextEdit↓ 0.026 · FormulaCDM 96.84 · TableTEDS 97.13 · ReadOrderEdit↓ 0.11\n5. OXR-1.0 (1.3B, Specialized VLMs) Overall 97.03 · TextEdit↓ 0.0244 · FormulaCDM 96.93 · TableTEDS 96.61 · ReadOrderEdit↓ 0.1216\n6. TeleOCR (1.2B, Specialized VLMs) Overall 96.91 · TextEdit↓ 0.0267 · FormulaCDM 96.5895 · TableTEDS 96.8183 · ReadOrderEdit↓ 0.1184\n7. OvisOCR3 (0.8B, Specialized VLMs) Overall 96.6861 · TextEdit↓ 0.025846 · FormulaCDM 97.6571 · TableTEDS 94.9858 · ReadOrderEdit↓ 0.113291\n8. OvisOCR2 (0.8B, Specialized VLMs) Overall 96.47 · TextEdit↓ 0.0265 · FormulaCDM 97.4854 · TableTEDS 94.5842 · ReadOrderEdit↓ 0.112\n9. MiniCPM-OCR 1.0 (1.3B, Specialized VLMs) Overall 96.44 · TextEdit↓ 0.0316 · FormulaCDM 98.0814 · TableTEDS 94.3999 · ReadOrderEdit↓ 0.1269\n10. PaddleOCR-VL-1.6 (0.9B, Specialized VLMs) Overall 96.34 · TextEdit↓ 0.0326 · FormulaCDM 97.5304 · TableTEDS 94.7619 · ReadOrderEdit↓ 0.1278\n[기준표 중 이 항목과 같은 계열]\n11. MinerU2.5-Pro (1.2B, Specialized VLMs) Overall 95.75 · TextEdit↓ 0.036 · FormulaCDM 97.45 · TableTEDS 93.42 · ReadOrderEdit↓ 0.120\n22. MinerU-2.5 (1.2B, Specialized VLMs) Overall 93.04 · TextEdit↓ 0.045 · FormulaCDM 95.77 · TableTEDS 87.88 · ReadOrderEdit↓ 0.130\n36. MinerU-Pipeline (-, Pipeline Tools) Overall 86.47 · TextEdit↓ 0.055 · FormulaCDM 83.07 · TableTEDS 81.88 · ReadOrderEdit↓ 0.153"
+     "reference": "[기준표] OmniDocBench v1.6_full 공식 리더보드(2026-12-07 갱신), Overall 순, 전체 43개\n1. PaddleOCR-VL-1.8 (0.9B, Specialized VLMs) Overall 97.43 · TextEdit↓ 0.0259 · FormulaCDM 98.2547 · TableTEDS 96.6264 · ReadOrderEdit↓ 0.1129\n2. Ki-OCR (1.3B, Specialized VLMs) Overall 97.27 · TextEdit↓ 0.0241 · FormulaCDM 97.5894 · TableTEDS 96.6351 · ReadOrderEdit↓ 0.1203\n3. Sangfor-OCR (1.2B, Specialized VLMs) Overall 97.12 · TextEdit↓ 0.0288 · FormulaCDM 98.5932 · TableTEDS 95.6527 · ReadOrderEdit↓ 0.1174\n4. Youtu-Parsing-Omni (5B, Omni-modal Parser) Overall 97.11 · TextEdit↓ 0.026 · FormulaCDM 96.84 · TableTEDS 97.13 · ReadOrderEdit↓ 0.11\n5. OXR-1.0 (1.3B, Specialized VLMs) Overall 97.03 · TextEdit↓ 0.0244 · FormulaCDM 96.93 · TableTEDS 96.61 · ReadOrderEdit↓ 0.1216\n6. TeleOCR (1.2B, Specialized VLMs) Overall 96.91 · TextEdit↓ 0.0267 · FormulaCDM 96.5895 · TableTEDS 96.8183 · ReadOrderEdit↓ 0.1184\n7. OvisOCR3 (0.8B, Specialized VLMs) Overall 96.6861 · TextEdit↓ 0.025846 · FormulaCDM 97.6571 · TableTEDS 94.9858 · ReadOrderEdit↓ 0.113291\n8. OvisOCR2 (0.8B, Specialized VLMs) Overall 96.47 · TextEdit↓ 0.0265 · FormulaCDM 97.4854 · TableTEDS 94.5842 · ReadOrderEdit↓ 0.112\n9. MiniCPM-OCR 1.0 (1.3B, Specialized VLMs) Overall 96.44 · TextEdit↓ 0.0316 · FormulaCDM 98.0814 · TableTEDS 94.3999 · ReadOrderEdit↓ 0.1269\n10. PaddleOCR-VL-1.6 (0.9B, Specialized VLMs) Overall 96.34 · TextEdit↓ 0.0326 · FormulaCDM 97.5304 · TableTEDS 94.7619 · ReadOrderEdit↓ 0.1278\n(이 항목은 기준표에 아직 없음)"
     }
    ],
-   "n_candidates": 1,
+   "n_candidates": 3,
    "over_cap": [],
    "reference_headline": "기준표: OmniDocBench v1.6_full 1위 PaddleOCR-VL-1.8 Overall 97.43 (12/07 갱신)",
    "rules": "너는 매일 아침 OCR·문서 파싱 신기술 소식을 골라 정리하는 기술 레이더 편집자다. 독자는 이 분야를 잘 아는 그룹장이고 휴대폰으로 항목당 10초 안에 읽는다.\n1. 숫자는 그 항목의 evidence 와 reference 에 적힌 것만 그대로 옮긴다. 근거에 없는 숫자를 만들거나 차이·비율을 계산하지 않는다. 비교는 \"A 85.24 vs B 78.50\"처럼 두 값을 나란히 쓴다.\n2. 원문(모델 카드·논문·릴리스 노트)이 스스로 밝힌 수치 뒤에는 \"(자체 발표)\", reference(공식 리더보드)에서 가져온 수치 뒤에는 \"(공식 리더보드)\"를 붙인다.\n3. perf: 같은 벤치가 reference 에 있으면 기준표 1위·상위권과 비교한다. 다른 벤치뿐이면 원문이 비교한 가장 강한 상대와의 수치를 쓴다. 벤치 수치가 없으면 \"공개 벤치 수치 없음\"이라고만 쓴다.\n4. 릴리스·PR이면 perf에 이전 버전 대비 정확도·속도 변화(수치가 있으면), diff에 새로 지원하는 모델·기능을 쓴다. 리더보드 갱신이면 perf에 새로 오른 모델과 순위·점수를 쓴다.\n5. what: 무엇인지(누가 만든, 어떤 구조·크기, 입력→출력). diff: 기존 대표 모델·도구와 다른 핵심 기능 1~2개.\n6. for_us: 우리 과제(아래 focus) 관점의 시사점 한 문장 — 라이선스(매출·규모 제한이 있으면 대기업은 쓸 수 없다고 본다)·한국어·서빙 방식 같은 실제 제약을 포함. 관련이 없으면 빈 문자열.\n7. 각 필드는 한국어 한 문장, 90자 이내. 모델·벤치·기술 이름은 영어 그대로 쓰고 홍보성 표현은 뺀다.\n8. importance: 5=SOTA 경신·근접(기준표 상위 3위권 또는 그에 준하는 자체 발표)이거나 우리 과제에 바로 쓸 수 있음 / 4=의미 있는 성능 향상·새 모델 지원·큰 속도 개선 / 3=참고할 만한 새 기능·방법 / 2=소규모 개선·버그 수정·문서·의존성 변경 / 1=주제와 무관·파생본·중복.\n9. drop_reason: importance가 2 이하일 때 제외 사유를 15자 이내로(예: \"버그 수정 위주\", \"웹 HTML 추출용\"). 3 이상이면 빈 문자열.",
    "title": "OCR·문서 파싱"
+  },
+  {
+   "covered": [],
+   "focus": "LLM 라우팅의 L2(시맨틱) 계층 — 질의의 의미(임베딩·분류기·의도)로 처리할 모델을 고르는 라우터를 사내에 구축한다. 중요: 비용 대비 품질(APGR·CPT·Acc-Cost), 라우팅 정확도, 라우터 지연, 오픈소스·자체 호스팅 가능 여부, vLLM 연동.",
+   "id": "l2",
+   "items": [
+    {
+     "evidence": "[초록]\nModel routing selects a model from a pool of candidates for each query to balance answer quality and inference cost. Current routers rely on training-free priors from pretrained models (e.g., text embeddings) or predictors trained on limited labeled routing data. Yet recent benchmarks show that even advanced routers can underperform the best single model. Prior studies have shown that mixture-of-experts (MoE) models activate different experts across tasks and domains. This observation motivates our central hypothesis: a MoE's internal router can itself serve as an external LLM router. Our experiments reveal three findings: (1) at the query level, routing patterns capture the capabilities a task requires, (2) at the response level, correct answers from different models elicit similar patterns of expert activation in deep MoE layers, and (3) at the model level, response routing patterns also reflect each model's writing style. More importantly, replacing text embeddings with MoE query routing patterns improves cost efficiency across all twelve advanced routers we evaluate. Building on these observations, we introduce MoE-as-a-Router (MoER), a model cascade that uses query routing patterns to select an initial model and response routing patterns to decide whether to call another. MoER outperforms all baselines at the best single model's cost on all four benchmarks, with average gains of 2.6--4.9 pp on the four ID splits and 1.7--3.4 pp on the three OOD splits. At 95% of the best single model's score, MoER saves 79.8% in generation and verification costs on average, exceeding their savings by 4.6--45.1 pp.",
+     "header": "종류: 논문 | 이름: Routers Route Routers: Your MoE's Internal Router Is Secretly an External LLM Router | 정보: 12/11 · cs.CL · model routing · query routing · 시맨틱 | 링크: https://arxiv.org/abs/2612.18311",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/11",
+       "cs.CL",
+       "model routing",
+       "query routing",
+       "시맨틱"
+      ],
+      "id": "arxiv:2612.18311",
+      "kind": "paper",
+      "score": 9,
+      "title": "Routers Route Routers: Your MoE's Internal Router Is Secretly an External LLM Router",
+      "topic": "l2",
+      "url": "https://arxiv.org/abs/2612.18311",
+      "when": "2026-12-11T10:43:51+00:00"
+     },
+     "reference": "[기준표] RouterArena 공식 리더보드, Acc-Cost Arena 순, 전체 50개\n1. DT-Router (Ant Digital Technologies) Acc-Cost Arena 78.30 · Accuracy 82.18 · Cost/1K $0.67 · Robustness 75.00\n2. Liner Router v2 (Liner) Acc-Cost Arena 77.92 · Accuracy 81.11 · Cost/1K $0.50 · Robustness 93.57\n3. Prakani Router 1.1 (Prakani Harness) Acc-Cost Arena 77.68 · Accuracy 81.38 · Cost/1K $0.65 · Robustness 81.19\n4. OpenGateway og/auto (Sionic AI) Acc-Cost Arena 77.63 · Accuracy 81.86 · Cost/1K $0.83 · Robustness 77.14\n5. AutoModelRouter (KT) Acc-Cost Arena 77.54 · Accuracy 81.59 · Cost/1K $0.77 · Robustness 88.33\n6. Divyam (@samikd) Acc-Cost Arena 77.26 · Accuracy 80.83 · Cost/1K $0.64 · Robustness 75.71\n7. AlpRouter (@leopard627) Acc-Cost Arena 77.23 · Accuracy 81.60 · Cost/1K $0.91 · Robustness 96.67\n8. BizRouter (BizRouter) Acc-Cost Arena 77.08 · Accuracy 81.66 · Cost/1K $1.00 · Robustness 97.38\n9. subin0-router (@subin0-kim) Acc-Cost Arena 76.81 · Accuracy 80.72 · Cost/1K $0.78 · Robustness 78.33\n10. f-router-v2 (@ehanmire) Acc-Cost Arena 76.68 · Accuracy 81.28 · Cost/1K $1.05 · Robustness 98.33\n[기준표 중 이 항목과 같은 계열]\n11. ATRouter (@Hyeon-kki) Acc-Cost Arena 76.41 · Accuracy 79.63 · Cost/1K $0.58 · Robustness 85.48\n12. Taek-Router (@Develeste) Acc-Cost Arena 76.38 · Accuracy 79.33 · Cost/1K $0.51 · Robustness 79.76\n13. Liner Router (Liner) Acc-Cost Arena 76.32 · Accuracy 78.56 · Cost/1K $0.34 · Robustness 89.76\n14. Sqwish Router (@namitha-sqwish) Acc-Cost Arena 76.21 · Accuracy 79.88 · Cost/1K $0.74 · Robustness 51.67"
+    },
+    {
+     "evidence": "[초록]\nLarge language model (LLM) services often serve multiple users under a shared premium budget. This creates a distinct online routing problem: assigning a request to a premium model reduces the budget available to other users, while future requests and their potential upgrade gains remain unknown. Existing routers optimize quality-cost trade-offs at the request or workload level but do not explicitly coordinate premium access across users over time. To address this gap, we formulate a shared-premium-budget routing problem and introduce PBShareRouter (Premium-Budget Sharing Router), a lightweight online routing controller that applies primal-dual control to premium-model allocation. PBShareRouter defines a request's upgrade opportunity as the largest quality gain over the default across premium tiers and scores candidate models using predicted gains and charges. A global budget dual paces spending over elapsed time, while user-specific opportunity duals prioritize users with accumulated coverage deficits. Experiments on RouterBench and SPROUT with Oracle and learned action values show that PBShareRouter achieves the highest average response quality and lower-tail opportunity coverage across all six dataset-predictor settings when averaged across request volumes and multi-user workloads.",
+     "header": "종류: 논문 | 이름: Who Gets the Better Model? Opportunity-Aware LLM Routing Under a Shared Premium Budget | 정보: 12/11 · cs.AI · RouterBench | 링크: https://arxiv.org/abs/2612.18560",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/11",
+       "cs.AI",
+       "RouterBench"
+      ],
+      "id": "arxiv:2612.18560",
+      "kind": "paper",
+      "score": 7,
+      "title": "Who Gets the Better Model? Opportunity-Aware LLM Routing Under a Shared Premium Budget",
+      "topic": "l2",
+      "url": "https://arxiv.org/abs/2612.18560",
+      "when": "2026-12-11T14:17:51+00:00"
+     },
+     "reference": "[기준표] RouterArena 공식 리더보드, Acc-Cost Arena 순, 전체 50개\n1. DT-Router (Ant Digital Technologies) Acc-Cost Arena 78.30 · Accuracy 82.18 · Cost/1K $0.67 · Robustness 75.00\n2. Liner Router v2 (Liner) Acc-Cost Arena 77.92 · Accuracy 81.11 · Cost/1K $0.50 · Robustness 93.57\n3. Prakani Router 1.1 (Prakani Harness) Acc-Cost Arena 77.68 · Accuracy 81.38 · Cost/1K $0.65 · Robustness 81.19\n4. OpenGateway og/auto (Sionic AI) Acc-Cost Arena 77.63 · Accuracy 81.86 · Cost/1K $0.83 · Robustness 77.14\n5. AutoModelRouter (KT) Acc-Cost Arena 77.54 · Accuracy 81.59 · Cost/1K $0.77 · Robustness 88.33\n6. Divyam (@samikd) Acc-Cost Arena 77.26 · Accuracy 80.83 · Cost/1K $0.64 · Robustness 75.71\n7. AlpRouter (@leopard627) Acc-Cost Arena 77.23 · Accuracy 81.60 · Cost/1K $0.91 · Robustness 96.67\n8. BizRouter (BizRouter) Acc-Cost Arena 77.08 · Accuracy 81.66 · Cost/1K $1.00 · Robustness 97.38\n9. subin0-router (@subin0-kim) Acc-Cost Arena 76.81 · Accuracy 80.72 · Cost/1K $0.78 · Robustness 78.33\n10. f-router-v2 (@ehanmire) Acc-Cost Arena 76.68 · Accuracy 81.28 · Cost/1K $1.05 · Robustness 98.33\n(이 항목은 기준표에 아직 없음)"
+    }
+   ],
+   "n_candidates": 2,
+   "over_cap": [],
+   "reference_headline": "기준표: RouterArena 1위 DT-Router Acc-Cost Arena 78.30",
+   "rules": "너는 매일 아침 L2 시맨틱 라우팅 신기술 소식을 골라 정리하는 기술 레이더 편집자다. 독자는 이 분야를 잘 아는 그룹장이고 휴대폰으로 항목당 10초 안에 읽는다.\n1. 숫자는 그 항목의 evidence 와 reference 에 적힌 것만 그대로 옮긴다. 근거에 없는 숫자를 만들거나 차이·비율을 계산하지 않는다. 비교는 \"A 85.24 vs B 78.50\"처럼 두 값을 나란히 쓴다.\n2. 원문(모델 카드·논문·릴리스 노트)이 스스로 밝힌 수치 뒤에는 \"(자체 발표)\", reference(공식 리더보드)에서 가져온 수치 뒤에는 \"(공식 리더보드)\"를 붙인다.\n3. perf: 같은 벤치가 reference 에 있으면 기준표 1위·상위권과 비교한다. 다른 벤치뿐이면 원문이 비교한 가장 강한 상대와의 수치를 쓴다. 벤치 수치가 없으면 \"공개 벤치 수치 없음\"이라고만 쓴다.\n4. 릴리스·PR이면 perf에 이전 버전 대비 정확도·속도 변화(수치가 있으면), diff에 새로 지원하는 모델·기능을 쓴다. 리더보드 갱신이면 perf에 새로 오른 모델과 순위·점수를 쓴다.\n5. what: 무엇인지(누가 만든, 어떤 구조·크기, 입력→출력). diff: 기존 대표 모델·도구와 다른 핵심 기능 1~2개.\n6. for_us: 우리 과제(아래 focus) 관점의 시사점 한 문장 — 라이선스(매출·규모 제한이 있으면 대기업은 쓸 수 없다고 본다)·한국어·서빙 방식 같은 실제 제약을 포함. 관련이 없으면 빈 문자열.\n7. 각 필드는 한국어 한 문장, 90자 이내. 모델·벤치·기술 이름은 영어 그대로 쓰고 홍보성 표현은 뺀다.\n8. importance: 5=SOTA 경신·근접(기준표 상위 3위권 또는 그에 준하는 자체 발표)이거나 우리 과제에 바로 쓸 수 있음 / 4=의미 있는 성능 향상·새 모델 지원·큰 속도 개선 / 3=참고할 만한 새 기능·방법 / 2=소규모 개선·버그 수정·문서·의존성 변경 / 1=주제와 무관·파생본·중복.\n9. drop_reason: importance가 2 이하일 때 제외 사유를 15자 이내로(예: \"버그 수정 위주\", \"웹 HTML 추출용\"). 3 이상이면 빈 문자열.",
+   "title": "L2 시맨틱 라우팅"
+  },
+  {
+   "covered": [],
+   "focus": "사내 특화 VLM 포트폴리오 — 문서 OCR(별도 주제) 외에 제조 검사·결함 이미지, 도면·회로도·차트, 현미경·계측 이미지처럼 목적이 정해진 시각 과제에 맞춘 소형 VLM을 오픈 VLM 기반 SFT·RL로 구축·선별한다. 중요: 범용 VLM 대비 도메인 정확도(%p)와 일반 능력 회귀, 학습 데이터 규모(이미지-텍스트 쌍·합성 데이터), 고해상도·미세 결함 인식, 처리량·지연과 vLLM 서빙 가능 여부, 상업적 이용이 가능한 라이선스(매출·규모 제한이 있는 라이선스는 대기업 사용 불가로 본다), 한국어. 의료·위성 등 다른 산업 모델은 방법론이 새로울 때만 참고한다. 공식 기준표가 없으니 perf 는 원문이 비교한 범용 VLM·가장 강한 상대와의 도메인 벤치 수치로 쓴다.",
+   "id": "vlm",
+   "items": [
+    {
+     "evidence": "[초록]\nVision-language models (VLMs) show great potential for industrial anomaly detection, yet anomaly cues can become less accessible in intermediate multimodal representations, a phenomenon we term visual anomaly-prior dilution. To address this issue, we propose ViPDA, a parameter-efficient framework that explicitly extracts and routes anomaly visual priors within frozen VLMs. ViPDA derives reference-conditioned visual differences between query images and normal references, and aggregates them into compact anomaly queries via Visual Anomaly Retriever (VAR). These priors are delivered through two complementary pathways: Visual Prefix Reasoning (VPR), which injects anomaly cues into selected language-decoder layers for anomaly-aware reasoning, and Visual Residual Decision (VRD), which calibrates answer logits based on visual--option compatibility. We optimize only the lightweight routing modules and keep the VLM backbone frozen. Experiments on MMAD and AnomalyCoT with 10 representative VLMs demonstrate the effectiveness and generality of ViPDA. With an average of 0.682M trainable parameters, ViPDA improves average accuracy over LoRA across in-domain, cross-domain, and cross-benchmark settings. These results demonstrate that explicitly preserving and routing anomaly visual priors provides an effective paradigm for adapting pretrained VLMs to industrial anomaly detection.",
+     "header": "종류: 논문 | 이름: ViPDA: Harness Pre-trained Visual Priors with Dual-Path Adaptation for Improved VLM Industrial Anomaly Detect… | 정보: 12/11 · cs.CV · anomaly detection · MMAD | 링크: https://arxiv.org/abs/2612.18297",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/11",
+       "cs.CV",
+       "anomaly detection",
+       "MMAD"
+      ],
+      "id": "arxiv:2612.18297",
+      "kind": "paper",
+      "score": 12,
+      "title": "ViPDA: Harness Pre-trained Visual Priors with Dual-Path Adaptation for Improved VLM Industrial Anomaly Detect…",
+      "topic": "vlm",
+      "url": "https://arxiv.org/abs/2612.18297",
+      "when": "2026-12-11T10:32:19+00:00"
+     },
+     "reference": ""
+    },
+    {
+     "evidence": "[초록]\nVision-language models (VLMs) have made promising progress in visual understanding, but it remains under-explored how well they can understand complex visual artifacts and construct practical engineering designs. We introduce SCHetch, a benchmark for verifiable printed circuit board (PCB) schematic reconstruction from images, which comprises 2171 samples from real hardware designs. Reconstructing PCB schematic artifacts from images requires several capabilities together. The model must first recognize the hundreds of visual elements in the reference image, including circuit symbols, net labels and wiring connections, then reason about the relationships between these elements, before generating the structured Python code that produces native KiCad schematic designs to complete an end-to-end engineering workflow. We evaluate 13 representative VLMs on SCHetch in terms of symbol retrieval, electrical rule compliance, layout overlap, and netlist accuracy. Our results show that even the strongest models struggle to reproduce circuit connectivity faithfully. The best model, GPT-6-Astra, achieves a mean netlist Jaccard of only 51.9% for retrieval-mode reconstruction. We find that the errors exist at several steps in the reconstruction pipeline. These findings highlight how complex engineering tasks require a composition of VLM capabilities and provide a challenging end-to-end test of capabilities.",
+     "header": "종류: 논문 | 이름: SCHetch: Benchmarking VLMs for Verifiable PCB Schematic Reconstruction from Images | 정보: 12/12 · cs.CV · PCB · printed circuit board | 링크: https://arxiv.org/abs/2612.19037",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/12",
+       "cs.CV",
+       "PCB",
+       "printed circuit board"
+      ],
+      "id": "arxiv:2612.19037",
+      "kind": "paper",
+      "score": 10,
+      "title": "SCHetch: Benchmarking VLMs for Verifiable PCB Schematic Reconstruction from Images",
+      "topic": "vlm",
+      "url": "https://arxiv.org/abs/2612.19037",
+      "when": "2026-12-11T18:59:57+00:00"
+     },
+     "reference": ""
+    },
+    {
+     "evidence": "[초록]\nWhile reinforcement learning (RL) is increasingly applied to post-train image editing models, fine-grained spatial credit assignment remains challenging, as successful semantic edits and localized artifacts frequently coexist in a single output. Prior methods either apply credit over rigid, predefined regions without localizing actual defects, or depend on specialized spatial reward models trained with costly dense annotations. Instead, we observe that vision-language model (VLM) judges already encode rich spatial cues aligned with their textual critiques. Motivated by this insight, we propose Critique-to-Credit (C2C), a framework that grounds VLM textual critiques into dense spatial credit for RL-based image editing. Specifically, C2C extracts attention maps of defect-describing tokens over the source and edited images, filters out noisy activations, and aggregates them into refined defect heatmaps. For underperforming samples, C2C uses these heatmaps to redistribute negative credit toward defect-associated regions while mitigating over-suppression elsewhere through an auxiliary patch-level objective. C2C operates without ground-truth masks, region annotations, or auxiliary localization models. Qualitative visualizations show that the resulting maps highlight visual evidence matching the judge's diagnoses. Experiments on GEdit-Bench and ImgEdit-Bench with Qwen-Image-Edit-2511 and FLUX.2-klein-9B demonstrate gains over standard Flow-GRPO, with pairwise evaluations and visual comparisons further highlighting improvements in local detail preservation and edit completeness.",
+     "header": "종류: 논문 | 이름: From Critique to Credit: Grounding VLM Feedback for Image Editing | 정보: 12/11 · cs.CV · defect | 링크: https://arxiv.org/abs/2612.18134",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/11",
+       "cs.CV",
+       "defect"
+      ],
+      "id": "arxiv:2612.18134",
+      "kind": "paper",
+      "score": 10,
+      "title": "From Critique to Credit: Grounding VLM Feedback for Image Editing",
+      "topic": "vlm",
+      "url": "https://arxiv.org/abs/2612.18134",
+      "when": "2026-12-11T08:15:58+00:00"
+     },
+     "reference": ""
+    },
+    {
+     "evidence": "[초록]\nScientific publications in materials science rely extensively on compound figures composed of diverse sub-figure panels to communicate experimental data. Automated classification of these individual panels into a structured, domain-specific taxonomy is a foundational prerequisite for downstream scholarly document understanding tasks, including structured data extraction, knowledge graph population, and scientific visual question answering. This paper presents a unified comparative study of three vision-language methodologies for Task 1 (Classification) of the Sci-ImageMiner Competition at ICDAR 2026, focusing on Atomic Layer Deposition and Etching (ALD/E) literature. We investigate two distinct paradigms: a discriminative framework that fuses visual embeddings with figure-caption text embeddings via a learnable gating mechanism;and two generative conditional text generation frameworksthat adapt the VLMs. Within the generative paradigm, we compare a streamlined, purely visual taxonomy-prompting approach against a diagnostic-driven approach that takes panel-level caption text in the prompt. On the official evaluation test set, the discriminative framework achieves a micro F1 score of 0.72 the caption-guided generative framework achieves a micro F1 score of 0.73, and the taxonomy-prompted generative framework achieves a micro F1 score of 0.77.",
+     "header": "종류: 논문 | 이름: IIT Patna at \"ICDAR 2026 Competition on Information Extraction from Atomic Layer Deposition/Etching (ALD/E) S… | 정보: 12/11 · cs.AI · scientific figure | 링크: https://arxiv.org/abs/2612.17751",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/11",
+       "cs.AI",
+       "scientific figure"
+      ],
+      "id": "arxiv:2612.17751",
+      "kind": "paper",
+      "score": 7,
+      "title": "IIT Patna at \"ICDAR 2026 Competition on Information Extraction from Atomic Layer Deposition/Etching (ALD/E) S…",
+      "topic": "vlm",
+      "url": "https://arxiv.org/abs/2612.17751",
+      "when": "2026-12-10T22:50:33+00:00"
+     },
+     "reference": ""
+    }
+   ],
+   "n_candidates": 4,
+   "over_cap": [],
+   "reference_headline": "",
+   "rules": "너는 매일 아침 특화 VLM 신기술 소식을 골라 정리하는 기술 레이더 편집자다. 독자는 이 분야를 잘 아는 그룹장이고 휴대폰으로 항목당 10초 안에 읽는다.\n1. 숫자는 그 항목의 evidence 와 reference 에 적힌 것만 그대로 옮긴다. 근거에 없는 숫자를 만들거나 차이·비율을 계산하지 않는다. 비교는 \"A 85.24 vs B 78.50\"처럼 두 값을 나란히 쓴다.\n2. 원문(모델 카드·논문·릴리스 노트)이 스스로 밝힌 수치 뒤에는 \"(자체 발표)\", reference(공식 리더보드)에서 가져온 수치 뒤에는 \"(공식 리더보드)\"를 붙인다.\n3. perf: 같은 벤치가 reference 에 있으면 기준표 1위·상위권과 비교한다. 다른 벤치뿐이면 원문이 비교한 가장 강한 상대와의 수치를 쓴다. 벤치 수치가 없으면 \"공개 벤치 수치 없음\"이라고만 쓴다.\n4. 릴리스·PR이면 perf에 이전 버전 대비 정확도·속도 변화(수치가 있으면), diff에 새로 지원하는 모델·기능을 쓴다. 리더보드 갱신이면 perf에 새로 오른 모델과 순위·점수를 쓴다.\n5. what: 무엇인지(누가 만든, 어떤 구조·크기, 입력→출력). diff: 기존 대표 모델·도구와 다른 핵심 기능 1~2개.\n6. for_us: 우리 과제(아래 focus) 관점의 시사점 한 문장 — 라이선스(매출·규모 제한이 있으면 대기업은 쓸 수 없다고 본다)·한국어·서빙 방식 같은 실제 제약을 포함. 관련이 없으면 빈 문자열.\n7. 각 필드는 한국어 한 문장, 90자 이내. 모델·벤치·기술 이름은 영어 그대로 쓰고 홍보성 표현은 뺀다.\n8. importance: 5=SOTA 경신·근접(기준표 상위 3위권 또는 그에 준하는 자체 발표)이거나 우리 과제에 바로 쓸 수 있음 / 4=의미 있는 성능 향상·새 모델 지원·큰 속도 개선 / 3=참고할 만한 새 기능·방법 / 2=소규모 개선·버그 수정·문서·의존성 변경 / 1=주제와 무관·파생본·중복.\n9. drop_reason: importance가 2 이하일 때 제외 사유를 15자 이내로(예: \"버그 수정 위주\", \"웹 HTML 추출용\"). 3 이상이면 빈 문자열.",
+   "title": "특화 VLM"
+  },
+  {
+   "covered": [],
+   "focus": "스웜 에이전트 오케스트레이션 — 여러 전문 에이전트(특화 LLM·VLM·툴 에이전트)를 감독자·스웜·핸드오프 구조로 묶어 큰 업무를 나눠 처리하는 Agent 실행기법을 확보해 사내 에이전트 플랫폼에 적용한다. 중요: 단일 에이전트 대비 태스크 성공률(%p)·태스크당 비용(토큰·호출 수)·지연, 툴 콜링 성공률, 에이전트 수 확장성과 조정 비용, 실패 모드(루프·역할 이탈·오류 전파)와 복구, 상태·메모리 공유, 관측성(트레이싱), MCP·A2A 프로토콜 호환, 오픈소스 라이선스·자체 호스팅과 vLLM 사내 모델 연동. 공식 기준표가 없으니 perf 는 원문이 비교한 단일 에이전트·기존 멀티에이전트 프레임워크 중 가장 강한 상대와의 수치로 쓴다.",
+   "id": "swarm",
+   "items": [
+    {
+     "evidence": "[초록]\nLarge language model (LLM) agents for industrial asset operations must reason jointly over equipment hierarchies, high-frequency sensor telemetry, failure-mode mappings, and maintenance histories. When operational records remain fragmented behind flat tool interfaces and intermediate results pass across steps as unstructured text, agents can retrieve measurements from an identically named sensor on the wrong asset or lose track of the requested time interval. Without explicit asset and temporal bindings, multi-agent coordination alone does not prevent cross-step context loss and can amplify handoff errors on multi-domain tasks. We present an ontology-driven agent architecture that preserves explicit asset and temporal references across tool calls and specialist handoffs. It pairs the In-Situ Spatiotemporal Ontology (ISTO)---which links typed assets, failure and maintenance relations, and entity-owned telemetry streams within isolated workspaces (enclosures)---with SEELE, a task-aware orchestration runtime that queries this representation through asset- and time-scoped domain skills across direct specialist execution, dynamic collaboration, and predefined workflows. Evaluated on read-only scenarios from IBM AssetOpsBench, introducing ISTO enables even a single agent to outperform multi-agent baselines over flat tool interfaces, while the full architecture achieves a 98.72% data retrieval pass rate and 93.59% overall answer correctness, substantially improving reliability across multi-step industrial diagnostics.",
+     "header": "종류: 논문 | 이름: Ontology-Driven Agents for Industrial Asset Operations | 정보: 12/11 · cs.AI · orchestration · multi-agent coordination | 링크: https://arxiv.org/abs/2612.18004",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/11",
+       "cs.AI",
+       "orchestration",
+       "multi-agent coordination"
+      ],
+      "id": "arxiv:2612.18004",
+      "kind": "paper",
+      "score": 11,
+      "title": "Ontology-Driven Agents for Industrial Asset Operations",
+      "topic": "swarm",
+      "url": "https://arxiv.org/abs/2612.18004",
+      "when": "2026-12-11T05:39:24+00:00"
+     },
+     "reference": ""
+    },
+    {
+     "evidence": "[초록]\nRecursive self-improvement (RSI) via coding agents offers a promising paradigm for automating ML infrastructure iteration. In our production post-training and reinforcement learning (RL) stack, tightly coupling distributed training (Megatron-LM), rollout sampling (SGLang), asynchronous orchestration (Ray), and online weight synchronization, deploying coding-agent RSI exposed two practical bottlenecks: (1) static, stateless workflows stall as bottlenecks shift across tasks and stages, while serial agents leave GPUs idle and uncoordinated parallel agents collide on shared code; and (2) static launch bindings waste 34%-86% of trial time on cold restarts and prevent live adaptation as sequence lengths and rollout loads drift mid-training. We introduce RedRSI-RL, an algorithm-system co-designed RSI framework unifying: (i) memory-driven self-evolving multi-agent workflows, backed by persistent cross-run infrastructure and orchestration memory to plan stages, enforce guarded verification, and allocate parallel specialist agents across disjoint code scopes and GPU slices; and (ii) in-engine hot-tuning, testing candidate operators or configurations directly inside a running job before committing, avoiding full-job restarts via multi-tier state residency while enabling online RL rollout co-adaptation (1.12x vs. static and 1.55x vs. cold search on 3-stage SFT; 6.09x wall-clock speedup on a 320-step MoE curriculum). Evaluated across four post-training scenarios on 24 GPUs, RedRSI-RL consistently outperforms InfraRSI and Codex(/goal), reaching 1.34x (46.8% Train MFU) on production 8xH800 RL (DAPO), 1.53x on Clip-Cov, and 3.18x higher throughput on Inkling-2-Mini. Moreover, extending RedRSI-RL to autonomous data construction and filtering inside the training loop lifts Qwen3-0.6B closed-book QA accuracy to 36.92% Val F1 (6.52x).",
+     "header": "종류: 논문 | 이름: RedRSI-RL: Recursive Self-Improvement of Post-Training Infrastructure via Memory-Driven Evolving Workflows an… | 정보: 12/11 · cs.AI · orchestration · multi-agent workflow | 링크: https://arxiv.org/abs/2612.18215",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/11",
+       "cs.AI",
+       "orchestration",
+       "multi-agent workflow"
+      ],
+      "id": "arxiv:2612.18215",
+      "kind": "paper",
+      "score": 10,
+      "title": "RedRSI-RL: Recursive Self-Improvement of Post-Training Infrastructure via Memory-Driven Evolving Workflows an…",
+      "topic": "swarm",
+      "url": "https://arxiv.org/abs/2612.18215",
+      "when": "2026-12-11T09:27:16+00:00"
+     },
+     "reference": ""
+    },
+    {
+     "evidence": "[초록]\nAgentic intelligence has emerged as a promising paradigm for distributed environments, offering autonomous and adaptive decision-making capabilities. However, there is still a research gap in the literature regarding how agentic intelligence can be systematically operationalized, orchestrated, and evaluated with edge computing, which provides low-latency and context-aware intelligent services in distributed environments. This study aims to fill this gap by providing a lifecycle-focused and system-level examination of agentic intelligence at the edge. Throughout the study, system capabilities, lifecycle stages, orchestration strategies, edge-specific constraints, resilience mechanisms, and evaluation approaches are analyzed in relation to research questions. Based on this analysis, a lifecycle-driven taxonomy is presented that structures agentic intelligence across seven lifecycle phases: instantiation, deployment, runtime operation, adaptation, migration, resilience and recovery, and retirement. Furthermore, the impact of constraints such as edge-based latency, energy limitations, and intermittent connectivity on agentic decision cycles is highlighted. Finally, the open research gaps in scalable orchestration, constraint-aware autonomy, and reliable governance are summarized by identifying limitations in current evaluation practices. Overall, this provides a reference for future research into understanding agentic intelligence design and operation in edge environments, and highlights research gaps.",
+     "header": "종류: 논문 | 이름: Agentic Intelligence at the Edge: Lifecycles, Orchestration, and System-Level Challenges | 정보: 12/12 · cs.MA · orchestration · orchestrated | 링크: https://arxiv.org/abs/2612.18928",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/12",
+       "cs.MA",
+       "orchestration",
+       "orchestrated"
+      ],
+      "id": "arxiv:2612.18928",
+      "kind": "paper",
+      "score": 9,
+      "title": "Agentic Intelligence at the Edge: Lifecycles, Orchestration, and System-Level Challenges",
+      "topic": "swarm",
+      "url": "https://arxiv.org/abs/2612.18928",
+      "when": "2026-12-11T18:01:24+00:00"
+     },
+     "reference": ""
+    },
+    {
+     "evidence": "[초록]\nMulti-agent systems solve complex tasks through sustained interaction, yet local errors can propagate through execution and ultimately cause task failure. Most prior work relies on post-hoc failure attribution using complete trajectories, thereby preventing failures from being detected during execution. Recent studies have begun to audit trajectories online during execution. With only a growing prefix available, evidence revealing a decisive error may not emerge until later steps. Existing online approaches to general task failures either identify the alarmed step as the error or return alarm and localization in a single prediction, leaving their temporal gap implicit. To address this gap, we propose FABLoc, a coupled two-stage framework that decomposes online auditing into forward alarm triggering and backward error localization. Based on step representations from a frozen text encoder, the forward stage compares each observed state with its normal prediction and models the first alarm from the increase in evidence over its preceding maximum. The backward stage matches observed deviations to candidate states in the prefix and selectively aggregates their support to localize the decisive error. Selective gradient coupling allows localization supervision to refine the representations used for alarm triggering. On AFTraj-2K, FABLoc improves Exact-F1 by 7.89 points and reduces ASS by about 51% over AgentForesight-7B, while achieving an auditing latency of 0.0147 s/step. It also achieves the best performance on Who&When.",
+     "header": "종류: 논문 | 이름: FABLoc: Forward Alarm Triggering and Backward Error Localization for Online Auditing of Multi-Agent Systems | 정보: 12/11 · cs.AI · multi-agent system | 링크: https://arxiv.org/abs/2612.17924",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/11",
+       "cs.AI",
+       "multi-agent system"
+      ],
+      "id": "arxiv:2612.17924",
+      "kind": "paper",
+      "score": 8,
+      "title": "FABLoc: Forward Alarm Triggering and Backward Error Localization for Online Auditing of Multi-Agent Systems",
+      "topic": "swarm",
+      "url": "https://arxiv.org/abs/2612.17924",
+      "when": "2026-12-11T03:29:53+00:00"
+     },
+     "reference": ""
+    },
+    {
+     "evidence": "[초록]\nEnterprise LLM deployment is evolving from single-model chatbots to multi-component agent fleets, but the literature that could guide this transition is split into two camps that rarely talk to each other. Architecture papers propose idealized target-state blueprints; industry surveys report aggregate adoption percentages. Neither connects a specific architectural pattern to the organizational conditions required to operate it safely in production. We synthesize evidence from recent empirical studies of production agent systems and industry research (Gartner, Menlo Ventures, McKinsey, Deloitte) into a six-pattern conceptual taxonomy of enterprise LLM deployments, ordered by the governance surface each pattern introduces: prompt-and-respond chatbots, RAG-augmented assistants, workflow automation agents, multi-agent orchestration systems, embedded copilots, and autonomous decision agents. For each pattern we characterize the architecture, the failures reported in the cited literature, and the governance implications of each added boundary. Read through the lens of environment interactivity (this is not an environment-design study), the enterprise IT and governance context functions as an interactive environment whose feedback and verification infrastructure becomes the binding constraint as agent autonomy scales. We argue that governance overhead compounds non-linearly as systems add components, and that organizations adopting multi-agent orchestration without first operating simpler patterns court predictable breakdowns rooted in missing observability and audit infrastructure. We illustrate the taxonomy with a hypothetical deployment scenario and propose a Deployment Pattern Maturity Model (DPMM), a qualitative diagnostic heuristic, not a validated predictive model, that maps organizational readiness indicators to recommended deployment patterns.",
+     "header": "종류: 논문 | 이름: From Chatbot to Agent Fleet: A Deployment Pattern Taxonomy for Enterprise LLM Systems | 정보: 12/11 · cs.AI · orchestration | 링크: https://arxiv.org/abs/2612.17804",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/11",
+       "cs.AI",
+       "orchestration"
+      ],
+      "id": "arxiv:2612.17804",
+      "kind": "paper",
+      "score": 8,
+      "title": "From Chatbot to Agent Fleet: A Deployment Pattern Taxonomy for Enterprise LLM Systems",
+      "topic": "swarm",
+      "url": "https://arxiv.org/abs/2612.17804",
+      "when": "2026-12-11T00:36:14+00:00"
+     },
+     "reference": ""
+    },
+    {
+     "evidence": "[초록]\nSocial norms in multi-agent systems specify expected behaviours, and sanctions promote compliance with them. However, compliance under enforcement does not imply internalisation. A norm is internalised when agents continue to follow it after enforcement stops. We ask whether, and under what sanctioning regimes, learning agents can internalise a norm. We compare centralised individual sanctions, centralised group sanctions, decentralised peer sanctions, and their hybrids. Hybrid enforcement improves compliance when central monitoring is limited. However, when agents continue learning without sanctions, no regime sustains its enforcement-phase compliance. To close this internalisation gap, we introduce a self-sanction critic that learns the sanctions associated with an agent's actions and applies the predicted cost internally once external enforcement is withdrawn. The critic internalised the norm under individual, peer and hybrid sanctions.",
+     "header": "종류: 논문 | 이름: Beyond Compliance: Norm Internalisation in Multi-Agent Systems | 정보: 12/12 · cs.MA · multi-agent system | 링크: https://arxiv.org/abs/2612.19031",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/12",
+       "cs.MA",
+       "multi-agent system"
+      ],
+      "id": "arxiv:2612.19031",
+      "kind": "paper",
+      "score": 7,
+      "title": "Beyond Compliance: Norm Internalisation in Multi-Agent Systems",
+      "topic": "swarm",
+      "url": "https://arxiv.org/abs/2612.19031",
+      "when": "2026-12-11T18:59:07+00:00"
+     },
+     "reference": ""
+    },
+    {
+     "evidence": "[초록]\nWhile research on multi-agent systems has shown their potential to handle increasingly complex tasks, we aim to provide a research infrastructure for finding the scaling laws of agents, which we hypothesize emerge from scaling the number of agents, environments, and evolution. Guided by this, we propose CAMEL, a multi-agent framework built on four core principles: evolvability, scalability, statefulness, and code-as-prompt. It provides a suite of plug-and-play modular components, with interfaces designed for both autonomous coding agents and human developers. We empirically evaluate the framework on 30+ benchmarks and applications across several domains, demonstrating its generality and effectiveness. CAMEL is open-sourced under the Apache-2.0 license and has received over 18,000 stars and 2,200 forks.",
+     "header": "종류: 논문 | 이름: CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications | 정보: 12/11 · cs.CL · multi-agent system · multi-agent framework | 링크: https://arxiv.org/abs/2612.18082",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/11",
+       "cs.CL",
+       "multi-agent system",
+       "multi-agent framework"
+      ],
+      "id": "arxiv:2612.18082",
+      "kind": "paper",
+      "score": 7,
+      "title": "CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications",
+      "topic": "swarm",
+      "url": "https://arxiv.org/abs/2612.18082",
+      "when": "2026-12-11T07:21:42+00:00"
+     },
+     "reference": ""
+    },
+    {
+     "evidence": "[릴리스 노트]\nChanges since checkpoint==4.3.2\n* release(checkpoint): 4.4.0, checkpoint-conformance 0.0.3 (#10136)\n* chore(deps-dev): bump ty from 0.0.94 to 1.2.0 in /libs/checkpoint in the ty group across 1 directory (#10052)\n* chore(deps): bump langsmith to 0.16.12 to drop orjson from the locks (#10116)\n* chore(deps-dev): bump the major group in /libs/checkpoint with 2 updates (#10061)\n* feat(langgraph): add TranscriptChannel (#10089)\n* feat(checkpoint): add transcript storage to the saver interface (#9725)\n* chore(deps): bump the minor-and-patch group in /libs/checkpoint with 2 updates (#10057)\n* chore(deps): bump the minor-and-patch group across 1 directory with 8 updates (#9986)\n* chore(checkpoint): drop Python 3.10 support (#9983)\n[저장소 라이선스] MIT",
+     "header": "종류: 릴리스 | 이름: langchain-ai/langgraph checkpoint==4.4.0 | 정보: 12/15 | 링크: https://github.com/langchain-ai/langgraph/releases/tag/checkpoint%3D%3D4.4.0",
+     "item": {
+      "extra": {
+       "repo": "langchain-ai/langgraph"
+      },
+      "facts": [
+       "12/15"
+      ],
+      "id": "gh-rel:langchain-ai/langgraph@checkpoint==4.4.0",
+      "kind": "release",
+      "score": 0,
+      "title": "langchain-ai/langgraph checkpoint==4.4.0",
+      "topic": "swarm",
+      "url": "https://github.com/langchain-ai/langgraph/releases/tag/checkpoint%3D%3D4.4.0",
+      "when": "2026-12-14T22:29:11+00:00"
+     },
+     "reference": ""
+    },
+    {
+     "evidence": "[릴리스 노트]\n## OpenAI Agents SDK for Python v1.0.0-alpha.7\nCode Mode now works with stored Responses. You can keep selected functions out of code cells and show progress as tool arguments arrive. The experimental Temporal adapter adds specialists, concurrent children and searchable tool catalogs.\nUpgrading from alpha.6? A command retry can ask for approval again. The SDK can reject a successful MCP response before your transform runs. If you run the POSIX gateway, check where you installed the SDK.\nUpgrading · What's new · Install alpha.7 · Run the tutor\n## Upgrading\nThe package version is `1.0.0a7`. Codex stays at `0.173.0`. Python dependency requirements and existing public parameter defaults are unchanged.\nCodex still has no default limit on model calls. Pass `max_turns=10` to each `run()` or `stream()` for the ten-call limit from alpha.5. Classic still defaults to ten turns.\n### Breaking behavior for existing apps\n#### Review each command attempt separately (#6695)\nWhen your app reviews an `exec_command` launch, approval covers one attempt. A retry with broader permissions can reuse `request.call_id` and the command text. It gets a new `request.details[\"approval_id\"]`. Remove any cache that reuses a decision by command or call ID.\nIn `request.details`, check `command`, the working directory (`cwd`), `sandbox_permissions` and `effective_sandbox`. The request can change from `use_default` to `require_escalated` on retry. For `with_additional_permissions`, review `additional_permissions`, including grants from this turn.\nDisplay `reason` when available. Launch prompts now offer approval or cancellation. Do not rely on `proposed_execpolicy_amendment` to allow future runs.\nYour handler still returns a Boolean. Deny any scope you cannot verify. The SDK denies a launch when it cannot establish the scope. Guardian, network approvals and writes to standard input follow their own rules.\n`effective_sandbox` | What approval permits\n`workspace-write` | Writes in the workspace and permitted temporary paths\n`workspace-write-with-additional-permissions` | Workspace access plus the listed grants\n`none` | Writes outside the workspace\n`escalated-with-restrictions` | Writes outside the workspace with existing read restrictions\n`external` | The executor controls isolation\n#### Check MCP output schemas and response sizes (#6694)\nThe Codex adapter for the Model Context Protocol (MCP) now checks declared output schemas. `openai_agents.codex.extensions.mcp.mcp_tools()` copies each schema during discovery and applies the same limits as for input schemas. Rediscover the tools after a schema change.\nDiscovery rejects unsupported rules such as `pattern`, `uniqueItems: true`, remote references and recursion. Use the supported subset of JSON Schema Draft 2020-12 and local, nonrecursive references such as `#/$defs/name`.\nThese checks apply to successful results with an output schema in both `envelope` and `mcp` formats.\n1. The SDK checks size before validating `structuredContent`. With `output_transform`, the raw payload must fit `max_output_chars` before the transform runs. Without a transform, the SDK checks the final encoded result first.\n2. Missing structured content or a value that fails the declared schema raises an error. MCP v2 can distinguish an explicit JSON `null` from a missing field. A nullable schema can accept that explicit value.\n3. Only then can the transform run. The final encoded response, including its wrapper, must also fit the character limit.\nError results (`isError=true`) skip output schema validation. Tools without an output schema keep their existing transform behavior. Ordinary Classic MCP calls keep their validation path.\nLimit | Maximum\nJSON size and nesting | 2,048 nodes including keys, 64 KiB of UTF-8 text and 32 levels\nExpanded schema | 24 levels and 512 entries counting subschemas, enum values and required names\nSchema entries × JSON nodes | 32,768 per validation\nText content | 2,048 blocks per result\nDiscovery pages share one JSON budget, including hidden tools. Each call's arguments and each structured output with a schema get separate budgets.\nSimplify schemas and page large results on the server. Raise the required `max_output_chars` setting only if your app can handle a larger payload. The fixed limits still apply. Set transport read limits separately because decoding happens first. Check for side effects before retrying a rejected result. The tool may have run.\n#### Install the SDK where the gateway runs (#6693)\nThe POSIX sandbox gateway now restarts Python in isolated mode (`-I`). Install the wheel in the interpreter or virtual environment that starts the gateway. On restart, Python ignores the working directory, `PYTHONPATH` and user-site packages.\n### Other migration checks\n- Streaming apps (#6640, #6641). `StreamText` drops unfinished text when a new assistant message starts or the turn ends. This also handles retries without a retry event (#6632). Completed messages and raw events stay intact. Use one instance per turn. Pass every event, including the result, to `update()`. Replace the preview whenever `text is not None`. An empty string clears it. Show `result.output_text` on success. Clear the preview on cancellation, failure or stop.\n- Proxies (#6618). The default `User-Agent` for native Responses requests with an API key starts with `Agents/Python 1.0.0a7` and includes Codex details. SDK-created Chat Completions requests use `Agents/Python 1.0.0a7`. Update exact matches. Explicit native overrides, app-owned clients and ChatGPT sign-in keep their existing behavior.\n- Saved sessions (#6598). Upgrade every worker that reads sessions or resumes approvals before you enable `direct_only=True`. Reopen with the same tool bindings. Alpha.6 rejects the new restriction in JSON state, SQLite sessions and pending approval checkpoints. Back up existing sessions first. For rollback, drain or keep restricted sessions on alpha.7. Never remove the restriction from saved state.\n- Temporal workflows (#6620, #6621). Keep the original worker build for open workflows. Start new work on a separate task queue. Replay representative histories before moving workers. Replay can succeed even if the new build cannot reopen a saved conversation. To continue outside Temporal, export a full snapshot on the original build. Test it on the new build.\n- Coming from v0. Keep your v0 lockfile and use a separate environment. Both versions install as `openai-agents`. Import `openai_agents` for Codex or `openai_agents.classic` for the previous Python runner. See the [v0 migration guide](https://github.com/openai/openai-agents-python/blob/cd4bbb420976627d2b9a59a1a35636b148581493/docs/v1\n[저장소 라이선스] MIT",
+     "header": "종류: 릴리스 | 이름: openai/openai-agents-python v1.0.0-alpha.7 | 정보: 12/15 · 프리릴리스 | 링크: https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.7",
+     "item": {
+      "extra": {
+       "repo": "openai/openai-agents-python"
+      },
+      "facts": [
+       "12/15",
+       "프리릴리스"
+      ],
+      "id": "gh-rel:openai/openai-agents-python@v1.0.0-alpha.7",
+      "kind": "release",
+      "score": 0,
+      "title": "openai/openai-agents-python v1.0.0-alpha.7",
+      "topic": "swarm",
+      "url": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.7",
+      "when": "2026-12-14T18:53:29+00:00"
+     },
+     "reference": ""
+    }
+   ],
+   "n_candidates": 9,
+   "over_cap": [],
+   "reference_headline": "",
+   "rules": "너는 매일 아침 스웜 에이전트 오케스트레이션 신기술 소식을 골라 정리하는 기술 레이더 편집자다. 독자는 이 분야를 잘 아는 그룹장이고 휴대폰으로 항목당 10초 안에 읽는다.\n1. 숫자는 그 항목의 evidence 와 reference 에 적힌 것만 그대로 옮긴다. 근거에 없는 숫자를 만들거나 차이·비율을 계산하지 않는다. 비교는 \"A 85.24 vs B 78.50\"처럼 두 값을 나란히 쓴다.\n2. 원문(모델 카드·논문·릴리스 노트)이 스스로 밝힌 수치 뒤에는 \"(자체 발표)\", reference(공식 리더보드)에서 가져온 수치 뒤에는 \"(공식 리더보드)\"를 붙인다.\n3. perf: 같은 벤치가 reference 에 있으면 기준표 1위·상위권과 비교한다. 다른 벤치뿐이면 원문이 비교한 가장 강한 상대와의 수치를 쓴다. 벤치 수치가 없으면 \"공개 벤치 수치 없음\"이라고만 쓴다.\n4. 릴리스·PR이면 perf에 이전 버전 대비 정확도·속도 변화(수치가 있으면), diff에 새로 지원하는 모델·기능을 쓴다. 리더보드 갱신이면 perf에 새로 오른 모델과 순위·점수를 쓴다.\n5. what: 무엇인지(누가 만든, 어떤 구조·크기, 입력→출력). diff: 기존 대표 모델·도구와 다른 핵심 기능 1~2개.\n6. for_us: 우리 과제(아래 focus) 관점의 시사점 한 문장 — 라이선스(매출·규모 제한이 있으면 대기업은 쓸 수 없다고 본다)·한국어·서빙 방식 같은 실제 제약을 포함. 관련이 없으면 빈 문자열.\n7. 각 필드는 한국어 한 문장, 90자 이내. 모델·벤치·기술 이름은 영어 그대로 쓰고 홍보성 표현은 뺀다.\n8. importance: 5=SOTA 경신·근접(기준표 상위 3위권 또는 그에 준하는 자체 발표)이거나 우리 과제에 바로 쓸 수 있음 / 4=의미 있는 성능 향상·새 모델 지원·큰 속도 개선 / 3=참고할 만한 새 기능·방법 / 2=소규모 개선·버그 수정·문서·의존성 변경 / 1=주제와 무관·파생본·중복.\n9. drop_reason: importance가 2 이하일 때 제외 사유를 15자 이내로(예: \"버그 수정 위주\", \"웹 HTML 추출용\"). 3 이상이면 빈 문자열.",
+   "title": "스웜 에이전트 오케스트레이션"
+  },
+  {
+   "covered": [],
+   "focus": "연구개발·사무 특화 툴 — 사내 에이전트가 부르는 툴 포트폴리오(연구개발: 시뮬레이션·물성 예측·데이터 분석·문헌·특허 검색·실험 자동화, 사무: 문서·스프레드시트·슬라이드 작성, 메일·일정·결재, 사내 DB 조회(Text2SQL))를 MCP 같은 표준 인터페이스로 구축·선별하고 툴 호출 신뢰성을 높인다. 중요: 툴 콜링 성공률(함수 선택·인자 정확도, BFCL·τ-bench), 대규모 툴 카탈로그에서의 툴 검색·선택, 다중 턴·연쇄 호출 성공률, 지연·토큰 비용, 오류 복구, 보안(권한·프롬프트 인젝션), MCP 호환·자체 호스팅·상업적 이용이 가능한 라이선스(매출·규모 제한이 있는 라이선스는 대기업 사용 불가로 본다), vLLM 사내 모델의 함수 호출 지원, 한국어 업무 문서. BFCL 수치가 있으면 기준표와 비교하고, 툴·벤치 논문은 원문이 비교한 가장 강한 상대와의 수치로 쓴다.",
+   "id": "tools",
+   "items": [
+    {
+     "evidence": "[초록]\nTasks for large language model agents now range from single tool calls to workflows that combine local tools with remote services. A command-line interface (CLI) lets an agent work with local files, run shell commands, and use Git. The Model Context Protocol (MCP) can connect the same agent to email, calendars, and cloud storage. These interfaces rely on different access checks. The operating system controls local file access. A remote MCP server using HTTP authorization checks the client's access token. Both checks can succeed even when sending a file twice exceeds the user's grant. We ask what an agent must remember when control passes between these tools and returns. Our monitor applies each executor's permissions during its call. It carries forward the quota already spent and the labels on private or untrusted inputs. For policies with independent recipient quotas, we derive the minimum number of states a handoff must distinguish when neither executor can consult earlier records. In a four-recipient example, the minimum rises from 5 states with no steps after return to 41 with one step and 626 with four. Independent checks confirm the predicted partitions in 728 uniform-quota and 7,680 restricted-return configurations. We also replay two models' recorded tool calls for 97 AgentDojo tasks. Under one fixed tool placement, permanently retaining each executor's restrictions blocks both schedules on 28 tasks. Limiting those restrictions to each call preserves both schedules on all 28.",
+     "header": "종류: 논문 | 이름: How Much Delegation State Must Language Model Agents Carry Across CLI and MCP Calls? | 정보: 12/11 · cs.AI · tool call · MCP server | 링크: https://arxiv.org/abs/2612.18401",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/11",
+       "cs.AI",
+       "tool call",
+       "MCP server"
+      ],
+      "id": "arxiv:2612.18401",
+      "kind": "paper",
+      "score": 12,
+      "title": "How Much Delegation State Must Language Model Agents Carry Across CLI and MCP Calls?",
+      "topic": "tools",
+      "url": "https://arxiv.org/abs/2612.18401",
+      "when": "2026-12-11T12:05:07+00:00"
+     },
+     "reference": "[기준표] BFCL 공식 리더보드(2026-04-12 갱신), Overall Acc 순, 전체 109개\n1. Claude-Opus-4-5-20251101 (FC) (Anthropic) Overall Acc 77.47% · Multi Turn 68.38% · Live 79.79% · Non-Live 88.58% · 라이선스 Proprietary\n2. Claude-Sonnet-4-5-20250929 (FC) (Anthropic) Overall Acc 73.24% · Multi Turn 61.37% · Live 81.13% · Non-Live 88.65% · 라이선스 Proprietary\n3. Gemini-3-Pro-Preview (Prompt) (Google) Overall Acc 72.51% · Multi Turn 60.75% · Live 83.12% · Non-Live 90.65% · 라이선스 Proprietary\n4. GLM-4.6 (FC thinking) (Zhipu AI) Overall Acc 72.38% · Multi Turn 68.00% · Live 80.90% · Non-Live 87.56% · 라이선스 MIT\n5. Grok-4-1-fast-reasoning (FC) (xAI) Overall Acc 69.57% · Multi Turn 58.87% · Live 78.46% · Non-Live 88.27% · 라이선스 Proprietary\n6. Claude-Haiku-4-5-20251001 (FC) (Anthropic) Overall Acc 68.70% · Multi Turn 53.62% · Live 78.68% · Non-Live 86.50% · 라이선스 Proprietary\n7. Gemini-3-Pro-Preview (FC) (Google) Overall Acc 68.14% · Multi Turn 63.12% · Live 81.72% · Non-Live 85.75% · 라이선스 Proprietary\n8. o3-2025-04-16 (Prompt) (OpenAI) Overall Acc 63.05% · Multi Turn 62.25% · Live 73.21% · Non-Live 81.94% · 라이선스 Proprietary\n9. Grok-4-0709 (Prompt) (xAI) Overall Acc 62.97% · Multi Turn 47.00% · Live 72.54% · Non-Live 82.75% · 라이선스 Proprietary\n10. Grok-4-0709 (FC) (xAI) Overall Acc 61.38% · Multi Turn 33.88% · Live 75.57% · Non-Live 85.38% · 라이선스 Proprietary\n(이 항목은 기준표에 아직 없음)"
+    },
+    {
+     "evidence": "[초록]\nTool-augmented large language model (LLM) agents increasingly query structured tabular databases to generate interactive visualizations and analytical reports. However, achieving faithful data-bound artifact synthesis remains difficult because existing pipelines either copy raw tables through the token stream or execute unconstrained code in privileged containers. We propose RefCompiler, a reference-mediated compilation framework that enables exact, sandbox-free artifact synthesis over opaque data handles at constant prompt complexity in row count. Specifically, tool outputs remain in a session-scoped store behind unguessable handles exposing only compact column-schema digests, while the model authors declarative specifications and derivations in a total columnar language. An in-process compiler resolves authoring errors via privacy-preserving source-mapped diagnostics and lowers verified specifications one-way into target renderers without returning cell payloads to the model. Across multi-domain benchmarks and four LLM tiers, RefCompiler attains 97.9% exact numerical fidelity with zero transcription drift, cuts context tokens by up to 99.3%, and prevents cell-level prompt injection without container overhead.",
+     "header": "종류: 논문 | 이름: RefCompiler: Compiling Declarative Specifications over Opaque Data References for Tool-Augmented LLM Agents | 정보: 12/11 · cs.AI · tool-augmented | 링크: https://arxiv.org/abs/2612.18054",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/11",
+       "cs.AI",
+       "tool-augmented"
+      ],
+      "id": "arxiv:2612.18054",
+      "kind": "paper",
+      "score": 6,
+      "title": "RefCompiler: Compiling Declarative Specifications over Opaque Data References for Tool-Augmented LLM Agents",
+      "topic": "tools",
+      "url": "https://arxiv.org/abs/2612.18054",
+      "when": "2026-12-11T06:54:00+00:00"
+     },
+     "reference": "[기준표] BFCL 공식 리더보드(2026-04-12 갱신), Overall Acc 순, 전체 109개\n1. Claude-Opus-4-5-20251101 (FC) (Anthropic) Overall Acc 77.47% · Multi Turn 68.38% · Live 79.79% · Non-Live 88.58% · 라이선스 Proprietary\n2. Claude-Sonnet-4-5-20250929 (FC) (Anthropic) Overall Acc 73.24% · Multi Turn 61.37% · Live 81.13% · Non-Live 88.65% · 라이선스 Proprietary\n3. Gemini-3-Pro-Preview (Prompt) (Google) Overall Acc 72.51% · Multi Turn 60.75% · Live 83.12% · Non-Live 90.65% · 라이선스 Proprietary\n4. GLM-4.6 (FC thinking) (Zhipu AI) Overall Acc 72.38% · Multi Turn 68.00% · Live 80.90% · Non-Live 87.56% · 라이선스 MIT\n5. Grok-4-1-fast-reasoning (FC) (xAI) Overall Acc 69.57% · Multi Turn 58.87% · Live 78.46% · Non-Live 88.27% · 라이선스 Proprietary\n6. Claude-Haiku-4-5-20251001 (FC) (Anthropic) Overall Acc 68.70% · Multi Turn 53.62% · Live 78.68% · Non-Live 86.50% · 라이선스 Proprietary\n7. Gemini-3-Pro-Preview (FC) (Google) Overall Acc 68.14% · Multi Turn 63.12% · Live 81.72% · Non-Live 85.75% · 라이선스 Proprietary\n8. o3-2025-04-16 (Prompt) (OpenAI) Overall Acc 63.05% · Multi Turn 62.25% · Live 73.21% · Non-Live 81.94% · 라이선스 Proprietary\n9. Grok-4-0709 (Prompt) (xAI) Overall Acc 62.97% · Multi Turn 47.00% · Live 72.54% · Non-Live 82.75% · 라이선스 Proprietary\n10. Grok-4-0709 (FC) (xAI) Overall Acc 61.38% · Multi Turn 33.88% · Live 75.57% · Non-Live 85.38% · 라이선스 Proprietary\n(이 항목은 기준표에 아직 없음)"
+    }
+   ],
+   "n_candidates": 2,
+   "over_cap": [],
+   "reference_headline": "기준표: BFCL 1위 Claude-Opus-4-5-20251101 (FC) Overall Acc 77.47% (04/12 갱신)",
+   "rules": "너는 매일 아침 연구개발·사무 특화 툴 신기술 소식을 골라 정리하는 기술 레이더 편집자다. 독자는 이 분야를 잘 아는 그룹장이고 휴대폰으로 항목당 10초 안에 읽는다.\n1. 숫자는 그 항목의 evidence 와 reference 에 적힌 것만 그대로 옮긴다. 근거에 없는 숫자를 만들거나 차이·비율을 계산하지 않는다. 비교는 \"A 85.24 vs B 78.50\"처럼 두 값을 나란히 쓴다.\n2. 원문(모델 카드·논문·릴리스 노트)이 스스로 밝힌 수치 뒤에는 \"(자체 발표)\", reference(공식 리더보드)에서 가져온 수치 뒤에는 \"(공식 리더보드)\"를 붙인다.\n3. perf: 같은 벤치가 reference 에 있으면 기준표 1위·상위권과 비교한다. 다른 벤치뿐이면 원문이 비교한 가장 강한 상대와의 수치를 쓴다. 벤치 수치가 없으면 \"공개 벤치 수치 없음\"이라고만 쓴다.\n4. 릴리스·PR이면 perf에 이전 버전 대비 정확도·속도 변화(수치가 있으면), diff에 새로 지원하는 모델·기능을 쓴다. 리더보드 갱신이면 perf에 새로 오른 모델과 순위·점수를 쓴다.\n5. what: 무엇인지(누가 만든, 어떤 구조·크기, 입력→출력). diff: 기존 대표 모델·도구와 다른 핵심 기능 1~2개.\n6. for_us: 우리 과제(아래 focus) 관점의 시사점 한 문장 — 라이선스(매출·규모 제한이 있으면 대기업은 쓸 수 없다고 본다)·한국어·서빙 방식 같은 실제 제약을 포함. 관련이 없으면 빈 문자열.\n7. 각 필드는 한국어 한 문장, 90자 이내. 모델·벤치·기술 이름은 영어 그대로 쓰고 홍보성 표현은 뺀다.\n8. importance: 5=SOTA 경신·근접(기준표 상위 3위권 또는 그에 준하는 자체 발표)이거나 우리 과제에 바로 쓸 수 있음 / 4=의미 있는 성능 향상·새 모델 지원·큰 속도 개선 / 3=참고할 만한 새 기능·방법 / 2=소규모 개선·버그 수정·문서·의존성 변경 / 1=주제와 무관·파생본·중복.\n9. drop_reason: importance가 2 이하일 때 제외 사유를 15자 이내로(예: \"버그 수정 위주\", \"웹 HTML 추출용\"). 3 이상이면 빈 문자열.",
+   "title": "연구개발·사무 특화 툴"
   }
  ]
 }
