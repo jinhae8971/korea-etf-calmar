@@ -2266,6 +2266,355 @@
     "what": "SAM 인스턴스 마스크로 개수 단서에 민감한 어텐션 헤드를 찾아 추론 때 해당 영역 어텐션을 키우는 학습 없는 수치 환각 완화 기법 CSVE"
    },
    "topic": "vlm"
+  },
+  {
+   "date": "2026-12-15",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/11",
+     "cs.CL",
+     "model routing",
+     "query routing",
+     "시맨틱"
+    ],
+    "id": "arxiv:2612.18311",
+    "kind": "paper",
+    "score": 9,
+    "title": "Routers Route Routers: Your MoE's Internal Router Is Secretly an External LLM Router",
+    "topic": "l2",
+    "url": "https://arxiv.org/abs/2612.18311",
+    "when": "2026-12-11T10:43:51+00:00"
+   },
+   "s": {
+    "diff": "텍스트 임베딩 대신 MoE 질의 라우팅 패턴을 특징으로 쓰면 평가한 고급 라우터 전부의 비용 효율이 올라 기존 라우터에도 얹을 수 있음",
+    "for_us": "사내 vLLM MoE 모델의 전문가 활성 패턴으로 L2 임베딩을 바꿔볼 만함, 질의마다 MoE prefill·라우터 로짓 추출이 들고 코드 공개는 확인 필요",
+    "importance": 4,
+    "perf": "최고 단일 모델 비용에서 4개 벤치 모두 기준선 상회(ID +2.6~4.9pp·OOD +1.7~3.4pp), 그 점수 95%에선 비용 79.8% 절감(자체 발표)",
+    "what": "MoE 모델 내부 라우터의 전문가 활성 패턴으로 첫 모델을 고르고, 응답 패턴으로 추가 호출 여부를 정하는 캐스케이드 라우터 MoER"
+   },
+   "topic": "l2"
+  },
+  {
+   "date": "2026-12-15",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/11",
+     "cs.AI",
+     "RouterBench"
+    ],
+    "id": "arxiv:2612.18560",
+    "kind": "paper",
+    "score": 7,
+    "title": "Who Gets the Better Model? Opportunity-Aware LLM Routing Under a Shared Premium Budget",
+    "topic": "l2",
+    "url": "https://arxiv.org/abs/2612.18560",
+    "when": "2026-12-11T14:17:51+00:00"
+   },
+   "s": {
+    "diff": "요청·워크로드 단위 품질-비용 최적화와 달리 전역 예산 이중변수로 지출 속도를, 사용자별 이중변수로 누적 부족 사용자를 우선 조절",
+    "for_us": "사내 공용 프리미엄 API 쿼터를 부서·사용자 간 공정하게 나누는 L2 라우터 상위 정책으로 참고, 질의별 품질 이득 예측기가 따로 필요",
+    "importance": 3,
+    "perf": "RouterBench·SPROUT의 데이터셋-예측기 6개 설정 모두에서 평균 응답 품질·하위 사용자 기회 보장 최고, 점수는 초록에 없음(자체 발표)",
+    "what": "여러 사용자가 나눠 쓰는 프리미엄 모델 예산을 primal-dual 제어로 시간·사용자별 배분하는 경량 온라인 라우팅 컨트롤러 PBShareRouter"
+   },
+   "topic": "l2"
+  },
+  {
+   "date": "2026-12-15",
+   "item": {
+    "extra": {
+     "arxiv": [],
+     "published": "2026-12-08T21:40:40+00:00"
+    },
+    "facts": [
+     "mit(상업 가능)",
+     "좋아요 17"
+    ],
+    "id": "hf:PleIAs/Pleias-OCR",
+    "kind": "model",
+    "score": 17.0,
+    "title": "PleIAs/Pleias-OCR",
+    "topic": "ocr",
+    "url": "https://huggingface.co/PleIAs/Pleias-OCR",
+    "when": "2026-12-08T21:40:40+00:00"
+   },
+   "s": {
+    "diff": "VLM 대신 초소형 모듈을 합성 문서(SYNTH-OCR)로 처음부터 학습해 CPU·휴대폰에서도 돌고, 수식·손글씨·복잡 레이아웃에 강점",
+    "for_us": "MIT라 상업 이용 제약은 없으나 한글 지원이 명시되지 않았고 vLLM 아닌 ONNX 실행, 정확도도 상위 VLM보다 낮아 대량 전처리용 참고",
+    "importance": 3,
+    "perf": "OmniDocBench v1.6 70.9(자체 발표) vs 1위 PaddleOCR-VL-1.8 97.43(공식 리더보드), H100 초당 50쪽 이상(자체 발표)",
+    "what": "PleIAs의 28M 파라미터 모듈형 OCR(2.8M 라틴 문자 줄 인식기 중심) — 페이지 이미지→텍스트, CPU·ONNX·GPU 실행"
+   },
+   "topic": "ocr"
+  },
+  {
+   "date": "2026-12-15",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/11",
+     "cs.AI",
+     "multi-agent system"
+    ],
+    "id": "arxiv:2612.17924",
+    "kind": "paper",
+    "score": 8,
+    "title": "FABLoc: Forward Alarm Triggering and Backward Error Localization for Online Auditing of Multi-Agent Systems",
+    "topic": "swarm",
+    "url": "https://arxiv.org/abs/2612.17924",
+    "when": "2026-12-11T03:29:53+00:00"
+   },
+   "s": {
+    "diff": "완료 궤적 기반 사후 실패 귀속과 달리 실행 중 경보를 먼저 띄우고, 뒤 단계 증거로 앞선 원인 단계를 되짚어 경보 시점과 원인 위치를 분리",
+    "for_us": "고정 텍스트 인코더 기반으로 가벼워 사내 에이전트 플랫폼 관측성 계층에 실시간 오류 전파 감시기로 붙일 만함, 코드 공개는 확인 필요",
+    "importance": 4,
+    "perf": "AFTraj-2K에서 AgentForesight-7B보다 Exact-F1 7.89점 높고 ASS 약 51% 감소, 지연 0.0147초/스텝(자체 발표)",
+    "what": "실행 중인 멀티에이전트 궤적을 감사해 순방향 오류 경보와 역방향 결정적 오류 위치 추적을 결합한 2단계 온라인 감사기 FABLoc"
+   },
+   "topic": "swarm"
+  },
+  {
+   "date": "2026-12-15",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/11",
+     "cs.AI",
+     "orchestration",
+     "multi-agent coordination"
+    ],
+    "id": "arxiv:2612.18004",
+    "kind": "paper",
+    "score": 11,
+    "title": "Ontology-Driven Agents for Industrial Asset Operations",
+    "topic": "swarm",
+    "url": "https://arxiv.org/abs/2612.18004",
+    "when": "2026-12-11T05:39:24+00:00"
+   },
+   "s": {
+    "diff": "툴 호출·전문가 핸드오프 사이에 자산·시간 참조를 명시적으로 묶어, 동명 센서 오조회·시간 구간 유실 같은 핸드오프 오류 전파를 막음",
+    "for_us": "제조 설비 진단 에이전트는 에이전트 수를 늘리기보다 자산·시간 바인딩 같은 구조화 컨텍스트 전달이 먼저라는 근거, 코드 공개는 확인 필요",
+    "importance": 4,
+    "perf": "AssetOpsBench 읽기 시나리오 조회 통과율 98.72%·정답률 93.59%, ISTO만 붙인 단일 에이전트도 평면 툴 멀티에이전트 상회(자체 발표)",
+    "what": "설비 계층·고장 모드·정비 이력·센서 텔레메트리를 잇는 온톨로지 ISTO와, 이를 자산·시간 범위 스킬로 조회하는 오케스트레이션 런타임 SEELE"
+   },
+   "topic": "swarm"
+  },
+  {
+   "date": "2026-12-15",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/11",
+     "cs.CL",
+     "multi-agent system",
+     "multi-agent framework"
+    ],
+    "id": "arxiv:2612.18082",
+    "kind": "paper",
+    "score": 7,
+    "title": "CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications",
+    "topic": "swarm",
+    "url": "https://arxiv.org/abs/2612.18082",
+    "when": "2026-12-11T07:21:42+00:00"
+   },
+   "s": {
+    "diff": "진화성·확장성·상태 유지·code-as-prompt 4원칙의 플러그인형 모듈을 코딩 에이전트와 사람 개발자 모두 쓰도록 인터페이스 설계",
+    "for_us": "Apache-2.0이라 사내 플랫폼 도입 제약이 적고 상태 유지형 다수 에이전트 실험 기반으로 쓸 만함, 사내 vLLM 모델 연동은 확인 필요",
+    "importance": 3,
+    "perf": "30개 이상 벤치·응용에서 범용성·효과 확인, 비교 점수는 초록에 없음(자체 발표)",
+    "what": "에이전트 수·환경·진화 확장의 스케일링 법칙 연구용 오픈소스 멀티에이전트 프레임워크 CAMEL(Apache-2.0, GitHub 스타 18,000 이상)"
+   },
+   "topic": "swarm"
+  },
+  {
+   "date": "2026-12-15",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/11",
+     "cs.AI",
+     "orchestration",
+     "multi-agent workflow"
+    ],
+    "id": "arxiv:2612.18215",
+    "kind": "paper",
+    "score": 10,
+    "title": "RedRSI-RL: Recursive Self-Improvement of Post-Training Infrastructure via Memory-Driven Evolving Workflows an…",
+    "topic": "swarm",
+    "url": "https://arxiv.org/abs/2612.18215",
+    "when": "2026-12-11T09:27:16+00:00"
+   },
+   "s": {
+    "diff": "실행 간 오케스트레이션 메모리로 단계를 계획하고, 병렬 전문 에이전트에 겹치지 않는 코드 범위·GPU 구획을 배정해 충돌을 막고 검증을 강제",
+    "for_us": "여러 코딩 에이전트를 병렬로 돌릴 때 코드 범위 분할·검증 게이트·실행 간 메모리로 충돌을 막는 패턴 참고, 학습 인프라 특화라 일반 업무엔 검증 필요",
+    "importance": 3,
+    "perf": "InfraRSI·Codex(/goal) 대비 우위, 8xH800 RL 1.34x(MFU 46.8%)·Inkling-2-Mini 처리량 3.18x(자체 발표)",
+    "what": "사후학습·RL 인프라 개선을 코딩 에이전트가 반복하게 하는 메모리 기반 자가 진화 멀티에이전트 워크플로와 실행 중 핫튜닝 프레임워크 RedRSI-RL"
+   },
+   "topic": "swarm"
+  },
+  {
+   "date": "2026-12-15",
+   "item": {
+    "extra": {
+     "repo": "openai/openai-agents-python"
+    },
+    "facts": [
+     "12/15",
+     "프리릴리스"
+    ],
+    "id": "gh-rel:openai/openai-agents-python@v1.0.0-alpha.7",
+    "kind": "release",
+    "score": 0,
+    "title": "openai/openai-agents-python v1.0.0-alpha.7",
+    "topic": "swarm",
+    "url": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.7",
+    "when": "2026-12-14T18:53:29+00:00"
+   },
+   "s": {
+    "diff": "MCP 출력 스키마·응답 크기 검증(64 KiB·2,048 노드 한도) 강제, 명령 실행 승인은 시도마다 따로, Code Mode의 저장된 Responses 지원",
+    "for_us": "Temporal 기반 장기 실행·병렬 하위 에이전트와 MCP 응답 검증은 사내 플랫폼 설계에 참고, 알파 단계라 승인·세션 저장 형식이 깨지는 변경이 잦음",
+    "importance": 3,
+    "perf": "공개 벤치 수치 없음",
+    "what": "OpenAI Agents SDK v1.0.0-alpha.7 프리릴리스: 실험적 Temporal 어댑터에 전문 에이전트·동시 하위 실행·툴 카탈로그 검색 추가"
+   },
+   "topic": "swarm"
+  },
+  {
+   "date": "2026-12-15",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/11",
+     "cs.AI",
+     "tool-augmented"
+    ],
+    "id": "arxiv:2612.18054",
+    "kind": "paper",
+    "score": 6,
+    "title": "RefCompiler: Compiling Declarative Specifications over Opaque Data References for Tool-Augmented LLM Agents",
+    "topic": "tools",
+    "url": "https://arxiv.org/abs/2612.18054",
+    "when": "2026-12-11T06:54:00+00:00"
+   },
+   "s": {
+    "diff": "원본 표를 토큰으로 복사하거나 권한 있는 컨테이너에서 임의 코드를 돌리는 방식과 달리, 샌드박스 없이 셀 단위 프롬프트 인젝션을 차단",
+    "for_us": "사내 DB 조회→보고서·차트 사무 에이전트에 맞는 구조로 토큰 비용·수치 전사 오류를 함께 줄일 수 있음, 코드 공개·라이선스는 확인 필요",
+    "importance": 4,
+    "perf": "다중 도메인 벤치·LLM 4개 등급에서 수치 정확 일치 97.9%·전사 오류 0, 컨텍스트 토큰 최대 99.3% 절감(자체 발표)",
+    "what": "DB 조회 결과를 모델에 넘기지 않고 핸들·컬럼 스키마 요약만 주면, 모델이 선언형 명세를 쓰고 컴파일러가 차트·보고서로 렌더링하는 RefCompiler"
+   },
+   "topic": "tools"
+  },
+  {
+   "date": "2026-12-15",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/11",
+     "cs.AI",
+     "tool call",
+     "MCP server"
+    ],
+    "id": "arxiv:2612.18401",
+    "kind": "paper",
+    "score": 12,
+    "title": "How Much Delegation State Must Language Model Agents Carry Across CLI and MCP Calls?",
+    "topic": "tools",
+    "url": "https://arxiv.org/abs/2612.18401",
+    "when": "2026-12-11T12:05:07+00:00"
+   },
+   "s": {
+    "diff": "각 실행기 권한은 그 호출 동안만 적용하고 소진 쿼터·라벨은 핸드오프로 넘기며, 수신자 4명 예에서 필요 상태 수가 5→41→626으로 늘어남을 도출",
+    "for_us": "메일·드라이브 MCP와 로컬 CLI를 함께 쓰는 사내 사무 에이전트는 개별 권한 검사만으로 총 쿼터 초과를 못 막아 핸드오프 상태 추적 계층이 필요",
+    "importance": 3,
+    "perf": "AgentDojo 97개 과제 재생에서 실행기 제한을 계속 유지하면 28개 과제가 막히고, 호출 단위로만 적용하면 28개 모두 통과(자체 발표)",
+    "what": "CLI(로컬 OS 권한)와 원격 MCP(토큰 인가)를 오가는 에이전트가 쿼터 소진량·비공개·비신뢰 입력 라벨을 얼마나 들고 다녀야 하는지 분석한 권한 모니터 연구"
+   },
+   "topic": "tools"
+  },
+  {
+   "date": "2026-12-15",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/11",
+     "cs.AI",
+     "scientific figure"
+    ],
+    "id": "arxiv:2612.17751",
+    "kind": "paper",
+    "score": 7,
+    "title": "IIT Patna at \"ICDAR 2026 Competition on Information Extraction from Atomic Layer Deposition/Etching (ALD/E) S…",
+    "topic": "vlm",
+    "url": "https://arxiv.org/abs/2612.17751",
+    "when": "2026-12-10T22:50:33+00:00"
+   },
+   "s": {
+    "diff": "시각·캡션 임베딩을 게이트로 섞는 판별형보다, 캡션 없이 분류체계만 프롬프트로 준 생성형 VLM 적응이 가장 높았음",
+    "for_us": "반도체 ALD/E 문헌의 그림 패널 분류는 사내 공정 문헌 데이터 추출의 첫 단계와 직결, 사용한 VLM·코드·라이선스는 초록에 없어 확인 필요",
+    "importance": 3,
+    "perf": "공식 테스트셋 micro F1 분류체계 프롬프트 생성형 0.77 vs 캡션 활용 생성형 0.73·시각+캡션 판별형 0.72(자체 발표)",
+    "what": "ICDAR 2026 Sci-ImageMiner 과제1(ALD/E 논문 복합 그림의 하위 패널 분류)에서 VLM 3방식을 비교한 IIT Patna 연구"
+   },
+   "topic": "vlm"
+  },
+  {
+   "date": "2026-12-15",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/11",
+     "cs.CV",
+     "anomaly detection",
+     "MMAD"
+    ],
+    "id": "arxiv:2612.18297",
+    "kind": "paper",
+    "score": 12,
+    "title": "ViPDA: Harness Pre-trained Visual Priors with Dual-Path Adaptation for Improved VLM Industrial Anomaly Detect…",
+    "topic": "vlm",
+    "url": "https://arxiv.org/abs/2612.18297",
+    "when": "2026-12-11T10:32:19+00:00"
+   },
+   "s": {
+    "diff": "이상 단서를 디코더 중간층 주입(VPR)과 선택지별 답 로짓 보정(VRD) 두 경로로 전달해, 중간 표현에서 단서가 희석되는 문제를 막음",
+    "for_us": "정상 샘플을 참조로 둘 수 있는 사내 검사 라인에서 백본 고정·소량 모듈 학습으로 VLM 결함 판정을 맞출 방법, 코드 공개는 확인 필요",
+    "importance": 4,
+    "perf": "MMAD·AnomalyCoT에서 VLM 10종에 대해 도메인 내·교차 도메인·교차 벤치 모두 LoRA보다 평균 정확도 높음, 점수는 초록에 없음(자체 발표)",
+    "what": "고정된 VLM에 정상 참조 이미지와의 시각 차이를 이상 쿼리로 뽑아 주입하는 산업 이상 탐지 적응 기법 ViPDA(학습 파라미터 평균 0.682M)"
+   },
+   "topic": "vlm"
+  },
+  {
+   "date": "2026-12-15",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/12",
+     "cs.CV",
+     "PCB",
+     "printed circuit board"
+    ],
+    "id": "arxiv:2612.19037",
+    "kind": "paper",
+    "score": 10,
+    "title": "SCHetch: Benchmarking VLMs for Verifiable PCB Schematic Reconstruction from Images",
+    "topic": "vlm",
+    "url": "https://arxiv.org/abs/2612.19037",
+    "when": "2026-12-11T18:59:57+00:00"
+   },
+   "s": {
+    "diff": "기호·넷 라벨 인식에 그치지 않고 연결 관계까지 KiCad 원본으로 재구성해 심볼 검색·ERC 준수·배치 겹침·netlist 정확도로 채점",
+    "for_us": "회로도 특화 VLM의 평가셋·지표 설계에 쓸 만하고, 최상위 범용 VLM도 배선 연결 복원이 약해 특화 학습이 필요하다는 근거, 데이터 공개는 확인 필요",
+    "importance": 4,
+    "perf": "VLM 13종 중 최고인 GPT-6-Astra도 retrieval 모드 netlist Jaccard 평균 51.9%에 그침(자체 발표)",
+    "what": "실제 하드웨어 설계 2171건으로 회로도 이미지를 KiCad 회로도 생성 Python 코드로 복원하게 하는 검증형 PCB 회로도 벤치 SCHetch"
+   },
+   "topic": "vlm"
   }
  ],
  "version": 1
