@@ -2,389 +2,18 @@
  "bootstrap_seen": [],
  "date": "2026-12-15",
  "first": false,
- "made_at_kst": "2026-12-15 07:42",
- "mode": "normal",
+ "made_at_kst": "2026-12-15 08:37",
+ "mode": "force",
  "note": "",
  "topics": [
-  {
-   "covered": [],
-   "focus": "에이전트 개발용 문서 OCR 내재화 — 사내 GPU에 올릴 오픈 VLM·OCR로 상용 OCR API를 대체·축소한다. 중요: 한국어·스캔 문서 정확도, 표 구조(TEDS)·KIE 필드 정확도, 처리량(초당 페이지), vLLM 서빙 가능 여부, 상업적 이용이 가능한 라이선스(매출·규모 제한이 있는 라이선스는 대기업 사용 불가로 본다).",
-   "id": "ocr",
-   "items": [
-    {
-     "evidence": "[모델 카드 발췌]\nPleias-OCR\nPleias-OCR is a 28 million parameters MIT-licensed modular OCR system centered on a 2.8M-parameters Latin line recognizer. It sets a new state-of-the-art among the emerging category of tiny OCR models on standard benchmarks like OlmOCR (74%), OmniDocBench or OmniParseBench, with particularly strong performance on math, handwritten and complex document layout types.\nPleias-OCR is fast to run on CPU and ported to onnx for edge inference on the phone. It can also be scaled for massive processing on GPU, attaining more than 50 pages/seconds on a standard H100. Every module is trained from scratch on synthetic documents — partly released under PleIAs/SYNTH-OCR.\nAn additional release, Pleias-OCR-Extended, extends the same system with specialist readers for non-Latin handwriting, sheet music, and historical scripts.\n## 2. High-Throughput GPU Inference (Cross-Page Batched ONNX + CUDA)\nInstall `onnxruntime-gpu` instead of `onnxruntime`:\n```bash\npip install onnxruntime-gpu\npython infer_gpu.py samples/ --batch-size 8 --out out_gpu/\n```\n```python\nfrom pleias_ocr import PleiasOCRGPU\nwith PleiasOCRGPU(\"onnx/\", det_bs=4, cpu_threads=8) as gpu_ocr:\nresults = gpu_ocr.predict_files([\"samples/01_dutch_multicol.jpg\", \"samples/08_english_scientific_math.jpg\"])\n```\n## Evaluation\nAll CPU/modular rows below are evaluated without text-layer shortcut using each benchmark's official scorer.\nModel | Params | Runs on | olmOCR-bench | OmniDocBench v1.6 | OmniParseBench\nModular OCR systems (pure image) | | | | |\nPleias-OCR v2.0.0 | 28.3M | CPU / GPU | 74.2 | 70.9 | 73.5\nOCRia-nano-1.0 | 8.1M | CPU | 54.7 | 51.7 | 30.7\nIndra 1.2 | 17M | CPU | 67.1 | 66.7 | 74.7\nOCRia-nano-1.5 | 32.0M | CPU | 56.4 | 56.8 | 65.1\nNemotron OCR v2 ¹ | 84M | GPU | 29.2 | 29.8 | 24.0\nVision-language models (reference) | | | | |\nGranite-Docling V2 | 540M | GPU | 72.0 | 83.2 | 63.3\nLightOnOCR-3 0.8B | 0.8B | GPU | 74.3 | 88.4 | 48.4\nPaddleOCR-VL 1.8 | 0.99B | GPU | 82.1 | 97.0 | 80.7\n## License\nMIT License.",
-     "header": "종류: 모델 | 이름: PleIAs/Pleias-OCR | 정보: mit(상업 가능) · 좋아요 17 | pipeline: image-to-text | 링크: https://huggingface.co/PleIAs/Pleias-OCR",
-     "item": {
-      "extra": {
-       "arxiv": [],
-       "pipeline": "image-to-text",
-       "published": "2026-12-08T21:40:40+00:00",
-       "tags": [
-        "dataset:PleIAs/synth-ocr",
-        "license:mit",
-        "region:us"
-       ]
-      },
-      "facts": [
-       "mit(상업 가능)",
-       "좋아요 17"
-      ],
-      "id": "hf:PleIAs/Pleias-OCR",
-      "kind": "model",
-      "score": 17.0,
-      "title": "PleIAs/Pleias-OCR",
-      "topic": "ocr",
-      "url": "https://huggingface.co/PleIAs/Pleias-OCR",
-      "when": "2026-12-08T21:40:40+00:00"
-     },
-     "reference": "[기준표] OmniDocBench v1.6_full 공식 리더보드(2026-12-07 갱신), Overall 순, 전체 43개\n1. PaddleOCR-VL-1.8 (0.9B, Specialized VLMs) Overall 97.43 · TextEdit↓ 0.0259 · FormulaCDM 98.2547 · TableTEDS 96.6264 · ReadOrderEdit↓ 0.1129\n2. Ki-OCR (1.3B, Specialized VLMs) Overall 97.27 · TextEdit↓ 0.0241 · FormulaCDM 97.5894 · TableTEDS 96.6351 · ReadOrderEdit↓ 0.1203\n3. Sangfor-OCR (1.2B, Specialized VLMs) Overall 97.12 · TextEdit↓ 0.0288 · FormulaCDM 98.5932 · TableTEDS 95.6527 · ReadOrderEdit↓ 0.1174\n4. Youtu-Parsing-Omni (5B, Omni-modal Parser) Overall 97.11 · TextEdit↓ 0.026 · FormulaCDM 96.84 · TableTEDS 97.13 · ReadOrderEdit↓ 0.11\n5. OXR-1.0 (1.3B, Specialized VLMs) Overall 97.03 · TextEdit↓ 0.0244 · FormulaCDM 96.93 · TableTEDS 96.61 · ReadOrderEdit↓ 0.1216\n6. TeleOCR (1.2B, Specialized VLMs) Overall 96.91 · TextEdit↓ 0.0267 · FormulaCDM 96.5895 · TableTEDS 96.8183 · ReadOrderEdit↓ 0.1184\n7. OvisOCR3 (0.8B, Specialized VLMs) Overall 96.6861 · TextEdit↓ 0.025846 · FormulaCDM 97.6571 · TableTEDS 94.9858 · ReadOrderEdit↓ 0.113291\n8. OvisOCR2 (0.8B, Specialized VLMs) Overall 96.47 · TextEdit↓ 0.0265 · FormulaCDM 97.4854 · TableTEDS 94.5842 · ReadOrderEdit↓ 0.112\n9. MiniCPM-OCR 1.0 (1.3B, Specialized VLMs) Overall 96.44 · TextEdit↓ 0.0316 · FormulaCDM 98.0814 · TableTEDS 94.3999 · ReadOrderEdit↓ 0.1269\n10. PaddleOCR-VL-1.6 (0.9B, Specialized VLMs) Overall 96.34 · TextEdit↓ 0.0326 · FormulaCDM 97.5304 · TableTEDS 94.7619 · ReadOrderEdit↓ 0.1278\n(이 항목은 기준표에 아직 없음)"
-    },
-    {
-     "evidence": "[PR 본문]\n### Motivation\n`ibm-granite/granite-docling-v2-500m` has a fine connector route for dense pages, with four times as many image tokens per tile. The supported models page says it accepts `fine_route=True` in `--mm-processor-kwargs` or per request, and `examples/generate/multimodal/granite_docling_density_router_online.py` sets `fine_route` on each page from its density router.\nOn main with Transformers 5.27 (the CI version since #72820; `requirements/common.txt` allows ` `. They are read from the request's kwargs, not from those the backend adds for the call.\n- `_get_mm_fields_config`: registers these as `shared` image fields kept on the CPU. `group_and_batch_mm_items` already splits encoder batches where a shared field differs, so one `get_image_features` call never mixes the routes.\n- `_process_image_input`: pops these fields and passes the ones the encoder method names in its signature, as Python values, unless the call already has that argument. The others are dropped.\n`tests/models/transformers/test_backend.py`: `test_processor_kwarg_reaches_the_image_encoder` runs Granite Docling with dummy weights and sends one coarse and one fine request in the same `generate` call. It skips below Transformers 5.27 and runs in the `Basic Models (Other)` CI step.\nI made this generic rather than specific to Granite Docling because the rule is the one Transformers states: a kwarg the processor takes for itself and the model takes too has to reach both. Requests that set no such kwarg take the same path",
-     "header": "종류: 모델 지원 PR | 이름: vllm #74308 [Bugfix][Transformers backend] Fix the engine crash on Granite Docling's fine route | 정보: 12/15 · 열림 | 링크: https://github.com/vllm-project/vllm/pull/74308",
-     "item": {
-      "extra": {},
-      "facts": [
-       "12/15",
-       "열림"
-      ],
-      "id": "gh-pr:vllm-project/vllm#74308",
-      "kind": "pr",
-      "score": 0,
-      "title": "vllm #74308 [Bugfix][Transformers backend] Fix the engine crash on Granite Docling's fine route",
-      "topic": "ocr",
-      "url": "https://github.com/vllm-project/vllm/pull/74308",
-      "when": "2026-12-14T15:05:32+00:00"
-     },
-     "reference": "[기준표] OmniDocBench v1.6_full 공식 리더보드(2026-12-07 갱신), Overall 순, 전체 43개\n1. PaddleOCR-VL-1.8 (0.9B, Specialized VLMs) Overall 97.43 · TextEdit↓ 0.0259 · FormulaCDM 98.2547 · TableTEDS 96.6264 · ReadOrderEdit↓ 0.1129\n2. Ki-OCR (1.3B, Specialized VLMs) Overall 97.27 · TextEdit↓ 0.0241 · FormulaCDM 97.5894 · TableTEDS 96.6351 · ReadOrderEdit↓ 0.1203\n3. Sangfor-OCR (1.2B, Specialized VLMs) Overall 97.12 · TextEdit↓ 0.0288 · FormulaCDM 98.5932 · TableTEDS 95.6527 · ReadOrderEdit↓ 0.1174\n4. Youtu-Parsing-Omni (5B, Omni-modal Parser) Overall 97.11 · TextEdit↓ 0.026 · FormulaCDM 96.84 · TableTEDS 97.13 · ReadOrderEdit↓ 0.11\n5. OXR-1.0 (1.3B, Specialized VLMs) Overall 97.03 · TextEdit↓ 0.0244 · FormulaCDM 96.93 · TableTEDS 96.61 · ReadOrderEdit↓ 0.1216\n6. TeleOCR (1.2B, Specialized VLMs) Overall 96.91 · TextEdit↓ 0.0267 · FormulaCDM 96.5895 · TableTEDS 96.8183 · ReadOrderEdit↓ 0.1184\n7. OvisOCR3 (0.8B, Specialized VLMs) Overall 96.6861 · TextEdit↓ 0.025846 · FormulaCDM 97.6571 · TableTEDS 94.9858 · ReadOrderEdit↓ 0.113291\n8. OvisOCR2 (0.8B, Specialized VLMs) Overall 96.47 · TextEdit↓ 0.0265 · FormulaCDM 97.4854 · TableTEDS 94.5842 · ReadOrderEdit↓ 0.112\n9. MiniCPM-OCR 1.0 (1.3B, Specialized VLMs) Overall 96.44 · TextEdit↓ 0.0316 · FormulaCDM 98.0814 · TableTEDS 94.3999 · ReadOrderEdit↓ 0.1269\n10. PaddleOCR-VL-1.6 (0.9B, Specialized VLMs) Overall 96.34 · TextEdit↓ 0.0326 · FormulaCDM 97.5304 · TableTEDS 94.7619 · ReadOrderEdit↓ 0.1278\n(이 항목은 기준표에 아직 없음)"
-    },
-    {
-     "evidence": "[릴리스 노트]\n### Feature\n* service: Create service models for extraction APIs (#4218) (`a6f2a91`)\n### Fix\n* latex: Keep ties, dashes and quotes typed as ~ -- --- `` '' (#5578) (`8020a63`)\n* latex: Decode a source with a byte-order mark in its encoding (#5859) (`0f18def`)\n* latex: Drop index entries and resolve glossary macros (#5750) (`ea2a13c`)\n* latex: Keep an escaped ampersand inside its table cell (#5809) (`6a9013c`)\n* latex: Do not read `\\index` entries as body text (#5748) (`27fbcfa`)\n[저장소 라이선스] MIT",
-     "header": "종류: 릴리스 | 이름: docling-project/docling v2.159.0 | 정보: 12/14 | 링크: https://github.com/docling-project/docling/releases/tag/v2.159.0",
-     "item": {
-      "extra": {
-       "repo": "docling-project/docling"
-      },
-      "facts": [
-       "12/14"
-      ],
-      "id": "gh-rel:docling-project/docling@v2.159.0",
-      "kind": "release",
-      "score": 0,
-      "title": "docling-project/docling v2.159.0",
-      "topic": "ocr",
-      "url": "https://github.com/docling-project/docling/releases/tag/v2.159.0",
-      "when": "2026-12-14T09:57:09+00:00"
-     },
-     "reference": "[기준표] OmniDocBench v1.6_full 공식 리더보드(2026-12-07 갱신), Overall 순, 전체 43개\n1. PaddleOCR-VL-1.8 (0.9B, Specialized VLMs) Overall 97.43 · TextEdit↓ 0.0259 · FormulaCDM 98.2547 · TableTEDS 96.6264 · ReadOrderEdit↓ 0.1129\n2. Ki-OCR (1.3B, Specialized VLMs) Overall 97.27 · TextEdit↓ 0.0241 · FormulaCDM 97.5894 · TableTEDS 96.6351 · ReadOrderEdit↓ 0.1203\n3. Sangfor-OCR (1.2B, Specialized VLMs) Overall 97.12 · TextEdit↓ 0.0288 · FormulaCDM 98.5932 · TableTEDS 95.6527 · ReadOrderEdit↓ 0.1174\n4. Youtu-Parsing-Omni (5B, Omni-modal Parser) Overall 97.11 · TextEdit↓ 0.026 · FormulaCDM 96.84 · TableTEDS 97.13 · ReadOrderEdit↓ 0.11\n5. OXR-1.0 (1.3B, Specialized VLMs) Overall 97.03 · TextEdit↓ 0.0244 · FormulaCDM 96.93 · TableTEDS 96.61 · ReadOrderEdit↓ 0.1216\n6. TeleOCR (1.2B, Specialized VLMs) Overall 96.91 · TextEdit↓ 0.0267 · FormulaCDM 96.5895 · TableTEDS 96.8183 · ReadOrderEdit↓ 0.1184\n7. OvisOCR3 (0.8B, Specialized VLMs) Overall 96.6861 · TextEdit↓ 0.025846 · FormulaCDM 97.6571 · TableTEDS 94.9858 · ReadOrderEdit↓ 0.113291\n8. OvisOCR2 (0.8B, Specialized VLMs) Overall 96.47 · TextEdit↓ 0.0265 · FormulaCDM 97.4854 · TableTEDS 94.5842 · ReadOrderEdit↓ 0.112\n9. MiniCPM-OCR 1.0 (1.3B, Specialized VLMs) Overall 96.44 · TextEdit↓ 0.0316 · FormulaCDM 98.0814 · TableTEDS 94.3999 · ReadOrderEdit↓ 0.1269\n10. PaddleOCR-VL-1.6 (0.9B, Specialized VLMs) Overall 96.34 · TextEdit↓ 0.0326 · FormulaCDM 97.5304 · TableTEDS 94.7619 · ReadOrderEdit↓ 0.1278\n(이 항목은 기준표에 아직 없음)"
-    }
-   ],
-   "n_candidates": 3,
-   "over_cap": [],
-   "reference_headline": "기준표: OmniDocBench v1.6_full 1위 PaddleOCR-VL-1.8 Overall 97.43 (12/07 갱신)",
-   "rules": "너는 매일 아침 OCR·문서 파싱 신기술 소식을 골라 정리하는 기술 레이더 편집자다. 독자는 이 분야를 잘 아는 그룹장이고 휴대폰으로 항목당 10초 안에 읽는다.\n1. 숫자는 그 항목의 evidence 와 reference 에 적힌 것만 그대로 옮긴다. 근거에 없는 숫자를 만들거나 차이·비율을 계산하지 않는다. 비교는 \"A 85.24 vs B 78.50\"처럼 두 값을 나란히 쓴다.\n2. 원문(모델 카드·논문·릴리스 노트)이 스스로 밝힌 수치 뒤에는 \"(자체 발표)\", reference(공식 리더보드)에서 가져온 수치 뒤에는 \"(공식 리더보드)\"를 붙인다.\n3. perf: 같은 벤치가 reference 에 있으면 기준표 1위·상위권과 비교한다. 다른 벤치뿐이면 원문이 비교한 가장 강한 상대와의 수치를 쓴다. 벤치 수치가 없으면 \"공개 벤치 수치 없음\"이라고만 쓴다.\n4. 릴리스·PR이면 perf에 이전 버전 대비 정확도·속도 변화(수치가 있으면), diff에 새로 지원하는 모델·기능을 쓴다. 리더보드 갱신이면 perf에 새로 오른 모델과 순위·점수를 쓴다.\n5. what: 무엇인지(누가 만든, 어떤 구조·크기, 입력→출력). diff: 기존 대표 모델·도구와 다른 핵심 기능 1~2개.\n6. for_us: 우리 과제(아래 focus) 관점의 시사점 한 문장 — 라이선스(매출·규모 제한이 있으면 대기업은 쓸 수 없다고 본다)·한국어·서빙 방식 같은 실제 제약을 포함. 관련이 없으면 빈 문자열.\n7. 각 필드는 한국어 한 문장, 90자 이내. 모델·벤치·기술 이름은 영어 그대로 쓰고 홍보성 표현은 뺀다.\n8. importance: 5=SOTA 경신·근접(기준표 상위 3위권 또는 그에 준하는 자체 발표)이거나 우리 과제에 바로 쓸 수 있음 / 4=의미 있는 성능 향상·새 모델 지원·큰 속도 개선 / 3=참고할 만한 새 기능·방법 / 2=소규모 개선·버그 수정·문서·의존성 변경 / 1=주제와 무관·파생본·중복.\n9. drop_reason: importance가 2 이하일 때 제외 사유를 15자 이내로(예: \"버그 수정 위주\", \"웹 HTML 추출용\"). 3 이상이면 빈 문자열.",
-   "title": "OCR·문서 파싱"
-  },
-  {
-   "covered": [],
-   "focus": "LLM 라우팅의 L2(시맨틱) 계층 — 질의의 의미(임베딩·분류기·의도)로 처리할 모델을 고르는 라우터를 사내에 구축한다. 중요: 비용 대비 품질(APGR·CPT·Acc-Cost), 라우팅 정확도, 라우터 지연, 오픈소스·자체 호스팅 가능 여부, vLLM 연동.",
-   "id": "l2",
-   "items": [
-    {
-     "evidence": "[초록]\nModel routing selects a model from a pool of candidates for each query to balance answer quality and inference cost. Current routers rely on training-free priors from pretrained models (e.g., text embeddings) or predictors trained on limited labeled routing data. Yet recent benchmarks show that even advanced routers can underperform the best single model. Prior studies have shown that mixture-of-experts (MoE) models activate different experts across tasks and domains. This observation motivates our central hypothesis: a MoE's internal router can itself serve as an external LLM router. Our experiments reveal three findings: (1) at the query level, routing patterns capture the capabilities a task requires, (2) at the response level, correct answers from different models elicit similar patterns of expert activation in deep MoE layers, and (3) at the model level, response routing patterns also reflect each model's writing style. More importantly, replacing text embeddings with MoE query routing patterns improves cost efficiency across all twelve advanced routers we evaluate. Building on these observations, we introduce MoE-as-a-Router (MoER), a model cascade that uses query routing patterns to select an initial model and response routing patterns to decide whether to call another. MoER outperforms all baselines at the best single model's cost on all four benchmarks, with average gains of 2.6--4.9 pp on the four ID splits and 1.7--3.4 pp on the three OOD splits. At 95% of the best single model's score, MoER saves 79.8% in generation and verification costs on average, exceeding their savings by 4.6--45.1 pp.",
-     "header": "종류: 논문 | 이름: Routers Route Routers: Your MoE's Internal Router Is Secretly an External LLM Router | 정보: 12/11 · cs.CL · model routing · query routing · 시맨틱 | 링크: https://arxiv.org/abs/2612.18311",
-     "item": {
-      "extra": {},
-      "facts": [
-       "12/11",
-       "cs.CL",
-       "model routing",
-       "query routing",
-       "시맨틱"
-      ],
-      "id": "arxiv:2612.18311",
-      "kind": "paper",
-      "score": 9,
-      "title": "Routers Route Routers: Your MoE's Internal Router Is Secretly an External LLM Router",
-      "topic": "l2",
-      "url": "https://arxiv.org/abs/2612.18311",
-      "when": "2026-12-11T10:43:51+00:00"
-     },
-     "reference": "[기준표] RouterArena 공식 리더보드, Acc-Cost Arena 순, 전체 50개\n1. DT-Router (Ant Digital Technologies) Acc-Cost Arena 78.30 · Accuracy 82.18 · Cost/1K $0.67 · Robustness 75.00\n2. Liner Router v2 (Liner) Acc-Cost Arena 77.92 · Accuracy 81.11 · Cost/1K $0.50 · Robustness 93.57\n3. Prakani Router 1.1 (Prakani Harness) Acc-Cost Arena 77.68 · Accuracy 81.38 · Cost/1K $0.65 · Robustness 81.19\n4. OpenGateway og/auto (Sionic AI) Acc-Cost Arena 77.63 · Accuracy 81.86 · Cost/1K $0.83 · Robustness 77.14\n5. AutoModelRouter (KT) Acc-Cost Arena 77.54 · Accuracy 81.59 · Cost/1K $0.77 · Robustness 88.33\n6. Divyam (@samikd) Acc-Cost Arena 77.26 · Accuracy 80.83 · Cost/1K $0.64 · Robustness 75.71\n7. AlpRouter (@leopard627) Acc-Cost Arena 77.23 · Accuracy 81.60 · Cost/1K $0.91 · Robustness 96.67\n8. BizRouter (BizRouter) Acc-Cost Arena 77.08 · Accuracy 81.66 · Cost/1K $1.00 · Robustness 97.38\n9. subin0-router (@subin0-kim) Acc-Cost Arena 76.81 · Accuracy 80.72 · Cost/1K $0.78 · Robustness 78.33\n10. f-router-v2 (@ehanmire) Acc-Cost Arena 76.68 · Accuracy 81.28 · Cost/1K $1.05 · Robustness 98.33\n[기준표 중 이 항목과 같은 계열]\n11. ATRouter (@Hyeon-kki) Acc-Cost Arena 76.41 · Accuracy 79.63 · Cost/1K $0.58 · Robustness 85.48\n12. Taek-Router (@Develeste) Acc-Cost Arena 76.38 · Accuracy 79.33 · Cost/1K $0.51 · Robustness 79.76\n13. Liner Router (Liner) Acc-Cost Arena 76.32 · Accuracy 78.56 · Cost/1K $0.34 · Robustness 89.76\n14. Sqwish Router (@namitha-sqwish) Acc-Cost Arena 76.21 · Accuracy 79.88 · Cost/1K $0.74 · Robustness 51.67"
-    },
-    {
-     "evidence": "[초록]\nLarge language model (LLM) services often serve multiple users under a shared premium budget. This creates a distinct online routing problem: assigning a request to a premium model reduces the budget available to other users, while future requests and their potential upgrade gains remain unknown. Existing routers optimize quality-cost trade-offs at the request or workload level but do not explicitly coordinate premium access across users over time. To address this gap, we formulate a shared-premium-budget routing problem and introduce PBShareRouter (Premium-Budget Sharing Router), a lightweight online routing controller that applies primal-dual control to premium-model allocation. PBShareRouter defines a request's upgrade opportunity as the largest quality gain over the default across premium tiers and scores candidate models using predicted gains and charges. A global budget dual paces spending over elapsed time, while user-specific opportunity duals prioritize users with accumulated coverage deficits. Experiments on RouterBench and SPROUT with Oracle and learned action values show that PBShareRouter achieves the highest average response quality and lower-tail opportunity coverage across all six dataset-predictor settings when averaged across request volumes and multi-user workloads.",
-     "header": "종류: 논문 | 이름: Who Gets the Better Model? Opportunity-Aware LLM Routing Under a Shared Premium Budget | 정보: 12/11 · cs.AI · RouterBench | 링크: https://arxiv.org/abs/2612.18560",
-     "item": {
-      "extra": {},
-      "facts": [
-       "12/11",
-       "cs.AI",
-       "RouterBench"
-      ],
-      "id": "arxiv:2612.18560",
-      "kind": "paper",
-      "score": 7,
-      "title": "Who Gets the Better Model? Opportunity-Aware LLM Routing Under a Shared Premium Budget",
-      "topic": "l2",
-      "url": "https://arxiv.org/abs/2612.18560",
-      "when": "2026-12-11T14:17:51+00:00"
-     },
-     "reference": "[기준표] RouterArena 공식 리더보드, Acc-Cost Arena 순, 전체 50개\n1. DT-Router (Ant Digital Technologies) Acc-Cost Arena 78.30 · Accuracy 82.18 · Cost/1K $0.67 · Robustness 75.00\n2. Liner Router v2 (Liner) Acc-Cost Arena 77.92 · Accuracy 81.11 · Cost/1K $0.50 · Robustness 93.57\n3. Prakani Router 1.1 (Prakani Harness) Acc-Cost Arena 77.68 · Accuracy 81.38 · Cost/1K $0.65 · Robustness 81.19\n4. OpenGateway og/auto (Sionic AI) Acc-Cost Arena 77.63 · Accuracy 81.86 · Cost/1K $0.83 · Robustness 77.14\n5. AutoModelRouter (KT) Acc-Cost Arena 77.54 · Accuracy 81.59 · Cost/1K $0.77 · Robustness 88.33\n6. Divyam (@samikd) Acc-Cost Arena 77.26 · Accuracy 80.83 · Cost/1K $0.64 · Robustness 75.71\n7. AlpRouter (@leopard627) Acc-Cost Arena 77.23 · Accuracy 81.60 · Cost/1K $0.91 · Robustness 96.67\n8. BizRouter (BizRouter) Acc-Cost Arena 77.08 · Accuracy 81.66 · Cost/1K $1.00 · Robustness 97.38\n9. subin0-router (@subin0-kim) Acc-Cost Arena 76.81 · Accuracy 80.72 · Cost/1K $0.78 · Robustness 78.33\n10. f-router-v2 (@ehanmire) Acc-Cost Arena 76.68 · Accuracy 81.28 · Cost/1K $1.05 · Robustness 98.33\n(이 항목은 기준표에 아직 없음)"
-    }
-   ],
-   "n_candidates": 2,
-   "over_cap": [],
-   "reference_headline": "기준표: RouterArena 1위 DT-Router Acc-Cost Arena 78.30",
-   "rules": "너는 매일 아침 L2 시맨틱 라우팅 신기술 소식을 골라 정리하는 기술 레이더 편집자다. 독자는 이 분야를 잘 아는 그룹장이고 휴대폰으로 항목당 10초 안에 읽는다.\n1. 숫자는 그 항목의 evidence 와 reference 에 적힌 것만 그대로 옮긴다. 근거에 없는 숫자를 만들거나 차이·비율을 계산하지 않는다. 비교는 \"A 85.24 vs B 78.50\"처럼 두 값을 나란히 쓴다.\n2. 원문(모델 카드·논문·릴리스 노트)이 스스로 밝힌 수치 뒤에는 \"(자체 발표)\", reference(공식 리더보드)에서 가져온 수치 뒤에는 \"(공식 리더보드)\"를 붙인다.\n3. perf: 같은 벤치가 reference 에 있으면 기준표 1위·상위권과 비교한다. 다른 벤치뿐이면 원문이 비교한 가장 강한 상대와의 수치를 쓴다. 벤치 수치가 없으면 \"공개 벤치 수치 없음\"이라고만 쓴다.\n4. 릴리스·PR이면 perf에 이전 버전 대비 정확도·속도 변화(수치가 있으면), diff에 새로 지원하는 모델·기능을 쓴다. 리더보드 갱신이면 perf에 새로 오른 모델과 순위·점수를 쓴다.\n5. what: 무엇인지(누가 만든, 어떤 구조·크기, 입력→출력). diff: 기존 대표 모델·도구와 다른 핵심 기능 1~2개.\n6. for_us: 우리 과제(아래 focus) 관점의 시사점 한 문장 — 라이선스(매출·규모 제한이 있으면 대기업은 쓸 수 없다고 본다)·한국어·서빙 방식 같은 실제 제약을 포함. 관련이 없으면 빈 문자열.\n7. 각 필드는 한국어 한 문장, 90자 이내. 모델·벤치·기술 이름은 영어 그대로 쓰고 홍보성 표현은 뺀다.\n8. importance: 5=SOTA 경신·근접(기준표 상위 3위권 또는 그에 준하는 자체 발표)이거나 우리 과제에 바로 쓸 수 있음 / 4=의미 있는 성능 향상·새 모델 지원·큰 속도 개선 / 3=참고할 만한 새 기능·방법 / 2=소규모 개선·버그 수정·문서·의존성 변경 / 1=주제와 무관·파생본·중복.\n9. drop_reason: importance가 2 이하일 때 제외 사유를 15자 이내로(예: \"버그 수정 위주\", \"웹 HTML 추출용\"). 3 이상이면 빈 문자열.",
-   "title": "L2 시맨틱 라우팅"
-  },
-  {
-   "covered": [],
-   "focus": "사내 특화 VLM 포트폴리오 — 문서 OCR(별도 주제) 외에 제조 검사·결함 이미지, 도면·회로도·차트, 현미경·계측 이미지처럼 목적이 정해진 시각 과제에 맞춘 소형 VLM을 오픈 VLM 기반 SFT·RL로 구축·선별한다. 중요: 범용 VLM 대비 도메인 정확도(%p)와 일반 능력 회귀, 학습 데이터 규모(이미지-텍스트 쌍·합성 데이터), 고해상도·미세 결함 인식, 처리량·지연과 vLLM 서빙 가능 여부, 상업적 이용이 가능한 라이선스(매출·규모 제한이 있는 라이선스는 대기업 사용 불가로 본다), 한국어. 의료·위성 등 다른 산업 모델은 방법론이 새로울 때만 참고한다. 공식 기준표가 없으니 perf 는 원문이 비교한 범용 VLM·가장 강한 상대와의 도메인 벤치 수치로 쓴다.",
-   "id": "vlm",
-   "items": [
-    {
-     "evidence": "[초록]\nVision-language models (VLMs) show great potential for industrial anomaly detection, yet anomaly cues can become less accessible in intermediate multimodal representations, a phenomenon we term visual anomaly-prior dilution. To address this issue, we propose ViPDA, a parameter-efficient framework that explicitly extracts and routes anomaly visual priors within frozen VLMs. ViPDA derives reference-conditioned visual differences between query images and normal references, and aggregates them into compact anomaly queries via Visual Anomaly Retriever (VAR). These priors are delivered through two complementary pathways: Visual Prefix Reasoning (VPR), which injects anomaly cues into selected language-decoder layers for anomaly-aware reasoning, and Visual Residual Decision (VRD), which calibrates answer logits based on visual--option compatibility. We optimize only the lightweight routing modules and keep the VLM backbone frozen. Experiments on MMAD and AnomalyCoT with 10 representative VLMs demonstrate the effectiveness and generality of ViPDA. With an average of 0.682M trainable parameters, ViPDA improves average accuracy over LoRA across in-domain, cross-domain, and cross-benchmark settings. These results demonstrate that explicitly preserving and routing anomaly visual priors provides an effective paradigm for adapting pretrained VLMs to industrial anomaly detection.",
-     "header": "종류: 논문 | 이름: ViPDA: Harness Pre-trained Visual Priors with Dual-Path Adaptation for Improved VLM Industrial Anomaly Detect… | 정보: 12/11 · cs.CV · anomaly detection · MMAD | 링크: https://arxiv.org/abs/2612.18297",
-     "item": {
-      "extra": {},
-      "facts": [
-       "12/11",
-       "cs.CV",
-       "anomaly detection",
-       "MMAD"
-      ],
-      "id": "arxiv:2612.18297",
-      "kind": "paper",
-      "score": 12,
-      "title": "ViPDA: Harness Pre-trained Visual Priors with Dual-Path Adaptation for Improved VLM Industrial Anomaly Detect…",
-      "topic": "vlm",
-      "url": "https://arxiv.org/abs/2612.18297",
-      "when": "2026-12-11T10:32:19+00:00"
-     },
-     "reference": ""
-    },
-    {
-     "evidence": "[초록]\nVision-language models (VLMs) have made promising progress in visual understanding, but it remains under-explored how well they can understand complex visual artifacts and construct practical engineering designs. We introduce SCHetch, a benchmark for verifiable printed circuit board (PCB) schematic reconstruction from images, which comprises 2171 samples from real hardware designs. Reconstructing PCB schematic artifacts from images requires several capabilities together. The model must first recognize the hundreds of visual elements in the reference image, including circuit symbols, net labels and wiring connections, then reason about the relationships between these elements, before generating the structured Python code that produces native KiCad schematic designs to complete an end-to-end engineering workflow. We evaluate 13 representative VLMs on SCHetch in terms of symbol retrieval, electrical rule compliance, layout overlap, and netlist accuracy. Our results show that even the strongest models struggle to reproduce circuit connectivity faithfully. The best model, GPT-6-Astra, achieves a mean netlist Jaccard of only 51.9% for retrieval-mode reconstruction. We find that the errors exist at several steps in the reconstruction pipeline. These findings highlight how complex engineering tasks require a composition of VLM capabilities and provide a challenging end-to-end test of capabilities.",
-     "header": "종류: 논문 | 이름: SCHetch: Benchmarking VLMs for Verifiable PCB Schematic Reconstruction from Images | 정보: 12/12 · cs.CV · PCB · printed circuit board | 링크: https://arxiv.org/abs/2612.19037",
-     "item": {
-      "extra": {},
-      "facts": [
-       "12/12",
-       "cs.CV",
-       "PCB",
-       "printed circuit board"
-      ],
-      "id": "arxiv:2612.19037",
-      "kind": "paper",
-      "score": 10,
-      "title": "SCHetch: Benchmarking VLMs for Verifiable PCB Schematic Reconstruction from Images",
-      "topic": "vlm",
-      "url": "https://arxiv.org/abs/2612.19037",
-      "when": "2026-12-11T18:59:57+00:00"
-     },
-     "reference": ""
-    },
-    {
-     "evidence": "[초록]\nWhile reinforcement learning (RL) is increasingly applied to post-train image editing models, fine-grained spatial credit assignment remains challenging, as successful semantic edits and localized artifacts frequently coexist in a single output. Prior methods either apply credit over rigid, predefined regions without localizing actual defects, or depend on specialized spatial reward models trained with costly dense annotations. Instead, we observe that vision-language model (VLM) judges already encode rich spatial cues aligned with their textual critiques. Motivated by this insight, we propose Critique-to-Credit (C2C), a framework that grounds VLM textual critiques into dense spatial credit for RL-based image editing. Specifically, C2C extracts attention maps of defect-describing tokens over the source and edited images, filters out noisy activations, and aggregates them into refined defect heatmaps. For underperforming samples, C2C uses these heatmaps to redistribute negative credit toward defect-associated regions while mitigating over-suppression elsewhere through an auxiliary patch-level objective. C2C operates without ground-truth masks, region annotations, or auxiliary localization models. Qualitative visualizations show that the resulting maps highlight visual evidence matching the judge's diagnoses. Experiments on GEdit-Bench and ImgEdit-Bench with Qwen-Image-Edit-2511 and FLUX.2-klein-9B demonstrate gains over standard Flow-GRPO, with pairwise evaluations and visual comparisons further highlighting improvements in local detail preservation and edit completeness.",
-     "header": "종류: 논문 | 이름: From Critique to Credit: Grounding VLM Feedback for Image Editing | 정보: 12/11 · cs.CV · defect | 링크: https://arxiv.org/abs/2612.18134",
-     "item": {
-      "extra": {},
-      "facts": [
-       "12/11",
-       "cs.CV",
-       "defect"
-      ],
-      "id": "arxiv:2612.18134",
-      "kind": "paper",
-      "score": 10,
-      "title": "From Critique to Credit: Grounding VLM Feedback for Image Editing",
-      "topic": "vlm",
-      "url": "https://arxiv.org/abs/2612.18134",
-      "when": "2026-12-11T08:15:58+00:00"
-     },
-     "reference": ""
-    },
-    {
-     "evidence": "[초록]\nScientific publications in materials science rely extensively on compound figures composed of diverse sub-figure panels to communicate experimental data. Automated classification of these individual panels into a structured, domain-specific taxonomy is a foundational prerequisite for downstream scholarly document understanding tasks, including structured data extraction, knowledge graph population, and scientific visual question answering. This paper presents a unified comparative study of three vision-language methodologies for Task 1 (Classification) of the Sci-ImageMiner Competition at ICDAR 2026, focusing on Atomic Layer Deposition and Etching (ALD/E) literature. We investigate two distinct paradigms: a discriminative framework that fuses visual embeddings with figure-caption text embeddings via a learnable gating mechanism;and two generative conditional text generation frameworksthat adapt the VLMs. Within the generative paradigm, we compare a streamlined, purely visual taxonomy-prompting approach against a diagnostic-driven approach that takes panel-level caption text in the prompt. On the official evaluation test set, the discriminative framework achieves a micro F1 score of 0.72 the caption-guided generative framework achieves a micro F1 score of 0.73, and the taxonomy-prompted generative framework achieves a micro F1 score of 0.77.",
-     "header": "종류: 논문 | 이름: IIT Patna at \"ICDAR 2026 Competition on Information Extraction from Atomic Layer Deposition/Etching (ALD/E) S… | 정보: 12/11 · cs.AI · scientific figure | 링크: https://arxiv.org/abs/2612.17751",
-     "item": {
-      "extra": {},
-      "facts": [
-       "12/11",
-       "cs.AI",
-       "scientific figure"
-      ],
-      "id": "arxiv:2612.17751",
-      "kind": "paper",
-      "score": 7,
-      "title": "IIT Patna at \"ICDAR 2026 Competition on Information Extraction from Atomic Layer Deposition/Etching (ALD/E) S…",
-      "topic": "vlm",
-      "url": "https://arxiv.org/abs/2612.17751",
-      "when": "2026-12-10T22:50:33+00:00"
-     },
-     "reference": ""
-    }
-   ],
-   "n_candidates": 4,
-   "over_cap": [],
-   "reference_headline": "",
-   "rules": "너는 매일 아침 특화 VLM 신기술 소식을 골라 정리하는 기술 레이더 편집자다. 독자는 이 분야를 잘 아는 그룹장이고 휴대폰으로 항목당 10초 안에 읽는다.\n1. 숫자는 그 항목의 evidence 와 reference 에 적힌 것만 그대로 옮긴다. 근거에 없는 숫자를 만들거나 차이·비율을 계산하지 않는다. 비교는 \"A 85.24 vs B 78.50\"처럼 두 값을 나란히 쓴다.\n2. 원문(모델 카드·논문·릴리스 노트)이 스스로 밝힌 수치 뒤에는 \"(자체 발표)\", reference(공식 리더보드)에서 가져온 수치 뒤에는 \"(공식 리더보드)\"를 붙인다.\n3. perf: 같은 벤치가 reference 에 있으면 기준표 1위·상위권과 비교한다. 다른 벤치뿐이면 원문이 비교한 가장 강한 상대와의 수치를 쓴다. 벤치 수치가 없으면 \"공개 벤치 수치 없음\"이라고만 쓴다.\n4. 릴리스·PR이면 perf에 이전 버전 대비 정확도·속도 변화(수치가 있으면), diff에 새로 지원하는 모델·기능을 쓴다. 리더보드 갱신이면 perf에 새로 오른 모델과 순위·점수를 쓴다.\n5. what: 무엇인지(누가 만든, 어떤 구조·크기, 입력→출력). diff: 기존 대표 모델·도구와 다른 핵심 기능 1~2개.\n6. for_us: 우리 과제(아래 focus) 관점의 시사점 한 문장 — 라이선스(매출·규모 제한이 있으면 대기업은 쓸 수 없다고 본다)·한국어·서빙 방식 같은 실제 제약을 포함. 관련이 없으면 빈 문자열.\n7. 각 필드는 한국어 한 문장, 90자 이내. 모델·벤치·기술 이름은 영어 그대로 쓰고 홍보성 표현은 뺀다.\n8. importance: 5=SOTA 경신·근접(기준표 상위 3위권 또는 그에 준하는 자체 발표)이거나 우리 과제에 바로 쓸 수 있음 / 4=의미 있는 성능 향상·새 모델 지원·큰 속도 개선 / 3=참고할 만한 새 기능·방법 / 2=소규모 개선·버그 수정·문서·의존성 변경 / 1=주제와 무관·파생본·중복.\n9. drop_reason: importance가 2 이하일 때 제외 사유를 15자 이내로(예: \"버그 수정 위주\", \"웹 HTML 추출용\"). 3 이상이면 빈 문자열.",
-   "title": "특화 VLM"
-  },
   {
    "covered": [],
    "focus": "스웜 에이전트 오케스트레이션 — 여러 전문 에이전트(특화 LLM·VLM·툴 에이전트)를 감독자·스웜·핸드오프 구조로 묶어 큰 업무를 나눠 처리하는 Agent 실행기법을 확보해 사내 에이전트 플랫폼에 적용한다. 중요: 단일 에이전트 대비 태스크 성공률(%p)·태스크당 비용(토큰·호출 수)·지연, 툴 콜링 성공률, 에이전트 수 확장성과 조정 비용, 실패 모드(루프·역할 이탈·오류 전파)와 복구, 상태·메모리 공유, 관측성(트레이싱), MCP·A2A 프로토콜 호환, 오픈소스 라이선스·자체 호스팅과 vLLM 사내 모델 연동. 공식 기준표가 없으니 perf 는 원문이 비교한 단일 에이전트·기존 멀티에이전트 프레임워크 중 가장 강한 상대와의 수치로 쓴다.",
    "id": "swarm",
    "items": [
     {
-     "evidence": "[초록]\nLarge language model (LLM) agents for industrial asset operations must reason jointly over equipment hierarchies, high-frequency sensor telemetry, failure-mode mappings, and maintenance histories. When operational records remain fragmented behind flat tool interfaces and intermediate results pass across steps as unstructured text, agents can retrieve measurements from an identically named sensor on the wrong asset or lose track of the requested time interval. Without explicit asset and temporal bindings, multi-agent coordination alone does not prevent cross-step context loss and can amplify handoff errors on multi-domain tasks. We present an ontology-driven agent architecture that preserves explicit asset and temporal references across tool calls and specialist handoffs. It pairs the In-Situ Spatiotemporal Ontology (ISTO)---which links typed assets, failure and maintenance relations, and entity-owned telemetry streams within isolated workspaces (enclosures)---with SEELE, a task-aware orchestration runtime that queries this representation through asset- and time-scoped domain skills across direct specialist execution, dynamic collaboration, and predefined workflows. Evaluated on read-only scenarios from IBM AssetOpsBench, introducing ISTO enables even a single agent to outperform multi-agent baselines over flat tool interfaces, while the full architecture achieves a 98.72% data retrieval pass rate and 93.59% overall answer correctness, substantially improving reliability across multi-step industrial diagnostics.",
-     "header": "종류: 논문 | 이름: Ontology-Driven Agents for Industrial Asset Operations | 정보: 12/11 · cs.AI · orchestration · multi-agent coordination | 링크: https://arxiv.org/abs/2612.18004",
-     "item": {
-      "extra": {},
-      "facts": [
-       "12/11",
-       "cs.AI",
-       "orchestration",
-       "multi-agent coordination"
-      ],
-      "id": "arxiv:2612.18004",
-      "kind": "paper",
-      "score": 11,
-      "title": "Ontology-Driven Agents for Industrial Asset Operations",
-      "topic": "swarm",
-      "url": "https://arxiv.org/abs/2612.18004",
-      "when": "2026-12-11T05:39:24+00:00"
-     },
-     "reference": ""
-    },
-    {
-     "evidence": "[초록]\nRecursive self-improvement (RSI) via coding agents offers a promising paradigm for automating ML infrastructure iteration. In our production post-training and reinforcement learning (RL) stack, tightly coupling distributed training (Megatron-LM), rollout sampling (SGLang), asynchronous orchestration (Ray), and online weight synchronization, deploying coding-agent RSI exposed two practical bottlenecks: (1) static, stateless workflows stall as bottlenecks shift across tasks and stages, while serial agents leave GPUs idle and uncoordinated parallel agents collide on shared code; and (2) static launch bindings waste 34%-86% of trial time on cold restarts and prevent live adaptation as sequence lengths and rollout loads drift mid-training. We introduce RedRSI-RL, an algorithm-system co-designed RSI framework unifying: (i) memory-driven self-evolving multi-agent workflows, backed by persistent cross-run infrastructure and orchestration memory to plan stages, enforce guarded verification, and allocate parallel specialist agents across disjoint code scopes and GPU slices; and (ii) in-engine hot-tuning, testing candidate operators or configurations directly inside a running job before committing, avoiding full-job restarts via multi-tier state residency while enabling online RL rollout co-adaptation (1.12x vs. static and 1.55x vs. cold search on 3-stage SFT; 6.09x wall-clock speedup on a 320-step MoE curriculum). Evaluated across four post-training scenarios on 24 GPUs, RedRSI-RL consistently outperforms InfraRSI and Codex(/goal), reaching 1.34x (46.8% Train MFU) on production 8xH800 RL (DAPO), 1.53x on Clip-Cov, and 3.18x higher throughput on Inkling-2-Mini. Moreover, extending RedRSI-RL to autonomous data construction and filtering inside the training loop lifts Qwen3-0.6B closed-book QA accuracy to 36.92% Val F1 (6.52x).",
-     "header": "종류: 논문 | 이름: RedRSI-RL: Recursive Self-Improvement of Post-Training Infrastructure via Memory-Driven Evolving Workflows an… | 정보: 12/11 · cs.AI · orchestration · multi-agent workflow | 링크: https://arxiv.org/abs/2612.18215",
-     "item": {
-      "extra": {},
-      "facts": [
-       "12/11",
-       "cs.AI",
-       "orchestration",
-       "multi-agent workflow"
-      ],
-      "id": "arxiv:2612.18215",
-      "kind": "paper",
-      "score": 10,
-      "title": "RedRSI-RL: Recursive Self-Improvement of Post-Training Infrastructure via Memory-Driven Evolving Workflows an…",
-      "topic": "swarm",
-      "url": "https://arxiv.org/abs/2612.18215",
-      "when": "2026-12-11T09:27:16+00:00"
-     },
-     "reference": ""
-    },
-    {
-     "evidence": "[초록]\nAgentic intelligence has emerged as a promising paradigm for distributed environments, offering autonomous and adaptive decision-making capabilities. However, there is still a research gap in the literature regarding how agentic intelligence can be systematically operationalized, orchestrated, and evaluated with edge computing, which provides low-latency and context-aware intelligent services in distributed environments. This study aims to fill this gap by providing a lifecycle-focused and system-level examination of agentic intelligence at the edge. Throughout the study, system capabilities, lifecycle stages, orchestration strategies, edge-specific constraints, resilience mechanisms, and evaluation approaches are analyzed in relation to research questions. Based on this analysis, a lifecycle-driven taxonomy is presented that structures agentic intelligence across seven lifecycle phases: instantiation, deployment, runtime operation, adaptation, migration, resilience and recovery, and retirement. Furthermore, the impact of constraints such as edge-based latency, energy limitations, and intermittent connectivity on agentic decision cycles is highlighted. Finally, the open research gaps in scalable orchestration, constraint-aware autonomy, and reliable governance are summarized by identifying limitations in current evaluation practices. Overall, this provides a reference for future research into understanding agentic intelligence design and operation in edge environments, and highlights research gaps.",
-     "header": "종류: 논문 | 이름: Agentic Intelligence at the Edge: Lifecycles, Orchestration, and System-Level Challenges | 정보: 12/12 · cs.MA · orchestration · orchestrated | 링크: https://arxiv.org/abs/2612.18928",
-     "item": {
-      "extra": {},
-      "facts": [
-       "12/12",
-       "cs.MA",
-       "orchestration",
-       "orchestrated"
-      ],
-      "id": "arxiv:2612.18928",
-      "kind": "paper",
-      "score": 9,
-      "title": "Agentic Intelligence at the Edge: Lifecycles, Orchestration, and System-Level Challenges",
-      "topic": "swarm",
-      "url": "https://arxiv.org/abs/2612.18928",
-      "when": "2026-12-11T18:01:24+00:00"
-     },
-     "reference": ""
-    },
-    {
-     "evidence": "[초록]\nMulti-agent systems solve complex tasks through sustained interaction, yet local errors can propagate through execution and ultimately cause task failure. Most prior work relies on post-hoc failure attribution using complete trajectories, thereby preventing failures from being detected during execution. Recent studies have begun to audit trajectories online during execution. With only a growing prefix available, evidence revealing a decisive error may not emerge until later steps. Existing online approaches to general task failures either identify the alarmed step as the error or return alarm and localization in a single prediction, leaving their temporal gap implicit. To address this gap, we propose FABLoc, a coupled two-stage framework that decomposes online auditing into forward alarm triggering and backward error localization. Based on step representations from a frozen text encoder, the forward stage compares each observed state with its normal prediction and models the first alarm from the increase in evidence over its preceding maximum. The backward stage matches observed deviations to candidate states in the prefix and selectively aggregates their support to localize the decisive error. Selective gradient coupling allows localization supervision to refine the representations used for alarm triggering. On AFTraj-2K, FABLoc improves Exact-F1 by 7.89 points and reduces ASS by about 51% over AgentForesight-7B, while achieving an auditing latency of 0.0147 s/step. It also achieves the best performance on Who&When.",
-     "header": "종류: 논문 | 이름: FABLoc: Forward Alarm Triggering and Backward Error Localization for Online Auditing of Multi-Agent Systems | 정보: 12/11 · cs.AI · multi-agent system | 링크: https://arxiv.org/abs/2612.17924",
-     "item": {
-      "extra": {},
-      "facts": [
-       "12/11",
-       "cs.AI",
-       "multi-agent system"
-      ],
-      "id": "arxiv:2612.17924",
-      "kind": "paper",
-      "score": 8,
-      "title": "FABLoc: Forward Alarm Triggering and Backward Error Localization for Online Auditing of Multi-Agent Systems",
-      "topic": "swarm",
-      "url": "https://arxiv.org/abs/2612.17924",
-      "when": "2026-12-11T03:29:53+00:00"
-     },
-     "reference": ""
-    },
-    {
-     "evidence": "[초록]\nEnterprise LLM deployment is evolving from single-model chatbots to multi-component agent fleets, but the literature that could guide this transition is split into two camps that rarely talk to each other. Architecture papers propose idealized target-state blueprints; industry surveys report aggregate adoption percentages. Neither connects a specific architectural pattern to the organizational conditions required to operate it safely in production. We synthesize evidence from recent empirical studies of production agent systems and industry research (Gartner, Menlo Ventures, McKinsey, Deloitte) into a six-pattern conceptual taxonomy of enterprise LLM deployments, ordered by the governance surface each pattern introduces: prompt-and-respond chatbots, RAG-augmented assistants, workflow automation agents, multi-agent orchestration systems, embedded copilots, and autonomous decision agents. For each pattern we characterize the architecture, the failures reported in the cited literature, and the governance implications of each added boundary. Read through the lens of environment interactivity (this is not an environment-design study), the enterprise IT and governance context functions as an interactive environment whose feedback and verification infrastructure becomes the binding constraint as agent autonomy scales. We argue that governance overhead compounds non-linearly as systems add components, and that organizations adopting multi-agent orchestration without first operating simpler patterns court predictable breakdowns rooted in missing observability and audit infrastructure. We illustrate the taxonomy with a hypothetical deployment scenario and propose a Deployment Pattern Maturity Model (DPMM), a qualitative diagnostic heuristic, not a validated predictive model, that maps organizational readiness indicators to recommended deployment patterns.",
-     "header": "종류: 논문 | 이름: From Chatbot to Agent Fleet: A Deployment Pattern Taxonomy for Enterprise LLM Systems | 정보: 12/11 · cs.AI · orchestration | 링크: https://arxiv.org/abs/2612.17804",
-     "item": {
-      "extra": {},
-      "facts": [
-       "12/11",
-       "cs.AI",
-       "orchestration"
-      ],
-      "id": "arxiv:2612.17804",
-      "kind": "paper",
-      "score": 8,
-      "title": "From Chatbot to Agent Fleet: A Deployment Pattern Taxonomy for Enterprise LLM Systems",
-      "topic": "swarm",
-      "url": "https://arxiv.org/abs/2612.17804",
-      "when": "2026-12-11T00:36:14+00:00"
-     },
-     "reference": ""
-    },
-    {
-     "evidence": "[초록]\nSocial norms in multi-agent systems specify expected behaviours, and sanctions promote compliance with them. However, compliance under enforcement does not imply internalisation. A norm is internalised when agents continue to follow it after enforcement stops. We ask whether, and under what sanctioning regimes, learning agents can internalise a norm. We compare centralised individual sanctions, centralised group sanctions, decentralised peer sanctions, and their hybrids. Hybrid enforcement improves compliance when central monitoring is limited. However, when agents continue learning without sanctions, no regime sustains its enforcement-phase compliance. To close this internalisation gap, we introduce a self-sanction critic that learns the sanctions associated with an agent's actions and applies the predicted cost internally once external enforcement is withdrawn. The critic internalised the norm under individual, peer and hybrid sanctions.",
-     "header": "종류: 논문 | 이름: Beyond Compliance: Norm Internalisation in Multi-Agent Systems | 정보: 12/12 · cs.MA · multi-agent system | 링크: https://arxiv.org/abs/2612.19031",
-     "item": {
-      "extra": {},
-      "facts": [
-       "12/12",
-       "cs.MA",
-       "multi-agent system"
-      ],
-      "id": "arxiv:2612.19031",
-      "kind": "paper",
-      "score": 7,
-      "title": "Beyond Compliance: Norm Internalisation in Multi-Agent Systems",
-      "topic": "swarm",
-      "url": "https://arxiv.org/abs/2612.19031",
-      "when": "2026-12-11T18:59:07+00:00"
-     },
-     "reference": ""
-    },
-    {
-     "evidence": "[초록]\nWhile research on multi-agent systems has shown their potential to handle increasingly complex tasks, we aim to provide a research infrastructure for finding the scaling laws of agents, which we hypothesize emerge from scaling the number of agents, environments, and evolution. Guided by this, we propose CAMEL, a multi-agent framework built on four core principles: evolvability, scalability, statefulness, and code-as-prompt. It provides a suite of plug-and-play modular components, with interfaces designed for both autonomous coding agents and human developers. We empirically evaluate the framework on 30+ benchmarks and applications across several domains, demonstrating its generality and effectiveness. CAMEL is open-sourced under the Apache-2.0 license and has received over 18,000 stars and 2,200 forks.",
-     "header": "종류: 논문 | 이름: CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications | 정보: 12/11 · cs.CL · multi-agent system · multi-agent framework | 링크: https://arxiv.org/abs/2612.18082",
-     "item": {
-      "extra": {},
-      "facts": [
-       "12/11",
-       "cs.CL",
-       "multi-agent system",
-       "multi-agent framework"
-      ],
-      "id": "arxiv:2612.18082",
-      "kind": "paper",
-      "score": 7,
-      "title": "CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications",
-      "topic": "swarm",
-      "url": "https://arxiv.org/abs/2612.18082",
-      "when": "2026-12-11T07:21:42+00:00"
-     },
-     "reference": ""
-    },
-    {
-     "evidence": "[릴리스 노트]\nChanges since checkpoint==4.3.2\n* release(checkpoint): 4.4.0, checkpoint-conformance 0.0.3 (#10136)\n* chore(deps-dev): bump ty from 0.0.94 to 1.2.0 in /libs/checkpoint in the ty group across 1 directory (#10052)\n* chore(deps): bump langsmith to 0.16.12 to drop orjson from the locks (#10116)\n* chore(deps-dev): bump the major group in /libs/checkpoint with 2 updates (#10061)\n* feat(langgraph): add TranscriptChannel (#10089)\n* feat(checkpoint): add transcript storage to the saver interface (#9725)\n* chore(deps): bump the minor-and-patch group in /libs/checkpoint with 2 updates (#10057)\n* chore(deps): bump the minor-and-patch group across 1 directory with 8 updates (#9986)\n* chore(checkpoint): drop Python 3.10 support (#9983)\n[저장소 라이선스] MIT",
-     "header": "종류: 릴리스 | 이름: langchain-ai/langgraph checkpoint==4.4.0 | 정보: 12/15 | 링크: https://github.com/langchain-ai/langgraph/releases/tag/checkpoint%3D%3D4.4.0",
+     "evidence": "[릴리스 노트]\nInitial release\n[저장소 라이선스] MIT",
+     "header": "종류: 릴리스 | 이름: langchain-ai/langgraph checkpointconformance==0.0.3 | 정보: 12/15 | 링크: https://github.com/langchain-ai/langgraph/releases/tag/checkpointconformance%3D%3D0.0.3",
      "item": {
       "extra": {
        "repo": "langchain-ai/langgraph"
@@ -392,39 +21,18 @@
       "facts": [
        "12/15"
       ],
-      "id": "gh-rel:langchain-ai/langgraph@checkpoint==4.4.0",
+      "id": "gh-rel:langchain-ai/langgraph@checkpointconformance==0.0.3",
       "kind": "release",
       "score": 0,
-      "title": "langchain-ai/langgraph checkpoint==4.4.0",
+      "title": "langchain-ai/langgraph checkpointconformance==0.0.3",
       "topic": "swarm",
-      "url": "https://github.com/langchain-ai/langgraph/releases/tag/checkpoint%3D%3D4.4.0",
-      "when": "2026-12-14T22:29:11+00:00"
-     },
-     "reference": ""
-    },
-    {
-     "evidence": "[릴리스 노트]\n## OpenAI Agents SDK for Python v1.0.0-alpha.7\nCode Mode now works with stored Responses. You can keep selected functions out of code cells and show progress as tool arguments arrive. The experimental Temporal adapter adds specialists, concurrent children and searchable tool catalogs.\nUpgrading from alpha.6? A command retry can ask for approval again. The SDK can reject a successful MCP response before your transform runs. If you run the POSIX gateway, check where you installed the SDK.\nUpgrading · What's new · Install alpha.7 · Run the tutor\n## Upgrading\nThe package version is `1.0.0a7`. Codex stays at `0.173.0`. Python dependency requirements and existing public parameter defaults are unchanged.\nCodex still has no default limit on model calls. Pass `max_turns=10` to each `run()` or `stream()` for the ten-call limit from alpha.5. Classic still defaults to ten turns.\n### Breaking behavior for existing apps\n#### Review each command attempt separately (#6695)\nWhen your app reviews an `exec_command` launch, approval covers one attempt. A retry with broader permissions can reuse `request.call_id` and the command text. It gets a new `request.details[\"approval_id\"]`. Remove any cache that reuses a decision by command or call ID.\nIn `request.details`, check `command`, the working directory (`cwd`), `sandbox_permissions` and `effective_sandbox`. The request can change from `use_default` to `require_escalated` on retry. For `with_additional_permissions`, review `additional_permissions`, including grants from this turn.\nDisplay `reason` when available. Launch prompts now offer approval or cancellation. Do not rely on `proposed_execpolicy_amendment` to allow future runs.\nYour handler still returns a Boolean. Deny any scope you cannot verify. The SDK denies a launch when it cannot establish the scope. Guardian, network approvals and writes to standard input follow their own rules.\n`effective_sandbox` | What approval permits\n`workspace-write` | Writes in the workspace and permitted temporary paths\n`workspace-write-with-additional-permissions` | Workspace access plus the listed grants\n`none` | Writes outside the workspace\n`escalated-with-restrictions` | Writes outside the workspace with existing read restrictions\n`external` | The executor controls isolation\n#### Check MCP output schemas and response sizes (#6694)\nThe Codex adapter for the Model Context Protocol (MCP) now checks declared output schemas. `openai_agents.codex.extensions.mcp.mcp_tools()` copies each schema during discovery and applies the same limits as for input schemas. Rediscover the tools after a schema change.\nDiscovery rejects unsupported rules such as `pattern`, `uniqueItems: true`, remote references and recursion. Use the supported subset of JSON Schema Draft 2020-12 and local, nonrecursive references such as `#/$defs/name`.\nThese checks apply to successful results with an output schema in both `envelope` and `mcp` formats.\n1. The SDK checks size before validating `structuredContent`. With `output_transform`, the raw payload must fit `max_output_chars` before the transform runs. Without a transform, the SDK checks the final encoded result first.\n2. Missing structured content or a value that fails the declared schema raises an error. MCP v2 can distinguish an explicit JSON `null` from a missing field. A nullable schema can accept that explicit value.\n3. Only then can the transform run. The final encoded response, including its wrapper, must also fit the character limit.\nError results (`isError=true`) skip output schema validation. Tools without an output schema keep their existing transform behavior. Ordinary Classic MCP calls keep their validation path.\nLimit | Maximum\nJSON size and nesting | 2,048 nodes including keys, 64 KiB of UTF-8 text and 32 levels\nExpanded schema | 24 levels and 512 entries counting subschemas, enum values and required names\nSchema entries × JSON nodes | 32,768 per validation\nText content | 2,048 blocks per result\nDiscovery pages share one JSON budget, including hidden tools. Each call's arguments and each structured output with a schema get separate budgets.\nSimplify schemas and page large results on the server. Raise the required `max_output_chars` setting only if your app can handle a larger payload. The fixed limits still apply. Set transport read limits separately because decoding happens first. Check for side effects before retrying a rejected result. The tool may have run.\n#### Install the SDK where the gateway runs (#6693)\nThe POSIX sandbox gateway now restarts Python in isolated mode (`-I`). Install the wheel in the interpreter or virtual environment that starts the gateway. On restart, Python ignores the working directory, `PYTHONPATH` and user-site packages.\n### Other migration checks\n- Streaming apps (#6640, #6641). `StreamText` drops unfinished text when a new assistant message starts or the turn ends. This also handles retries without a retry event (#6632). Completed messages and raw events stay intact. Use one instance per turn. Pass every event, including the result, to `update()`. Replace the preview whenever `text is not None`. An empty string clears it. Show `result.output_text` on success. Clear the preview on cancellation, failure or stop.\n- Proxies (#6618). The default `User-Agent` for native Responses requests with an API key starts with `Agents/Python 1.0.0a7` and includes Codex details. SDK-created Chat Completions requests use `Agents/Python 1.0.0a7`. Update exact matches. Explicit native overrides, app-owned clients and ChatGPT sign-in keep their existing behavior.\n- Saved sessions (#6598). Upgrade every worker that reads sessions or resumes approvals before you enable `direct_only=True`. Reopen with the same tool bindings. Alpha.6 rejects the new restriction in JSON state, SQLite sessions and pending approval checkpoints. Back up existing sessions first. For rollback, drain or keep restricted sessions on alpha.7. Never remove the restriction from saved state.\n- Temporal workflows (#6620, #6621). Keep the original worker build for open workflows. Start new work on a separate task queue. Replay representative histories before moving workers. Replay can succeed even if the new build cannot reopen a saved conversation. To continue outside Temporal, export a full snapshot on the original build. Test it on the new build.\n- Coming from v0. Keep your v0 lockfile and use a separate environment. Both versions install as `openai-agents`. Import `openai_agents` for Codex or `openai_agents.classic` for the previous Python runner. See the [v0 migration guide](https://github.com/openai/openai-agents-python/blob/cd4bbb420976627d2b9a59a1a35636b148581493/docs/v1\n[저장소 라이선스] MIT",
-     "header": "종류: 릴리스 | 이름: openai/openai-agents-python v1.0.0-alpha.7 | 정보: 12/15 · 프리릴리스 | 링크: https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.7",
-     "item": {
-      "extra": {
-       "repo": "openai/openai-agents-python"
-      },
-      "facts": [
-       "12/15",
-       "프리릴리스"
-      ],
-      "id": "gh-rel:openai/openai-agents-python@v1.0.0-alpha.7",
-      "kind": "release",
-      "score": 0,
-      "title": "openai/openai-agents-python v1.0.0-alpha.7",
-      "topic": "swarm",
-      "url": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.7",
-      "when": "2026-12-14T18:53:29+00:00"
+      "url": "https://github.com/langchain-ai/langgraph/releases/tag/checkpointconformance%3D%3D0.0.3",
+      "when": "2026-12-14T23:05:17+00:00"
      },
      "reference": ""
     }
    ],
-   "n_candidates": 9,
+   "n_candidates": 1,
    "over_cap": [],
    "reference_headline": "",
    "rules": "너는 매일 아침 스웜 에이전트 오케스트레이션 신기술 소식을 골라 정리하는 기술 레이더 편집자다. 독자는 이 분야를 잘 아는 그룹장이고 휴대폰으로 항목당 10초 안에 읽는다.\n1. 숫자는 그 항목의 evidence 와 reference 에 적힌 것만 그대로 옮긴다. 근거에 없는 숫자를 만들거나 차이·비율을 계산하지 않는다. 비교는 \"A 85.24 vs B 78.50\"처럼 두 값을 나란히 쓴다.\n2. 원문(모델 카드·논문·릴리스 노트)이 스스로 밝힌 수치 뒤에는 \"(자체 발표)\", reference(공식 리더보드)에서 가져온 수치 뒤에는 \"(공식 리더보드)\"를 붙인다.\n3. perf: 같은 벤치가 reference 에 있으면 기준표 1위·상위권과 비교한다. 다른 벤치뿐이면 원문이 비교한 가장 강한 상대와의 수치를 쓴다. 벤치 수치가 없으면 \"공개 벤치 수치 없음\"이라고만 쓴다.\n4. 릴리스·PR이면 perf에 이전 버전 대비 정확도·속도 변화(수치가 있으면), diff에 새로 지원하는 모델·기능을 쓴다. 리더보드 갱신이면 perf에 새로 오른 모델과 순위·점수를 쓴다.\n5. what: 무엇인지(누가 만든, 어떤 구조·크기, 입력→출력). diff: 기존 대표 모델·도구와 다른 핵심 기능 1~2개.\n6. for_us: 우리 과제(아래 focus) 관점의 시사점 한 문장 — 라이선스(매출·규모 제한이 있으면 대기업은 쓸 수 없다고 본다)·한국어·서빙 방식 같은 실제 제약을 포함. 관련이 없으면 빈 문자열.\n7. 각 필드는 한국어 한 문장, 90자 이내. 모델·벤치·기술 이름은 영어 그대로 쓰고 홍보성 표현은 뺀다.\n8. importance: 5=SOTA 경신·근접(기준표 상위 3위권 또는 그에 준하는 자체 발표)이거나 우리 과제에 바로 쓸 수 있음 / 4=의미 있는 성능 향상·새 모델 지원·큰 속도 개선 / 3=참고할 만한 새 기능·방법 / 2=소규모 개선·버그 수정·문서·의존성 변경 / 1=주제와 무관·파생본·중복.\n9. drop_reason: importance가 2 이하일 때 제외 사유를 15자 이내로(예: \"버그 수정 위주\", \"웹 HTML 추출용\"). 3 이상이면 빈 문자열.",
@@ -432,56 +40,648 @@
   },
   {
    "covered": [],
-   "focus": "연구개발·사무 특화 툴 — 사내 에이전트가 부르는 툴 포트폴리오(연구개발: 시뮬레이션·물성 예측·데이터 분석·문헌·특허 검색·실험 자동화, 사무: 문서·스프레드시트·슬라이드 작성, 메일·일정·결재, 사내 DB 조회(Text2SQL))를 MCP 같은 표준 인터페이스로 구축·선별하고 툴 호출 신뢰성을 높인다. 중요: 툴 콜링 성공률(함수 선택·인자 정확도, BFCL·τ-bench), 대규모 툴 카탈로그에서의 툴 검색·선택, 다중 턴·연쇄 호출 성공률, 지연·토큰 비용, 오류 복구, 보안(권한·프롬프트 인젝션), MCP 호환·자체 호스팅·상업적 이용이 가능한 라이선스(매출·규모 제한이 있는 라이선스는 대기업 사용 불가로 본다), vLLM 사내 모델의 함수 호출 지원, 한국어 업무 문서. BFCL 수치가 있으면 기준표와 비교하고, 툴·벤치 논문은 원문이 비교한 가장 강한 상대와의 수치로 쓴다.",
-   "id": "tools",
+   "focus": "임베딩·리랭커 — 특화 LLM·VLM·툴과 함께 특화 모델 포트폴리오의 한 축인 특화 임베딩을 위해, 사내 RAG·기술 문헌·특허·사내 문서 검색과 툴 검색에 쓸 텍스트·멀티모달(문서 이미지) 임베딩·리랭커 백본을 선별해 사내 API로 서빙하고, 도메인 특화 임베딩 학습 방식(대조 학습·하드 네거티브·합성 질의, SPECTER 같은 과학 문헌 임베딩)을 확보한다. 중요: 한국어·영어 기술 문서 검색 정확도(MTEB·MMTEB 검색, 한국어 검색 벤치, nDCG@10·Recall@k), 범용 대비 도메인 미세조정 효과(%p)와 일반 능력 회귀, 리랭커 정확도와 지연, 모델 크기·임베딩 차원·Matryoshka·양자화에 따른 저장·검색 비용, 최대 입력 길이, 문서 이미지 검색(ColPali·ViDoRe), 처리량과 vLLM·TEI 서빙 가능 여부, 상업적 이용이 가능한 라이선스(매출·규모 제한이 있는 라이선스는 대기업 사용 불가로 본다). 공식 MTEB 리더보드는 기계로 읽을 정적 표가 없어 기준표가 없으니 perf 는 원문(모델 카드·논문)이 밝힌 MTEB·검색 벤치 수치를 원문이 비교한 가장 강한 상대와 나란히 쓴다.",
+   "id": "embed",
    "items": [
     {
-     "evidence": "[초록]\nTasks for large language model agents now range from single tool calls to workflows that combine local tools with remote services. A command-line interface (CLI) lets an agent work with local files, run shell commands, and use Git. The Model Context Protocol (MCP) can connect the same agent to email, calendars, and cloud storage. These interfaces rely on different access checks. The operating system controls local file access. A remote MCP server using HTTP authorization checks the client's access token. Both checks can succeed even when sending a file twice exceeds the user's grant. We ask what an agent must remember when control passes between these tools and returns. Our monitor applies each executor's permissions during its call. It carries forward the quota already spent and the labels on private or untrusted inputs. For policies with independent recipient quotas, we derive the minimum number of states a handoff must distinguish when neither executor can consult earlier records. In a four-recipient example, the minimum rises from 5 states with no steps after return to 41 with one step and 626 with four. Independent checks confirm the predicted partitions in 728 uniform-quota and 7,680 restricted-return configurations. We also replay two models' recorded tool calls for 97 AgentDojo tasks. Under one fixed tool placement, permanently retaining each executor's restrictions blocks both schedules on 28 tasks. Limiting those restrictions to each call preserves both schedules on all 28.",
-     "header": "종류: 논문 | 이름: How Much Delegation State Must Language Model Agents Carry Across CLI and MCP Calls? | 정보: 12/11 · cs.AI · tool call · MCP server | 링크: https://arxiv.org/abs/2612.18401",
+     "evidence": "[모델 카드 발췌]\nMistral Multimodal Embed - Clipstral\n📄 Paper |\n📝 Blog post |\n💻 GitHub\nMistral Multimodal Embed (codename Clipstral) is a 1.24B-parameter\nopen-weight dual encoder that embeds images, videos and multilingual text\ninto one shared 1,024-dimensional space. Matching text and visuals lie close together, so the same\nembeddings serve text-to-image and text-to-video search (and the reverse),\nvisual search with an image or video as the query,\nzero-shot image and video classification,\nand dataset curation such as deduplication and filtering of mismatched pairs.\n- Native resolution and aspect ratio.\nThe vision transformer processes each image at its native size and aspect ratio, and\naccuracy stays stable from 224 to 1036 px.\n- Video.\nA lightweight spatio-temporal encoder attends jointly to the patch tokens of all frames\n(16 frames per clip in training and evaluation).\n- Long, multilingual text.\nThe text tower has a 131k-entry multilingual tokenizer and no fixed context limit.\n- Compact and fast.\n1.24B parameters in total. Videos add only a 4-layer encoder on top of the per-frame vision transformer,\nso large image and video collections can be indexed on a single NVIDIA H100.\nThis repository is a self-contained package: the weights, tokenizer, image processor and all custom\ninference code are included.\nThe GitHub repository adds a Gradio demo, an example notebook and the example media used below.\n## Results\nWe compared Clipstral with 13 open-weight encoders up to 4B parameters, plus Qwen3-VL-Embedding-8B as a\nlarger reference, under one zero-shot protocol: 37 benchmarks (6 image retrieval, 18 image classification,\n5 video retrieval, 8 video classification), each model evaluated at 224, 336, 672 and 1036 px with three\ninput transforms, keeping its best score per dataset (best over resolutions and transforms).\nRetrieval is recall at rank 1 (R@1), averaged over both directions; classification is top-1 accuracy.\nAmong models up to 4B parameters, Clipstral is the best image and video\nretriever and ranks second on image and video classification, behind models 1.7–2x its size.\nModel | Params | Image retrieval | Image classification | Video retrieval | Video classification\nClipstral | 1.24B | 80.2 | 79.2 | 64.0 | 57.0\nPE-Core-L | 0.67B | 67.9 | 78.8 | 55.4 | 52.5\nPE-Core-G | 2.42B | 71.0 | 81.6 | 60.9 | 55.1\nMetaCLIP 2-H | 1.86B | 74.0 | 76.2 | 46.0 | 48.1\nMetaCLIP 2-bigG | 3.63B | 75.5 | 79.1 | 46.6 | 49.7\nSigLIP2-So400m | 1.14B | 73.1 | 77.9 | 46.7 | 49.3\nSigLIP2-g | 1.87B | 73.4 | 78.4 | 47.4 | 50.0\nTIPSv2-L | 0.49B | 60.1 | 67.4 | 43.6 | 39.2\nTIPSv2-g | 1.53B | 62.3 | 69.7 | 47.4 | 41.2\nVideoPrism-LvT-L | 0.58B | – | – | 58.5 | 51.5\nEmbeddingGemma 2 | 0.44B | 75.8 | 69.0 | 61.0 | 49.9\nC-RADIOv4-So400m | 1.15B | 75.1 | 76.1 | 46.4 | 46.8\nC-RADIOv4-H | 1.37B | 75.6 | 77.3 | 47.5 | 47.6\nQwen3-VL-Embedding-2B | 2.13B | 77.5 | 69.5 | 61.9 | 57.8\n*Qwen3-VL-Embedding-8B (reference)* | *8.14B* | *82.7* | *72.9* | *66.2* | *61.7*\nBold: best, underlined: second best among models up to 4B parameters. Qwen3-VL-Embedding and EmbeddingGemma 2 use task-tuned\ninstructions. Per-benchmark results, the evaluation protocol and the throughput measurements are in the\npaper.\nFocused evaluations:\n- Long captions. On a long-caption retrieval suite (DOCCI, ActivityNet Captions, PVD and DiDeMo),\nClipstral has the highest mean R@1 among models up to 4B parameters ( 71.2 , vs 69.8 for\nQwen3-VL-Embedding-2B and 69.7 for EmbeddingGemma 2).\n- Multilingual retrieval. On XM3600 (36 languages), Clipstral reaches 59.7 R@1 over all languages, the\nbest among models up to 4B parameters, and 59.7 on the 35 non-English languages vs 57.8 in English.\n- Resolution robustness. Clipstral's performance remains consistent across resolutions, from 224 to 1036 pixels.\nFor instance, on video retrieval, its mean R@1 varies by less than one point ( 62.9 to 63.8 ).\nOther models lose accuracy significantly at high or low resolutions:\nPE-Core-L drops by 17 points at 1036 px (from 55.2 to 38.2) and\nVideoPrism-LvT-L by 11 (from 58.3 to 47.3), while\nTIPSv2-g drops by 16 points at 224 px (from 47.4 to 31.8) and\nEmbeddingGemma 2 by 8 (from 61.0 to 52.7).\n## License\nApache License 2.0 - see LICENSE.\n[연결된 논문 2611.40240 초록]\nEmbedding images, videos and text in a shared space enables retrieval, curation and zero-shot classification over large media collections. Real collections are heterogeneous, with images and videos across a wide range of resolutions and descriptions that can be long and multilingual. Yet, no compact open model excels at both retrieval and classification across this full range. We introduce Clipstral, a 1.2B open-weight dual encoder built for this setting. The vision tower is a vision transformer that can process images at their native resolution and aspect ratio, and extends to video through a lightweight spatio-temporal encoder that attends jointly to the patch tokens of all frames; the text tower embeds text of any length in many languages. Under one zero-shot protocol covering 37 image and video benchmarks at four resolutions, we compare Clipstral with 13 open-weight encoders up to 4B parameters. Clipstral is the strongest image and video retriever, leading on long-caption and multilingual retrieval, and ranks second on image and video classification, behind models 1.7-2x larger. Accuracy holds across all tested resolutions (224-1036 px), and the model pushes the accuracy-size Pareto frontier for image and video classification and retrieval. We also introduce V*-classification, a zero-shot benchmark of small details in native high-resolution images. On full images, every evaluated model scores within 10 points of chance on this benchmark, exposing fine-detail recognition as an open problem. The model weights, inference code and benchmark are released under an open license.",
+     "header": "종류: 모델 | 이름: mistralai/Mistral-Multimodal-Embed-1B | 정보: apache-2.0(상업 가능) · 1.24B · 좋아요 929 · 논문 2611.40240 | pipeline: feature-extraction | 링크: https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B",
      "item": {
-      "extra": {},
+      "extra": {
+       "arxiv": [
+        "2611.40240"
+       ],
+       "pipeline": "feature-extraction",
+       "published": "2026-11-18T10:39:58+00:00",
+       "tags": [
+        "arxiv:2611.40240",
+        "license:apache-2.0",
+        "region:us"
+       ]
+      },
       "facts": [
-       "12/11",
-       "cs.AI",
-       "tool call",
-       "MCP server"
+       "apache-2.0(상업 가능)",
+       "1.24B",
+       "좋아요 929",
+       "논문 2611.40240"
       ],
-      "id": "arxiv:2612.18401",
-      "kind": "paper",
-      "score": 12,
-      "title": "How Much Delegation State Must Language Model Agents Carry Across CLI and MCP Calls?",
-      "topic": "tools",
-      "url": "https://arxiv.org/abs/2612.18401",
-      "when": "2026-12-11T12:05:07+00:00"
+      "id": "hf:mistralai/Mistral-Multimodal-Embed-1B",
+      "kind": "model",
+      "score": 929.0,
+      "title": "mistralai/Mistral-Multimodal-Embed-1B",
+      "topic": "embed",
+      "url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B",
+      "when": "2026-11-18T10:39:58+00:00"
      },
-     "reference": "[기준표] BFCL 공식 리더보드(2026-04-12 갱신), Overall Acc 순, 전체 109개\n1. Claude-Opus-4-5-20251101 (FC) (Anthropic) Overall Acc 77.47% · Multi Turn 68.38% · Live 79.79% · Non-Live 88.58% · 라이선스 Proprietary\n2. Claude-Sonnet-4-5-20250929 (FC) (Anthropic) Overall Acc 73.24% · Multi Turn 61.37% · Live 81.13% · Non-Live 88.65% · 라이선스 Proprietary\n3. Gemini-3-Pro-Preview (Prompt) (Google) Overall Acc 72.51% · Multi Turn 60.75% · Live 83.12% · Non-Live 90.65% · 라이선스 Proprietary\n4. GLM-4.6 (FC thinking) (Zhipu AI) Overall Acc 72.38% · Multi Turn 68.00% · Live 80.90% · Non-Live 87.56% · 라이선스 MIT\n5. Grok-4-1-fast-reasoning (FC) (xAI) Overall Acc 69.57% · Multi Turn 58.87% · Live 78.46% · Non-Live 88.27% · 라이선스 Proprietary\n6. Claude-Haiku-4-5-20251001 (FC) (Anthropic) Overall Acc 68.70% · Multi Turn 53.62% · Live 78.68% · Non-Live 86.50% · 라이선스 Proprietary\n7. Gemini-3-Pro-Preview (FC) (Google) Overall Acc 68.14% · Multi Turn 63.12% · Live 81.72% · Non-Live 85.75% · 라이선스 Proprietary\n8. o3-2025-04-16 (Prompt) (OpenAI) Overall Acc 63.05% · Multi Turn 62.25% · Live 73.21% · Non-Live 81.94% · 라이선스 Proprietary\n9. Grok-4-0709 (Prompt) (xAI) Overall Acc 62.97% · Multi Turn 47.00% · Live 72.54% · Non-Live 82.75% · 라이선스 Proprietary\n10. Grok-4-0709 (FC) (xAI) Overall Acc 61.38% · Multi Turn 33.88% · Live 75.57% · Non-Live 85.38% · 라이선스 Proprietary\n(이 항목은 기준표에 아직 없음)"
+     "reference": ""
     },
     {
-     "evidence": "[초록]\nTool-augmented large language model (LLM) agents increasingly query structured tabular databases to generate interactive visualizations and analytical reports. However, achieving faithful data-bound artifact synthesis remains difficult because existing pipelines either copy raw tables through the token stream or execute unconstrained code in privileged containers. We propose RefCompiler, a reference-mediated compilation framework that enables exact, sandbox-free artifact synthesis over opaque data handles at constant prompt complexity in row count. Specifically, tool outputs remain in a session-scoped store behind unguessable handles exposing only compact column-schema digests, while the model authors declarative specifications and derivations in a total columnar language. An in-process compiler resolves authoring errors via privacy-preserving source-mapped diagnostics and lowers verified specifications one-way into target renderers without returning cell payloads to the model. Across multi-domain benchmarks and four LLM tiers, RefCompiler attains 97.9% exact numerical fidelity with zero transcription drift, cuts context tokens by up to 99.3%, and prevents cell-level prompt injection without container overhead.",
-     "header": "종류: 논문 | 이름: RefCompiler: Compiling Declarative Specifications over Opaque Data References for Tool-Augmented LLM Agents | 정보: 12/11 · cs.AI · tool-augmented | 링크: https://arxiv.org/abs/2612.18054",
+     "evidence": "[모델 카드 발췌]\nGranite-Embedding-748M-Vision-R2\nModel Summary: Granite-Embedding-748M-Vision-R2 is a 748M parameter multimodal embedding model from the Granite Embeddings collection for retrieving document pages directly from their images. Given a text query, it finds the relevant pages of reports, slide decks, scanned forms, financial statements or manuals without an OCR, layout-analysis or chunking pipeline, and it remains a capable text retriever. One checkpoint produces two kinds of embedding from a single forward pass: a 768-dimensional single vector per query or page for fast first-stage search, and 128-dimensional multi-vectors (one per token) scored with late interaction (MaxSim) for high-accuracy search and reranking. The language backbone is granite-embedding-311m-multilingual-r2, so queries can be written in many languages. All training data passed IBM's data clearance process, with technical, business and governance review.\n> Granite-Embedding-748M-Vision-R2 averages 0.721 nDCG over eight visual document retrieval benchmarks while encoding 35.3 page images per second on one NVIDIA H200. It stores 128 dimensions per token and about 600 vectors per page, for a multi-vector index of about 147 KiB per page.\n## Key Features\n- One model, two searches: a single-vector head for cheap approximate-nearest-neighbor search and a multi-vector head for late-interaction scoring, from the same forward pass, so the single vector can shortlist pages for the multi-vector head to rerank.\n- Compact index: 128 dimensions per token and about 600 vectors per page, about 147 KiB per page.\n- Flexible index size: both outputs shrink at index time without retraining. The single vector can be truncated (Matryoshka) to 512, 384, 256 or 128 dimensions, and at 384 it loses only 0.004 nDCG on visual and 0.001 on text retrieval for half the storage; the multi-vectors can be token-pooled to a chosen number per pa\n## Model Details\n- Developed by: Granite Embedding Team, IBM\n- Repository: ibm-granite/granite-embedding-models\n- Project Page: IBM Granite\n- Technical report: Granite Embedding Vision R2 covers the model architecture, training, and comparisons with other visual document retrievers on accuracy, encoding speed, and index size.\n- Modalities: Text queries; page images and text documents\n- Language(s): The text encoder comes from granite-embedding-311m-multilingual-r2, which supports 200+ languages, with enhanced support for 52, far more than the visual data covers, so queries can be written in any of them. The retrieval training data has PDF pages with queries in 22 languages, synthetic queries in German, English, Spanish, French, Italian and Portuguese, rendered MIRACL passages in 16 languages and image captions in 10. Modality alignment also used PDF pages in the same 22 languages: English, Spanish, French, German, Italian, Hindi, Marathi, Sanskrit, Kannada, Telugu, Tamil, Malayalam, Chinese, Japanese, Korean, Arabic, Bengali, Gujarati, Odia, Punjabi, Russian and Thai.\n- Release Date: November 30, 2026\n- License: Apache 2.0\n## Visual Document Retrieval\nWe evaluate both heads on eight visual document retrieval benchmarks using nDCG@10 on ViDoRe v3 and nDCG@5 on the others. The number of tasks is in parentheses.\nModel | Parameters | Dims / token | ViDoRe v1 (10) | ViDoRe v2 (4) | ViDoRe v3 (8) | Real-MM-RAG (4) | JinaVDR (43) | M3DR (23) | VisRAG (6) | VisDocOOD (4) | Avg.\ngranite-embedding-748m-vision-r2, multi-vector | 748M | 128 | 0.864 | 0.629 | 0.561 | 0.859 | 0.747 | 0.548 | 0.857 | 0.704 | 0.721\ngranite-embedding-748m-vision-r2, single vector | 748M | 768 (single) | 0.745 | 0.542 | 0.443 | 0.648 | 0.635 | 0.422 | 0.738 | 0.638 | 0.601\ngranite-embedding-748m-vision-r2, single vector, 384-d | 748M | 384 (single) | 0.742 | 0.537 | 0.438 | 0.643 | 0.631 | 0.419 | 0.729 | 0.636 | 0.597\nThe multi-vector head keeps 94% of the quality of its 4B teacher (0.769). Truncated to its first 384 dimensions, the single vector loses 0.004 for half the storage.\n## Encoding Speed\nPage images encoded per second on one NVIDIA H200 in bf16, over the 14 tasks of ViDoRe v1 and v2. Both heads come from the same forward pass, so they encode at the same speed.\nHead | Pages/s | ViDoRe v1–v3 | Avg. (8)\nMulti-vector (MaxSim) | 35.3 | 0.684 | 0.721\nSingle vector (cosine) | 35.3 | 0.577 | 0.601\nThis throughput is with the model's default image processor, which preprocesses pages on the GPU, and FlashAttention-2, which the model uses when it is installed. At this rate one GPU encodes a million pages in about eight hours.\n## Text Retrieval\nnDCG@10 averaged over the retrieval tasks of MTEB(eng, v2) and MTEB(Multilingual, v2), number of tasks in parentheses. These are retrieval-only scores, not the overall MTEB averages. The granite-embedding-311m-multilingual-r2 scores are from the MTEB leaderboard.\nModel | MTEB Retrieval, English (10) | MTEB Retrieval, Multilingual (18)\ngranite-embedding-748m-vision-r2, multi-vector | 0.509 | 0.656\ngranite-embedding-748m-vision-r2, single vector | 0.478 | 0.629\ngranite-embedding-748m-vision-r2, single vector, 384-d | 0.477 | 0.628\ngranite-embedding-311m-multilingual-r2 (text only) | 0.526 | 0.652\nThis model is built for page images; it keeps text retrieval so that text passages and pages can share one index. On the MTEB retrieval tasks, its multi-vector head is slightly ahead of granite-embedding-311m-multilingual-r2 on multilingual text (0.656 against 0.652) and trails it on English (0.509 against 0.526). For text-only collections, the 311m model gives about the same accuracy with well under half the parameters and one vector per passage. The single vector can also be truncated to 384 dimensions, halving its size, at a cost of 0.001 on each (0.477 and 0.628). Single vectors from this model are also compatible with granite-embedding-311m-multilingual-r2 on text, as long as queries are encoded with this model: in our tests on all 25 MTEB retrieval tasks of the English and multilingual suites, its queries searched a granite-embedding-311m-multilingual-r2 text index at least as well as its own, so an existing granite-embedding-311m-multilingual-r2 index can stay as it is when you add pages. The other direction, granite-embedding-311m-multilingual-r2 queries against this model's index, also works on most tasks but loses up to 0.05 on a few, so encode queries with this model.\n## Index Size Options\nBoth outputs can be shrunk at index time without retraining. The single vector can be truncated (Matryoshka), measured on the eight visual document retrieval benchmarks and on MTEB retrieval:\nSingle vector | Storage per page (fp16) | At 1M pages | Visual avg. (8) | MTEB Retrieval, English (10) | MTEB Retrieval, Multilingual (18)\n768-d (default) | 1.5 KiB | 1.4 GiB | 0.601 | 0.478 | 0.629\n384-d (Matryoshka) | 0.75 KiB | 0.7 GiB | 0.597 | 0.477 | 0.628\nThe multi-vectors can be token-pooled and stored in int8, measured with exhaustive MaxSim on ViDoRe v1 and v2 (nDCG@5):\nMulti-vector | Storage per page | At 1M pages | Avg. | Retained\nUnpooled (about 600 vectors), fp16 | 147 KiB | 140 GiB | 0.746 | —\nPooled to 256 vectors | 64 KiB | 61 GiB | 0.743 | 99.6%\nPooled to 128 vectors | 32 KiB | 31 GiB | 0.737 | 98.8%\nPooled to 32 vectors | 8.3 KiB | 7.9 GiB | 0.717 | 96.1%\n128 vectors, int8 | 16 KiB | 15 GiB | 0.737 | 98.8%\n32 vectors, int8 | 4.1 KiB | 3.9 GiB | 0.716 | 96.0%\n## Data Collection\nAll training data went through IBM's data clearance process, subject to technical, business, and governance review. This process captures critical information about the data, including its content description, ownership, intended use, data classification, licensing information, usage restrictions, how the data will be acquired, and an assessment of sensitive information (e.g., personal information).\nThe training data falls into six groups:\n1. Document and image question-answering data for modality alignment (subsets of The Cauldron released under commercially permissive licenses, Docmatix, Molmo2-SynMultiImageQA, IBM-generated question-answer pairs for IBM document collections, and question-answer pairs and long descriptions for PDF pages in 22 languages from FinePDFs), generated and verified with open-weight language models\n2. Query–page retrieval pairs from document collections, with mined hard negatives, including translated queries and documents\n3. Chart and table question-answering and reasoning data, including translations into six languages, chart captions and financial tables\n4. IBM-generated synthetic queries for scientific papers, reports, financial documents and code images, in English and translated into German, Spanish, French, Italian and Portuguese\n5. Multilingual page retrieval: rendered passages in 16 languages, image–caption pairs in 10 languages, multi-page PDF retrieval in six languages, and FinePDFs pages in 22 languages\n6. Multilingual text retrieval triples from the Granite Embedding Multilingual R2 training data, to keep text retrieval strong\n[연결된 논문 2611.35217 초록]\nWe introduce granite-embedding-748m-vision-r2, a 748M-parameter multilingual embedding model that makes visual document retrieval practical at enterprise scale. It retrieves page images directly from text queries without OCR or layout analysis, producing both single-vector embeddings for fast search and compact multi-vector embeddings for accurate late interaction in one forward pass. Across eight visual document retrieval benchmarks, it averages 0.721 nDCG while encoding about 35 pages per second on one NVIDIA H200 GPU- faster than all 20 comparison models in our evaluation, placing it on the speed-quality Pareto front. The only evaluated model under 1B parameters with higher retrieval quality runs at half its speed and stores roughly 1,500 vectors per page, compared with about 600 for ours. The model also matches the text-only granite-embedding-311m-multilingual-r2 on multilingual text retrieval and can query existing text indexes built with it, allowing visual retrieval to complement established text collections. Trained on data reviewed through IBM's data governance process, it is released under the Apache 2.0 license.",
+     "header": "종류: 모델 | 이름: ibm-granite/granite-embedding-748m-vision-r2 | 정보: apache-2.0(상업 가능) · 748M · 한국어 · 좋아요 85 · 논문 2611.35217 | base_model: ibm-granite/granite-embedding-311m-multilingual-r2 | pipeline: visual-document-retrieval | 링크: https://huggingface.co/ibm-granite/granite-embedding-748m-vision-r2",
+     "item": {
+      "extra": {
+       "arxiv": [
+        "2611.35217"
+       ],
+       "pipeline": "visual-document-retrieval",
+       "published": "2026-12-01T01:16:57+00:00",
+       "tags": [
+        "arxiv:2611.35217",
+        "base_model:ibm-granite/granite-embedding-311m-multilingual-r2",
+        "base_model:finetune:ibm-granite/granite-embedding-311m-multilingual-r2",
+        "license:apache-2.0",
+        "region:us"
+       ]
+      },
+      "facts": [
+       "apache-2.0(상업 가능)",
+       "748M",
+       "한국어",
+       "좋아요 85",
+       "논문 2611.35217"
+      ],
+      "id": "hf:ibm-granite/granite-embedding-748m-vision-r2",
+      "kind": "model",
+      "score": 85.0,
+      "title": "ibm-granite/granite-embedding-748m-vision-r2",
+      "topic": "embed",
+      "url": "https://huggingface.co/ibm-granite/granite-embedding-748m-vision-r2",
+      "when": "2026-12-01T01:16:57+00:00"
+     },
+     "reference": ""
+    },
+    {
+     "evidence": "[모델 카드 발췌]\nWeMM-Embedding-Omni-0.9B\nWeMM-Embedding-Omni is a family of universal omnimodal embedding models developed by the WeChat Vision Team at Tencent. Each model maps text, images, visual documents, audio, and video into a shared vector space. It can encode a video together with its soundtrack and process inputs that interleave multiple modalities.\nThis repository provides the BF16 checkpoint for WeMM-Embedding-Omni-0.9B. Quantized versions: FP8 · GGUF.\nLanguage backbone | Full embedding | Supported Matryoshka dimensions\nDense | 1024 | 64, 128, 256, 512, 1024\nThe model derives each input embedding from the L2-normalized final-layer hidden state of a dedicated ` ` token. By default, this token is placed at the end of the input sequence. Choose one dimension for both the query and the index, then rank candidates by cosine similarity.\n## MMEB-v3\nAll results in this table were obtained using BF16 checkpoints. The overall MMEB-v3 score is the average across all 190 tasks. Please refer to our technical report for results on more benchmarks and details of the evaluation protocols.\nBF16 checkpoint | Overall | Image (37) | Video (18) | Visual document (24) | Audio (11) | Text (53) | Agent (47)\n0.9B | 58.1 | 73.0 | 66.5 | 78.5 | 49.9 | 45.6 | 48.8\n3B | 61.8 | 78.2 | 70.8 | 80.8 | 54.3 | 49.2 | 51.7\n5B | 63.8 | 79.4 | 72.8 | 82.2 | 56.6 | 52.5 | 52.9\n9B | 64.7 | 81.1 | 74.5 | 82.9 | 57.0 | 52.9 | 54.1\n35B-A3B | 65.4 | 80.8 | 75.1 | 82.7 | 54.1 | 54.8 | 55.2\nOn MVEB, which evaluates video with its audio track, the 0.9B BF16 model scores 63.2.\nThe 0.9B checkpoint scores 59.7 on MAEB and 62.1 on MVEB-TV.\n## License\nTencent releases the WeMM-Embedding-Omni model weights under Apache License 2.0. Third-party components listed in that file retain their original licenses.\nTencent-authored code is covered by the Apache License 2.0.\n[연결된 논문 2612.15097 초록]\nIn this report, we present WeMM-Embedding-Omni, a family of universal omnimodal embedding models that advances the WeMM-Embedding series across modalities, tasks, and scales. The family spans model sizes from 0.9B to 35B-A3B with flexible output dimensions and supports text, images, visual documents, standalone audio, and native audio--visual videos alongside arbitrarily interleaved inputs. All variants are trained through a three-stage pipeline combining large-scale omnimodal alignment and curated multi-teacher distillation with joint training that incorporates closed-set decision tasks into the same bi-encoder model. WeMM-Embedding-Omni achieves state-of-the-art performance across extensive public evaluations. Our 35B-A3B model reaches 65.4 on MMEB-v3, significantly surpassing all prior models, and even the 0.9B model exceeds most larger baselines. The family outperforms existing baselines by nearly 10 points on the MAEB audio and MVEB audio--visual video benchmarks, with joint audio--visual encoding consistently improving over visual-only representations. It also leads omnimodal models on MIEB-lite and MTEB retrieval, and shows solid generalization in our initial exploration of closed-set decision-making. On in-house tasks across real-world WeChat applications, the models deliver substantial gains over strong baselines. We release the model weights and code to facilitate future research.",
+     "header": "종류: 모델 | 이름: tencent/WeMM-Embedding-Omni-0.9B | 정보: apache-2.0(상업 가능) · 961M · 좋아요 41 · +변형 6 · 논문 2612.15097 | pipeline: feature-extraction | 링크: https://huggingface.co/tencent/WeMM-Embedding-Omni-0.9B",
+     "item": {
+      "extra": {
+       "arxiv": [
+        "2612.15097",
+        "2608.24053"
+       ],
+       "pipeline": "feature-extraction",
+       "published": "2026-12-14T08:30:44+00:00",
+       "tags": [
+        "arxiv:2612.15097",
+        "arxiv:2608.24053",
+        "license:apache-2.0",
+        "region:us"
+       ]
+      },
+      "facts": [
+       "apache-2.0(상업 가능)",
+       "961M",
+       "좋아요 41",
+       "+변형 6",
+       "논문 2612.15097"
+      ],
+      "id": "hf:tencent/WeMM-Embedding-Omni-0.9B",
+      "kind": "model",
+      "score": 41.0,
+      "title": "tencent/WeMM-Embedding-Omni-0.9B",
+      "topic": "embed",
+      "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-0.9B",
+      "when": "2026-12-07T10:43:16+00:00"
+     },
+     "reference": ""
+    },
+    {
+     "evidence": "[모델 카드 발췌]\nSkill-Venus: Towards Agent-Oriented Skill Search\nOverview\nSkill-Venus focuses on agent-oriented skill search: helping agents find and use skills that meet their needs as a task unfolds. Skill-Venus-Embedding-0.6B is a dense retrieval model fine-tuned from Qwen3-Embedding-0.6B to retrieve relevant skills for both agents' search queries during task execution and complete task requests. Compared with Qwen3-Embedding-0.6B, it achieves absolute Recall@5 gains of 9.94% on SkillBench-Venus-S and 25.28% on SkillRet.\n## Evaluation\nSkillBench-Venus-S uses queries agents issued during task execution. SkillRet uses complete user requests. Scores are macro averages in percent.\nModel | SkillBench-Venus-S Hit@5 | SkillBench-Venus-S Recall@5 | SkillBench-Venus-S nDCG@5 | SkillRet Hit@5 | SkillRet Recall@5 | SkillRet nDCG@5\nBM25 | 50.90 | 29.45 | 34.98 | 48.70 | 35.96 | 32.53\nQwen3-Embedding-0.6B | 44.20 | 23.11 | 27.48 | 77.89 | 59.76 | 56.99\nQwen3-Embedding-4B | 44.80 | 23.37 | 27.40 | 77.62 | 59.79 | 56.41\nQwen3-Embedding-8B | 46.40 | 24.47 | 28.55 | 79.96 | 61.60 | 59.00\nSkillRouter-Embedding-0.6B | 34.90 | 16.63 | 20.36 | 88.87 | 71.65 | 69.51\nSkillRep-Embedding-0.6B | 42.10 | 21.95 | 26.18 | 88.30 | 70.98 | 68.38\nSkillRet-Embedding-0.6B | 45.00 | 24.49 | 28.76 | 91.69 | 80.38 | 76.98\nR3-Embedding-0.6B | 45.00 | 23.84 | 27.97 | 94.19 | 83.43 | 80.38\nSkill-Venus-Embedding-0.6B | 55.90 | 33.05 | 38.50 | 93.53 | 85.04 | 80.89\n## License\nThis model is released under the Apache License 2.0. License\n[연결된 논문 2611.38132 초록]\nAs large language model (LLM) agents increasingly rely on external skills to solve complex tasks, effectively retrieving useful skills from large repositories has become essential. However, existing skill search methods primarily rely on the initial user request, overlooking the evolving capability needs that arise as agents execute tasks. To address this limitation, we introduce Skill-Venus, an agent-oriented skill search framework that enables a new paradigm of on-demand skill acquisition through a skill-search meta-skill. Agents use the meta-skill to autonomously formulate queries for the current step, inspect candidate skills, load suitable ones, and search again as new needs arise. Training a skill search model for this paradigm requires data that capture both what agents search for during execution and which skills help them make progress. To obtain these data, we develop a skill-grounded synthesis pipeline that produces nearly 100K executable tasks and collect trajectories from agents performing them. From these trajectories, we extract search queries and derive supervision based on skill relevance, adoption, and utility to train our skill searcher with a masked contrastive objective. We further construct complementary benchmarks for offline skill search and end-to-end task execution. Extensive experiments demonstrate that Skill-Venus improves skill search performance over corresponding base models. Notably, across three agent models, Skill-Venus improves average end-to-end task scores by 6.3% while reducing skill search calls by 26.4%, demonstrating the value of skill search aligned with agents' evolving capability needs.",
+     "header": "종류: 모델 | 이름: inclusionAI/Skill-Venus-Embedding-0.6B | 정보: apache-2.0(상업 가능) · 596M · 좋아요 25 · 논문 2611.38132 | base_model: Qwen/Qwen3-Embedding-0.6B | pipeline: feature-extraction | 링크: https://huggingface.co/inclusionAI/Skill-Venus-Embedding-0.6B",
+     "item": {
+      "extra": {
+       "arxiv": [
+        "2611.38132"
+       ],
+       "pipeline": "feature-extraction",
+       "published": "2026-11-26T13:12:05+00:00",
+       "tags": [
+        "arxiv:2611.38132",
+        "base_model:Qwen/Qwen3-Embedding-0.6B",
+        "base_model:finetune:Qwen/Qwen3-Embedding-0.6B",
+        "license:apache-2.0",
+        "region:us"
+       ]
+      },
+      "facts": [
+       "apache-2.0(상업 가능)",
+       "596M",
+       "좋아요 25",
+       "논문 2611.38132"
+      ],
+      "id": "hf:inclusionAI/Skill-Venus-Embedding-0.6B",
+      "kind": "model",
+      "score": 25.0,
+      "title": "inclusionAI/Skill-Venus-Embedding-0.6B",
+      "topic": "embed",
+      "url": "https://huggingface.co/inclusionAI/Skill-Venus-Embedding-0.6B",
+      "when": "2026-11-26T13:12:05+00:00"
+     },
+     "reference": ""
+    },
+    {
+     "evidence": "[모델 카드 발췌]\nSPARSEUP-v2\nState-of-the-art English Sparse Retrieval Model by Linkup Research\nTL;DR: SPARSEUP-v2 reaches 57.2 nDCG@10 on BEIR-15 : +2.8 points over SPARSEUP while being significantly sparser ( 32% lower FLOPS ). It matches the LateOn multivector model at 57.2, trained on the same backbone with similar data, and outperforms every sparse retriever under 3B parameters we know of. On MTEB(eng, v2) retrieval it reaches 59.7 , the best score of any sparse retriever reported on the leaderboard. Beyond BEIR, across 12 additional benchmarks, it achieves the most wins: best nDCG@10 on 5 of 10 benchmarks and best R@100 on 5 of 12. The new model was fine-tuned on long-document pairs and supports up to 8,192 tokens . Thanks to our Matryoshka top-k fine-tuning, the sparse vectors can be pruned at inference time for faster search and lower storage, placing it on the Pareto frontiers. Apache 2.0. Enjoy it!\n🌐 SPARSEUP-v2 blog · 📄 Paper · 🤗 Collection · 📊 Visualization\n## BEIR-15 (nDCG@10)\nModel | Params | BEIR-15 ↑ | Retrieval FLOPS ↓\nSparse\nSPARSEUP-v2 | 150M | 57.2 | 4.2\nLACONIC-8B | 8.03B | 60.1 | 20.1\nLACONIC-3B | 3.21B | 58.3 | 39.5\nSlideOn | 174M | 56.7 | 30.9\nLACONIC-1B | 1.24B | 56.1 | 48.0\nSPARSEUP | 150M | 54.5 | 6.2\nLion-SP-8B | 8.0B | 53.6 | 57.0\nOpenSearch doc-v3-GTE | 137M | 52.7 | 0.7\nOpenSearch v2-distill | 67M | 51.2 | 5.1\nSPLADE-v3 | 133M | 50.5 | 5.6\nSPLADE-v3-DistilBERT | 90M | 49.0 | 5.8\nGranite-30M | 30M | 48.9 | 6.4\nSAE-SPLADE | 117M | 48.2 | 2.7\nDense\nDenseOn | 149M | 56.2 | —\ngte-modernbert-base | 149M | 55.2 | —\nbge-large-en-v1.5 | 335M | 54.3 | —\nmodernbert-embed-base | 149M | 52.9 | —\nLate interaction\nLateOn | 149M | 57.2 | —\nColBERT-Zero | 149M | 55.4 | —\nGTE-ModernColBERT-v1 | 149M | 54.8 | —\nColBERT-small | 33M | 53.8 | —\nColBERTv2 | 110M | 48.6 | —\nAverage nDCG@10 on BEIR-15 (↑ higher is better) and retrieval FLOPS (↓ lower is better). Green marks SPARSEUP-v2. Bold marks best per column within each family.\nTo our knowledge, SPARSEUP-v2 (140M parameters) is the strongest sparse retriever of its size on BEIR-15, outperforming SlideOn with 7× fewer retrieval FLOPS. Only LACONIC-3B and LACONIC-8B score higher, at 21× and 54× the parameters and 9× and 5× the FLOPS, respectively.\n## Beyond BEIR\nDataset | Metric | DenseOn | LateOn | SlideOn | SPARSEUP | SPARSEUP-v2\nBEIR-15 | nDCG@10 | 56.2 | 57.2 | 56.7 | 54.5 | 57.2\nR@100 | 74.0 | 74.2 | 74.7 | 71.5 | 74.8\nDecontaminated BEIR | nDCG@10 | 57.9 | 59.1 | 58.4 | 57.5 | 59.5\nR@100 | 73.3 | 74.2 | 73.3 | 72.1 | 74.0\nCURE-en | nDCG@10 | 56.5 | 61.3 | 60.8 | 56.0 | 62.1\nR@100 | 75.6 | 77.8 | 77.9 | 73.1 | 78.1\nLegalPincite-par | nDCG@10 | 46.3 | 54.7 | 48.2 | 55.2 | 52.3\nR@100 | 77.2 | 79.9 | 77.0 | 81.5 | 81.5\nFinance | nDCG@10 | 59.8 | 59.2 | 62.6 | 63.4 | 66.7\nR@100 | 96.0 | 92.6 | 96.5 | 96.9 | 96.9\nChemTEB | nDCG@10 | 76.4 | 75.1 | 76.8 | 70.8 | 72.5\nR@100 | 96.9 | 95.4 | 96.9 | 97.5 | 96.9\nBRIGHT-Pro | nDCG@10 | 29.6 | 36.1 | 47.4 | 34.5 | 49.4\nR@100 | 62.9 | 70.7 | 77.6 | 68.7 | 80.0\nLoTTE Forum | S@5 | 82.7 | 81.5 | 78.0 | 75.5 | 80.6\nR@100 | 78.1 | 75.4 | 72.3 | 67.9 | 73.3\nLoTTE Search | S@5 | 83.4 | 83.9 | 81.1 | 78.2 | 82.1\nR@100 | 88.4 | 87.3 | 85.9 | 83.8 | 86.5\nFreshStack | α-nDCG@10 | 19.6 | 24.5 | 15.6 | 23.3 | 22.8\nC@20 | 45.4 | 51.7 | 40.1 | 51.0 | 51.6\nR@50 | 31.1 | 35.5 | 28.3 | 35.3 | 36.3\nMIRACL-en | nDCG@10 | 55.4 | 64.3 | 60.9 | 56.7 | 60.7\nR@100 | 96.6 | 96.6 | 97.7 | 96.4 | 97.5\nMLDR-en | nDCG@10 | 41.7 | 71.6 | 58.7 | 57.9 | 61.9\nR@100 | 65.8 | 92.6 | 85.4 | 84.8 | 87.3\nLIMIT | R@2 | 0.8 | 74.2 | 12.2 | 8.1 | 28.2\nR@10 | 2.1 | 89.7 | 23.5 | 16.2 | 48.5\nR@100 | 6.8 | 96.2 | 48.3 | 34.7 | 74.1\nCURE-en: mean of the 10 English CUREv1 splits. Finance: mean of FinQA and FinanceBench (MTEB). LegalPincite-par: paragraph retrieval on CJEU data. ChemTEB: mean of ChemHotpotQA and ChemNQ. BRIGHT-Pro: mean of 7 domains. Underline marks best per row.\nSPARSEUP-v2 reaches the best nDCG@10 on BEIR-15, decontaminated BEIR, CURE-en, Finance and BRIGHT-Pro. It also reaches the best MTEB (eng, v2) retrieval score of any sparse model on the MTEB leaderboard (59.71 nDCG@10), which was previously held by SlideOn (58.62). On LoTTE, the main weakness of SPARSEUP, it gains +5.1 S@5 on Forum and +3.9 on Search. LateOn remains ahead on long documents (MLDR-en) and on LIMIT, and ChemTEB is the main exception among the domain benchmarks: there SPARSEUP-v2 trails SlideOn and DenseOn by about 4 nDCG@10 points.\n## Good, fast, and prunable\nBEIR-15 versus search cost (left) and storage cost (right). Green: SPARSEUP-v2 with documents capped at 256 terms and varying query budgets (left), and with unpruned queries and varying document budgets (right); full = unpruned. Retrieval FLOPS and document non-zeros are measured on SciFact, NFCorpus, and FiQA.\nSparse vectors are only worth it if they stay sparse. Two proxies, both measured on the fixed sample of 6,000 documents and 1,271 queries from SciFact, NFCorpus, and FiQA used for SlideOn:\n- Retrieval FLOPS: the expected number of shared active dims per query–document pair. A search-cost proxy.\n- Document non-zeros: the average number of nonzero document dims. A storage-cost proxy.\nSPARSEUP-v2 makes up almost the entire Pareto frontier: every frontier point from 0.4 to 4.2 FLOPS except OpenSearch doc-v3-GTE, and every one from 32 to 269 document terms. Past that, only LACONIC-8B (50x larger) does better.\n[연결된 논문 2611.09680 초록]\nLearned sparse embeddings are a powerful alternative to dense retrieval, yet they have fallen behind single-vector and late interaction models. One reason for their limited adoption is that they are notoriously difficult to train, generally requiring very tight conditions to converge. We present a recipe for training Splade-like encoders on modern backbones and data that achieves a better efficiency-effectiveness trade-off. We discuss the role of logit distribution and its impact on the training stability and the final sparsity of the encoder. We also introduce a new per-position fan-out control - a hard cap on how many vocabulary dimensions each position may emit. We further apply a simple vocabulary merging strategy that removes redundant entries - such as case and word-boundary variants of the same word - which are common in cased BPE-based backbones. We apply our recipe to the LateOn backbone and training data, obtaining SPARSEUP, a sparse encoder that reaches 56.4 average nDCG@10 on BEIR-13, the highest we know of among public vocabulary-based sparse encoders below 150M parameters.",
+     "header": "종류: 모델 | 이름: Linkup-Platform/linkup-sparseup-embed-v2 | 정보: apache-2.0(상업 가능) · 150M · 좋아요 23 · 논문 2611.09680 | base_model: Linkup-Platform/linkup-sparseup-embed-v2-pretrain | pipeline: feature-extraction | 링크: https://huggingface.co/Linkup-Platform/linkup-sparseup-embed-v2",
+     "item": {
+      "extra": {
+       "arxiv": [
+        "2611.09680"
+       ],
+       "pipeline": "feature-extraction",
+       "published": "2026-11-18T14:36:20+00:00",
+       "tags": [
+        "dataset:lightonai/embeddings-fine-tuning-filtered-en",
+        "arxiv:2611.09680",
+        "base_model:Linkup-Platform/linkup-sparseup-embed-v2-pretrain",
+        "base_model:finetune:Linkup-Platform/linkup-sparseup-embed-v2-pretrain",
+        "license:apache-2.0",
+        "region:us"
+       ]
+      },
+      "facts": [
+       "apache-2.0(상업 가능)",
+       "150M",
+       "좋아요 23",
+       "논문 2611.09680"
+      ],
+      "id": "hf:Linkup-Platform/linkup-sparseup-embed-v2",
+      "kind": "model",
+      "score": 23.0,
+      "title": "Linkup-Platform/linkup-sparseup-embed-v2",
+      "topic": "embed",
+      "url": "https://huggingface.co/Linkup-Platform/linkup-sparseup-embed-v2",
+      "when": "2026-11-18T14:36:20+00:00"
+     },
+     "reference": ""
+    },
+    {
+     "evidence": "[모델 카드 발췌]\n🔎 KURE-Sparse-nano\nKURE-Sparse-nano is a compact (0.1B) Korean-English learned sparse retrieval model. It shows state-of-the-art performance among\n## Evaluation\nKURE-Sparse-nano is evaluated on the nine MTEB(kor, v2) Retrieval tasks. We report nDCG@10.\nModel | Type | Params | Avg | AutoRAG | PubHealthQA | Ko-StrategyQA | LawIRKo | SQuADKorV1 | Belebele (ko-ko) | MrTidy | MLDR | MIRACL\nKURE Models\nnlpai-lab/KURE-Sparse-nano | Sparse | 0.1B | 0.7716 | 0.9360 | 0.7711 | 0.7924 | 0.7226 | 0.9774 | 0.9608 | 0.5618 | 0.5133 | 0.7091\nnlpai-lab/KURE-v3 | Dense | 1.1B | 0.8027 | 0.9324 | 0.8639 | 0.8192 | 0.8158 | 0.9666 | 0.9673 | 0.6320 | 0.4781 | 0.7489\nnlpai-lab/KURE-v2 | Late-interaction | 0.2B | 0.8160 | 0.9718 | 0.8228 | 0.8070 | 0.7550 | 0.9846 | 0.9660 | 0.5974 | 0.7158 | 0.7237\nnlpai-lab/KURE-Sparse-base | Sparse | 0.6B | 0.7984 | 0.9445 | 0.8099 | 0.8188 | 0.7244 | 0.9815 | 0.9703 | 0.6255 | 0.5716 | 0.7395\nnlpai-lab/KURE-v1 | Dense | 0.6B | 0.7616 | 0.8708 | 0.8193 | 0.7999 | 0.7426 | 0.9357 | 0.9502 | 0.5909 | 0.4637 | 0.6816\nnlpai-lab/KoE5 | Dense | 0.6B | 0.7337 | 0.8434 | 0.8351 | 0.8001 | 0.7756 | 0.8980 | 0.9425 | 0.5841 | 0.3015 | 0.6235\nDense (Single-Vector) Models\nnvidia/Nemotron-3-Embed-8B-BF16 | Dense | 8.0B | 0.8127 | 0.9311 | 0.8898 | 0.8405 | 0.8481 | 0.9650 | 0.9714 | 0.6540 | 0.4785 | 0.7363\nsionic-ai/comsat-embed-ko-8b-preview | Dense | 7.6B | 0.7927 | 0.8518 | 0.8871 | 0.8394 | 0.8164 | 0.9168 | 0.9853 | 0.6253 | 0.5157 | 0.6964\nQwen/Qwen3-Embedding-8B | Dense | 7.6B | 0.7826 | 0.8276 | 0.8721 | 0.8363 | 0.8171 | 0.9063 | 0.9824 | 0.6187 | 0.5046 | 0.6783\nnvidia/Nemotron-3-Embed-1B-BF16 | Dense | 1.1B | 0.7817 | 0.9074 | 0.8642 | 0.8136 | 0.7758 | 0.9505 | 0.9629 | 0.6084 | 0.4202 | 0.7325\nQwen/Qwen3-Embedding-4B | Dense | 4.0B | 0.7737 | 0.8431 | 0.8693 | 0.8270 | 0.7769 | 0.9044 | 0.9522 | 0.6076 | 0.5022 | 0.6803\nperplexity-ai/pplx-embed-v1-4b | Dense | 4.0B | 0.7705 | 0.8321 | 0.9042 | 0.8326 | 0.7736 | 0.9402 | 0.9624 | 0.5778 | 0.4343 | 0.6775\nmicrosoft/harrier-oss-v1-27b | Dense | 27.0B | 0.7667 | 0.8176 | 0.8971 | 0.8361 | 0.8737 | 0.9204 | 0.9546 | 0.5306 | 0.4046 | 0.6653\ndragonkue/snowflake-arctic-embed-l-v2.0-ko | Dense | 0.6B | 0.7653 | 0.9093 | 0.8337 | 0.8050 | 0.7735 | 0.9447 | 0.9518 | 0.5712 | 0.4304 | 0.6685\ncodefuse-ai/F2LLM-v2-8B | Dense | 7.6B | 0.7638 | 0.7678 | 0.9380 | 0.8371 | 0.8405 | 0.8874 | 0.9513 | 0.6162 | 0.4047 | 0.6313\ntelepix/PIXIE-Rune-v1.5 | Dense | 0.6B | 0.7618 | 0.8927 | 0.8426 | 0.8064 | 0.7705 | 0.9457 | 0.9617 | 0.5492 | 0.4482 | 0.6393\nkakaocorp/kanana-2-3b-embedding | Dense | 3.2B | 0.7584 | 0.8393 | 0.8772 | 0.8329 | 0.8057 | 0.9246 | 0.9437 | 0.5967 | 0.3590 | 0.6466\nnvidia/llama-nemotron-embed-1b-v2 | Dense | 1.2B | 0.7564 | 0.8708 | 0.8177 | 0.8055 | 0.7329 | 0.9345 | 0.9519 | 0.5988 | 0.3952 | 0.7004\ndragonkue/BGE-m3-ko | Dense | 0.6B | 0.7547 | 0.8738 | 0.8155 | 0.7959 | 0.7322 | 0.9414 | 0.9503 | 0.6099 | 0.3899 | 0.6833\nBAAI/bge-m3 | Dense | 0.6B | 0.7509 | 0.8301 | 0.8041 | 0.7941 | 0.7174 | 0.9038 | 0.9315 | 0.6471 | 0.4287 | 0.7015\njinaai/jina-embeddings-v5-text-small-retrieval | Dense | 0.6B | 0.7419 | 0.8409 | 0.8664 | 0.8096 | 0.7483 | 0.8926 | 0.9346 | 0.5779 | 0.3315 | 0.6752\nperplexity-ai/pplx-embed-v1-0.6b | Dense | 0.6B | 0.7390 | 0.8414 | 0.8255 | 0.8100 | 0.7444 | 0.9174 | 0.9393 | 0.5524 | 0.3179 | 0.7026\ngoogle/\n## Performance-Sparsity\nAverage active dimensions per vector and FLOPs, averaged over the nine tasks.\nModel | Params | Query dims | Document dims | FLOPs\nKURE-Sparse-base | 0.6B | 100 | 1,897 | 36.5\nKURE-Sparse-nano | 0.1B | 147 | 843 | 23.0\nomai-research/milco-650m | 0.6B | 105 | 1,167 | 32.3\ntelepix/PIXIE-Splade-v1.5 | 0.1B | 117 | 1,541 | 37.3\nyjoonjang/splade-ko-v1 | 0.1B | 109 | 742 | 29.1\ntelepix/PIXIE-Splade-v1.0 | 0.1B | 121 | 625 | 22.4\nopensearch-project/opensearch-neural-sparse-encoding-multilingual-v1 | 0.2B | 29 | 176 | 6.8\n## English Retrieval (BEIR, RTEB)\nKURE-Sparse-nano is also evaluated on two English benchmarks with nDCG@10: the 13 BEIR tasks (BEIR-13), and the eight public English tasks of RTEB outside the code domain. SparseUp runs at its own length limits (128 query and 512 document tokens), and the other models at up to 8,192 tokens. The RTEB average differs from the RTEB leaderboard score, which also covers private and code tasks.\n## BEIR-13\nModel | Params | BEIR-13 | FLOPs\nKURE Models\nKURE-Sparse-base | 0.6B | 0.5864 | 55.8\nKURE-Sparse-nano | 0.1B | 0.5317 | 37.0\nSparse Models\nutahnlp/laconic-1b | 1.2B | 0.5831 | 52.6\nLinkup-Platform/linkup-sparseup-embed-v1 | 0.2B | 0.5645 | 8.5\nomai-research/milco-650m | 0.6B | 0.5545 | 20.6\nopensearch-project/opensearch-neural-sparse-encoding-doc-v3-gte | 0.1B | 0.5459 | 1.7\nnaver/splade-v3 | 0.1B | 0.5202 | 8.0\ntelepix/PIXIE-Splade-v1.5 | 0.1B | 0.4149 | 125.6\nPer-task nDCG@10\nModel | Avg | ArguAna | ClimateFEVER | DBPedia | FEVER | FiQA | HotpotQA | NFCorpus | NQ | Quora | SCIDOCS | SciFact | TREC-COVID | Touche-2020\nKURE Models\nKURE-Sparse-base | 0.5864 | 0.5896 | 0.3959 | 0.4837 | 0.9325 | 0.4720 | 0.8084 | 0.3678 | 0.6758 | 0.8252 | 0.1741 | 0.7183 | 0.8260 | 0.3535\nKURE-Sparse-nano | 0.5317 | 0.5075 | 0.2865 | 0.4214 | 0.9079 | 0.4080 | 0.7476 | 0.3340 | 0.5647 | 0.7825 | 0.1581 | 0.7120 | 0.7637 | 0.3183\nSparse Models\nutahnlp/laconic-1b | 0.5831 | 0.6127 | 0.3952 | 0.4705 | 0.8871 | 0.4427 | 0.8018 | 0.3958 | 0.6642 | 0.8072 | 0.2397 | 0.7596 | 0.8300 | 0.2737\nLinkup-Platform/linkup-sparseup-embed-v1 | 0.5645 | 0.5648 | 0.3747 | 0.4150 | 0.8969 | 0.4687 | 0.7761 | 0.3523 | 0.5717 | 0.8656 | 0.1852 | 0.7376 | 0.7823 | 0.3478\nomai-research/milco-650m | 0.5545 | 0.6157 | 0.3079 | 0.4501 | 0.8353 | 0.4262 | 0.7780 | 0.3629 | 0.6495 | 0.8818 | 0.1704 | 0.7020 | 0.7476 | 0.2813\nopensearch-project/opensearch-neural-sparse-encoding-doc-v3-gte | 0.5459 | 0.5196 | 0.3123 | 0.4553 | 0.8598 | 0.4069 | 0.7158 | 0.3592 | 0.5817 | 0.8734 | 0.1675 | 0.7251 | 0.7330 | 0.3866\nnaver/splade-v3 | 0.5202 | 0.4880 | 0.2566 | 0.4514 | 0.8098 | 0.3810 | 0.6924 | 0.3630 | 0.5867 | 0.8138 | 0.1557 | 0.7171 | 0.7346 | 0.3119\ntelepix/PIXIE-Splade-v1.5 | 0.4149 | 0.2185 | 0.1302 | 0.3519 | 0.6475 | 0.2753 | 0.5756 | 0.3325 | 0.3858 | 0.6878 | 0.1468 | 0.6694 | 0.7068 | 0.2650",
+     "header": "종류: 모델 | 이름: nlpai-lab/KURE-Sparse-nano | 정보: apache-2.0(상업 가능) · 149M · 한국어 · 좋아요 20 · +변형 1 | base_model: nlpai-lab/KURE-v2-unsupervised | pipeline: feature-extraction | 링크: https://huggingface.co/nlpai-lab/KURE-Sparse-nano",
+     "item": {
+      "extra": {
+       "arxiv": [],
+       "pipeline": "feature-extraction",
+       "published": "2026-11-16T04:53:56+00:00",
+       "tags": [
+        "base_model:nlpai-lab/KURE-v2-unsupervised",
+        "base_model:finetune:nlpai-lab/KURE-v2-unsupervised",
+        "license:apache-2.0",
+        "region:us"
+       ]
+      },
+      "facts": [
+       "apache-2.0(상업 가능)",
+       "149M",
+       "한국어",
+       "좋아요 20",
+       "+변형 1"
+      ],
+      "id": "hf:nlpai-lab/KURE-Sparse-nano",
+      "kind": "model",
+      "score": 20.0,
+      "title": "nlpai-lab/KURE-Sparse-nano",
+      "topic": "embed",
+      "url": "https://huggingface.co/nlpai-lab/KURE-Sparse-nano",
+      "when": "2026-11-16T04:55:58+00:00"
+     },
+     "reference": ""
+    },
+    {
+     "evidence": "[모델 카드 발췌]\nSPECTER3\n## Model description\nSuccessor to Ai2's SPECTER2/SciRepEval project. This is a new family of embedding models used for retrieval catering to scientific research tasks. The models are trained on scientific and patent data collected from Semantic Scholar, Asta logs and existing external datasets, further labeled by a public ranking model (ModernBERT and zerank-2) and evaluated on GPT-6.1 output for higher quality labels. We release the models, data, evaluation results and also the code. Accompanied reading materials released - blog post and tech report.\n- Developed by: Ai2\n- Model date: December 2026\n- Funded by: NSF-APTO program\n- Shared by: Ai2\n- Language(s): English\n- License: This model is licensed under Apache 2.0. It is intended for research and educational use in accordance with Ai2's Responsible Use Guidelines.\n- Finetuned from model:\n- SPECTER3-small: microsoft/harrier-oss-v1-270m\n- SPECTER3-base: microsoft/harrier-oss-v1-0.6b\n- SPECTER3-large: Octen/Octen-Embedding-4B\n- SPECTER3-late: perplexity-ai/pplx-embed-v2-late-0.6b\n- Model type:\nSPECTER3 is a family of four text-embedding models for scientific and patent literature: three dense (single-vector) models and one\nlate-interaction (multi-vector) model. All four are bi-encoders: each text is encoded on its own, so documents can be embedded once and\nindexed. The dense models give one vector per text, compared by cosine similarity; the late-interaction model gives one vector per token,\ncompared by MaxSim.\nModel | Parameters | Base model (architecture) | Output per text | Matryoshka sizes\nSPECTER3-small | 270M | harrier-oss-v1-270m (Gemma 3, 18 layers) | 1 vector, 640 dims | 640, 512, 256\nSPECTER3-base | 0.6B | harrier-oss-v1-0.6b (Qwen3, 28 layers) | 1 vector, 1,024 dims | 1,024, 512, 256\nSPECTER3-large | 4B | Octen-Embedding-4B (Qwen3, 36 layers) | 1 vector, 2,560 dims | 2,560, 1,024, 512, 256\nSPECTER3-late | 0.6B | pplx-embed-v2-late-0.6b (Qwen3.5, 12 layers) | 1 vector per token, 128 dims | n/a\nTraining.\n- All four are fine-tuned from the general-purpose embedders above on tasks from SPECTER-Bench: Asta research-assistant queries\n(quote, paper, statement, abstractive descriptions), citations, Semantic Scholar search, patent citations, PatentMatch, QASPER, BELB\nentity linking and S2AND author disambiguation.\n- The loss is contrastive (InfoNCE) with 10 hard negatives per example plus in-batch negatives, on rows cleaned by a false-negative\nfilter. On most tasks the model also learns from the zerank-2 cross-encoder reranker's scores (KL distillation), training only on rows\nthe teacher ranks correctly.\n- Dense models (small / base / large): one epoch (1,682 updates), temperature 0.05, inputs up to 4,096 tokens, with Matryoshka\nrepresentation learning so truncated and binarised embeddings remain usable.\n- SPECTER3-late: the same training rows, temperature 0.02, queries and documents up to\n8,192 tokens, scored with MeanMaxSim during training.\nInput.\n- Text: a paper (title and abstract, or full text), a passage, a patent, or a query.\n- Dense models: trained on up to 4,096 tokens; they read whole papers of up to 32K tokens. SPECTER3-late: up to 8,192 tokens.\n- For asymmetric tasks, the query is prefixed with a sh\n## Speeds, sizes, times\nCheckpoint size (bfloat16 safetensors): SPECTER3-small 0.5 GB, SPECTER3-base 1.2 GB, SPECTER3-large 7.5 GB, SPECTER3-late 1.2 GB.\nTraining uses 512 rows per update, on four H100 GPUs (small), four A100 80 GB GPUs (base) and eight H100 GPUs (large); an update takes\nabout 13 s (small), 28 s (base) and 49 s (large), in-training evaluation included. Embedding throughput on one A100 in bfloat16, for 512-token inputs: about 335 texts/s (small), 183 texts/s (base)\nand 43 texts/s (large); for 4,096-token inputs: 20, 20 and 4.8 texts/s. See Technical Specifications for memory and Environmental\nImpact for total training time.\n## Testing data\nSPECTER-Bench, 54 test sets in three groups, each scored in two settings: ranking (about 500 queries per set,\neach ranked against its own candidates labelled relevant or not by GPT-6.1) and retrieval (each query searches its split's whole corpus).\n- Trained (17 sets): test splits of the 11 training tasks and their variants: quote, paper, statement and abstractive descriptions from Asta research-assistant logs; citations, Semantic Scholar search, patent citations, PatentMatch, QASPER, BELB entity linking, S2AND author disambiguation; whole-paper quote, long-query quote and long-query paper.\n- Held-out (9 sets): tasks never trained on: MDCR, MeSH, MIR, HealthVer, CURE, BioASQ answers, BioASQ Synergy papers and snippets.\n- Test-only (28 sets): LitSearch, RELISH, SciDocs, NFCorpus, TREC-COVID, TREC BioGen, LR-Bench (2), ADHTEB (4 cohorts), PatenTEB (8) and PatRepEval (11).\nSciRepEval is also reported for the science domain.\n## Results\nSPECTER3 ranks and retrieves scientific and patent documents better than its base models and SPECTER2 at every size, with the largest\ngains on the tasks it was trained on.\nModel | nDCG@10 All | nDCG@10 Trained | nDCG@10 Held-out | nDCG@10 Test-only | Recall@100 | Recall@1000\nSPECTER3-large (4B) | .845 | .843 | .901 | .829 | .838 | .941\nSPECTER3-base (0.6B) | .828 | .828 | .894 | .807 | .824 | .937\nSPECTER3-small (270M) | .802 | .797 | .870 | .784 | .800 | .932\nOcten-Embedding-4B | .822 | .796 | .884 | .818 | .817 | .930\nharrier-oss-v1-0.6b | .792 | .763 | .861 | .787 | .796 | .926\nharrier-oss-v1-270m | .771 | .739 | .846 | .767 | .771 | .919\nmxbai-embed-large-v1 | .767 | .728 | .840 | .768 | .774 | .918\nSPECTER2 (proximity) | .721 | .703 | .755 | .721 | .671 | .879\nzerank-2 (reranker, ranking only) | .850 | .839 | .934 | .831 | n/a | n/a\nBold marks the best bi-encoder result in each column.\nFor other ablation results, please refer to the technical report.\n## Safety evaluation\nNot applicable.\n## Adversarial testing\nOur evaluation varies the input in the ways users vary it, and these variants found the following edge cases:\n- Hard negatives: Our training recipe starts with training on the negative documents associated with a query, but there are cases where these negatives\nare actually relevant and are false negatives. So we train a ModernBERT filter to filter out cases like that and see gains from this approach.\n- Abstract and specific queries: Quote queries that name an umbrella term (“tourism”) rather than the passage’s own entities are a difficult task.\nWe added a training task of entity-to-category queries (abstractive descriptions) and report both ranking and whole corpus retrieval results.\n- Instructions: Removing the task instructions costs .006 nDCG@10 on the development sets; one generic instruction for every task, or\nshort intent tokens instead of instructions, each cost .003, all of it on the trained tasks. Paper-to-paper inputs take no instruction, so each paper is stored as one\nvector.\n- Input length: Whole papers of up to 32K tokens instead of passages, and long multi-criteria queries instead of short ones, are scored as\nseparate sets; long queries are harder for almost every model. Adding long-form training rows lowered the development mean, so the\nreleased models train on passages and short queries only.\n- Truncation and binarisation: Shortened or binary embeddings shift similarity scores. Matryoshka training keeps them usable: SPECTER3-base\nat 256 dimensions is ahead of its untrained base at full size, and its 1,024-bit binary codes reach .815.\n- Newer data: On citation, patent-citation and search queries from after the training cutoff every model scores lower, rerankers\nincluded; SPECTER3-base keeps its lead over its base model (patent citations: -.046 against -.079).\n- Also, our training and evaluation data comes from real world user queries in Asta and Semantic Scholar, so should cover the natural noise distribution",
+     "header": "종류: 모델 | 이름: allenai/specter3-base | 정보: apache-2.0(상업 가능) · 596M · 좋아요 9 · +변형 3 | base_model: microsoft/harrier-oss-v1-0.6b | pipeline: feature-extraction | 링크: https://huggingface.co/allenai/specter3-base",
+     "item": {
+      "extra": {
+       "arxiv": [],
+       "pipeline": "feature-extraction",
+       "published": "2026-12-09T17:43:46+00:00",
+       "tags": [
+        "dataset:allenai/specter-bench",
+        "base_model:microsoft/harrier-oss-v1-0.6b",
+        "base_model:finetune:microsoft/harrier-oss-v1-0.6b",
+        "license:apache-2.0",
+        "region:us"
+       ]
+      },
+      "facts": [
+       "apache-2.0(상업 가능)",
+       "596M",
+       "좋아요 9",
+       "+변형 3"
+      ],
+      "id": "hf:allenai/specter3-base",
+      "kind": "model",
+      "score": 9.0,
+      "title": "allenai/specter3-base",
+      "topic": "embed",
+      "url": "https://huggingface.co/allenai/specter3-base",
+      "when": "2026-12-04T22:17:21+00:00"
+     },
+     "reference": ""
+    },
+    {
+     "evidence": "[초록]\nWe present DoZero, a family of Brazilian-Portuguese text-embedding models with 1.5M, 7.5M and 37.5M parameters, trained from random initialization. Each model is a single mixture-of-experts encoder with two output views: a mean-pooled single vector for classification, clustering and similarity, and 128-dimensional per-token vectors scored with MaxSim (late interaction) for search. Training has two stages. The first distills Qwen3-Embedding-8B into the single vector on 800k decontaminated Portuguese texts. The second trains both views jointly on up to 690k synthetic query-passage pairs written by an LLM and filtered by a teacher round trip, with mined hard negatives and knowledge distillation from a ColBERT teacher. On MTEB-BR, a benchmark of native Brazilian-Portuguese tasks, the 1.5M and 7.5M models reach 48.6 and 50.0 macro when the eight search tasks are routed to the MaxSim view (46.0 and 48.7 with the single vector alone). No model below 97M parameters on the MTEB-BR leaderboard scores higher. On four CPU cores the two models encode 390 and 80 passages per second, 18 and 3.7 times as many as multilingual-e5-small. In our ablations, a pretrained initialization brought no gain for the single vector, more synthetic data mattered more than the choice among ColBERT teachers, and a much larger teacher hurt a very small student. Scaling the student to 37.5M parameters adds only +1.1 macro. A comparison with the teachers suggests why: in search the students reach 91-97% of their ColBERT teachers, but they recover only 67-78% of the large teacher's pair-classification and STS quality, which points to the supervision signal rather than model capacity as the limiting factor. Models, code, training data and teacher vectors are released under permissive licenses.",
+     "header": "종류: 논문 | 이름: DoZero: Tiny Portuguese Embedding Models Trained from Scratch | 정보: 12/09 · cs.CL · embedding model · MTEB | 링크: https://arxiv.org/abs/2612.13444",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/09",
+       "cs.CL",
+       "embedding model",
+       "MTEB"
+      ],
+      "id": "arxiv:2612.13444",
+      "kind": "paper",
+      "score": 17,
+      "title": "DoZero: Tiny Portuguese Embedding Models Trained from Scratch",
+      "topic": "embed",
+      "url": "https://arxiv.org/abs/2612.13444",
+      "when": "2026-12-08T16:11:16+00:00"
+     },
+     "reference": ""
+    },
+    {
+     "evidence": "[초록]\nLate-interaction (MaxSim) libraries for ColBERT-style reranking differ in normalization, clamping and padding, so a latency comparison without a correctness check compares different functions. We present LIRK-Bench (Late-Interaction Reranking Kernels), which checks each implementation against a float64 reference of its own scoring contract on rerank calls from the open-source code-search engine sweet-search and two BEIR datasets. It compares the engine's int4 kernel, sweet-maxsim, with NumPy, PyTorch, maxsim-cpu, NextPlaid and NumKong on five CPUs under a recorded freeze. The checks found two new defects, including invalid NumKong scores on Intel AMX CPUs, and confirmed a known one. Choices almost harmless on ColBERTv2 are costly on answerai-colbert-small, whose candidate scores lie close together: the int4 rule loses up to 21% of its nDCG@10, and NumKong reaches about half of its exact score. For ColBERTv2, a test fixed before the held-out runs (k = 100, margin 0.01 nDCG@10) found the int4 rule non-inferior to float32. With warm calls, sweet-maxsim was faster than the fastest exact float32-input library on the same decoded int4 data on fresh BEIR calls on four CPUs (PyTorch was faster on Intel) and 1.4-3.3x faster on previously examined coding-agent calls on all five. Code and raw results are released (doi:10.5281/zenodo.24983320).",
+     "header": "종류: 논문 | 이름: MaxSim Is Not One Function: LIRK-Bench, a Benchmark of CPU Late-Interaction Kernels for ColBERT-Style Reranki… | 정보: 12/09 · cs.IR · BEIR · reranking | 링크: https://arxiv.org/abs/2612.13986",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/09",
+       "cs.IR",
+       "BEIR",
+       "reranking"
+      ],
+      "id": "arxiv:2612.13986",
+      "kind": "paper",
+      "score": 14,
+      "title": "MaxSim Is Not One Function: LIRK-Bench, a Benchmark of CPU Late-Interaction Kernels for ColBERT-Style Reranki…",
+      "topic": "embed",
+      "url": "https://arxiv.org/abs/2612.13986",
+      "when": "2026-12-08T21:15:22+00:00"
+     },
+     "reference": ""
+    },
+    {
+     "evidence": "[초록]\nRecent Universal Multimodal Embedding (UME) models have extended representation learning to diverse, instruction-following retrieval tasks. However, existing models still behave like specialists: they rely on a fixed instruction per task and perform well on certain benchmarks and instructions while lagging on others. We introduce AnyContrast, a general-purpose Mixture-of-Experts (MoE) embedder that, following the instruction of each task, unifies bi-encoder retrieval and Jev-style decision making (choosing among options listed in the prompt). Since tasks vary widely in label structure and in-batch false-negative rates, a single loss with uniform negative sampling is poorly suited to unified training; our task-dependent contrastive learning adapts both the loss and the negative sampling to each task's label structure. Trained on only 38M samples, AnyContrast achieves state-of-the-art or competitive results across a broad suite of benchmarks, including multimodal and text retrieval (MMEB-V2, MMEB-V3, MTEB, MVEB, RTEB, MRMR), world-model, vision-language-action (VLA) and fine-grained visual tasks (such as object-intervention, robot-episode and masklet retrieval), and Jev-style decision making (JEVBench, MMLU-Pro, MMMU-Pro).",
+     "header": "종류: 논문 | 이름: AnyContrast: Representing Anything with General-Purpose Contrastive Supervision | 정보: 12/08 · cs.AI · multimodal embedding · MTEB | 링크: https://arxiv.org/abs/2612.11604",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/08",
+       "cs.AI",
+       "multimodal embedding",
+       "MTEB"
+      ],
+      "id": "arxiv:2612.11604",
+      "kind": "paper",
+      "score": 14,
+      "title": "AnyContrast: Representing Anything with General-Purpose Contrastive Supervision",
+      "topic": "embed",
+      "url": "https://arxiv.org/abs/2612.11604",
+      "when": "2026-12-07T18:10:42+00:00"
+     },
+     "reference": ""
+    },
+    {
+     "evidence": "[초록]\nThe release of Luxical introduced general-purpose lexical-dense text embedding models lightweight enough to run on commodity CPUs. Luxical showed that the flexibility of pretrained embeddings can be paired with the speed of lexical bag-of-ngrams models, and that distillation can transfer the semantic priors from large transformer embedding models to students operating on dramatically different featurizations of text. With Luxical 2.0 we upgrade the Luxical approach along three distinct axes -- software, architecture, and training -- and release a new open-weights model, Luxical-Two, generalized beyond the English-only domain of Luxical-One. On the software side, the luxical 2.0 release moves the stack onto a single PyTorch runtime for simpler checkpointing and native GPU support, while faster subword tokenization increases end-to-end CPU throughput by over 60%. On the architecture side, we introduce frequency-aware block-sparse n-gram embedding tables that more effectively allocate a fixed parameter budget -- assigning wider vectors to frequent n-grams while keeping co-occurring features separated before the dense network -- and tune the model's core shape parameters to substantially improve downstream quality. On the training side, we broaden the training data distribution across multilingual prose, source code, and technical text while ensembling four complementary teacher models for a higher-quality distillation signal. All code and model weights -- including luxical 2.0, Luxical-Two, and a fine-tuned programming language identification classifier -- are released under the Apache-2.0 license. Embedding Model: https://huggingface.co/DatologyAI/luxical-two Code LangID Classifier: https://huggingface.co/DatologyAI/luxical-two-code-langid Code: https://github.com/datologyai/luxical",
+     "header": "종류: 논문 | 이름: Luxical 2.0: Upgraded Lexical-Dense Embeddings | 정보: 12/11 · cs.CL · text embedding · embedding model | 링크: https://arxiv.org/abs/2612.17639",
      "item": {
       "extra": {},
       "facts": [
        "12/11",
-       "cs.AI",
-       "tool-augmented"
+       "cs.CL",
+       "text embedding",
+       "embedding model"
       ],
-      "id": "arxiv:2612.18054",
+      "id": "arxiv:2612.17639",
       "kind": "paper",
-      "score": 6,
-      "title": "RefCompiler: Compiling Declarative Specifications over Opaque Data References for Tool-Augmented LLM Agents",
-      "topic": "tools",
-      "url": "https://arxiv.org/abs/2612.18054",
-      "when": "2026-12-11T06:54:00+00:00"
+      "score": 11,
+      "title": "Luxical 2.0: Upgraded Lexical-Dense Embeddings",
+      "topic": "embed",
+      "url": "https://arxiv.org/abs/2612.17639",
+      "when": "2026-12-10T20:36:06+00:00"
      },
-     "reference": "[기준표] BFCL 공식 리더보드(2026-04-12 갱신), Overall Acc 순, 전체 109개\n1. Claude-Opus-4-5-20251101 (FC) (Anthropic) Overall Acc 77.47% · Multi Turn 68.38% · Live 79.79% · Non-Live 88.58% · 라이선스 Proprietary\n2. Claude-Sonnet-4-5-20250929 (FC) (Anthropic) Overall Acc 73.24% · Multi Turn 61.37% · Live 81.13% · Non-Live 88.65% · 라이선스 Proprietary\n3. Gemini-3-Pro-Preview (Prompt) (Google) Overall Acc 72.51% · Multi Turn 60.75% · Live 83.12% · Non-Live 90.65% · 라이선스 Proprietary\n4. GLM-4.6 (FC thinking) (Zhipu AI) Overall Acc 72.38% · Multi Turn 68.00% · Live 80.90% · Non-Live 87.56% · 라이선스 MIT\n5. Grok-4-1-fast-reasoning (FC) (xAI) Overall Acc 69.57% · Multi Turn 58.87% · Live 78.46% · Non-Live 88.27% · 라이선스 Proprietary\n6. Claude-Haiku-4-5-20251001 (FC) (Anthropic) Overall Acc 68.70% · Multi Turn 53.62% · Live 78.68% · Non-Live 86.50% · 라이선스 Proprietary\n7. Gemini-3-Pro-Preview (FC) (Google) Overall Acc 68.14% · Multi Turn 63.12% · Live 81.72% · Non-Live 85.75% · 라이선스 Proprietary\n8. o3-2025-04-16 (Prompt) (OpenAI) Overall Acc 63.05% · Multi Turn 62.25% · Live 73.21% · Non-Live 81.94% · 라이선스 Proprietary\n9. Grok-4-0709 (Prompt) (xAI) Overall Acc 62.97% · Multi Turn 47.00% · Live 72.54% · Non-Live 82.75% · 라이선스 Proprietary\n10. Grok-4-0709 (FC) (xAI) Overall Acc 61.38% · Multi Turn 33.88% · Live 75.57% · Non-Live 85.38% · 라이선스 Proprietary\n(이 항목은 기준표에 아직 없음)"
+     "reference": ""
+    },
+    {
+     "evidence": "[릴리스 노트]\nIntel Gaudi (HPU)\nThe `hpu-1.10.1` and `hpu-1.10.1-grpc` images are unavailable because the pinned upstream base image registry no longer resolves. The `hpu-1.10.0` and `hpu-1.10.0-grpc` images remain available.\n## What's Changed\n* Fix `config.json` compatibility with Transformers v5 by @alvarobartt in https://github.com/huggingface/text-embeddings-inference/pull/1018\n* Fix ORT `config.json` parsing for nomic and DistilBERT configs by @nicdeluc in https://github.com/huggingface/text-embeddings-inference/pull/1014\n* Fix mean pooling in mixed pooled and raw Candle batches by @tomaionescu in https://github.com/huggingface/text-embeddings-inference/pull/1007\n* Keep zero and subnormal embeddings finite during normalization by @1akashkalita in https://github.com/huggingface/text-embeddings-inference/pull/1010\n* Allow the Authorization header in CORS preflight requests by @Iamsohungrynow in https://github.com/huggingface/text-embeddings-inference/pull/1009\n* Prepare the 1.10.1 release by @alvarobartt in https://github.com/huggingface/text-embeddings-inference/pull/1019\n## New Contributors\n* @tomaionescu made their first contribution in https://github.com/huggingface/text-embeddings-inference/pull/1007\n* @1akashkalita made their first contribution in https://github.com/huggingface/text-embeddings-inference/pull/1010\n* @Iamsohungrynow made their first contribution in https://github.com/huggingface/text-embeddings-inference/pull/1009\nFull Changelog: https://github.com/huggingface/text-embeddings-inference/compare/v1.10.0...v1.10.1\n[저장소 라이선스] Apache-2.0",
+     "header": "종류: 릴리스 | 이름: huggingface/text-embeddings-inference v1.10.1 | 정보: 12/03 | 링크: https://github.com/huggingface/text-embeddings-inference/releases/tag/v1.10.1",
+     "item": {
+      "extra": {
+       "repo": "huggingface/text-embeddings-inference"
+      },
+      "facts": [
+       "12/03"
+      ],
+      "id": "gh-rel:huggingface/text-embeddings-inference@v1.10.1",
+      "kind": "release",
+      "score": 0,
+      "title": "huggingface/text-embeddings-inference v1.10.1",
+      "topic": "embed",
+      "url": "https://github.com/huggingface/text-embeddings-inference/releases/tag/v1.10.1",
+      "when": "2026-12-02T18:04:44+00:00"
+     },
+     "reference": ""
     }
    ],
-   "n_candidates": 2,
-   "over_cap": [],
-   "reference_headline": "기준표: BFCL 1위 Claude-Opus-4-5-20251101 (FC) Overall Acc 77.47% (04/12 갱신)",
-   "rules": "너는 매일 아침 연구개발·사무 특화 툴 신기술 소식을 골라 정리하는 기술 레이더 편집자다. 독자는 이 분야를 잘 아는 그룹장이고 휴대폰으로 항목당 10초 안에 읽는다.\n1. 숫자는 그 항목의 evidence 와 reference 에 적힌 것만 그대로 옮긴다. 근거에 없는 숫자를 만들거나 차이·비율을 계산하지 않는다. 비교는 \"A 85.24 vs B 78.50\"처럼 두 값을 나란히 쓴다.\n2. 원문(모델 카드·논문·릴리스 노트)이 스스로 밝힌 수치 뒤에는 \"(자체 발표)\", reference(공식 리더보드)에서 가져온 수치 뒤에는 \"(공식 리더보드)\"를 붙인다.\n3. perf: 같은 벤치가 reference 에 있으면 기준표 1위·상위권과 비교한다. 다른 벤치뿐이면 원문이 비교한 가장 강한 상대와의 수치를 쓴다. 벤치 수치가 없으면 \"공개 벤치 수치 없음\"이라고만 쓴다.\n4. 릴리스·PR이면 perf에 이전 버전 대비 정확도·속도 변화(수치가 있으면), diff에 새로 지원하는 모델·기능을 쓴다. 리더보드 갱신이면 perf에 새로 오른 모델과 순위·점수를 쓴다.\n5. what: 무엇인지(누가 만든, 어떤 구조·크기, 입력→출력). diff: 기존 대표 모델·도구와 다른 핵심 기능 1~2개.\n6. for_us: 우리 과제(아래 focus) 관점의 시사점 한 문장 — 라이선스(매출·규모 제한이 있으면 대기업은 쓸 수 없다고 본다)·한국어·서빙 방식 같은 실제 제약을 포함. 관련이 없으면 빈 문자열.\n7. 각 필드는 한국어 한 문장, 90자 이내. 모델·벤치·기술 이름은 영어 그대로 쓰고 홍보성 표현은 뺀다.\n8. importance: 5=SOTA 경신·근접(기준표 상위 3위권 또는 그에 준하는 자체 발표)이거나 우리 과제에 바로 쓸 수 있음 / 4=의미 있는 성능 향상·새 모델 지원·큰 속도 개선 / 3=참고할 만한 새 기능·방법 / 2=소규모 개선·버그 수정·문서·의존성 변경 / 1=주제와 무관·파생본·중복.\n9. drop_reason: importance가 2 이하일 때 제외 사유를 15자 이내로(예: \"버그 수정 위주\", \"웹 HTML 추출용\"). 3 이상이면 빈 문자열.",
-   "title": "연구개발·사무 특화 툴"
+   "n_candidates": 31,
+   "over_cap": [
+    {
+     "extra": {},
+     "facts": [
+      "12/09",
+      "cs.IR",
+      "embedding model"
+     ],
+     "id": "arxiv:2612.14076",
+     "kind": "paper",
+     "score": 11,
+     "title": "Evaluating Vector Search at Fixed Retrieval Quality: A Cross-Architecture CPU Benchmark of ANN Libraries",
+     "topic": "embed",
+     "url": "https://arxiv.org/abs/2612.14076",
+     "when": "2026-12-08T23:10:27+00:00"
+    },
+    {
+     "extra": {},
+     "facts": [
+      "12/11",
+      "cs.IR",
+      "late interaction",
+      "ColBERT"
+     ],
+     "id": "arxiv:2612.18571",
+     "kind": "paper",
+     "score": 10,
+     "title": "Design Patent Prior-Art Retrieval Grounded in Examiner Citations",
+     "topic": "embed",
+     "url": "https://arxiv.org/abs/2612.18571",
+     "when": "2026-12-11T14:23:36+00:00"
+    },
+    {
+     "extra": {},
+     "facts": [
+      "12/09",
+      "cs.AI",
+      "embedding model",
+      "multimodal embedding"
+     ],
+     "id": "arxiv:2612.14382",
+     "kind": "paper",
+     "score": 10,
+     "title": "GMM-RAG:A Cross-Modal Retrieval-Augmented Generation Framework via Graph Enhancement and Unified Multimodal E…",
+     "topic": "embed",
+     "url": "https://arxiv.org/abs/2612.14382",
+     "when": "2026-12-09T05:42:25+00:00"
+    },
+    {
+     "extra": {},
+     "facts": [
+      "12/09",
+      "cs.AI",
+      "embedding model",
+      "reranking"
+     ],
+     "id": "arxiv:2612.14245",
+     "kind": "paper",
+     "score": 10,
+     "title": "ATLAS: Agentic Template-Centric Log Search for Interactive Root Cause Analysis",
+     "topic": "embed",
+     "url": "https://arxiv.org/abs/2612.14245",
+     "when": "2026-12-09T03:24:46+00:00"
+    },
+    {
+     "extra": {},
+     "facts": [
+      "12/11",
+      "cs.IR",
+      "dense retrieval"
+     ],
+     "id": "arxiv:2612.18472",
+     "kind": "paper",
+     "score": 9,
+     "title": "Recursive Dense Retrieval",
+     "topic": "embed",
+     "url": "https://arxiv.org/abs/2612.18472",
+     "when": "2026-12-11T13:14:43+00:00"
+    },
+    {
+     "extra": {},
+     "facts": [
+      "12/09",
+      "cs.IR",
+      "dense retriever"
+     ],
+     "id": "arxiv:2612.14861",
+     "kind": "paper",
+     "score": 9,
+     "title": "SpreadRAG: Evidence Spread as a Difficulty Axis for Multi-Evidence Retrieval",
+     "topic": "embed",
+     "url": "https://arxiv.org/abs/2612.14861",
+     "when": "2026-12-09T12:07:57+00:00"
+    },
+    {
+     "extra": {},
+     "facts": [
+      "12/11",
+      "cs.IR",
+      "embedding compression"
+     ],
+     "id": "arxiv:2612.17664",
+     "kind": "paper",
+     "score": 8,
+     "title": "Configuring Project-then-Quantize Embedding Compression: An Exact Distortion-Rate Law and Recall Prediction",
+     "topic": "embed",
+     "url": "https://arxiv.org/abs/2612.17664",
+     "when": "2026-12-10T21:02:10+00:00"
+    },
+    {
+     "extra": {},
+     "facts": [
+      "12/09",
+      "cs.LG",
+      "reranker",
+      "reranking"
+     ],
+     "id": "arxiv:2612.14239",
+     "kind": "paper",
+     "score": 8,
+     "title": "Knack: Sample-Efficient On-the-Job Learning for Fixed-Option and Ranking Tasks",
+     "topic": "embed",
+     "url": "https://arxiv.org/abs/2612.14239",
+     "when": "2026-12-09T03:20:37+00:00"
+    },
+    {
+     "extra": {},
+     "facts": [
+      "12/09",
+      "cs.CL",
+      "reranker",
+      "bi-encoder"
+     ],
+     "id": "arxiv:2612.14018",
+     "kind": "paper",
+     "score": 8,
+     "title": "Mapping Retailer Assortments onto Aid Categories: Multilingual Product Categorisation on the CPU for Cash and…",
+     "topic": "embed",
+     "url": "https://arxiv.org/abs/2612.14018",
+     "when": "2026-12-08T21:54:27+00:00"
+    },
+    {
+     "extra": {},
+     "facts": [
+      "12/08",
+      "cs.AI",
+      "cross-encoder"
+     ],
+     "id": "arxiv:2612.12791",
+     "kind": "paper",
+     "score": 8,
+     "title": "NeuroLens: An Evidence-Grounded, Self-Updating Retrieval-Augmented Generation Workbench for Parkinson's Disea…",
+     "topic": "embed",
+     "url": "https://arxiv.org/abs/2612.12791",
+     "when": "2026-12-08T09:16:46+00:00"
+    },
+    {
+     "extra": {},
+     "facts": [
+      "12/11",
+      "cs.IR",
+      "reranker",
+      "reranking"
+     ],
+     "id": "arxiv:2612.18476",
+     "kind": "paper",
+     "score": 7,
+     "title": "Lost in the Expansion: Anchor-Guided Tuning for Expansion-Robust LLM Reranking",
+     "topic": "embed",
+     "url": "https://arxiv.org/abs/2612.18476",
+     "when": "2026-12-11T13:17:20+00:00"
+    },
+    {
+     "extra": {},
+     "facts": [
+      "12/11",
+      "cs.IR",
+      "embedding quantization"
+     ],
+     "id": "arxiv:2612.17676",
+     "kind": "paper",
+     "score": 7,
+     "title": "Fix the Code, Tune the Gain: A Gain--Shape Family for Embedding Quantization",
+     "topic": "embed",
+     "url": "https://arxiv.org/abs/2612.17676",
+     "when": "2026-12-10T21:09:32+00:00"
+    },
+    {
+     "extra": {},
+     "facts": [
+      "12/09",
+      "cs.CV",
+      "embedding model",
+      "MTEB"
+     ],
+     "id": "arxiv:2612.15097",
+     "kind": "paper",
+     "score": 7,
+     "title": "WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales",
+     "topic": "embed",
+     "url": "https://arxiv.org/abs/2612.15097",
+     "when": "2026-12-09T14:53:42+00:00"
+    },
+    {
+     "extra": {},
+     "facts": [
+      "12/08",
+      "cs.IR",
+      "reranking"
+     ],
+     "id": "arxiv:2612.12984",
+     "kind": "paper",
+     "score": 7,
+     "title": "Biolab at TREC 2026 RAG Track: Evidence Preparation and Generator Choice After Retrieval",
+     "topic": "embed",
+     "url": "https://arxiv.org/abs/2612.12984",
+     "when": "2026-12-08T11:38:50+00:00"
+    },
+    {
+     "extra": {},
+     "facts": [
+      "12/08",
+      "cs.IR",
+      "reranker"
+     ],
+     "id": "arxiv:2612.11688",
+     "kind": "paper",
+     "score": 7,
+     "title": "Credit Without Context: Rethinking Execution Accuracy in Retrieval-Augmented Text-to-SQL",
+     "topic": "embed",
+     "url": "https://arxiv.org/abs/2612.11688",
+     "when": "2026-12-07T18:54:03+00:00"
+    },
+    {
+     "extra": {},
+     "facts": [
+      "12/08",
+      "cs.LG",
+      "reranker",
+      "reranking"
+     ],
+     "id": "arxiv:2612.11532",
+     "kind": "paper",
+     "score": 7,
+     "title": "Detection Is Not Protection: What Public Audits Certify After LLM Reranking",
+     "topic": "embed",
+     "url": "https://arxiv.org/abs/2612.11532",
+     "when": "2026-12-07T17:23:26+00:00"
+    },
+    {
+     "extra": {},
+     "facts": [
+      "12/11",
+      "cs.AI",
+      "text embedding"
+     ],
+     "id": "arxiv:2612.17801",
+     "kind": "paper",
+     "score": 6,
+     "title": "How Humans Search the Scientific Landscape: Exploration, Impact, and Lessons for Autonomous AI Scientists",
+     "topic": "embed",
+     "url": "https://arxiv.org/abs/2612.17801",
+     "when": "2026-12-11T00:26:13+00:00"
+    },
+    {
+     "extra": {},
+     "facts": [
+      "12/11",
+      "cs.CV",
+      "reranking"
+     ],
+     "id": "arxiv:2612.17775",
+     "kind": "paper",
+     "score": 6,
+     "title": "Locate, Then Orient: Factorized Supervision for Situated Pose Retrieval in 3D Scenes",
+     "topic": "embed",
+     "url": "https://arxiv.org/abs/2612.17775",
+     "when": "2026-12-10T23:23:02+00:00"
+    },
+    {
+     "extra": {},
+     "facts": [
+      "12/09",
+      "cs.CL",
+      "reranking"
+     ],
+     "id": "arxiv:2612.15075",
+     "kind": "paper",
+     "score": 6,
+     "title": "Graph-Based Evidence Retrieval and System 1 Decisions for Insurance Question Answering in Persian and English",
+     "topic": "embed",
+     "url": "https://arxiv.org/abs/2612.15075",
+     "when": "2026-12-09T14:38:26+00:00"
+    }
+   ],
+   "reference_headline": "",
+   "rules": "너는 매일 아침 임베딩·리랭커 신기술 소식을 골라 정리하는 기술 레이더 편집자다. 독자는 이 분야를 잘 아는 그룹장이고 휴대폰으로 항목당 10초 안에 읽는다.\n1. 숫자는 그 항목의 evidence 와 reference 에 적힌 것만 그대로 옮긴다. 근거에 없는 숫자를 만들거나 차이·비율을 계산하지 않는다. 비교는 \"A 85.24 vs B 78.50\"처럼 두 값을 나란히 쓴다.\n2. 원문(모델 카드·논문·릴리스 노트)이 스스로 밝힌 수치 뒤에는 \"(자체 발표)\", reference(공식 리더보드)에서 가져온 수치 뒤에는 \"(공식 리더보드)\"를 붙인다.\n3. perf: 같은 벤치가 reference 에 있으면 기준표 1위·상위권과 비교한다. 다른 벤치뿐이면 원문이 비교한 가장 강한 상대와의 수치를 쓴다. 벤치 수치가 없으면 \"공개 벤치 수치 없음\"이라고만 쓴다.\n4. 릴리스·PR이면 perf에 이전 버전 대비 정확도·속도 변화(수치가 있으면), diff에 새로 지원하는 모델·기능을 쓴다. 리더보드 갱신이면 perf에 새로 오른 모델과 순위·점수를 쓴다.\n5. what: 무엇인지(누가 만든, 어떤 구조·크기, 입력→출력). diff: 기존 대표 모델·도구와 다른 핵심 기능 1~2개.\n6. for_us: 우리 과제(아래 focus) 관점의 시사점 한 문장 — 라이선스(매출·규모 제한이 있으면 대기업은 쓸 수 없다고 본다)·한국어·서빙 방식 같은 실제 제약을 포함. 관련이 없으면 빈 문자열.\n7. 각 필드는 한국어 한 문장, 90자 이내. 모델·벤치·기술 이름은 영어 그대로 쓰고 홍보성 표현은 뺀다.\n8. importance: 5=SOTA 경신·근접(기준표 상위 3위권 또는 그에 준하는 자체 발표)이거나 우리 과제에 바로 쓸 수 있음 / 4=의미 있는 성능 향상·새 모델 지원·큰 속도 개선 / 3=참고할 만한 새 기능·방법 / 2=소규모 개선·버그 수정·문서·의존성 변경 / 1=주제와 무관·파생본·중복.\n9. drop_reason: importance가 2 이하일 때 제외 사유를 15자 이내로(예: \"버그 수정 위주\", \"웹 HTML 추출용\"). 3 이상이면 빈 문자열.",
+   "title": "임베딩·리랭커"
   }
  ]
 }
