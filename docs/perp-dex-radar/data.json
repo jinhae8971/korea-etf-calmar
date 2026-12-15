@@ -1,5 +1,5 @@
 {
- "generated_at": 1797305910,
+ "generated_at": 1797307712,
  "name": "퍼프덱스 레이더",
  "recent_all": [
   {
@@ -5185,10 +5185,6 @@
  ],
  "runs": [
   [
-   1797219519,
-   "d"
-  ],
-  [
    1797221314,
    "d"
   ],
@@ -5307,6 +5303,10 @@
   [
    1797305910,
    "d"
+  ],
+  [
+   1797307712,
+   "d"
   ]
  ],
  "venues": [
@@ -5350,37 +5350,37 @@
    "site": "https://app.arcus.xyz/rewards",
    "sources": {
     "api": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "항목 19개",
      "ok": true
     },
     "blog": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "31건",
      "ok": true
     },
     "docs": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "28건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "열린 시장 0개",
      "ok": true
     },
     "telegram": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "20건",
      "ok": true
     },
     "x:arcus_xyz": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "8건",
      "ok": true
     }
@@ -5964,11 +5964,6 @@
    "groups": [],
    "id": "lighter-rh",
    "lb_hist": [
-    [
-     1796195330,
-     358946.666,
-     94474.19
-    ],
     [
      1796197108,
      358954.111,
@@ -7963,6 +7958,11 @@
      1797305910,
      393981.878,
      111702.37
+    ],
+    [
+     1797307712,
+     393987.851,
+     111705.984
     ]
    ],
    "level": "WATCH",
@@ -7970,10 +7970,6 @@
    "name": "Lighter RH",
    "odds": "",
    "rh_supply_hist": [
-    [
-     1796097402,
-     516068.26
-    ],
     [
      1796099913,
      516068.26
@@ -9725,62 +9721,66 @@
     [
      1797305910,
      544859.87
+    ],
+    [
+     1797307712,
+     544859.87
     ]
    ],
    "site": "https://robinhoodchain.lighter.xyz",
    "sources": {
     "ann": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "22건",
      "ok": true
     },
     "board": {
-     "at": 1797305910,
-     "note": "상위 10명 합계 393,982",
+     "at": 1797307712,
+     "note": "상위 10명 합계 393,988",
      "ok": true
     },
     "docs": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "4/4 페이지",
      "ok": true
     },
     "eth_transfers": {
-     "at": 1797305910,
-     "note": "149블록 · 대량 0건",
+     "at": 1797307712,
+     "note": "150블록 · 대량 0건",
      "ok": true
     },
     "frontend": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "모듈 181 · API 159",
      "ok": true
     },
     "news": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "142건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "열린 시장 0개",
      "ok": true
     },
     "rh_supply": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "544,860 LIT",
      "ok": true
     },
     "rh_transfers": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "대량 0건",
      "ok": true
     },
     "x:Lighter_xyz": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "8건",
      "ok": true
     },
     "x:vnovakovski": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "20건",
      "ok": true
     }
@@ -10072,30 +10072,6 @@
      "title": "공식 문서 '변경 기록' 문구 변경",
      "ts": 1796759230,
      "venue": "qfex"
-    },
-    {
-     "detail": "8th December 2026",
-     "family": "S2",
-     "grade": "WATCH",
-     "id": "c4a395268301",
-     "ref": {
-      "added": [
-       "**8th December 2026**",
-       "API Update",
-       "**Withdrawable balance uses buffered maintenance and initial margin limits.**",
-       "Endpoints: `GET /user/withdrawable-balance`, `POST /user/transfer`.",
-       "The wallet limit is account equity excluding unrealized PnL, minus 110% of maintenance position margin. The equity limit is account equity minus 110% of initial margin, including isolated order funding committed by the main account. The closeout limit is account equity minus adverse closeout costs within the price bands, accounting for pending fills and trading fees. The withdrawable balance is the lowest of these three limits, with a minimum of zero. The same check applies to outbound transfers and isolated margin removal. Funded accounts use the same collateral checks and are also capped by their funded profit entitlement."
-      ],
-      "name": "변경 기록",
-      "removed": 0,
-      "url": "https://docs.qfex.com/websocket/changelog.md"
-     },
-     "refute": "",
-     "refuted": false,
-     "signal": "doc_change",
-     "title": "공식 문서 '변경 기록' 문구 변경",
-     "ts": 1796702904,
-     "venue": "qfex"
     }
    ],
    "groups": [],
@@ -10109,27 +10085,27 @@
    "site": "https://www.qfex.com",
    "sources": {
     "docs": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "3/3 페이지",
      "ok": true
     },
     "feed": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "18건",
      "ok": true
     },
     "news": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "20건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "열린 시장 11개",
      "ok": true
     },
     "x:QFEX": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "11건",
      "ok": true
     }
@@ -10666,27 +10642,27 @@
    "site": "https://app.extended.exchange",
    "sources": {
     "docs": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "54건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "열린 시장 6개",
      "ok": true
     },
     "telegram": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "20건",
      "ok": true
     },
     "x:extendedapp": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "13건",
      "ok": true
     }
@@ -10812,37 +10788,37 @@
    "level": "WATCH",
    "links": {},
    "name": "Variational",
-   "odds": "토큰 출시 확률 12/31까지 68%",
+   "odds": "토큰 출시 확률 12/31까지 66%",
    "rh_supply_hist": null,
    "site": "https://omni.variational.io",
    "sources": {
     "api_watch": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "25건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "열린 시장 12개",
      "ok": true
     },
     "telegram": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "20건",
      "ok": true
     },
     "x:variational_io": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "14건",
      "ok": true
     }
@@ -10988,27 +10964,27 @@
    "site": "https://app.pacifica.fi",
    "sources": {
     "ann": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "3건",
      "ok": true
     },
     "docs": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797305910,
-     "note": "23건",
+     "at": 1797307712,
+     "note": "24건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "열린 시장 13개",
      "ok": true
     },
     "x:pacifica_fi": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "12건",
      "ok": true
     }
@@ -11057,27 +11033,27 @@
    "site": "https://app.txflow.com",
    "sources": {
     "api_watch": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "16건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:TxFlow_L1": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "7건",
      "ok": true
     }
@@ -11124,22 +11100,22 @@
    "site": "https://www.hello.trade",
    "sources": {
     "docs": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "7건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:hellotradeapp": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "12건",
      "ok": true
     }
@@ -11163,17 +11139,17 @@
    "site": "https://titanx.cc",
    "sources": {
     "docs": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "5건",
      "ok": true
     },
     "x:TitanExchange_": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "4건",
      "ok": true
     }
@@ -11284,22 +11260,22 @@
    "site": "https://www.rise.trade",
    "sources": {
     "docs": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "23건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "열린 시장 3개",
      "ok": true
     },
     "x:risextrade": {
-     "at": 1797305910,
+     "at": 1797307712,
      "note": "11건",
      "ok": true
     }
