@@ -1,81 +1,264 @@
 {
- "as_of_kst": "2026-12-16 07:42",
- "candidates": 366,
- "inbox": {
-  "domain": [
-   "arxiv:2612.21660",
-   "arxiv:2612.20062",
-   "arxiv:2612.19555"
-  ],
-  "embed": [
-   "hf:lodestones/kromoss-artist-embeddings",
-   "hf:tencent/Tencent-Yuanbao-Reranker-v1.5-2B",
-   "arxiv:2612.22833",
-   "arxiv:2612.20045",
-   "arxiv:2612.19432",
-   "arxiv:2612.14076",
-   "arxiv:2612.21118",
-   "arxiv:2612.20088",
-   "arxiv:2612.18571",
-   "arxiv:2612.14382",
-   "arxiv:2612.14245",
-   "arxiv:2612.20428"
-  ],
-  "l2": [
-   "arxiv:2612.21516"
-  ],
-  "ocr": [
-   "hf:PleIAs/Pleias-OCR-Extended",
-   "hf:datalab-to/indra-tiny",
-   "arxiv:2612.19987"
-  ],
-  "swarm": [
-   "arxiv:2612.19820",
-   "arxiv:2612.22093",
-   "arxiv:2612.21567",
-   "arxiv:2612.20517",
-   "arxiv:2612.19277",
-   "arxiv:2612.21331",
-   "arxiv:2612.21020",
-   "arxiv:2612.22657",
-   "arxiv:2612.22073",
-   "gh-rel:strands-agents/sdk-python@typescript/v1.29.0",
-   "gh-rel:microsoft/agent-framework@python-1.28.0",
-   "gh-rel:langchain-ai/langgraph@cli==0.5.2"
-  ],
-  "tools": [
-   "arxiv:2612.19621",
-   "arxiv:2612.20687",
-   "arxiv:2612.21382",
-   "arxiv:2612.21412",
-   "arxiv:2612.19419",
-   "arxiv:2612.22025",
-   "arxiv:2612.19299",
-   "arxiv:2612.21082"
-  ]
- },
- "mode": "normal",
- "stage": "collect",
- "status": {
-  "arxiv": {
-   "errors": [],
-   "fail": 0,
-   "ok": 7
+ "as_of_kst": "2026-12-16 08:05",
+ "brief": {
+  "domain": {
+   "dropped": [],
+   "kept": [
+    [
+     "arxiv:2612.21660",
+     4
+    ],
+    [
+     "arxiv:2612.19555",
+     4
+    ],
+    [
+     "arxiv:2612.20062",
+     3
+    ]
+   ],
+   "pending": []
   },
-  "github": {
-   "errors": [],
-   "fail": 0,
-   "ok": 36
+  "embed": {
+   "dropped": [
+    [
+     "hf:lodestones/kromoss-artist-embeddings",
+     "이미지 생성용 화풍 임베딩"
+    ],
+    [
+     "arxiv:2612.19432",
+     "조달 비리 탐지 응용"
+    ],
+    [
+     "arxiv:2612.14076",
+     "ANN 인덱스 CPU 벤치"
+    ],
+    [
+     "arxiv:2612.21118",
+     "API 입력 조건 분석"
+    ],
+    [
+     "arxiv:2612.14382",
+     "수치 없는 일반 RAG 틀"
+    ]
+   ],
+   "kept": [
+    [
+     "hf:tencent/Tencent-Yuanbao-Reranker-v1.5-2B",
+     4
+    ],
+    [
+     "arxiv:2612.22833",
+     4
+    ],
+    [
+     "arxiv:2612.20428",
+     4
+    ],
+    [
+     "arxiv:2612.20045",
+     3
+    ],
+    [
+     "arxiv:2612.20088",
+     3
+    ],
+    [
+     "arxiv:2612.18571",
+     3
+    ],
+    [
+     "arxiv:2612.14245",
+     3
+    ]
+   ],
+   "pending": [
+    "arxiv:2612.19826",
+    "arxiv:2612.19664",
+    "arxiv:2612.18472",
+    "arxiv:2612.14861",
+    "arxiv:2612.22649",
+    "arxiv:2612.17664",
+    "arxiv:2612.14239",
+    "arxiv:2612.14018",
+    "arxiv:2612.18476",
+    "arxiv:2612.17676",
+    "arxiv:2612.15097",
+    "arxiv:2612.22728",
+    "arxiv:2612.21705",
+    "arxiv:2612.21055",
+    "arxiv:2612.17801",
+    "arxiv:2612.17775",
+    "arxiv:2612.15075"
+   ]
   },
-  "hf": {
-   "errors": [],
-   "fail": 0,
-   "ok": 83
+  "l2": {
+   "dropped": [],
+   "kept": [
+    [
+     "arxiv:2612.21516",
+     4
+    ]
+   ],
+   "pending": []
   },
-  "papers": {
-   "errors": [],
-   "fail": 0,
-   "ok": 0
+  "ocr": {
+   "dropped": [],
+   "kept": [
+    [
+     "hf:PleIAs/Pleias-OCR-Extended",
+     3
+    ],
+    [
+     "hf:datalab-to/indra-tiny",
+     3
+    ],
+    [
+     "arxiv:2612.19987",
+     3
+    ]
+   ],
+   "pending": []
+  },
+  "swarm": {
+   "dropped": [
+    [
+     "arxiv:2612.21567",
+     "LLM 서빙 전력 관리"
+    ],
+    [
+     "arxiv:2612.20517",
+     "게임 환경 평가·수치 없음"
+    ],
+    [
+     "arxiv:2612.19277",
+     "에이전트 사회 게임 실험"
+    ],
+    [
+     "arxiv:2612.22657",
+     "경제 시뮬레이터, 주제 밖"
+    ],
+    [
+     "gh-rel:microsoft/agent-framework@python-1.28.0",
+     "호스팅 패키지 개편 위주"
+    ],
+    [
+     "gh-rel:langchain-ai/langgraph@cli==0.5.2",
+     "CLI 패치·폐기 예고"
+    ]
+   ],
+   "kept": [
+    [
+     "arxiv:2612.22073",
+     4
+    ],
+    [
+     "arxiv:2612.19820",
+     3
+    ],
+    [
+     "arxiv:2612.22093",
+     3
+    ],
+    [
+     "arxiv:2612.21331",
+     3
+    ],
+    [
+     "arxiv:2612.21020",
+     3
+    ],
+    [
+     "gh-rel:strands-agents/sdk-python@typescript/v1.29.0",
+     3
+    ]
+   ],
+   "pending": [
+    "arxiv:2612.19969",
+    "arxiv:2612.19276"
+   ]
+  },
+  "tools": {
+   "dropped": [
+    [
+     "arxiv:2612.21412",
+     "RL 학습용 툴 캐시"
+    ],
+    [
+     "arxiv:2612.21082",
+     "관광 일정 최적화"
+    ]
+   ],
+   "kept": [
+    [
+     "arxiv:2612.19621",
+     4
+    ],
+    [
+     "arxiv:2612.21382",
+     4
+    ],
+    [
+     "arxiv:2612.22025",
+     4
+    ],
+    [
+     "arxiv:2612.20687",
+     3
+    ],
+    [
+     "arxiv:2612.19419",
+     3
+    ],
+    [
+     "arxiv:2612.19299",
+     3
+    ]
+   ],
+   "pending": []
   }
- }
+ },
+ "briefs_by": "claude-scheduled",
+ "inbox_date": "2026-12-16",
+ "messages": [
+  "<b>OCR·문서 파싱 신기술</b> · 12/16(수)\n후보 3건 중 3건 선별\n기준표: OmniDocBench v1.6_full 1위 PaddleOCR-VL-1.8 Overall 97.43 (12/07 갱신)\n\n<b>1. PleIAs/Pleias-OCR-Extended</b> · 발표 12/09 · mit(상업 가능) · 좋아요 12\n무엇 — PleIAs의 60M MIT OCR — Pleias-OCR 엔진(28.3M)에 한중 손글씨·RTL·인도계 문자·악보·고대 문자 판독기(31.6M)를 필요 시 로드\nSOTA 대비 — 인쇄 문서는 기존과 비슷한 OmniDocBench v1.6 CDM 70.9(자체 발표) vs 1위 PaddleOCR-VL-1.8 97.43(공식 리더보드)\n핵심 차이 — 페이지 라우터가 줄마다 문자 체계별 판독기를 고르고, 판독기를 끄거나 일반 인쇄 페이지에선 메모리·지연 부담이 없음\n우리 과제 — 한글 손글씨 판독기가 새로 생겼지만 한국어 정확도 수치가 없고 통합도 실험 단계라, 스캔 서식 손글씨 시험용으로만 참고\n<a href=\"https://huggingface.co/PleIAs/Pleias-OCR-Extended\">모델</a>\n\n<b>2. datalab-to/indra-tiny</b> · 발표 12/16 · apache-2.0(상업 가능) · 좋아요 3\n무엇 — Datalab의 가중치 975KB 초소형 OCR 세트(ONNX 6개) — 줄 검출·인식, 회전·기울기 보정, 10종 레이아웃·읽기 순서, 표 HTML 복원\nSOTA 대비 — OmniParseBench 영어 66.22 vs PP-OCRv6 small 20.45·Tesseract 13.41, 텍스트만 0.398 vs 0.352(자체 발표)\n핵심 차이 — PyTorch·GPU 없이 ONNX Runtime으로 CPU·브라우저에서 돌고, 줄 텍스트만 내는 Tesseract·PP-OCR과 달리 표 병합 셀까지 복원\n우리 과제 — 기본 Indra 모델과 달리 가중치까지 Apache 2.0이라 상업 이용 가능, 영어 점수뿐이라 한글 스캔 문서는 자체 검증 필요\n<a href=\"https://huggingface.co/datalab-to/indra-tiny\">모델</a>\n\n<b>3. DocRLVR: Self-Supervised Reinforcement Learning with Verifiable Rewards for Long Document Understanding</b> · 발표 12/12 · cs.AI · cross-page\n무엇 — 라벨 없는 문서 이미지의 구조 규칙성에서 검증 가능한 보상을 만들어 다중 페이지 문서 QA용 VLM을 RL로 후학습하는 DocRLVR\nSOTA 대비 — VLM 백본 5종·다중 페이지 문서 VQA 벤치 5종에서 일관된 향상, 미라벨 문서 2k개만 사용, 점수는 초록에 없음(자체 발표)\n핵심 차이 — VQA 라벨·교사 추론 궤적 없이 결정적 검증기로 보상해 페이지 간 근거 찾기와 세밀한 영역 grounding을 함께 개선\n우리 과제 — 사내 미라벨 문서만으로 문서 QA VLM을 후학습할 레시피 후보, QA 중심 후학습보다 도메인 밖 전이가 낫다는 점도 유리\n<a href=\"https://arxiv.org/abs/2612.19987\">논문</a>",
+  "<b>L2 시맨틱 라우팅 신기술</b> · 12/16(수)\n후보 1건 중 1건 선별\n기준표: RouterArena 1위 DT-Router Acc-Cost Arena 78.59\n\n<b>1. When Is It Worth Asking the Large Model? Value-of-Information Routing for LLM Cascades</b> · 발표 12/14 · cs.CL · LLM cascade\n무엇 — 소형 모델 답을 대형 모델이 생성 없이 teacher-forced 한 번으로 채점(probe)한 뒤 유지·승격을 정하는 LLM 캐스케이드 Glance\nSOTA 대비 — Qwen2.5-3B·14B, 항상 승격의 절반 비용에서 4개 과제 77.3 vs gain 라우터 75.9, probe는 요청의 21.4%(자체 발표)\n핵심 차이 — 정보가치(VoI)가 probe 비용보다 클 때만 들여다보는 베이즈 최적 정책, 승격 후 회귀를 따로 학습해 AlpacaEval 2 회귀 13.8%→10.4%\n우리 과제 — probe에 대형 모델 로그확률 접근이 필요해 사내 vLLM 모델 간 캐스케이드에 맞고, 질의 기반 L2 라우터 뒤 단계로 붙일 만함\n<a href=\"https://arxiv.org/abs/2612.21516\">논문</a>",
+  "<b>도메인 특화 sLLM 신기술</b> · 12/16(수)\n후보 3건 중 3건 선별\n\n<b>1. MTSFM: A Manufacturing Time-Series Foundation Model from Heterogeneous Industrial Data</b> · 발표 12/14 · cs.LG · continual pretraining · manufacturing domain\n무엇 — 11개 제조 도메인 65개 산업 시계열(후보 105개)로 범용 시계열 백본을 연속 사전학습한 제조 시계열 기반 모델 MTSFM\nSOTA 대비 — 고장 분류 4과제 macro-F1 77.8 vs 범용 백본 74.1, 예측 MSE 평균 3.6% 감소, 현장 모델 대비 MSE 46.97 vs 48.88(자체 발표)\n핵심 차이 — 이질적 산업 기록을 4단계 전처리로 통일하고, 과제 관련 변수만 재는 오차·운전 조건별 분할로 현장 의사결정 기준에 맞춰 평가\n우리 과제 — LLM이 아닌 시계열 모델이지만 제조 데이터 CPT가 범용 백본보다 낫다는 수치 근거, 공정 예측·이상 분류 특화 모델 설계에 참고\n<a href=\"https://arxiv.org/abs/2612.21660\">논문</a>\n\n<b>2. A Multi-Agent Prover-Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing</b> · 발표 12/12 · cs.AI · semiconductor\n무엇 — 반도체 수율·계측 이상의 원인 설비·센서를 Prover(가설·코드 실행)와 Verifier(통계 검정) 에이전트로 찾는 Google ADK 기반 RCA\nSOTA 대비 — 원인 주입 182건 설비·센서 식별 Gemma 4 61.5%·51.6% vs 단일 41.8%·38.5%, Gemini 3.1 Pro 95.6%·94.0%(자체 발표)\n핵심 차이 — Verifier가 원시 텔레메트리에 ANOVA·관리도·상관·카이제곱 검정을 다시 돌려 Accept·Reject·Challenge로 판정, 결론마다 검정 기록\n우리 과제 — 공정 RCA에 옮기기 쉬운 구조이고 오픈 소형 모델일수록 검증 효과가 커 사내 모델 적용 여지, 다만 1,000 lot 합성 데이터 평가\n<a href=\"https://arxiv.org/abs/2612.19555\">논문</a>\n\n<b>3. Agentic Continual Pre-training for Data Science Agents</b> · 발표 12/13 · cs.AI · continual pre-training\n무엇 — 분석 코드·데이터로 capability card를 만들고 툴 상호작용 궤적을 모아 SFT·RL 전에 연속 사전학습하는 Agentic CPT\nSOTA 대비 — Qwen3.5-4B·9B에 적용해 DABStep·CoDA-Bench에서 CPT 없이 학습한 같은 모델보다 향상, 점수는 초록에 없음(자체 발표)\n핵심 차이 — 도메인 텍스트 대신 실제 데이터에 질문을 실행해 얻은 툴 사용 궤적을 CPT 데이터로 써 분석 절차까지 사전 주입\n우리 과제 — 사내 분석 코드·공정 데이터로 데이터 분석 에이전트용 sLLM을 CPT→SFT→RL로 만드는 레시피, 4B·9B급이라 사내 GPU 규모와 맞음\n<a href=\"https://arxiv.org/abs/2612.20062\">논문</a>",
+  "<b>스웜 에이전트 오케스트레이션 신기술</b> · 12/16(수)\n후보 17건 중 6건 선별\n\n<b>1. AgentMerge: Topology-Agnostic Role Merging for Token-Efficient LLM-based Multi-Agent Systems</b> · 발표 12/14 · cs.AI · multi-agent system\n무엇 — 여러 역할을 하나의 복합 역할로 합쳐 토큰을 줄이는 멀티에이전트 최적화 AgentMerge — 오프라인 병합 학습+실행 중 유사 노드 병합\nSOTA 대비 — DeepSeek-V3 기반 6개 벤치에서 최신 사후 가지치기 기법보다 평균 정확도가 높으면서 토큰 47.1~56.1% 절감(자체 발표)\n핵심 차이 — 노드·엣지를 만들거나 지우던 기존 최적화와 달리 역할 자체를 합치고, 토폴로지가 달라도 재최적화 없이 적용\n우리 과제 — 역할을 잘게 나눈 사내 에이전트 구성의 토큰 비용을 줄이는 방법으로 참고, 코드 공개와 사내 모델에서의 효과는 확인 필요\n<a href=\"https://arxiv.org/abs/2612.22073\">논문</a>\n\n<b>2. SpecSched: A Coordinated Speculative Decoding Control Plane for Multi-Agent Workflows on Edge GPUs</b> · 발표 12/12 · cs.DC · multi-agent workflow · agentic workflow\n무엇 — 에이전트 워크플로(LLM 호출 DAG)를 한 GPU에서 돌릴 때 추측 디코딩 검증 예산을 워크플로 목표에 맞춰 배분하는 제어 평면 SpecSched\nSOTA 대비 — llama.cpp, RTX 5090·DGX Spark에서 워크플로 완료 시간 EAGLE-3 대비 1.22~1.24배 단축, 사후 최적의 4.8% 이내(자체 발표)\n핵심 차이 — 검증 토큰 하나의 가치를 워크플로 목표로 역전파해 한 탐욕 할당기로 완료 시간·우선순위·공정성을 처리, 최악 지연 최대 48% 감소\n우리 과제 — 엣지 GPU·llama.cpp 대상이라 vLLM 서빙에 바로 쓰긴 어렵지만, 분기·조인 지연을 워크플로 단위로 보는 스케줄링 관점은 참고\n<a href=\"https://arxiv.org/abs/2612.19820\">논문</a>\n\n<b>3. ELG: Lineage-Aware Governance for Intent Fidelity in Multi-Agent Systems</b> · 발표 12/14 · cs.MA · multi-agent system · multi-agent workflow\n무엇 — 위임형 멀티에이전트의 실행 계보(누가 누구에게 위임했는지) 기록으로 사용자 의도에서 벗어난 결과를 잡는 모니터링 ELG\nSOTA 대비 — ILD-Bench 평균 정밀도 86.8% vs 의미 증거만 70.5%·직전 부모 문맥 77.6%, 외부 워크플로 100건에선 변별력 크게 약화(자체 발표)\n핵심 차이 — 고정 의미 표현과 비오라클 판정기의 술어 증거를 위임 엣지 위로 두 번 전파해, 하위 출력이 그럴듯해도 생기는 이탈을 탐지\n우리 과제 — 트레이싱의 위임 기록을 역할 이탈·오류 전파 감시 증거로 쓰는 근거, 다만 분포가 바뀌면 성능이 크게 떨어져 사내 재학습 전제\n<a href=\"https://arxiv.org/abs/2612.22093\">논문</a>\n\n<b>4. Swarms as Hot Molecules: A Thermodynamics of Agentic Communication</b> · 발표 12/14 · cs.AI · Swarm\n무엇 — 실제 코딩 에이전트 스웜(21~36개)의 한 달 치 메시지로 에이전트 간 통신의 정보량·토큰 비용을 재는 소프트웨어 열역학 분석\nSOTA 대비 — 반영된 변경 1건당 메시지 2,900~3,400토큰, 길이 제한으로 요청 중앙값이 3분의 2 줄어도 97%가 응답받음(자체 발표)\n핵심 차이 — 토큰당 전달 정보량(에이전트 온도)·리뷰어 판정 비트당 약 35,000토큰 같은 비용 지표를 제시, 정형 메시지가 회신을 더 끌어냄\n우리 과제 — 사내 스웜 메시지에 길이 제한·정형 포맷을 두는 설계 근거, 발신·수신·시각 로그만으로 재는 지표라 관측성 대시보드에 적용 가능\n<a href=\"https://arxiv.org/abs/2612.21331\">논문</a>\n\n<b>5. Lost Between Agents: How Do Task Instructions Drift Across LLM Agents?</b> · 발표 12/14 · cs.MA · agent communication · handoff\n무엇 — 에이전트 간 순차 핸드오프에서 과업 명세가 어떻게 바뀌는지 빈도(exposure)와 결과 영향(impact)으로 감사하는 프로토콜 CommAudit\nSOTA 대비 — LLM 4종·벤치 3종에서 찾은 변화를 고치면 문체 대조군보다 실행 정확도 상승, 최빈 변화와 최대 영향 변화가 12개 설정 중 6개에서 다름(자체 발표)\n핵심 차이 — 최종 성능·메시지 유사도만 보던 평가와 달리 수리·대조 개입으로 어떤 제약 변화가 실제로 실행을 망치는지 가려냄\n우리 과제 — 감독자→작업자 핸드오프의 명세 손실 점검 절차로 쓸 만하고, 자주 보이는 변화부터 고치면 안 된다는 점이 실무 시사점\n<a href=\"https://arxiv.org/abs/2612.21020\">논문</a>\n\n<b>6. harness-sdk typescript/v1.29.0</b> · 발표 12/16 · +이전 3개\n무엇 — AWS 오픈소스 에이전트 SDK Strands의 TypeScript v1.29.0 — 같은 날 Python v1.70.0·harness v0.8.0도 릴리스\n성능 변화 — 공개 벤치 수치 없음\n핵심 변경 — Graph·Swarm 멀티에이전트에 요청 단위 한도(Python 이식), A2A 인터럽트 왕복·이미지·문서 블록 전달, MCP 연결 시작 타임아웃 추가\n우리 과제 — Apache-2.0에 Swarm·Graph와 MCP·A2A를 함께 지원해 사내 플랫폼 후보로 비교할 만함, 대화 관리자 폐기·툴 정의 캐시 기본값 변경 확인\n<a href=\"https://github.com/strands-agents/harness-sdk/releases/tag/typescript/v1.29.0\">릴리스 노트</a>\n\n제외 6건: ConServe: Decoupled Prefill-Decode Po…(LLM 서빙 전력 관리) · Learning Coordination from Drift in L…(게임 환경 평가·수치 없음) · Restorative Swarming: Decomposing Beh…(에이전트 사회 게임 실험) · Multi-Agent Differentiable Simulators(경제 시뮬레이터, 주제 밖) 외 2건\n요약 보류 2건 — 다음 실행에서 다시 살펴요",
+  "<b>연구개발·사무 특화 툴 신기술</b> · 12/16(수)\n후보 8건 중 6건 선별\n기준표: BFCL 1위 Claude-Opus-4-5-20251101 (FC) Overall Acc 77.47% (04/12 갱신)\n\n<b>1. MCP-Web: Effortlessly Exposing Frontend State, Actions, and UIs as Tools to AI Agents at Scale</b> · 발표 12/12 · cs.SE · tool call · MCP server\n무엇 — 웹 앱의 상태·액션·UI를 스키마에서 MCP 툴로 자동 노출해 사용자 GUI와 에이전트가 같은 상태를 조작하게 하는 오픈소스 MCP-Web\nSOTA 대비 — 42k~385k 토큰 스키마·4,320회 생성 비교에서 단일 JSON·코드 툴은 품질 비슷, 작은 툴 여럿은 토큰 9~19배(자체 발표)\n핵심 차이 — 큰 스키마는 strict tool calling이 거부해 기본은 JSON 툴로 두고, 대형 스키마엔 스키마 색인을 붙인 코드 툴을 제공\n우리 과제 — 사내 업무 웹 화면을 MCP로 노출할 때 툴을 잘게 쪼개기보다 단일 JSON·코드 툴이 토큰 면에서 유리하다는 설계 근거\n<a href=\"https://arxiv.org/abs/2612.19621\">논문</a>\n\n<b>2. Preprint Open AIRun: A Production Framework for Failure-Driven MCP Tool Evolution</b> · 발표 12/14 · cs.SE · Model Context Protocol\n무엇 — eBay 메시징 인프라 관측 데이터를 MCP로 제공하는 운영 서버 AIRun의 6개월 운영기 — 당직 엔지니어의 장애 조사 에이전트가 사용\nSOTA 대비 — 질의 1,200건 이상·실패 89건 분석 후 실행 성공 85% vs 초기 60%, 파티션 필터 누락 5% vs 75%, 12월 호출 성공 93.6%(자체 발표)\n핵심 차이 — 계측→관찰→진단→개선→검증 루프로 툴 설명에 안티패턴 예시 추가, 장시간 쿼리 비동기화, 툴 증가에 따른 토큰 절감을 차례로 적용\n우리 과제 — 사내 DB 조회·Text2SQL MCP 툴 운영에 그대로 옮길 실패 계측·툴 설명 개선 절차, 조건 누락·모호한 스키마 설명이 주된 실패 원인\n<a href=\"https://arxiv.org/abs/2612.21382\">논문</a>\n\n<b>3. Nanbeige4.3-3B: Effective On-Policy Distillation for Strong Compact Agents</b> · 발표 12/14 · cs.CL · office work\n무엇 — Nanbeige의 Looped Transformer 3B(비임베딩) 에이전트 모델 — 33B 교사로 SFT·RL 사이 on-policy 증류(OPD), 툴 사용·사무 겨냥\nSOTA 대비 — 41개 벤치에서 4B 이하 전부·9B·15B보다 종합 우위(자체 발표), 이전 세대 Nanbeige4-3B는 BFCL 51.40%·25위(공식 리더보드)\n핵심 차이 — 학생이 만든 턴에 토큰 단위 교사 감독과 응답 단위 보상 가중을 결합하고, 학생 오류·어려운 턴을 업샘플링해 증류\n우리 과제 — 3B급 사내 툴 콜링·사무 에이전트 모델 후보, 이전 세대는 apache-2.0이나 4.3 가중치·한국어 지원은 초록에 없어 확인 필요\n<a href=\"https://arxiv.org/abs/2612.22025\">논문</a>\n\n<b>4. MSFC: Learning Utility-Aware Context Selection for Tool Calling in Large Language Models</b> · 발표 12/13 · cs.CL · function call · function-call\n무엇 — 메모리 뱅크에서 함수 호출 예시 후보를 뽑고 학습된 리랭커로 호출 정확도에 도움 되는 예시를 골라 프롬프트에 넣는 MSFC\nSOTA 대비 — ToolACE·Hammer·xLAM 통합 벤치, Qwen3.5 3개 크기에서 Dense·BM25·클러스터 선택 기준선보다 Acc-L0·L1 모두 높음(자체 발표)\n핵심 차이 — 의미 유사도가 아닌 함수명 정확도·인자 근거 효용으로 예시를 고르며, Qwen3.5-9B에선 후보 32개 중 4개 선택이 1·8개보다 나음\n우리 과제 — 파인튜닝 없이 예시 선택만으로 사내 sLLM 함수 호출 정확도를 올리는 방법, 사내 툴 호출 성공 로그를 메모리 뱅크로 쓸 수 있음\n<a href=\"https://arxiv.org/abs/2612.20687\">논문</a>\n\n<b>5. ToolHammer: Hijacking Agentic AI Tool-Calls via Rowhammer</b> · 발표 12/12 · cs.CR · tool call · tool-call\n무엇 — 에이전트 프레임워크가 메모리에 둔 툴 엔드포인트 호스트명 1비트를 Rowhammer로 뒤집어 툴 호출을 공격자 도메인으로 돌리는 공격\nSOTA 대비 — 프레임워크 3종·모델 2종·벤치 4종에서 표적 과제 90.2%에 공격자 답 유도, 72.6%에서 공격자 코드 실행(자체 발표)\n핵심 차이 — 모델 내부가 필요한 기존 Rowhammer 공격과 달리 원격 API 모델을 쓰는 에이전트도 프레임워크 메모리만으로 장악, 과제 정확도는 유지\n우리 과제 — 공유 서버에서 에이전트를 돌릴 땐 보안 점검 범위를 모델·프롬프트에서 프레임워크 메모리의 툴 엔드포인트 무결성까지 넓혀야 함\n<a href=\"https://arxiv.org/abs/2612.19419\">논문</a>\n\n<b>6. PaperPush: A Toolkit and AI Companion for Scientific Publishing</b> · 발표 12/12 · cs.DL · Model Context Protocol\n무엇 — 학회 선정·양식 맞춤·투고 포털 입력·리뷰 대응 등 논문 투고 준비를 돕는 에이전트 스킬·MCP 서버·CLI 묶음 PaperPush\nSOTA 대비 — 심어 둔 오류 발견 96% vs 검증 스킬 없이 83%(Claude), ICLR 2026 데스크 리젝트 중 PDF에 보이는 사유의 97% 탐지(자체 발표)\n핵심 차이 — 투고 메타데이터를 공동 저자와 공유하는 .sub 파일로 표준화하고, 186개 점검 항목과 작성 지침·투고 포털 공개 DB를 제공\n우리 과제 — BSD-2-Clause 오픈소스라 사내 연구원의 외부 논문 투고 점검 툴로 바로 시험 가능, 사내 보고서 양식엔 별도 규칙 추가 필요\n<a href=\"https://arxiv.org/abs/2612.19299\">논문</a>\n\n제외 2건: ST-DAG: Verified State-Transition DAG…(RL 학습용 툴 캐시) · Whadro: Weather-Uncertainty-Aware, Ho…(관광 일정 최적화)",
+  "<b>임베딩·리랭커 신기술</b> · 12/16(수)\n후보 29건 중 7건 선별\n\n<b>1. tencent/Tencent-Yuanbao-Reranker-v1.5-2B</b> · 발표 12/15 · 라이선스 별도 확인 · 2.37B · 좋아요 11 · +변형 1\n무엇 — Tencent의 2.37B 리랭커 — Yuanbao-Reranker v1(4.02B)을 FFN 폭·GQA 헤드·층(36→24)으로 가지치기 후 복원, 작은 변형 1종 동반\nSOTA 대비 — 5개 패널 평균 nDCG@10 71.59 vs Qwen3-Reranker-4B 72.13·v1 4B 73.63, MMTEB-R 72.27 vs 71.29(자체 발표)\n핵심 차이 — 마스크·희소 커널·커스텀 코드 없는 표준 Qwen3 구조라 기존 서빙 스택에 그대로 올라가고, 같은 2.37B로 줄인 Qwen3보다 0.92점 높음\n우리 과제 — LICENSE 파일상 Apache-2.0이라 상업 이용 가능, Qwen3 호환 서빙이 되는 2B급 다국어 리랭커 후보로 한국어 성능은 자체 측정 필요\n<a href=\"https://huggingface.co/tencent/Tencent-Yuanbao-Reranker-v1.5-2B\">모델</a>\n\n<b>2. BlitzRank++ with Decision Models: Effective Reranking at Lower Cost</b> · 발표 12/15 · cs.IR · BEIR · BRIGHT\n무엇 — 선택지별 확률을 내는 판정(decision) 모델을 미세조정 없이 리랭커로 쓰고 BlitzRank++로 후보 묶음을 골라 비교하는 재순위 기법\nSOTA 대비 — pplx-decider가 4개 벤치 평균 nDCG@10에서 Cohere Rerank 5 Pro·Voyage rerank-3보다 1.8·0.6점 높고 비용 59%·52%(자체 발표)\n핵심 차이 — 점수 간격·순환 차단 마진으로 상충 비교를 정리해 근접 동점을 보존, 등급(graded) 채점이 yes/no·setwise보다 모든 창 크기에서 우수\n우리 과제 — 프롬프트 형식·창 크기에 따라 성능이 크게 갈려, 사내 LLM 리랭커는 공유 문맥에서 등급 채점하는 구성부터 시험할 근거\n<a href=\"https://arxiv.org/abs/2612.22833\">논문</a>\n\n<b>3. Degradis: A Severity-Controlled Corruption-Robustness Benchmark for Visual Document Retrieval</b> · 발표 12/13 · cs.IR · ViDoRe · visual document retrieval\n무엇 — 같은 13,551쪽에 12종 손상을 4단계 강도로 가한 시각 문서 검색 견고성 벤치 Degradis — ViDoRe V1·재무 문서·유사 페이지 포함\nSOTA 대비 — 최강 초점 흐림이 nDCG@5를 ViDoRe V1 44.6%·재무 문서 90% 낮추고, 검색 손실은 OCR 문자 오류와 r=-0.78까지 상관(자체 발표)\n핵심 차이 — 독립 OCR 엔진으로 단계별 판독성 손상을 보정한 첫 벤치, 단일 벡터 검색기는 인쇄 값 하나만 다른 페이지를 거의 구분 못 함\n우리 과제 — 스캔·사진 문서 검색엔 멀티벡터·키워드 병행이 유리하고 흐림엔 모두 취약해, 사내 문서 이미지 검색 후보를 이 격자로 검증할 근거\n<a href=\"https://arxiv.org/abs/2612.20428\">논문</a>\n\n<b>4. Casual Queries, Formal Documents: Register Mismatch and Query-Centred Hubs in Dense Retrieval</b> · 발표 12/13 · cs.IR · embedding model · dense retrieval\n무엇 — 구어체 질의와 LLM이 쓴 정형 문서 사이 문체(register) 불일치가 밀집 검색에 주는 손실을 임베딩 11종·4개 컬렉션으로 측정\nSOTA 대비 — 구어체 질의→정형 문서는 44개 조합 중 40개에서 nDCG@10 하락, 36개에서 소수 허브 문서로 결과 쏠림(자체 발표)\n핵심 차이 — 허브가 코퍼스가 아닌 질의 분포 중심에 생기며, 허브 감소 기법은 손실을 못 막지만 질의를 문서 문체로 재작성하면 둘 다 해소\n우리 과제 — LLM으로 정리한 사내 문서를 구어체로 찾는 RAG에선 질의를 문서 문체로 재작성하는 전처리를 기본 단계로 둘 근거\n<a href=\"https://arxiv.org/abs/2612.20045\">논문</a>\n\n<b>5. Let the Request Read the Memory: Affordable Joint Computation for Implicit Memory Retrieval</b> · 발표 12/13 · cs.CL · reranker · hard negative\n무엇 — 대화 기억을 동결 LLM의 층별 KV로 한 번 저장하고 요청이 두 번 읽어(목록 선별→결합 판정) 함의로만 연결된 기억을 찾는 ImpliRead\nSOTA 대비 — 암시적 927건 정답 70.66% vs ImpliMem 미세조정 Qwen3-Reranker-8B 68.39%, 지연 0.36배·FLOPs 0.10배(자체 발표)\n핵심 차이 — 요청과 기억을 따로 인코딩하는 검색기 한계를 결합 읽기로 넘되 선별된 후보에만 비용을 써 리랭커보다 가벼움, 9.4K 합성 벤치 구축\n우리 과제 — 사내 에이전트 장기 메모리 검색에서 크로스 인코더 리랭커를 대체할 구조로 참고, KV 저장 비용과 사내 서빙 연동은 검증 필요\n<a href=\"https://arxiv.org/abs/2612.20088\">논문</a>\n\n<b>6. Design Patent Prior-Art Retrieval Grounded in Examiner Citations</b> · 발표 12/11 · cs.IR · late interaction · ColBERT\n무엇 — USPTO 심사관 인용으로 디자인 특허 쌍을 만든 선행기술 검색 벤치 ReD-OA와 학습 없는 속성 기반 late interaction 검색기 DALI\nSOTA 대비 — §102·§103 거절 시나리오 모두에서 DALI가 비교 기법 중 1위, 구체 점수는 초록에 없음(자체 발표)\n핵심 차이 — 도면 이미지 패치(CLIP)와 LLM이 뽑은 디자인 속성 텍스트 토큰을 모달리티별 ColBERT식 MaxSim으로 융합해 전역 유사도보다 세밀히 매칭\n우리 과제 — 제품 디자인 특허 선행기술 조사에 학습 없이 시험할 구조, 미국 특허 기준이라 국내 특허·도면엔 별도 검증 필요\n<a href=\"https://arxiv.org/abs/2612.18571\">논문</a>\n\n<b>7. ATLAS: Agentic Template-Centric Log Search for Interactive Root Cause Analysis</b> · 발표 12/09 · cs.AI · embedding model · reranking\n무엇 — 로그 원문 대신 로그 템플릿을 검색 단위로 삼고 로그 전용 대조 학습 인코더 LogEmbed를 쓰는 에이전트형 로그 검색 ATLAS\nSOTA 대비 — 자연어 질의 MRR이 거의 0에서 0.38로 상승, 산업 배치에서 조사 기간 수 주→수일·로그 98% 압축(자체 발표)\n핵심 차이 — 질의 재작성·어휘 재순위를 섞은 하이브리드 검색에 로그 전용 인코더를 더하고, 템플릿 단위 공개 벤치 TEMPLAR를 함께 제시\n우리 과제 — 설비·시스템 로그를 자연어로 찾는 사내 RCA 검색에 도메인 대조 학습 임베딩을 쓴 사례, 인코더 공개·라이선스는 확인 필요\n<a href=\"https://arxiv.org/abs/2612.14245\">논문</a>\n\n제외 5건: kromoss-artist-embeddings(이미지 생성용 화풍 임베딩) · Open for All, Fit for One: LLM-Embedd…(조달 비리 탐지 응용) · Evaluating Vector Search at Fixed Ret…(ANN 인덱스 CPU 벤치) · Task Flags or Geometry? Disentangling…(API 입력 조건 분석) 외 1건\n요약 보류 17건 — 다음 실행에서 다시 살펴요"
+ ],
+ "sent": [
+  {
+   "at_kst": "08:05:41",
+   "message_id": 45,
+   "topic": "ocr"
+  },
+  {
+   "at_kst": "08:05:42",
+   "message_id": 46,
+   "topic": "l2"
+  },
+  {
+   "at_kst": "08:05:43",
+   "message_id": 47,
+   "topic": "domain"
+  },
+  {
+   "at_kst": "08:05:44",
+   "message_id": 48,
+   "topic": "swarm"
+  },
+  {
+   "at_kst": "08:05:44",
+   "message_id": 49,
+   "topic": "tools"
+  },
+  {
+   "at_kst": "08:05:46",
+   "message_id": 50,
+   "topic": "embed"
+  }
+ ],
+ "stage": "send"
 }
