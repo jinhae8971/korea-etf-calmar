@@ -1,7 +1,74 @@
 {
- "generated_at": 1797329326,
+ "generated_at": 1797331110,
  "name": "퍼프덱스 레이더",
  "recent_all": [
+  {
+   "detail": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBoU1NrdGlhWjlVdjZtajZCZ2tkLU1SbkRUVm5VSjNIeWxXSDU3OGgwT0Fib3VNOEl1S3Y4dGNNYTNHcTdsa2xiSm9mbVlRME53TGc3M05tZTA",
+   "family": "S4",
+   "grade": "WATCH",
+   "id": "096e249b0744",
+   "ref": {
+    "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBoU1NrdGlhWjlVdjZtajZCZ2tkLU1SbkRUVm5VSjNIeWxXSDU3OGgwT0Fib3VNOEl1S3Y4dGNNYTNHcTdsa2xiSm9mbVlRME53TGc3M05tZTA?oc=5",
+    "words": [
+     "Token Launch"
+    ]
+   },
+   "refute": "",
+   "refuted": false,
+   "signal": "news",
+   "title": "뉴스: Arcus Seeks $5 Million From dYdX Ahead of July 2027 Token Launch - www.tokenpost.com",
+   "ts": 1797331110,
+   "venue": "arcus",
+   "venue_name": "Arcus"
+  },
+  {
+   "detail": "Affiliate-owned challenge trading volume, English / Latest / API Reference (105 pages)",
+   "family": "S2",
+   "grade": "WATCH",
+   "id": "71b5b520871c",
+   "ref": {
+    "moved": [],
+    "name": "문서 전체 목록",
+    "new": [
+     "Affiliate-owned challenge trading volume — https://docs.qfex.com/api-reference/rest/2026-10-29/user/affiliate-owned-challenge-trading-volume.md",
+     "English / Latest / API Reference (105 pages) — https://docs.qfex.com/_llms/en/latest/api-reference.txt"
+    ],
+    "removed": [],
+    "url": "https://docs.qfex.com/llms.txt"
+   },
+   "refute": "",
+   "refuted": false,
+   "signal": "index_change",
+   "title": "공식 문서 목록 변경: 새 문서 2개",
+   "ts": 1797331110,
+   "venue": "qfex",
+   "venue_name": "QFEX"
+  },
+  {
+   "detail": "15th December 2026",
+   "family": "S2",
+   "grade": "WATCH",
+   "id": "bd3d16349523",
+   "ref": {
+    "added": [
+     "**15th December 2026**",
+     "New Endpoint",
+     "**Affiliates can fetch participant trading volume separately from standings.**",
+     "Endpoints: `GET /affiliate-challenges/{challenge_id}/owner-volume`, `GET /affiliate-challenges/{challenge_id}/owner-leaderboard`.",
+     "The new owner-volume endpoint returns maker, taker and total USD volume for each participant over complete UTC hours. It requires the same view\\_balance permission and challenge ownership as owner-leaderboard. Both routes exclude managed accounts and their isolated margin accounts. This also corrects leaderboard PnL, scores and volume-based prize estimates. Existing leaderboard response fields are unchanged."
+    ],
+    "name": "변경 기록",
+    "removed": 0,
+    "url": "https://docs.qfex.com/websocket/changelog.md"
+   },
+   "refute": "",
+   "refuted": false,
+   "signal": "doc_change",
+   "title": "공식 문서 '변경 기록' 문구 변경",
+   "ts": 1797331110,
+   "venue": "qfex",
+   "venue_name": "QFEX"
+  },
   {
    "detail": "0x91d40e48 → 0x073f5644",
    "family": "S1",
@@ -5111,76 +5178,6 @@
    "ts": 1795644515,
    "venue": "lighter-rh",
    "venue_name": "Lighter RH"
-  },
-  {
-   "detail": "Builder Fills, Builder User Volume",
-   "family": "S2",
-   "grade": "WATCH",
-   "id": "e02ad920ab69",
-   "ref": {
-    "moved": [],
-    "name": "문서 전체 목록",
-    "new": [
-     "Builder Fills — https://docs.qfex.com/api-reference/rest/2026-10-29/builder/builder-fills.md",
-     "Builder User Volume — https://docs.qfex.com/api-reference/rest/2026-10-29/builder/builder-user-volume.md"
-    ],
-    "removed": [],
-    "url": "https://docs.qfex.com/llms.txt"
-   },
-   "refute": "",
-   "refuted": false,
-   "signal": "index_change",
-   "title": "공식 문서 목록 변경: 새 문서 2개",
-   "ts": 1795644515,
-   "venue": "qfex",
-   "venue_name": "QFEX"
-  },
-  {
-   "detail": "New Endpoint",
-   "family": "S2",
-   "grade": "WATCH",
-   "id": "42d65d07dc78",
-   "ref": {
-    "added": [
-     "New Endpoint",
-     "**Builders can read their attributed volume by user and inspect individual fills.**",
-     "Endpoints: `GET /builder/user-volume`, `GET /builder/fills`.",
-     "Authenticate with a builder primary-account API key with view\\_balance. Both endpoints report recorded builder-owner attribution. Volume and fill notional are exact USD decimal strings, and pagination uses a fixed snapshot.",
-     "**25th November 2026**"
-    ],
-    "name": "변경 기록",
-    "removed": 0,
-    "url": "https://docs.qfex.com/websocket/changelog.md"
-   },
-   "refute": "",
-   "refuted": false,
-   "signal": "doc_change",
-   "title": "공식 문서 '변경 기록' 문구 변경",
-   "ts": 1795644515,
-   "venue": "qfex",
-   "venue_name": "QFEX"
-  },
-  {
-   "detail": "variational-fdv-above-1pt5b-one-day-after-launch · Yes 36.5%",
-   "family": "S4",
-   "grade": "WATCH",
-   "id": "5249c5513498",
-   "ref": {
-    "end": "2028-01-01T05:00:00Z",
-    "event": "variational-fdv-above-one-day-after-launch",
-    "slug": "variational-fdv-above-1pt5b-one-day-after-launch",
-    "title": "Variational FDV above $1.5B one day after launch?",
-    "url": "https://polymarket.com/event/variational-fdv-above-1pt5b-one-day-after-launch",
-    "volume": 20.02,
-    "yes_pct": 36.5
-   },
-   "refute": "",
-   "refuted": false,
-   "signal": "polymarket",
-   "title": "Polymarket 새 시장: Variational FDV above $1.5B one day after launch?",
-   "ts": 1795644515,
-   "venue": "variational",
-   "venue_name": "Variational"
   }
  ],
  "runs": [
@@ -5303,12 +5300,34 @@
   [
    1797329326,
    "d"
+  ],
+  [
+   1797331110,
+   "d"
   ]
  ],
  "venues": [
   {
    "api_watch": null,
    "events": [
+    {
+     "detail": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBoU1NrdGlhWjlVdjZtajZCZ2tkLU1SbkRUVm5VSjNIeWxXSDU3OGgwT0Fib3VNOEl1S3Y4dGNNYTNHcTdsa2xiSm9mbVlRME53TGc3M05tZTA",
+     "family": "S4",
+     "grade": "WATCH",
+     "id": "096e249b0744",
+     "ref": {
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBoU1NrdGlhWjlVdjZtajZCZ2tkLU1SbkRUVm5VSjNIeWxXSDU3OGgwT0Fib3VNOEl1S3Y4dGNNYTNHcTdsa2xiSm9mbVlRME53TGc3M05tZTA?oc=5",
+      "words": [
+       "Token Launch"
+      ]
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "news",
+     "title": "뉴스: Arcus Seeks $5 Million From dYdX Ahead of July 2027 Token Launch - www.tokenpost.com",
+     "ts": 1797331110,
+     "venue": "arcus"
+    },
     {
      "detail": "---",
      "family": "S2",
@@ -5346,37 +5365,37 @@
    "site": "https://app.arcus.xyz/rewards",
    "sources": {
     "api": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "항목 19개",
      "ok": true
     },
     "blog": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "31건",
      "ok": true
     },
     "docs": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797329326,
-     "note": "28건",
+     "at": 1797331110,
+     "note": "29건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "열린 시장 0개",
      "ok": true
     },
     "telegram": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "20건",
      "ok": true
     },
     "x:arcus_xyz": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "8건",
      "ok": true
     }
@@ -5911,11 +5930,6 @@
    "groups": [],
    "id": "lighter-rh",
    "lb_hist": [
-    [
-     1796251108,
-     359289.446,
-     94658.39
-    ],
     [
      1796252916,
      359301.164,
@@ -7910,6 +7924,11 @@
      1797329326,
      394065.754,
      111749.0
+    ],
+    [
+     1797331110,
+     394073.551,
+     111753.29
     ]
    ],
    "level": "WATCH",
@@ -9672,62 +9691,66 @@
     [
      1797329326,
      544859.87
+    ],
+    [
+     1797331110,
+     544859.87
     ]
    ],
    "site": "https://robinhoodchain.lighter.xyz",
    "sources": {
     "ann": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "22건",
      "ok": true
     },
     "board": {
-     "at": 1797329326,
-     "note": "상위 10명 합계 394,066",
+     "at": 1797331110,
+     "note": "상위 10명 합계 394,074",
      "ok": true
     },
     "docs": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "4/4 페이지",
      "ok": true
     },
     "eth_transfers": {
-     "at": 1797329326,
-     "note": "152블록 · 대량 0건",
+     "at": 1797331110,
+     "note": "148블록 · 대량 0건",
      "ok": true
     },
     "frontend": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "모듈 181 · API 159",
      "ok": true
     },
     "news": {
-     "at": 1797329326,
-     "note": "139건",
+     "at": 1797331110,
+     "note": "141건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "열린 시장 0개",
      "ok": true
     },
     "rh_supply": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "544,860 LIT",
      "ok": true
     },
     "rh_transfers": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "대량 0건",
      "ok": true
     },
     "x:Lighter_xyz": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "8건",
      "ok": true
     },
     "x:vnovakovski": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "20건",
      "ok": true
     }
@@ -9740,6 +9763,52 @@
   {
    "api_watch": null,
    "events": [
+    {
+     "detail": "Affiliate-owned challenge trading volume, English / Latest / API Reference (105 pages)",
+     "family": "S2",
+     "grade": "WATCH",
+     "id": "71b5b520871c",
+     "ref": {
+      "moved": [],
+      "name": "문서 전체 목록",
+      "new": [
+       "Affiliate-owned challenge trading volume — https://docs.qfex.com/api-reference/rest/2026-10-29/user/affiliate-owned-challenge-trading-volume.md",
+       "English / Latest / API Reference (105 pages) — https://docs.qfex.com/_llms/en/latest/api-reference.txt"
+      ],
+      "removed": [],
+      "url": "https://docs.qfex.com/llms.txt"
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "index_change",
+     "title": "공식 문서 목록 변경: 새 문서 2개",
+     "ts": 1797331110,
+     "venue": "qfex"
+    },
+    {
+     "detail": "15th December 2026",
+     "family": "S2",
+     "grade": "WATCH",
+     "id": "bd3d16349523",
+     "ref": {
+      "added": [
+       "**15th December 2026**",
+       "New Endpoint",
+       "**Affiliates can fetch participant trading volume separately from standings.**",
+       "Endpoints: `GET /affiliate-challenges/{challenge_id}/owner-volume`, `GET /affiliate-challenges/{challenge_id}/owner-leaderboard`.",
+       "The new owner-volume endpoint returns maker, taker and total USD volume for each participant over complete UTC hours. It requires the same view\\_balance permission and challenge ownership as owner-leaderboard. Both routes exclude managed accounts and their isolated margin accounts. This also corrects leaderboard PnL, scores and volume-based prize estimates. Existing leaderboard response fields are unchanged."
+      ],
+      "name": "변경 기록",
+      "removed": 0,
+      "url": "https://docs.qfex.com/websocket/changelog.md"
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "doc_change",
+     "title": "공식 문서 '변경 기록' 문구 변경",
+     "ts": 1797331110,
+     "venue": "qfex"
+    },
     {
      "detail": "Transfer Balance: Transfer balance between two of the authenticated user's accounts (parent account or subaccounts). Funded-account transfers must use the full withdrawable balance, meet the configure",
      "family": "S2",
@@ -10032,27 +10101,27 @@
    "site": "https://www.qfex.com",
    "sources": {
     "docs": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "3/3 페이지",
      "ok": true
     },
     "feed": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "18건",
      "ok": true
     },
     "news": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "20건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "열린 시장 11개",
      "ok": true
     },
     "x:QFEX": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "11건",
      "ok": true
     }
@@ -10559,27 +10628,27 @@
    "site": "https://app.extended.exchange",
    "sources": {
     "docs": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797329326,
-     "note": "55건",
+     "at": 1797331110,
+     "note": "54건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "열린 시장 6개",
      "ok": true
     },
     "telegram": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "20건",
      "ok": true
     },
     "x:extendedapp": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "13건",
      "ok": true
     }
@@ -10680,32 +10749,32 @@
    "site": "https://omni.variational.io",
    "sources": {
     "api_watch": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "24건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "열린 시장 12개",
      "ok": true
     },
     "telegram": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "20건",
      "ok": true
     },
     "x:variational_io": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "15건",
      "ok": true
     }
@@ -10851,27 +10920,27 @@
    "site": "https://app.pacifica.fi",
    "sources": {
     "ann": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "3건",
      "ok": true
     },
     "docs": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "23건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "열린 시장 13개",
      "ok": true
     },
     "x:pacifica_fi": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "12건",
      "ok": true
     }
@@ -10920,28 +10989,28 @@
    "site": "https://app.txflow.com",
    "sources": {
     "api_watch": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "15건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:TxFlow_L1": {
-     "at": 1797329326,
-     "note": "7건",
+     "at": 1797331110,
+     "note": "8건",
      "ok": true
     }
    },
@@ -10964,22 +11033,22 @@
    "site": "https://www.hello.trade",
    "sources": {
     "docs": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "7건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:hellotradeapp": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "12건",
      "ok": true
     }
@@ -11003,17 +11072,17 @@
    "site": "https://titanx.cc",
    "sources": {
     "docs": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "5건",
      "ok": true
     },
     "x:TitanExchange_": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "4건",
      "ok": true
     }
@@ -11119,27 +11188,27 @@
    "level": "ALERT",
    "links": {},
    "name": "RISEx",
-   "odds": "토큰 출시 확률 12/31까지 2% · 27년 6/30까지 42% · 27년 12/31까지 68%",
+   "odds": "토큰 출시 확률 12/31까지 2% · 27년 6/30까지 40% · 27년 12/31까지 68%",
    "rh_supply_hist": null,
    "site": "https://www.rise.trade",
    "sources": {
     "docs": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "22건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "열린 시장 3개",
      "ok": true
     },
     "x:risextrade": {
-     "at": 1797329326,
+     "at": 1797331110,
      "note": "12건",
      "ok": true
     }
