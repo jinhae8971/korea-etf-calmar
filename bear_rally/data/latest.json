@@ -1,13 +1,13 @@
 {
- "as_of_kst": "2026-12-16 04:27",
+ "as_of_kst": "2026-12-16 06:41",
  "as_of_date": "2026-12-16",
  "hub_date": "2026-12-15",
- "basis": "미국 12/14(월) · 코스피 12/15(화) 종가 · 크립토 12/14(월) 일봉 기준",
+ "basis": "미국 12/15(화) · 코스피 12/15(화) 종가 · 크립토 12/14(월) 일봉 기준",
  "pages_url": "https://jinhae8971.github.io/korea-etf-calmar/bear-rally/",
  "data_key": {
-  "SPY": "2026-12-14",
-  "QQQ": "2026-12-14",
-  "SOXX": "2026-12-14",
+  "SPY": "2026-12-15",
+  "QQQ": "2026-12-15",
+  "SOXX": "2026-12-15",
   "KOSPI": "2026-12-15",
   "BTC": "2026-12-14",
   "ETH": "2026-12-14"
@@ -21,20 +21,20 @@
    "state": 0,
    "state_ko": "강세",
    "state_since": "2025-05-30",
-   "last_date": "2026-12-14",
-   "close": 697.43,
-   "patched": false,
-   "ma200": 735.401149999999,
-   "ma200_gap": -0.0516332480578785,
-   "ma50_gap": 0.016417774163123067,
+   "last_date": "2026-12-15",
+   "close": 688.535,
+   "patched": true,
+   "ma200": 735.411924999999,
+   "ma200_gap": -0.06374240531930331,
+   "ma50_gap": 0.014056033970350823,
    "ma_fall": false,
    "ma50_up": false,
-   "dd_peak": -0.10771218750799627,
-   "dd63": -0.10771218750799627,
+   "dd_peak": -0.11909239784038284,
+   "dd63": -0.11909239784038284,
    "dd_len": 63,
    "dd_min_pct": 10.0,
-   "rsi": 34.0970014694783,
-   "avwap": 741.498557150541,
+   "rsi": 31.306705616611296,
+   "avwap": 740.1747489022843,
    "w_line": 735.2097500000003,
    "w_bot": 740.3788301161189,
    "w_close": 705.29,
@@ -75,8 +75,8 @@
    "breadth_on": true,
    "br200": 45.83,
    "br50": 30.93,
-   "zbt": 0.4029434684977371,
-   "zbt_state": "대기",
+   "zbt": 0.3896622755375112,
+   "zbt_state": "셋업 진행",
    "cond": {
     "dd": true,
     "slope_or_cross": false,
@@ -300,7 +300,7 @@
     }
    ],
    "changes": [],
-   "src": "nasdaq",
+   "src": "nasdaq+close",
    "chart": "img/SPY.png"
   },
   {
@@ -308,32 +308,32 @@
    "name": "나스닥100 (QQQ)",
    "market": "us",
    "mode": "stock",
-   "state": 0,
-   "state_ko": "강세",
-   "state_since": "2025-05-28",
-   "last_date": "2026-12-14",
-   "close": 631.8,
-   "patched": false,
-   "ma200": 686.233950000002,
-   "ma200_gap": -0.07932272951520669,
-   "ma50_gap": 0.0001562878082586039,
+   "state": 1,
+   "state_ko": "베어",
+   "state_since": "2026-12-15",
+   "last_date": "2026-12-15",
+   "close": 626.34,
+   "patched": true,
+   "ma200": 686.3252000000019,
+   "ma200_gap": -0.08740055005994496,
+   "ma50_gap": -0.0037608993520881207,
    "ma_fall": false,
    "ma50_up": false,
-   "dd_peak": -0.17180085467844697,
-   "dd63": -0.17180085467844697,
+   "dd_peak": -0.17895813124295412,
+   "dd63": -0.17895813124295412,
    "dd_len": 63,
    "dd_min_pct": 10.0,
-   "rsi": 40.664712989441426,
-   "avwap": 676.7795954496204,
+   "rsi": 39.22826571652854,
+   "avwap": 676.0314791204303,
    "w_line": 686.4052500000003,
    "w_bot": 682.4342656941911,
    "w_close": 640.57,
    "w_up": 0,
    "hold_weeks": 2,
-   "rally_base": null,
-   "rally_pct": null,
+   "rally_base": 606.2293,
+   "rally_pct": 0.033173421344036,
    "rally_min_pct": 10.0,
-   "rally_trigger": null,
+   "rally_trigger": 666.85223,
    "fib_ratio": null,
    "hits": [],
    "bear_hits": 0,
@@ -365,34 +365,14 @@
    "breadth_on": true,
    "br200": 45.83,
    "br50": 30.93,
-   "zbt": 0.4029434684977371,
-   "zbt_state": "대기",
+   "zbt": 0.3896622755375112,
+   "zbt_state": "셋업 진행",
    "cond": {
     "dd": true,
-    "slope_or_cross": false,
+    "slope_or_cross": true,
     "weekly_below_band": true
    },
    "events_recent": [
-    {
-     "d": "2023-02-06",
-     "type": "bull",
-     "state": 0,
-     "c": 303.59,
-     "hits": [
-      "fib",
-      "narrow"
-     ],
-     "evid": [
-      "breadth",
-      "rsi_shift",
-      "weekly",
-      "reclaim"
-     ],
-     "shift_score": 4,
-     "bear_hits": 2,
-     "rally_pct": 0.16886767027297567,
-     "fib_ratio": 1.4592337917485259
-    },
     {
      "d": "2023-08-29",
      "type": "zbt_fire",
@@ -574,10 +554,39 @@
      "bear_hits": 0,
      "rally_pct": 0.447082466758582,
      "fib_ratio": null
+    },
+    {
+     "d": "2026-12-15",
+     "type": "bear_enter",
+     "state": 1,
+     "c": 626.34,
+     "hits": [],
+     "evid": [
+      "ma_flat"
+     ],
+     "shift_score": 1,
+     "bear_hits": 0,
+     "rally_pct": 0.033173421344036,
+     "fib_ratio": null
     }
    ],
-   "changes": [],
-   "src": "nasdaq",
+   "changes": [
+    {
+     "d": "2026-12-15",
+     "type": "bear_enter",
+     "state": 1,
+     "c": 626.34,
+     "hits": [],
+     "evid": [
+      "ma_flat"
+     ],
+     "shift_score": 1,
+     "bear_hits": 0,
+     "rally_pct": 0.033173421344036,
+     "fib_ratio": null
+    }
+   ],
+   "src": "nasdaq+close",
    "chart": "img/QQQ.png"
   },
   {
@@ -588,27 +597,27 @@
    "state": 2,
    "state_ko": "반등 감시",
    "state_since": "2026-12-07",
-   "last_date": "2026-12-14",
-   "close": 129.36,
-   "patched": false,
-   "ma200": 162.21959800000005,
-   "ma200_gap": -0.20256244254778655,
-   "ma50_gap": -0.052394853055918844,
+   "last_date": "2026-12-15",
+   "close": 128.38,
+   "patched": true,
+   "ma200": 162.27474800000007,
+   "ma200_gap": -0.20887259673945113,
+   "ma50_gap": -0.06111294654421684,
    "ma_fall": false,
    "ma50_up": false,
-   "dd_peak": -0.408369540361308,
-   "dd63": -0.349339304764822,
+   "dd_peak": -0.41285158929796484,
+   "dd63": -0.35426855245599764,
    "dd_len": 63,
    "dd_min_pct": 10.0,
-   "rsi": 42.238889959749116,
-   "avwap": 164.80311369279872,
+   "rsi": 41.68137656801931,
+   "avwap": 164.54314883428682,
    "w_line": 163.07482,
    "w_bot": 155.9853064918155,
    "w_close": 133.75,
    "w_up": 0,
    "hold_weeks": 2,
    "rally_base": 118.18,
-   "rally_pct": 0.09460145540700626,
+   "rally_pct": 0.08630902013877129,
    "rally_min_pct": 10.0,
    "rally_trigger": null,
    "fib_ratio": 0.18931024186324258,
@@ -642,15 +651,15 @@
    "breadth_on": true,
    "br200": 45.83,
    "br50": 30.93,
-   "zbt": 0.4029434684977371,
-   "zbt_state": "대기",
+   "zbt": 0.3896622755375112,
+   "zbt_state": "셋업 진행",
    "cond": {
     "dd": true,
     "slope_or_cross": true,
     "weekly_below_band": true
    },
-   "turn_level": 120.6976709389391,
-   "res_level": 153.72012599999982,
+   "turn_level": 121.2749801575863,
+   "res_level": 152.3576599999998,
    "res_name": "50일선",
    "events_recent": [
     {
@@ -857,7 +866,7 @@
     }
    ],
    "changes": [],
-   "src": "nasdaq",
+   "src": "nasdaq+close",
    "chart": "img/SOXX.png"
   },
   {
@@ -1619,8 +1628,14 @@
   "last_date": "2026-12-14",
   "mode": "incremental"
  },
- "notes": [],
+ "notes": [
+  "미국 브레드스는 12/14(월) 기준 (원천 하루 지연 — 직전 값 유지)"
+ ],
  "data_status": "OK",
  "failed": [],
- "message": "<b>베어랠리 레이더</b>  12/16(수)\n<i>미국 12/14(월) · 코스피 12/15(화) 종가 · 크립토 12/14(월) 일봉 기준</i>\n\n<b>오늘 바뀐 것</b>\n상태 변화 없음\n\n<b>현재 상태</b>\n<b>SPY</b> 강세 · 200일선 −5.2% · 고점 −11%\n   └ 베어 진입 대기: 데드크로스 (50·200일선 간격 1.6%)\n<b>QQQ</b> 강세 · 200일선 −7.9% · 고점 −17%\n   └ 베어 진입 대기: 데드크로스 (50·200일선 간격 0.0%)\n<b>SOXX</b> 반등 감시 · 저점 +9.5% · 근거 0/7 · 전환 1/6\n   └ 120.70 아래 + RSI 60 미만 마감 시 판정 대상 · 저항 50일선 153.72\n<b>KOSPI</b> 베어 · 고점 −47% · 저점 +2.2%\n   └ 5,390 위 마감 시 반등 감시 (저점 +10%)\n<b>BTC</b> 베어 · 고점 −64% · 저점 +1.6%\n   └ 54,000 위 마감 시 반등 감시 (저점 +20%)\n<b>ETH</b> 베어 · 고점 −72% · 저점 +1.3%\n   └ 1,639 위 마감 시 반등 감시 (저점 +20%)\n\n리포트 › https://jinhae8971.github.io/korea-etf-calmar/bear-rally/"
+ "message": "<b>베어랠리 레이더</b>  12/16(수)\n<i>미국 12/15(화) · 코스피 12/15(화) 종가 · 크립토 12/14(월) 일봉 기준</i>\n\n<b>오늘 바뀐 것</b>\n🔻 <b>QQQ</b> 베어 진입 (12/15(화))\n\n<b>현재 상태</b>\n<b>SPY</b> 강세 · 200일선 −6.4% · 고점 −12%\n   └ 베어 진입 대기: 데드크로스 (50·200일선 간격 1.4%)\n<b>QQQ</b> 베어 · 고점 −18% · 저점 +3.3%\n   └ 666.85 위 마감 시 반등 감시 (저점 +10%)\n<b>SOXX</b> 반등 감시 · 저점 +8.6% · 근거 0/7 · 전환 1/6\n   └ 121.27 아래 + RSI 60 미만 마감 시 판정 대상 · 저항 50일선 152.36\n<b>KOSPI</b> 베어 · 고점 −47% · 저점 +2.2%\n   └ 5,390 위 마감 시 반등 감시 (저점 +10%)\n<b>BTC</b> 베어 · 고점 −64% · 저점 +1.6%\n   └ 54,000 위 마감 시 반등 감시 (저점 +20%)\n<b>ETH</b> 베어 · 고점 −72% · 저점 +1.3%\n   └ 1,639 위 마감 시 반등 감시 (저점 +20%)\n\n<i>미국 브레드스는 12/14(월) 기준 (원천 하루 지연 — 직전 값 유지)</i>\n\n리포트 › https://jinhae8971.github.io/korea-etf-calmar/bear-rally/",
+ "photos": [
+  "docs/bear-rally/img/overview.png"
+ ],
+ "photo_caption": "베어랠리 레이더 · 최근 12개월 상태 (자산별 차트는 리포트)"
 }
