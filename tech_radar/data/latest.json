@@ -1,72 +1,212 @@
 {
- "as_of_kst": "2026-12-17 07:42",
- "candidates": 368,
- "inbox": {
-  "embed": [
-   "hf:allenai/specter3-large",
-   "arxiv:2612.23488",
-   "arxiv:2612.23681",
-   "arxiv:2612.23818",
-   "arxiv:2612.23074",
-   "arxiv:2612.19826",
-   "arxiv:2612.19664",
-   "arxiv:2612.23342",
-   "arxiv:2612.22649",
-   "arxiv:2612.23739",
-   "arxiv:2612.24609",
-   "arxiv:2612.24025"
-  ],
-  "ocr": [
-   "gh-pr:vllm-project/vllm#75041",
-   "gh-rel:docling-project/docling@v2.159.1"
-  ],
-  "swarm": [
-   "arxiv:2612.23601",
-   "arxiv:2612.24434",
-   "arxiv:2612.24280",
-   "arxiv:2612.23942",
-   "arxiv:2612.25038",
-   "arxiv:2612.24761",
-   "arxiv:2612.24687",
-   "arxiv:2612.23083",
-   "arxiv:2612.24427",
-   "arxiv:2612.24307",
-   "gh-rel:strands-agents/sdk-python@harness-cli/v0.7.1",
-   "gh-rel:langchain-ai/langgraph@1.3.4"
-  ],
-  "tools": [
-   "arxiv:2612.24136",
-   "arxiv:2612.23339",
-   "arxiv:2612.23474"
-  ],
-  "vlm": [
-   "arxiv:2612.24993",
-   "arxiv:2612.23244",
-   "arxiv:2612.23178"
-  ]
- },
- "mode": "normal",
- "stage": "collect",
- "status": {
-  "arxiv": {
-   "errors": [],
-   "fail": 0,
-   "ok": 7
+ "as_of_kst": "2026-12-17 08:03",
+ "brief": {
+  "embed": {
+   "dropped": [
+    [
+     "hf:allenai/specter3-large",
+     "이미 보낸 SPECTER3"
+    ],
+    [
+     "arxiv:2612.23488",
+     "이미 보낸 모델의 논문"
+    ],
+    [
+     "arxiv:2612.23818",
+     "분류 과제 순위 한정"
+    ],
+    [
+     "arxiv:2612.23074",
+     "중국어 입력기 재순위"
+    ],
+    [
+     "arxiv:2612.19664",
+     "인도네시아어 한정 분석"
+    ],
+    [
+     "arxiv:2612.22649",
+     "합성 이미지 검색용"
+    ],
+    [
+     "arxiv:2612.23739",
+     "영상 검색 전용"
+    ],
+    [
+     "arxiv:2612.24609",
+     "문화유산 이미지 검색"
+    ],
+    [
+     "arxiv:2612.24025",
+     "객체 이미지 검색용"
+    ]
+   ],
+   "kept": [
+    [
+     "arxiv:2612.23342",
+     4
+    ],
+    [
+     "arxiv:2612.23681",
+     3
+    ],
+    [
+     "arxiv:2612.19826",
+     3
+    ]
+   ],
+   "pending": [
+    "arxiv:2612.23330",
+    "arxiv:2612.22728",
+    "arxiv:2612.21705",
+    "arxiv:2612.21055"
+   ]
   },
-  "github": {
-   "errors": [],
-   "fail": 0,
-   "ok": 36
+  "ocr": {
+   "dropped": [
+    [
+     "gh-rel:docling-project/docling@v2.159.1",
+     "버그 수정 위주"
+    ]
+   ],
+   "kept": [
+    [
+     "gh-pr:vllm-project/vllm#75041",
+     3
+    ]
+   ],
+   "pending": []
   },
-  "hf": {
-   "errors": [],
-   "fail": 0,
-   "ok": 83
+  "swarm": {
+   "dropped": [
+    [
+     "arxiv:2612.24434",
+     "이동 궤적 생성 응용"
+    ],
+    [
+     "arxiv:2612.25038",
+     "보안 탐지 응용"
+    ],
+    [
+     "arxiv:2612.24761",
+     "게임 이론 시뮬레이션"
+    ],
+    [
+     "arxiv:2612.23083",
+     "체화 로봇 협업 대상"
+    ],
+    [
+     "arxiv:2612.24427",
+     "평가 5문항 소규모"
+    ],
+    [
+     "arxiv:2612.24307",
+     "LLM 감사 인프라"
+    ],
+    [
+     "gh-rel:strands-agents/sdk-python@harness-cli/v0.7.1",
+     "어제 릴리스와 중복"
+    ],
+    [
+     "gh-rel:langchain-ai/langgraph@1.3.4",
+     "폐기 예고·소규모 수정"
+    ]
+   ],
+   "kept": [
+    [
+     "arxiv:2612.24280",
+     5
+    ],
+    [
+     "arxiv:2612.23601",
+     4
+    ],
+    [
+     "arxiv:2612.23942",
+     4
+    ],
+    [
+     "arxiv:2612.24687",
+     3
+    ]
+   ],
+   "pending": [
+    "arxiv:2612.19969",
+    "arxiv:2612.19276"
+   ]
   },
-  "papers": {
-   "errors": [],
-   "fail": 0,
-   "ok": 0
+  "tools": {
+   "dropped": [],
+   "kept": [
+    [
+     "arxiv:2612.24136",
+     4
+    ],
+    [
+     "arxiv:2612.23474",
+     4
+    ],
+    [
+     "arxiv:2612.23339",
+     3
+    ]
+   ],
+   "pending": []
+  },
+  "vlm": {
+   "dropped": [
+    [
+     "arxiv:2612.23244",
+     "범용 영상 QA 에이전트"
+    ]
+   ],
+   "kept": [
+    [
+     "arxiv:2612.24993",
+     4
+    ],
+    [
+     "arxiv:2612.23178",
+     3
+    ]
+   ],
+   "pending": []
   }
- }
+ },
+ "briefs_by": "claude-scheduled",
+ "inbox_date": "2026-12-17",
+ "messages": [
+  "<b>OCR·문서 파싱 신기술</b> · 12/17(목)\n후보 2건 중 1건 선별\n기준표: OmniDocBench v1.6_full 1위 PaddleOCR-VL-1.8 Overall 97.43 (12/07 갱신)\n\n<b>1. vllm #75041 [Bugfix][Multimodal] Fix GLM-OCR crash with encoder CUDA graphs</b> · 발표 12/17 · 열림\n무엇 — vLLM에서 encoder CUDA graph를 켜면 GLM-OCR이 시작 시 죽던 문제를 고치는 PR, GLM-4.1V 인코더 경로를 공유\n성능 변화 — 잘린 영역 1425개 서빙 25.3~25.6→34.7~34.8 req/s, MTP 시 36.5~37.9→46.8~46.9, 전체 페이지는 향상 없음(자체 발표)\n핵심 변경 — GLM-OCR이 안 쓰는 비전 층을 None으로 두고 별도 forward를 없애 캡처·재생 경로를 통일, TORCH_SDPA면 인코더는 eager 유지\n우리 과제 — 레이아웃 검출 뒤 영역별로 GLM-OCR을 vLLM에 보내는 구성이면 처리량 이득, 아직 미병합이고 큰 이미지는 인코딩이 느려질 수 있음\n<a href=\"https://github.com/vllm-project/vllm/pull/75041\">PR</a>\n\n제외 1건: docling v2.159.1(버그 수정 위주)",
+  "<b>특화 VLM 신기술</b> · 12/17(목)\n후보 3건 중 2건 선별\n\n<b>1. Can Vision-Language Models Follow the References in Architectural Drawings? A Benchmark of Grounded Links</b> · 발표 12/16 · cs.CV · CAD\n무엇 — 건축 도면의 치수·문 코드·상세 참조 말풍선 링크를 양끝 박스로 채점하는 벤치(CAD·PDF·합성 3개 층, 링크 46,445개)\nSOTA 대비 — 오픈 VLM 제로샷은 CAD 링크 최대 0.04·말풍선 0.25, 텍스트 층 PDF 말풍선은 검출기+판독기 0.88로 GPT-5.5보다 0.44 높음(자체 발표)\n핵심 차이 — 링크 양끝을 박스로 요구하는 첫 도면 벤치로, 기밀 도면을 감안해 온프레미스 오픈웨이트 시스템을 기준으로 측정\n우리 과제 — 도면 VLM은 통째 제로샷보다 검출+판독 파이프라인이 낫고 치수 연결은 기하 0.34·Astra 0.35로 미해결, 도면 렌더는 공개 대기\n<a href=\"https://arxiv.org/abs/2612.24993\">논문</a>\n\n<b>2. Numbers Matter: Rethinking Numerical Reasoning for CAD Generation</b> · 발표 12/15 · cs.CV · CAD\n무엇 — 단일 이미지에서 실행 가능한 파라메트릭 CAD 프로그램을 만들 때 수치 파라미터 정확도를 높이는 MLLM 학습법 NumCAD\nSOTA 대비 — 공개 벤치 수치 없음\n핵심 차이 — 수치를 일반 텍스트 토큰으로 예측하던 기존과 달리 자릿값·근접도 손실과 단계별 좌표 청사진을 쓰고, 기하 검증 궤적으로 자기증류\n우리 과제 — 도면·부품 이미지에서 치수 같은 수치를 내는 특화 VLM에 수치 인식 손실과 실행 검증 자기증류를 옮겨볼 만함\n<a href=\"https://arxiv.org/abs/2612.23178\">논문</a>\n\n제외 1건: VideoGeneralist: Coding Agents Are St…(범용 영상 QA 에이전트)",
+  "<b>스웜 에이전트 오케스트레이션 신기술</b> · 12/17(목)\n후보 15건 중 4건 선별\n\n<b>1. [주목] More Agents, More Echo: Why LLM Multi-Agent Systems Overlook What Only One Agent Knows</b> · 발표 12/15 · cs.CL · orchestrator · multi-agent system\n무엇 — 정답 근거가 에이전트마다 흩어지면 공유 사실만 되풀이(echo)해 에이전트를 늘릴수록 틀리는 멀티에이전트 실패와 그 해법\nSOTA 대비 — 정확도 Gemma 30.0→93.8%(전 기준선 상회)·Qwen3.6-Plus 20.7→96.6%, 17개 에이전트 91% 이상 vs 기본 10.2%(자체 발표)\n핵심 차이 — 사실마다 8바이트 지문을 방송하고 받는 쪽에 없는 사실만 전달하는 백채널, 학습 없이 어떤 프로토콜에도 붙고 토큰도 감소\n우리 과제 — 에이전트마다 다른 문서를 검색하는 사내 스웜을 키울 때 정확도 하락 대응책, 감독자-작업자 구조에도 통하고 코드·데이터 공개\n<a href=\"https://arxiv.org/abs/2612.24280\">논문</a>\n\n<b>2. VeriMA: Memory-Enhanced LLM Agents for Verilog Code Generation</b> · 발표 12/15 · cs.AI · orchestration · multi-agent framework\n무엇 — Verilog RTL 생성용 메모리 강화 멀티에이전트 VeriMA — 설계 지식·검증 결과·파형·이전 시도를 단계별 에이전트에 라우팅\nSOTA 대비 — VerilogEval v2 기능 통과 97.4%·RTLLM v2 88.0%로 기존 방법 상회, 비교 대상 수치는 초록에 없음(자체 발표)\n핵심 차이 — 파형 불일치를 의미 증거로 바꿔 수리를 겨냥하고, 메모리를 루프·과제·과제 간 범위로 나눠 효과 없는 수정 반복을 줄임\n우리 과제 — 반도체 RTL 설계 에이전트에 바로 참고할 구조이고, 범위별 메모리 분리는 스웜의 반복 수리 루프를 줄이는 패턴으로 쓸 만함\n<a href=\"https://arxiv.org/abs/2612.23601\">논문</a>\n\n<b>3. AnalogTriage: Repair-Routing Orchestration for Analog Circuit Generation with LLM Agents</b> · 발표 12/15 · cs.AR · orchestration\n무엇 — 아날로그 회로 생성에서 시뮬레이터 검사 결과에 따라 수치 수리·국소 넷리스트 편집·토폴로지 수리로 보내는 수리 라우팅 AnalogTriage\nSOTA 대비 — PhyChip 60건 중 38건 vs AnalogPro 18건 통과, AnalogCoder 100% vs Codex 66.3%, 토큰 십분의 일 미만(자체 발표)\n핵심 차이 — 검사기 의미를 계측 항목으로 옮긴 ProbGen과 고정 토폴로지 수치 탐색을 두고, 공식 검사기 재평가를 통과한 수리만 채택\n우리 과제 — 실패 유형별로 수리 경로를 고르는 라우팅은 스웜 오류 복구 설계에 참고할 만하고, 회로 설계 에이전트로도 사내 활용 여지\n<a href=\"https://arxiv.org/abs/2612.23942\">논문</a>\n\n<b>4. Breaking the Orchestration Monoculture: Training Generalizable LLM Agents via Multi-Orchestration RL</b> · 발표 12/16 · cs.LG · orchestration\n무엇 — ReAct 같은 고정 오케스트레이션 하나로만 RL하던 관행 대신 구조가 다른 오케스트레이션 여럿에서 정책 하나를 함께 학습하는 MORL\nSOTA 대비 — Search QA 7종에서 롤아웃을 맞춘 단일 오케스트레이션 대비 평균 EM 5.3점, Bamboogle 7.8·MuSiQue 5.7점 향상(자체 발표)\n핵심 차이 — 오케스트레이션별 GRPO 그룹으로 공유 정책을 학습하고, D-UCB로 지금 학습 가치가 높은 오케스트레이션에 롤아웃 예산을 재배분\n우리 과제 — 사내 sLLM 에이전트를 여러 실행 구조에서 함께 쓰려면 RL 단계부터 다중 오케스트레이션으로 학습할 근거, ALFWorld·WebShop도 향상\n<a href=\"https://arxiv.org/abs/2612.24687\">논문</a>\n\n제외 8건: MobiWeaver: A Multi-Agent Framework f…(이동 궤적 생성 응용) · Multi-Agent Zero Trust Framework for…(보안 탐지 응용) · How Communication Resource Disparitie…(게임 이론 시뮬레이션) · FleetAlign: Aligning Embodied Multi-A…(체화 로봇 협업 대상) 외 4건\n요약 보류 2건 — 다음 실행에서 다시 살펴요",
+  "<b>연구개발·사무 특화 툴 신기술</b> · 12/17(목)\n후보 3건 중 3건 선별\n기준표: BFCL 1위 Claude-Opus-4-5-20251101 (FC) Overall Acc 77.47% (04/12 갱신)\n\n<b>1. Reasoning Geometry Guides Agentic Reinforcement Learning</b> · 발표 12/15 · cs.AI · tool call\n무엇 — 다중 턴 툴 사용 RL에서 툴 호출 직전 추론 구간 표현의 기하(차원 압축·정보량)로 턴별 advantage 크기를 조절하는 GEMTA\nSOTA 대비 — 모델 2계열×에이전트 벤치 6종 평가 전부 결과 보상 RL보다 높고 최대 10.24점 차, 출력 토큰은 기준 대비 최대 40.3% 감소(자체 발표)\n핵심 차이 — 사람의 단계 라벨 없이 같은 과제 궤적의 상대 보상을 기하 점수로 키우거나 줄여 턴 단위로 신용을 나누고, 길이 벌점 없이도 출력이 짧아짐\n우리 과제 — 사내 sLLM의 연쇄 툴 호출을 RL로 다듬을 때 단계 라벨 비용 없이 붙일 방법, BFCL 수치가 없어 기준표와 직접 비교는 불가\n<a href=\"https://arxiv.org/abs/2612.24136\">논문</a>\n\n<b>2. LLM Tool Use over MCP: Tool-Level Experience and Cross-Server Interoperability in Engineering Design</b> · 발표 12/15 · cs.SE · Model Context Protocol\n무엇 — KiCad·ngspice·FreeCAD·Elmer·openEMS 5개 공학 프로그램을 MCP로 구동하는 에이전트 환경 Pallas14와 툴별 경험 기록 실험\nSOTA 대비 — 처음 보는 보드 15종×2회에서 툴별 경험이 있으면 30회 중 16회 전 검사 통과 vs 없으면 8회(p=0.035)(자체 발표)\n핵심 차이 — 툴마다 실행 후 규칙·기록을 남겨 다음 실행 전에 읽히고, 설계 파일을 프로그램 간 직접 넘겨 사람 없이 5단계 체인 16개 중 12개 통과\n우리 과제 — R&amp;D 시뮬레이션 툴을 MCP로 묶을 때 툴별 경험 메모리로 설계 규칙 위반을 줄일 근거, 툴이 못 보는 오류는 남고 체인은 수치 오류도 전달\n<a href=\"https://arxiv.org/abs/2612.23474\">논문</a>\n\n<b>3. Scalable Runtime Safety Enforcement for Tool-Using LLM Agents via Learned Safety Games</b> · 발표 12/15 · cs.CR · tool call · tool-call\n무엇 — 툴 호출 차단을 2인 안전 게임으로 정식화하고 자기대국·MCTS로 개입 전략을 학습하는 툴 사용 에이전트 런타임 실드\nSOTA 대비 — AgentDojo 오픈웨이트 에이전트에서 공격 성공률 24.2%→0.0%로 확률적 모니터링 기준선과 비슷, 판단당 약 230µs(자체 발표)\n핵심 차이 — 상태 폭발로 막히는 정확한 모델 검사 대신 정책·가치망이 이끄는 MCTS로 확장하고, 명세 없는 정책이 처음 보는 공격에도 일반화\n우리 과제 — 프롬프트 인젝션으로 유도된 사내 에이전트의 위험 툴 호출을 막는 런타임 가드 후보, 도메인에 따라 차단과 정상 업무 효용이 상충\n<a href=\"https://arxiv.org/abs/2612.23339\">논문</a>",
+  "<b>임베딩·리랭커 신기술</b> · 12/17(목)\n후보 16건 중 3건 선별\n\n<b>1. Count Bytes, Not Vectors: At Equal Storage, Many Low-Bit Vectors Beat Few Full-Precision Ones</b> · 발표 12/15 · cs.IR · ViDoRe · late-interaction\n무엇 — ColPali 같은 late interaction 문서 이미지 검색의 페이지당 저장량(bf16 약 258 KB)을 같은 바이트 예산에서 압축 방식별로 비교\nSOTA 대비 — ViDoRe v1 페이지당 1 KB에서 1비트 centroid 64개가 bf16 4개보다 nDCG@5 12.6점 높음, v2·v3·다른 검색기도 유지(자체 발표)\n핵심 차이 — 벡터 수나 비트 수 한 축만 줄여 평가하던 압축과 달리 바이트 기준으로 비교했고, 1비트 k-means centroid를 넘는 압축기는 없었음\n우리 과제 — 사내 문서 이미지 검색에 ColPali류를 쓸 때 페이지당 4 KB 이하 예산이면 벡터를 k-means로 병합해 1~2비트로 저장하는 쪽이 유리\n<a href=\"https://arxiv.org/abs/2612.23342\">논문</a>\n\n<b>2. Are LLM Rankers Worth It? Compact Fine-Tuned Rankers on Two Financial Retrieval Tasks</b> · 발표 12/15 · cs.IR · text embedding · reranker\n무엇 — 금융 검색 2종에서 소형 MiniLM 재순위기 미세조정과 LLM 재순위 파이프라인(PRISM)의 비용 대비 효과를 비교한 연구\nSOTA 대비 — FinAgentBench nDCG@5 0.723(50팀 중 2위) vs PRISM 0.712, FiQA는 미세조정 0.351 vs 원본 0.347(자체 발표)\n핵심 차이 — 질의당 API 비용 $0.146 없이 결정적 순위를 내고, PRISM의 FiQA 이득은 GPT-5 재순위보다 OpenAI 임베딩 검색기 덕이라고 분석\n우리 과제 — 전문가 라벨을 모을 수 있는 사내 문서 검색은 LLM 재순위 대신 소형 재순위기 미세조정이 비용·재현성 면에서 유리할 수 있다는 근거\n<a href=\"https://arxiv.org/abs/2612.23681\">논문</a>\n\n<b>3. Similar but Not Asserted: RELEVER, a Benchmark for Relation Evidence Retrieval</b> · 발표 12/12 · cs.CL · reranker · ColBERT\n무엇 — 엔티티 간 특정 관계를 명시한 문단을 찾는 관계 근거 검색 벤치 RELEVER — 영어 위키백과 1.08M 문단·질의 1,100개\nSOTA 대비 — 검색기 18종·재순위기 10종 중 최고인 ColBERTv2도 Precision@R 0.245, 일반 검색 리더보드 순위로는 성능 예측 불가(자체 발표)\n핵심 차이 — 주제 유사도가 아니라 관계를 명시했는지로 정답을 정해, 겉보기 비슷한 방해 문단을 못 거르는 밀집 검색의 약점을 드러냄\n우리 과제 — 물성·공정 조건처럼 특정 관계를 묻는 사내 기술 문헌 검색은 MTEB 순위만으로 모델을 고르면 안 된다는 근거, 영어 데이터·코드 공개\n<a href=\"https://arxiv.org/abs/2612.19826\">논문</a>\n\n제외 9건: specter3-large(이미 보낸 SPECTER3) · SPECTER3: Embeddings for Scientific S…(이미 보낸 모델의 논문) · Vector length shifts MTEB classificat…(분류 과제 순위 한정) · Sub-Millisecond Causal Transformer Re…(중국어 입력기 재순위) 외 5건\n요약 보류 4건 — 다음 실행에서 다시 살펴요"
+ ],
+ "sent": [
+  {
+   "at_kst": "08:03:05",
+   "message_id": 51,
+   "topic": "ocr"
+  },
+  {
+   "at_kst": "08:03:06",
+   "message_id": 52,
+   "topic": "vlm"
+  },
+  {
+   "at_kst": "08:03:06",
+   "message_id": 53,
+   "topic": "swarm"
+  },
+  {
+   "at_kst": "08:03:07",
+   "message_id": 54,
+   "topic": "tools"
+  },
+  {
+   "at_kst": "08:03:08",
+   "message_id": 55,
+   "topic": "embed"
+  }
+ ],
+ "stage": "send"
 }
