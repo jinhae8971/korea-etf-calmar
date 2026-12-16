@@ -1,7 +1,49 @@
 {
- "generated_at": 1797424715,
+ "generated_at": 1797430498,
  "name": "퍼프덱스 레이더",
  "recent_all": [
+  {
+   "detail": "EVM Signing (EIP-712)",
+   "family": "S2",
+   "grade": "WATCH",
+   "id": "81b04b735c1b",
+   "ref": {
+    "moved": [],
+    "name": "문서 전체 목록",
+    "new": [
+     "EVM Signing (EIP-712) — https://docs.pacifica.fi/api-documentation/api/signing/evm.md"
+    ],
+    "removed": [],
+    "url": "https://docs.pacifica.fi/llms.txt"
+   },
+   "refute": "",
+   "refuted": false,
+   "signal": "index_change",
+   "title": "공식 문서 목록 변경: 새 문서 1개",
+   "ts": 1797430498,
+   "venue": "pacifica",
+   "venue_name": "Pacifica"
+  },
+  {
+   "detail": "0x073f5644 → 0x91d40e48",
+   "family": "S1",
+   "grade": "WATCH",
+   "id": "f160198766ec",
+   "ref": {
+    "amount": 1153745.72,
+    "chain": "eth",
+    "from": "0x073f564419b625a45d8aea3bb0de4d5647113ad7",
+    "to": "0x91d40e4818f4d4c57b4578d9eca6afc92ac8debe",
+    "tx": "0x491a08c4f971dda1765b12fff6d9e4881fe1b0c1c0b0e98392709fb40003d871"
+   },
+   "refute": "72시간 안에 받은 지갑에서 보낸 지갑으로 되돌아오면 해제",
+   "refuted": false,
+   "signal": "eth_large",
+   "title": "이더리움 LIT 1.15M개 대량 이동",
+   "ts": 1797427343,
+   "venue": "lighter-rh",
+   "venue_name": "Lighter RH"
+  },
   {
    "detail": "will-variational-launch-a-token-by-december-31-2026-577-621",
    "family": "S4",
@@ -31,7 +73,10 @@
     "tx": "0xbfb3623d94b38daec71ca31796d545313c3e4f5d01a9ab5745854c623fc0d6b6"
    },
    "refute": "72시간 안에 받은 지갑에서 보낸 지갑으로 되돌아오면 해제",
-   "refuted": false,
+   "refute_kind": "data",
+   "refute_reason": "이동한 LIT가 72시간 안에 원래 지갑으로 돌아왔어요",
+   "refuted": true,
+   "refuted_at": 1797430498,
    "signal": "eth_large",
    "title": "이더리움 LIT 1.23M개 대량 이동",
    "ts": 1797389027,
@@ -5128,45 +5173,6 @@
    "ts": 1795680513,
    "venue": "risex",
    "venue_name": "RISEx"
-  },
-  {
-   "detail": "0x073f5644 → 0x91d40e48",
-   "family": "S1",
-   "grade": "WATCH",
-   "id": "6c251eb69c2b",
-   "ref": {
-    "amount": 1054795.1,
-    "chain": "eth",
-    "from": "0x073f564419b625a45d8aea3bb0de4d5647113ad7",
-    "to": "0x91d40e4818f4d4c57b4578d9eca6afc92ac8debe",
-    "tx": "0x84ca4127d30498909bd54c193268911f0f56dc7830461a79d93bfd2846698f3e"
-   },
-   "refute": "72시간 안에 받은 지갑에서 보낸 지갑으로 되돌아오면 해제",
-   "refute_kind": "data",
-   "refute_reason": "이동한 LIT가 72시간 안에 원래 지갑으로 돌아왔어요",
-   "refuted": true,
-   "refuted_at": 1795748906,
-   "signal": "eth_large",
-   "title": "이더리움 LIT 1.05M개 대량 이동",
-   "ts": 1795679051,
-   "venue": "lighter-rh",
-   "venue_name": "Lighter RH"
-  },
-  {
-   "detail": "will-variational-launch-a-token-by-december-31-2026-577-621",
-   "family": "S4",
-   "grade": "WATCH",
-   "id": "38de6d5779dd",
-   "ref": {
-    "url": "https://polymarket.com/market/will-variational-launch-a-token-by-december-31-2026-577-621"
-   },
-   "refute": "",
-   "refuted": false,
-   "signal": "polymarket",
-   "title": "Polymarket: Will Variational launch a token by December 31, 2026? 51% → 71%",
-   "ts": 1795673316,
-   "venue": "variational",
-   "venue_name": "Variational"
   }
  ],
  "runs": [
@@ -5297,6 +5303,10 @@
   [
    1797424715,
    "d"
+  ],
+  [
+   1797430498,
+   "s"
   ]
  ],
  "venues": [
@@ -5358,37 +5368,37 @@
    "site": "https://app.arcus.xyz/rewards",
    "sources": {
     "api": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "항목 19개",
      "ok": true
     },
     "blog": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "31건",
      "ok": true
     },
     "docs": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797424715,
-     "note": "32건",
+     "at": 1797430498,
+     "note": "30건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "열린 시장 0개",
      "ok": true
     },
     "telegram": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "20건",
      "ok": true
     },
     "x:arcus_xyz": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "11건",
      "ok": true
     }
@@ -5402,22 +5412,22 @@
    "api_watch": null,
    "events": [
     {
-     "detail": "0x91d40e48 → 0x073f5644",
+     "detail": "0x073f5644 → 0x91d40e48",
      "family": "S1",
      "grade": "WATCH",
-     "id": "9c9ad11689d2",
+     "id": "f160198766ec",
      "ref": {
-      "amount": 1230308.74,
+      "amount": 1153745.72,
       "chain": "eth",
-      "from": "0x91d40e4818f4d4c57b4578d9eca6afc92ac8debe",
-      "to": "0x073f564419b625a45d8aea3bb0de4d5647113ad7",
-      "tx": "0xbfb3623d94b38daec71ca31796d545313c3e4f5d01a9ab5745854c623fc0d6b6"
+      "from": "0x073f564419b625a45d8aea3bb0de4d5647113ad7",
+      "to": "0x91d40e4818f4d4c57b4578d9eca6afc92ac8debe",
+      "tx": "0x491a08c4f971dda1765b12fff6d9e4881fe1b0c1c0b0e98392709fb40003d871"
      },
      "refute": "72시간 안에 받은 지갑에서 보낸 지갑으로 되돌아오면 해제",
      "refuted": false,
      "signal": "eth_large",
-     "title": "이더리움 LIT 1.23M개 대량 이동",
-     "ts": 1797389027,
+     "title": "이더리움 LIT 1.15M개 대량 이동",
+     "ts": 1797427343,
      "venue": "lighter-rh"
     },
     {
@@ -5833,11 +5843,6 @@
    "groups": [],
    "id": "lighter-rh",
    "lb_hist": [
-    [
-     1796350115,
-     360327.598,
-     95318.8
-    ],
     [
      1796351907,
      360346.989,
@@ -7832,6 +7837,11 @@
      1797424715,
      394610.8,
      112002.24
+    ],
+    [
+     1797430498,
+     394636.992,
+     112016.766
     ]
    ],
    "level": "WATCH",
@@ -9594,62 +9604,66 @@
     [
      1797424715,
      540659.87
+    ],
+    [
+     1797430498,
+     540659.87
     ]
    ],
    "site": "https://robinhoodchain.lighter.xyz",
    "sources": {
     "ann": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "22건",
      "ok": true
     },
     "board": {
-     "at": 1797424715,
-     "note": "상위 10명 합계 394,611",
+     "at": 1797430498,
+     "note": "상위 10명 합계 394,637",
      "ok": true
     },
     "docs": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "4/4 페이지",
      "ok": true
     },
     "eth_transfers": {
-     "at": 1797424715,
-     "note": "148블록 · 대량 0건",
+     "at": 1797430498,
+     "note": "481블록 · 대량 1건",
      "ok": true
     },
     "frontend": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "모듈 181 · API 159",
      "ok": true
     },
     "news": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "141건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "열린 시장 0개",
      "ok": true
     },
     "rh_supply": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "540,660 LIT",
      "ok": true
     },
     "rh_transfers": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "대량 0건",
      "ok": true
     },
     "x:Lighter_xyz": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "8건",
      "ok": true
     },
     "x:vnovakovski": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "20건",
      "ok": true
     }
@@ -9960,29 +9974,29 @@
    "site": "https://www.qfex.com",
    "sources": {
     "docs": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "3/3 페이지",
      "ok": true
     },
     "feed": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "18건",
      "ok": true
     },
     "news": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "19건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "열린 시장 11개",
      "ok": true
     },
     "x:QFEX": {
-     "at": 1797424715,
-     "note": "12건",
-     "ok": true
+     "at": 1797430498,
+     "err": "X 수집 실패: https://xcancel.com/QFEX/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/QFEX/statuses → HTTP 404",
+     "ok": false
     }
    },
    "sources_all": 2,
@@ -10445,29 +10459,29 @@
    "site": "https://app.extended.exchange",
    "sources": {
     "docs": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "51건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "열린 시장 6개",
      "ok": true
     },
     "telegram": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "20건",
      "ok": true
     },
     "x:extendedapp": {
-     "at": 1797424715,
-     "note": "13건",
-     "ok": true
+     "at": 1797430498,
+     "err": "X 수집 실패: https://xcancel.com/extendedapp/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/extendedapp/statuses → HTTP 404",
+     "ok": false
     }
    },
    "sources_all": 2,
@@ -10562,33 +10576,33 @@
    "site": "https://omni.variational.io",
    "sources": {
     "api_watch": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "23건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "열린 시장 12개",
      "ok": true
     },
     "telegram": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "20건",
      "ok": true
     },
     "x:variational_io": {
-     "at": 1797424715,
-     "note": "14건",
+     "at": 1797430498,
+     "note": "15건",
      "ok": true
     }
    },
@@ -10609,6 +10623,27 @@
   {
    "api_watch": null,
    "events": [
+    {
+     "detail": "EVM Signing (EIP-712)",
+     "family": "S2",
+     "grade": "WATCH",
+     "id": "81b04b735c1b",
+     "ref": {
+      "moved": [],
+      "name": "문서 전체 목록",
+      "new": [
+       "EVM Signing (EIP-712) — https://docs.pacifica.fi/api-documentation/api/signing/evm.md"
+      ],
+      "removed": [],
+      "url": "https://docs.pacifica.fi/llms.txt"
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "index_change",
+     "title": "공식 문서 목록 변경: 새 문서 1개",
+     "ts": 1797430498,
+     "venue": "pacifica"
+    },
     {
      "detail": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE05d3JRUGdoM1NaUXdBSnNacG50bUZmYjYtcjFvd0RTMDJvcTJLa29FN2tiRk1qOXlXTnpFTkxfdDdrSTBpNkRJS1E4NnU0b2ZTMGxYVkxR?oc",
      "family": "S4",
@@ -10712,33 +10747,33 @@
    "level": "WATCH",
    "links": {},
    "name": "Pacifica",
-   "odds": "토큰 출시 확률 12/31까지 0% · 27년 3/31까지 46% · 27년 6/30까지 55%",
+   "odds": "토큰 출시 확률 12/31까지 0% · 27년 3/31까지 44% · 27년 6/30까지 55%",
    "rh_supply_hist": null,
    "site": "https://app.pacifica.fi",
    "sources": {
     "ann": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "3건",
      "ok": true
     },
     "docs": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797424715,
-     "note": "23건",
+     "at": 1797430498,
+     "note": "24건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "열린 시장 13개",
      "ok": true
     },
     "x:pacifica_fi": {
-     "at": 1797424715,
-     "note": "16건",
+     "at": 1797430498,
+     "note": "17건",
      "ok": true
     }
    },
@@ -10786,27 +10821,27 @@
    "site": "https://app.txflow.com",
    "sources": {
     "api_watch": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "15건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:TxFlow_L1": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "6건",
      "ok": true
     }
@@ -10830,22 +10865,22 @@
    "site": "https://www.hello.trade",
    "sources": {
     "docs": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "7건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:hellotradeapp": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "13건",
      "ok": true
     }
@@ -10869,17 +10904,17 @@
    "site": "https://titanx.cc",
    "sources": {
     "docs": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "4건",
      "ok": true
     },
     "x:TitanExchange_": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "4건",
      "ok": true
     }
@@ -10947,27 +10982,27 @@
    "level": "WATCH",
    "links": {},
    "name": "RISEx",
-   "odds": "토큰 출시 확률 12/31까지 2% · 27년 6/30까지 40% · 27년 12/31까지 65%",
+   "odds": "토큰 출시 확률 12/31까지 2% · 27년 6/30까지 41% · 27년 12/31까지 66%",
    "rh_supply_hist": null,
    "site": "https://www.rise.trade",
    "sources": {
     "docs": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "23건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "열린 시장 3개",
      "ok": true
     },
     "x:risextrade": {
-     "at": 1797424715,
+     "at": 1797430498,
      "note": "14건",
      "ok": true
     }
