@@ -1,7 +1,40 @@
 {
- "generated_at": 1797430498,
+ "generated_at": 1797457726,
  "name": "퍼프덱스 레이더",
  "recent_all": [
+  {
+   "detail": "will-variational-launch-a-token-by-december-31-2026-577-621",
+   "family": "S4",
+   "grade": "WATCH",
+   "id": "7ba2e912dbc3",
+   "ref": {
+    "url": "https://polymarket.com/market/will-variational-launch-a-token-by-december-31-2026-577-621"
+   },
+   "refute": "",
+   "refuted": false,
+   "signal": "polymarket",
+   "title": "Polymarket: Will Variational launch a token by December 31, 2026? 32% → 50%",
+   "ts": 1797457726,
+   "venue": "variational",
+   "venue_name": "Variational"
+  },
+  {
+   "detail": "/docs/builders/smart-contracts/remix",
+   "family": "S2",
+   "grade": "WATCH",
+   "id": "fef121d55ba9",
+   "ref": {
+    "name": "문서 사이트 지도",
+    "url": "https://docs.risechain.com/sitemap.xml"
+   },
+   "refute": "",
+   "refuted": false,
+   "signal": "doc_change",
+   "title": "공식 문서 '문서 사이트 지도' 문구 변경",
+   "ts": 1797457726,
+   "venue": "risex",
+   "venue_name": "RISEx"
+  },
   {
    "detail": "EVM Signing (EIP-712)",
    "family": "S2",
@@ -5140,39 +5173,6 @@
    "ts": 1795700522,
    "venue": "extended",
    "venue_name": "Extended"
-  },
-  {
-   "detail": "",
-   "family": "S3",
-   "grade": "WATCH",
-   "id": "233f729c4af3",
-   "ref": {
-    "name": "TransLink"
-   },
-   "refute": "",
-   "refuted": false,
-   "signal": "fe_chunk",
-   "title": "앱에 새 화면 모듈: TransLink",
-   "ts": 1795693118,
-   "venue": "lighter-rh",
-   "venue_name": "Lighter RH"
-  },
-  {
-   "detail": "/docs/risex/faq",
-   "family": "S2",
-   "grade": "WATCH",
-   "id": "dc4aa79119b6",
-   "ref": {
-    "name": "문서 사이트 지도",
-    "url": "https://docs.risechain.com/sitemap.xml"
-   },
-   "refute": "",
-   "refuted": false,
-   "signal": "doc_change",
-   "title": "공식 문서 '문서 사이트 지도' 문구 변경",
-   "ts": 1795680513,
-   "venue": "risex",
-   "venue_name": "RISEx"
   }
  ],
  "runs": [
@@ -5307,6 +5307,10 @@
   [
    1797430498,
    "s"
+  ],
+  [
+   1797457726,
+   "s"
   ]
  ],
  "venues": [
@@ -5368,39 +5372,39 @@
    "site": "https://app.arcus.xyz/rewards",
    "sources": {
     "api": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "항목 19개",
      "ok": true
     },
     "blog": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "31건",
      "ok": true
     },
     "docs": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797430498,
-     "note": "30건",
+     "at": 1797457726,
+     "note": "31건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "열린 시장 0개",
      "ok": true
     },
     "telegram": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "20건",
      "ok": true
     },
     "x:arcus_xyz": {
-     "at": 1797430498,
-     "note": "11건",
-     "ok": true
+     "at": 1797457726,
+     "err": "X 수집 실패: https://xcancel.com/arcus_xyz/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/arcus_xyz/statuses → HTTP 404",
+     "ok": false
     }
    },
    "sources_all": 4,
@@ -5797,57 +5801,11 @@
      "title": "이더리움 LIT 2.78M개 대량 이동",
      "ts": 1796873099,
      "venue": "lighter-rh"
-    },
-    {
-     "detail": "Guild discovery, guildList, guild",
-     "family": "S2",
-     "grade": "WATCH",
-     "id": "05c5fb308256",
-     "ref": {
-      "moved": [
-       "System: api/guilds/system → api/guilds-1/system",
-       "status: api/guilds/system/status → api/guilds-1/system/status",
-       "info: api/guilds/system/info → api/guilds-1/system/info",
-       "layer1BasicInfo: api/guilds/system/layer1basicinfo → api/guilds-1/system/layer1basicinfo",
-       "systemConfig: api/guilds/system/systemconfig → api/guilds-1/system/systemconfig",
-       "Account: api/guilds/account → api/guilds-1/account",
-       "account: api/guilds/account/account → api/guilds-1/account/account",
-       "accountLimits: api/guilds/account/accountlimits → api/guilds-1/account/accountlimits",
-       "accountMetadata: api/guilds/account/accountmetadata → api/guilds-1/account/accountmetadata",
-       "accountsByL1Address: api/guilds/account/accountsbyl1address → api/guilds-1/account/accountsbyl1address"
-      ],
-      "name": "문서 전체 목록",
-      "new": [
-       "Guild discovery — https://docs.lighter.xyz/api/guilds/guild-discovery.md",
-       "guildList — https://docs.lighter.xyz/api/guilds/guild-discovery/guildlist.md",
-       "guild — https://docs.lighter.xyz/api/guilds/guild-discovery/guild.md",
-       "guildLeaderboard — https://docs.lighter.xyz/api/guilds/guild-discovery/guildleaderboard.md",
-       "guildByReferralCode — https://docs.lighter.xyz/api/guilds/guild-discovery/guildbyreferralcode.md",
-       "Membership — https://docs.lighter.xyz/api/guilds/membership.md",
-       "guildMembership — https://docs.lighter.xyz/api/guilds/membership/guildmembership.md",
-       "guildJoinRequest — https://docs.lighter.xyz/api/guilds/membership/guildjoinrequest.md",
-       "guildLeave — https://docs.lighter.xyz/api/guilds/membership/guildleave.md",
-       "Duels — https://docs.lighter.xyz/api/guilds/duels.md"
-      ],
-      "removed": [],
-      "url": "https://docs.lighter.xyz/llms.txt"
-     },
-     "refute": "",
-     "refuted": false,
-     "signal": "index_change",
-     "title": "공식 문서 목록 변경: 새 문서 21개 · 주소 이전 121개",
-     "ts": 1796852612,
-     "venue": "lighter-rh"
     }
    ],
    "groups": [],
    "id": "lighter-rh",
    "lb_hist": [
-    [
-     1796351907,
-     360346.989,
-     95332.195
-    ],
     [
      1796353716,
      360372.16,
@@ -7842,6 +7800,11 @@
      1797430498,
      394636.992,
      112016.766
+    ],
+    [
+     1797457726,
+     394805.972,
+     112097.77
     ]
    ],
    "level": "WATCH",
@@ -9608,62 +9571,66 @@
     [
      1797430498,
      540659.87
+    ],
+    [
+     1797457726,
+     540659.87
     ]
    ],
    "site": "https://robinhoodchain.lighter.xyz",
    "sources": {
     "ann": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "22건",
      "ok": true
     },
     "board": {
-     "at": 1797430498,
-     "note": "상위 10명 합계 394,637",
+     "at": 1797457726,
+     "note": "상위 10명 합계 394,806",
      "ok": true
     },
     "docs": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "4/4 페이지",
      "ok": true
     },
     "eth_transfers": {
-     "at": 1797430498,
-     "note": "481블록 · 대량 1건",
+     "at": 1797457726,
+     "note": "2262블록 · 대량 0건",
      "ok": true
     },
     "frontend": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "모듈 181 · API 159",
      "ok": true
     },
     "news": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "141건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "열린 시장 0개",
      "ok": true
     },
     "rh_supply": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "540,660 LIT",
      "ok": true
     },
     "rh_transfers": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "대량 0건",
      "ok": true
     },
     "x:Lighter_xyz": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "8건",
      "ok": true
     },
     "x:vnovakovski": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "20건",
      "ok": true
     }
@@ -9969,32 +9936,32 @@
    "level": "WATCH",
    "links": {},
    "name": "QFEX",
-   "odds": "토큰 출시 확률 12/31까지 1% · 27년 3/31까지 2% · 27년 6/30까지 18%",
+   "odds": "토큰 출시 확률 12/31까지 1% · 27년 3/31까지 2% · 27년 6/30까지 16%",
    "rh_supply_hist": null,
    "site": "https://www.qfex.com",
    "sources": {
     "docs": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "3/3 페이지",
      "ok": true
     },
     "feed": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "18건",
      "ok": true
     },
     "news": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "19건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "열린 시장 11개",
      "ok": true
     },
     "x:QFEX": {
-     "at": 1797430498,
+     "at": 1797457726,
      "err": "X 수집 실패: https://xcancel.com/QFEX/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/QFEX/statuses → HTTP 404",
      "ok": false
     }
@@ -10386,66 +10353,6 @@
      "title": "Extended 공식 X: Extended and @circle are partnering: Settlement: Extended has settled on @arc since 22 October 2026. Collateral: Traders",
      "ts": 1796922024,
      "venue": "extended"
-    },
-    {
-     "detail": "https://t.me/extended_updates/419",
-     "family": "S2",
-     "grade": "WATCH",
-     "id": "b0e6f2da996c",
-     "ref": {
-      "label": "공식 텔레그램",
-      "text": "XTEN Buyback Update The buyback programme to acquire Extended's validator stake from the open market is complete. Results • 10,000,000 XTEN bought between 30 November and 9 December • Total paid: USD 1,247,437.72 • 1% of the total XTEN supply • 3.6% of circulating supply, based on the 279.5M XTEN claimed to date All purchases were executed on the Extended XTEN/USDC spot market, and Extended will r.",
-      "url": "https://t.me/extended_updates/419",
-      "words": [
-       "claimed"
-      ]
-     },
-     "refute": "",
-     "refuted": false,
-     "signal": "telegram_post",
-     "title": "Extended 공식 텔레그램: XTEN Buyback Update The buyback programme to acquire Extended's validator stake from the open market is complete. Result",
-     "ts": 1796837842,
-     "venue": "extended"
-    },
-    {
-     "detail": "https://x.com/extendedapp/status/2130717106937487572",
-     "family": "S2",
-     "grade": "WATCH",
-     "id": "8b605f296c38",
-     "ref": {
-      "label": "공식 X",
-      "text": "R to @extendedapp: The full reports can be found in the Extended documentation. Beware of fake XTEN tokens and fake claim sites. The only official XTEN contract on Arc is 0x10DEDcBc9601aeC2A941EDbB4D13FcA7Fc820f38. Crypto-asset marketing communication. XTEN white paper: http://docs.extended.exchange/extended-resources/xten/issuer-and-white-paper. Offeror: Extended Ecosystem Limited, legal@extended.",
-      "url": "https://x.com/extendedapp/status/2130717106937487572",
-      "words": [
-       "claim"
-      ]
-     },
-     "refute": "",
-     "refuted": false,
-     "signal": "x_post",
-     "title": "Extended 공식 X: R to @extendedapp: The full reports can be found in the Extended documentation. Beware of fake XTEN tokens and fake clai",
-     "ts": 1796837519,
-     "venue": "extended"
-    },
-    {
-     "detail": "https://x.com/extendedapp/status/2130717105066848666",
-     "family": "S2",
-     "grade": "WATCH",
-     "id": "337c4348b299",
-     "ref": {
-      "label": "공식 X",
-      "text": "XTEN Buyback Update The buyback programme to acquire Extended’s validator stake from the open market is complete. 10,000,000 XTEN were bought between 30 November and 9 December for a total of USD 1,247,437.72. This represents 1% of the total $XTEN supply and 3.6% of the circulating supply, based on the 279.5M XTEN claimed to date. All purchases were executed on the Extended XTEN/USDC spot market,.",
-      "url": "https://x.com/extendedapp/status/2130717105066848666",
-      "words": [
-       "claimed"
-      ]
-     },
-     "refute": "",
-     "refuted": false,
-     "signal": "x_post",
-     "title": "Extended 공식 X: XTEN Buyback Update The buyback programme to acquire Extended’s validator stake from the open market is complete. 10,000",
-     "ts": 1796837519,
-     "venue": "extended"
     }
    ],
    "groups": [],
@@ -10459,29 +10366,29 @@
    "site": "https://app.extended.exchange",
    "sources": {
     "docs": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797430498,
-     "note": "51건",
+     "at": 1797457726,
+     "note": "50건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "열린 시장 6개",
      "ok": true
     },
     "telegram": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "20건",
      "ok": true
     },
     "x:extendedapp": {
-     "at": 1797430498,
-     "err": "X 수집 실패: https://xcancel.com/extendedapp/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/extendedapp/statuses → HTTP 404",
-     "ok": false
+     "at": 1797457726,
+     "note": "13건",
+     "ok": true
     }
    },
    "sources_all": 2,
@@ -10492,6 +10399,21 @@
   {
    "api_watch": "closed",
    "events": [
+    {
+     "detail": "will-variational-launch-a-token-by-december-31-2026-577-621",
+     "family": "S4",
+     "grade": "WATCH",
+     "id": "7ba2e912dbc3",
+     "ref": {
+      "url": "https://polymarket.com/market/will-variational-launch-a-token-by-december-31-2026-577-621"
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "polymarket",
+     "title": "Polymarket: Will Variational launch a token by December 31, 2026? 32% → 50%",
+     "ts": 1797457726,
+     "venue": "variational"
+    },
     {
      "detail": "will-variational-launch-a-token-by-december-31-2026-577-621",
      "family": "S4",
@@ -10545,24 +10467,6 @@
      "title": "Variational 공식 텔레그램: New announcement from 0xmgb in Discord: Welcome back to the Variational biweekly update! Product • The most recent mainn",
      "ts": 1797004827,
      "venue": "variational"
-    },
-    {
-     "detail": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPM0NrUjQtczRqQnlyYURBMnkwb1dOYWFjaTA4ZUEta3lUdWFTR0txYmdocEpqZmFTWEpremk2N01BTXl4S2JKR18xWV9lYTY4ZHBEd29QQUN",
-     "family": "S4",
-     "grade": "WATCH",
-     "id": "4cf75c141496",
-     "ref": {
-      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPM0NrUjQtczRqQnlyYURBMnkwb1dOYWFjaTA4ZUEta3lUdWFTR0txYmdocEpqZmFTWEpremk2N01BTXl4S2JKR18xWV9lYTY4ZHBEd29QQUNfWEJ0NWNvTFhaYXBNX2EyOTZjZDlVTVA3eWp1NU5ZOXduWTRTSW5GLW9KQmt1OUZPdEx2QmFlalRUX1Q4YzBDM0RXQ3h6YlpTSWZZ?oc=5",
-      "words": [
-       "airdrop"
-      ]
-     },
-     "refute": "",
-     "refuted": false,
-     "signal": "news",
-     "title": "뉴스: Variational raises $110 million as traders weigh token airdrop potential - Traders Union",
-     "ts": 1796852612,
-     "venue": "variational"
     }
    ],
    "groups": [],
@@ -10571,38 +10475,38 @@
    "level": "WATCH",
    "links": {},
    "name": "Variational",
-   "odds": "토큰 출시 확률 12/31까지 54%",
+   "odds": "토큰 출시 확률 12/31까지 50%",
    "rh_supply_hist": null,
    "site": "https://omni.variational.io",
    "sources": {
     "api_watch": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797430498,
-     "note": "23건",
+     "at": 1797457726,
+     "note": "24건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "열린 시장 12개",
      "ok": true
     },
     "telegram": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "20건",
      "ok": true
     },
     "x:variational_io": {
-     "at": 1797430498,
-     "note": "15건",
+     "at": 1797457726,
+     "note": "14건",
      "ok": true
     }
    },
@@ -10724,21 +10628,6 @@
      "title": "Polymarket: Will Pacifica launch a token by March 31, 2027? 27% → 43%",
      "ts": 1796940529,
      "venue": "pacifica"
-    },
-    {
-     "detail": "will-pacifica-launch-a-token-by-march-31-2027",
-     "family": "S4",
-     "grade": "WATCH",
-     "id": "02b0315c1f21",
-     "ref": {
-      "url": "https://polymarket.com/market/will-pacifica-launch-a-token-by-march-31-2027"
-     },
-     "refute": "",
-     "refuted": false,
-     "signal": "polymarket",
-     "title": "Polymarket: Will Pacifica launch a token by March 31, 2027? 26% → 49%",
-     "ts": 1796852612,
-     "venue": "pacifica"
     }
    ],
    "groups": [],
@@ -10752,28 +10641,28 @@
    "site": "https://app.pacifica.fi",
    "sources": {
     "ann": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "3건",
      "ok": true
     },
     "docs": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "24건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "열린 시장 13개",
      "ok": true
     },
     "x:pacifica_fi": {
-     "at": 1797430498,
-     "note": "17건",
+     "at": 1797457726,
+     "note": "14건",
      "ok": true
     }
    },
@@ -10821,27 +10710,27 @@
    "site": "https://app.txflow.com",
    "sources": {
     "api_watch": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797430498,
-     "note": "15건",
+     "at": 1797457726,
+     "note": "16건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:TxFlow_L1": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "6건",
      "ok": true
     }
@@ -10865,22 +10754,22 @@
    "site": "https://www.hello.trade",
    "sources": {
     "docs": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "7건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:hellotradeapp": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "13건",
      "ok": true
     }
@@ -10904,17 +10793,17 @@
    "site": "https://titanx.cc",
    "sources": {
     "docs": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "4건",
      "ok": true
     },
     "x:TitanExchange_": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "4건",
      "ok": true
     }
@@ -10927,6 +10816,22 @@
   {
    "api_watch": null,
    "events": [
+    {
+     "detail": "/docs/builders/smart-contracts/remix",
+     "family": "S2",
+     "grade": "WATCH",
+     "id": "fef121d55ba9",
+     "ref": {
+      "name": "문서 사이트 지도",
+      "url": "https://docs.risechain.com/sitemap.xml"
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "doc_change",
+     "title": "공식 문서 '문서 사이트 지도' 문구 변경",
+     "ts": 1797457726,
+     "venue": "risex"
+    },
     {
      "detail": "/docs/cookbook/rise-wallet-quickstart",
      "family": "S2",
@@ -10982,27 +10887,27 @@
    "level": "WATCH",
    "links": {},
    "name": "RISEx",
-   "odds": "토큰 출시 확률 12/31까지 2% · 27년 6/30까지 41% · 27년 12/31까지 66%",
+   "odds": "토큰 출시 확률 12/31까지 2% · 27년 6/30까지 38% · 27년 12/31까지 66%",
    "rh_supply_hist": null,
    "site": "https://www.rise.trade",
    "sources": {
     "docs": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797430498,
-     "note": "23건",
+     "at": 1797457726,
+     "note": "24건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "열린 시장 3개",
      "ok": true
     },
     "x:risextrade": {
-     "at": 1797430498,
+     "at": 1797457726,
      "note": "14건",
      "ok": true
     }
