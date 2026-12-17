@@ -1,262 +1,158 @@
 {
-  "date": "2026-12-17",
-  "by": "claude-scheduled",
-  "items": {
-    "gh-pr:vllm-project/vllm#75041": {
-      "importance": 3,
-      "what": "vLLM에서 encoder CUDA graph를 켜면 GLM-OCR이 시작 시 죽던 문제를 고치는 PR, GLM-4.1V 인코더 경로를 공유",
-      "perf": "잘린 영역 1425개 서빙 25.3~25.6→34.7~34.8 req/s, MTP 시 36.5~37.9→46.8~46.9, 전체 페이지는 향상 없음(자체 발표)",
-      "diff": "GLM-OCR이 안 쓰는 비전 층을 None으로 두고 별도 forward를 없애 캡처·재생 경로를 통일, TORCH_SDPA면 인코더는 eager 유지",
-      "for_us": "레이아웃 검출 뒤 영역별로 GLM-OCR을 vLLM에 보내는 구성이면 처리량 이득, 아직 미병합이고 큰 이미지는 인코딩이 느려질 수 있음",
-      "drop_reason": ""
-    },
-    "gh-rel:docling-project/docling@v2.159.1": {
-      "importance": 2,
-      "what": "Docling v2.159.1 패치 — 표 셀 격자 오프셋을 셀 좌표에 맞추고 MediaWiki·AsciiDoc·VLM API 응답 처리 수정",
-      "perf": "공개 벤치 수치 없음",
-      "diff": "",
-      "for_us": "",
-      "drop_reason": "버그 수정 위주"
-    },
-    "arxiv:2612.24993": {
-      "importance": 4,
-      "what": "건축 도면의 치수·문 코드·상세 참조 말풍선 링크를 양끝 박스로 채점하는 벤치(CAD·PDF·합성 3개 층, 링크 46,445개)",
-      "perf": "오픈 VLM 제로샷은 CAD 링크 최대 0.04·말풍선 0.25, 텍스트 층 PDF 말풍선은 검출기+판독기 0.88로 GPT-5.5보다 0.44 높음(자체 발표)",
-      "diff": "링크 양끝을 박스로 요구하는 첫 도면 벤치로, 기밀 도면을 감안해 온프레미스 오픈웨이트 시스템을 기준으로 측정",
-      "for_us": "도면 VLM은 통째 제로샷보다 검출+판독 파이프라인이 낫고 치수 연결은 기하 0.34·Astra 0.35로 미해결, 도면 렌더는 공개 대기",
-      "drop_reason": ""
-    },
-    "arxiv:2612.23244": {
-      "importance": 2,
-      "what": "최소 설정 코딩 에이전트가 VLM 질의 인터페이스로 영상·구간·프레임률을 골라 보며 추론하는 범용 영상 이해 에이전트",
-      "perf": "학습된 스킬로 CrossVid 정확도 65.6%, 기존 최고보다 2.7%p 높음(자체 발표)",
-      "diff": "",
-      "for_us": "",
-      "drop_reason": "범용 영상 QA 에이전트"
-    },
-    "arxiv:2612.23178": {
-      "importance": 3,
-      "what": "단일 이미지에서 실행 가능한 파라메트릭 CAD 프로그램을 만들 때 수치 파라미터 정확도를 높이는 MLLM 학습법 NumCAD",
-      "perf": "공개 벤치 수치 없음",
-      "diff": "수치를 일반 텍스트 토큰으로 예측하던 기존과 달리 자릿값·근접도 손실과 단계별 좌표 청사진을 쓰고, 기하 검증 궤적으로 자기증류",
-      "for_us": "도면·부품 이미지에서 치수 같은 수치를 내는 특화 VLM에 수치 인식 손실과 실행 검증 자기증류를 옮겨볼 만함",
-      "drop_reason": ""
-    },
-    "arxiv:2612.23601": {
-      "importance": 4,
-      "what": "Verilog RTL 생성용 메모리 강화 멀티에이전트 VeriMA — 설계 지식·검증 결과·파형·이전 시도를 단계별 에이전트에 라우팅",
-      "perf": "VerilogEval v2 기능 통과 97.4%·RTLLM v2 88.0%로 기존 방법 상회, 비교 대상 수치는 초록에 없음(자체 발표)",
-      "diff": "파형 불일치를 의미 증거로 바꿔 수리를 겨냥하고, 메모리를 루프·과제·과제 간 범위로 나눠 효과 없는 수정 반복을 줄임",
-      "for_us": "반도체 RTL 설계 에이전트에 바로 참고할 구조이고, 범위별 메모리 분리는 스웜의 반복 수리 루프를 줄이는 패턴으로 쓸 만함",
-      "drop_reason": ""
-    },
-    "arxiv:2612.24434": {
-      "importance": 2,
-      "what": "도시 무관 플래너와 툴 검색 에이전트로 사람 이동 궤적(POI)을 만들고 행동 단위 신용 할당(TACPO)으로 학습하는 계층형 멀티에이전트",
-      "perf": "3개 도시에서 JSD 5종 모두 최고, 2위 대비 평균 JSD 16.59% 감소(자체 발표)",
-      "diff": "",
-      "for_us": "",
-      "drop_reason": "이동 궤적 생성 응용"
-    },
-    "arxiv:2612.24280": {
-      "importance": 5,
-      "what": "정답 근거가 에이전트마다 흩어지면 공유 사실만 되풀이(echo)해 에이전트를 늘릴수록 틀리는 멀티에이전트 실패와 그 해법",
-      "perf": "정확도 Gemma 30.0→93.8%(전 기준선 상회)·Qwen3.6-Plus 20.7→96.6%, 17개 에이전트 91% 이상 vs 기본 10.2%(자체 발표)",
-      "diff": "사실마다 8바이트 지문을 방송하고 받는 쪽에 없는 사실만 전달하는 백채널, 학습 없이 어떤 프로토콜에도 붙고 토큰도 감소",
-      "for_us": "에이전트마다 다른 문서를 검색하는 사내 스웜을 키울 때 정확도 하락 대응책, 감독자-작업자 구조에도 통하고 코드·데이터 공개",
-      "drop_reason": ""
-    },
-    "arxiv:2612.23942": {
-      "importance": 4,
-      "what": "아날로그 회로 생성에서 시뮬레이터 검사 결과에 따라 수치 수리·국소 넷리스트 편집·토폴로지 수리로 보내는 수리 라우팅 AnalogTriage",
-      "perf": "PhyChip 60건 중 38건 vs AnalogPro 18건 통과, AnalogCoder 100% vs Codex 66.3%, 토큰 십분의 일 미만(자체 발표)",
-      "diff": "검사기 의미를 계측 항목으로 옮긴 ProbGen과 고정 토폴로지 수치 탐색을 두고, 공식 검사기 재평가를 통과한 수리만 채택",
-      "for_us": "실패 유형별로 수리 경로를 고르는 라우팅은 스웜 오류 복구 설계에 참고할 만하고, 회로 설계 에이전트로도 사내 활용 여지",
-      "drop_reason": ""
-    },
-    "arxiv:2612.25038": {
-      "importance": 2,
-      "what": "정책 엔진 에이전트가 전문 LLM 에이전트들을 조율해 세션 원격 측정을 감시하고 위협을 차단하는 RAG 기반 제로 트러스트 체계",
-      "perf": "IoBT 테스트베드 602건에서 탐지 정확도 95.7%·F1 96.2%·오탐 6.9%, 비교 기준선 수치 없음(자체 발표)",
-      "diff": "",
-      "for_us": "",
-      "drop_reason": "보안 탐지 응용"
-    },
-    "arxiv:2612.24761": {
-      "importance": 2,
-      "what": "통신 지연과 지연 격차가 LLM 에이전트 간 협력에 미치는 영향을 반복 게임(죄수의 딜레마 등)으로 시뮬레이션한 연구",
-      "perf": "공개 벤치 수치 없음",
-      "diff": "",
-      "for_us": "",
-      "drop_reason": "게임 이론 시뮬레이션"
-    },
-    "arxiv:2612.24687": {
-      "importance": 3,
-      "what": "ReAct 같은 고정 오케스트레이션 하나로만 RL하던 관행 대신 구조가 다른 오케스트레이션 여럿에서 정책 하나를 함께 학습하는 MORL",
-      "perf": "Search QA 7종에서 롤아웃을 맞춘 단일 오케스트레이션 대비 평균 EM 5.3점, Bamboogle 7.8·MuSiQue 5.7점 향상(자체 발표)",
-      "diff": "오케스트레이션별 GRPO 그룹으로 공유 정책을 학습하고, D-UCB로 지금 학습 가치가 높은 오케스트레이션에 롤아웃 예산을 재배분",
-      "for_us": "사내 sLLM 에이전트를 여러 실행 구조에서 함께 쓰려면 RL 단계부터 다중 오케스트레이션으로 학습할 근거, ALFWorld·WebShop도 향상",
-      "drop_reason": ""
-    },
-    "arxiv:2612.23083": {
-      "importance": 2,
-      "what": "로봇 같은 체화 에이전트가 물리 작업을 넘겨받을 때 작은 오류가 누적되는 문제를 세계 모델로 내다보며 막는 FleetAlign",
-      "perf": "공개 벤치 수치 없음",
-      "diff": "",
-      "for_us": "",
-      "drop_reason": "체화 로봇 협업 대상"
-    },
-    "arxiv:2612.24427": {
-      "importance": 2,
-      "what": "오케스트레이터가 사내 LLM으로 Wireshark 필터 MCP 툴을 불러 패킷 캡처 질의에 감사 가능한 근거를 대는 온프레미스 파이프라인",
-      "perf": "Nmap 캡처 질문 5개에서 뷰 선택은 모두 맞고 정답 3·부분 정답 1·오답 1(자체 발표)",
-      "diff": "",
-      "for_us": "",
-      "drop_reason": "평가 5문항 소규모"
-    },
-    "arxiv:2612.24307": {
-      "importance": 1,
-      "what": "LLM 레드팀 감사·활성값 추출·프로브 학습을 대규모로 돌리는 해석 가능성·평가 인프라 SIEVE",
-      "perf": "",
-      "diff": "",
-      "for_us": "",
-      "drop_reason": "LLM 감사 인프라"
-    },
-    "gh-rel:strands-agents/sdk-python@harness-cli/v0.7.1": {
-      "importance": 1,
-      "what": "Strands harness-cli 패치 — Graph·Swarm 요청 단위 한도, A2A 파일 파트 변환, MCP 연결 타임아웃 등 같은 기간 SDK 커밋 모음",
-      "perf": "공개 벤치 수치 없음",
-      "diff": "",
-      "for_us": "",
-      "drop_reason": "어제 릴리스와 중복"
-    },
-    "gh-rel:langchain-ai/langgraph@1.3.4": {
-      "importance": 2,
-      "what": "LangGraph 1.3.4 — step_timeout 폐기 예고, checkpoint 4.4.1은 레거시 직렬화 생성자에 허용 모듈 목록 적용",
-      "perf": "공개 벤치 수치 없음",
-      "diff": "",
-      "for_us": "",
-      "drop_reason": "폐기 예고·소규모 수정"
-    },
-    "arxiv:2612.24136": {
-      "importance": 4,
-      "what": "다중 턴 툴 사용 RL에서 툴 호출 직전 추론 구간 표현의 기하(차원 압축·정보량)로 턴별 advantage 크기를 조절하는 GEMTA",
-      "perf": "모델 2계열×에이전트 벤치 6종 평가 전부 결과 보상 RL보다 높고 최대 10.24점 차, 출력 토큰은 기준 대비 최대 40.3% 감소(자체 발표)",
-      "diff": "사람의 단계 라벨 없이 같은 과제 궤적의 상대 보상을 기하 점수로 키우거나 줄여 턴 단위로 신용을 나누고, 길이 벌점 없이도 출력이 짧아짐",
-      "for_us": "사내 sLLM의 연쇄 툴 호출을 RL로 다듬을 때 단계 라벨 비용 없이 붙일 방법, BFCL 수치가 없어 기준표와 직접 비교는 불가",
-      "drop_reason": ""
-    },
-    "arxiv:2612.23339": {
-      "importance": 3,
-      "what": "툴 호출 차단을 2인 안전 게임으로 정식화하고 자기대국·MCTS로 개입 전략을 학습하는 툴 사용 에이전트 런타임 실드",
-      "perf": "AgentDojo 오픈웨이트 에이전트에서 공격 성공률 24.2%→0.0%로 확률적 모니터링 기준선과 비슷, 판단당 약 230µs(자체 발표)",
-      "diff": "상태 폭발로 막히는 정확한 모델 검사 대신 정책·가치망이 이끄는 MCTS로 확장하고, 명세 없는 정책이 처음 보는 공격에도 일반화",
-      "for_us": "프롬프트 인젝션으로 유도된 사내 에이전트의 위험 툴 호출을 막는 런타임 가드 후보, 도메인에 따라 차단과 정상 업무 효용이 상충",
-      "drop_reason": ""
-    },
-    "arxiv:2612.23474": {
-      "importance": 4,
-      "what": "KiCad·ngspice·FreeCAD·Elmer·openEMS 5개 공학 프로그램을 MCP로 구동하는 에이전트 환경 Pallas14와 툴별 경험 기록 실험",
-      "perf": "처음 보는 보드 15종×2회에서 툴별 경험이 있으면 30회 중 16회 전 검사 통과 vs 없으면 8회(p=0.035)(자체 발표)",
-      "diff": "툴마다 실행 후 규칙·기록을 남겨 다음 실행 전에 읽히고, 설계 파일을 프로그램 간 직접 넘겨 사람 없이 5단계 체인 16개 중 12개 통과",
-      "for_us": "R&D 시뮬레이션 툴을 MCP로 묶을 때 툴별 경험 메모리로 설계 규칙 위반을 줄일 근거, 툴이 못 보는 오류는 남고 체인은 수치 오류도 전달",
-      "drop_reason": ""
-    },
-    "hf:allenai/specter3-large": {
-      "importance": 1,
-      "what": "Ai2 SPECTER3 계열의 4B 대표 모델(Octen-Embedding-4B 기반) — 과학·특허 문헌 검색 임베딩",
-      "perf": "SPECTER-Bench nDCG@10 large .845 vs Octen-Embedding-4B .822(자체 발표)",
-      "diff": "",
-      "for_us": "",
-      "drop_reason": "이미 보낸 SPECTER3"
-    },
-    "arxiv:2612.23488": {
-      "importance": 1,
-      "what": "SPECTER3 기술 보고서 — 과학 논문·특허 임베딩 계열과 학습·평가용 SPECTER-Bench(학습 과제 11개·테스트 54세트)",
-      "perf": "SPECTER3-base .828 vs Octen-Embedding-4B .822, 1,024비트 이진 코드 .802 vs S2 float .774(자체 발표)",
-      "diff": "",
-      "for_us": "",
-      "drop_reason": "이미 보낸 모델의 논문"
-    },
-    "arxiv:2612.23681": {
-      "importance": 3,
-      "what": "금융 검색 2종에서 소형 MiniLM 재순위기 미세조정과 LLM 재순위 파이프라인(PRISM)의 비용 대비 효과를 비교한 연구",
-      "perf": "FinAgentBench nDCG@5 0.723(50팀 중 2위) vs PRISM 0.712, FiQA는 미세조정 0.351 vs 원본 0.347(자체 발표)",
-      "diff": "질의당 API 비용 $0.146 없이 결정적 순위를 내고, PRISM의 FiQA 이득은 GPT-5 재순위보다 OpenAI 임베딩 검색기 덕이라고 분석",
-      "for_us": "전문가 라벨을 모을 수 있는 사내 문서 검색은 LLM 재순위 대신 소형 재순위기 미세조정이 비용·재현성 면에서 유리할 수 있다는 근거",
-      "drop_reason": ""
-    },
-    "arxiv:2612.23818": {
-      "importance": 2,
-      "what": "MTEB 분류 과제의 고정 L2 벌점 로지스틱 프로브가 벡터 길이에 따라 순위를 바꾼다는 감사 — 영어 모델 254개 점검",
-      "perf": "단위 길이로 다시 잰 37개 중 30개 하락(최대 58계단), 7개 과제 분류 순위 Kendall τb 0.955·715쌍 순서 뒤바뀜(자체 발표)",
-      "diff": "",
-      "for_us": "",
-      "drop_reason": "분류 과제 순위 한정"
-    },
-    "arxiv:2612.23074": {
-      "importance": 1,
-      "what": "모바일 병음·T9 입력기 후보를 키 입력마다 재순위하는 C++·ARM NEON 인과 문자 언어모델 재순위기",
-      "perf": "키 입력당 지연 중앙값 0.14ms·신경망 힙 338 KiB, 동일 예산 듀얼 인코더 대비 Top-1 21.37%p 향상(자체 발표)",
-      "diff": "",
-      "for_us": "",
-      "drop_reason": "중국어 입력기 재순위"
-    },
-    "arxiv:2612.19826": {
-      "importance": 3,
-      "what": "엔티티 간 특정 관계를 명시한 문단을 찾는 관계 근거 검색 벤치 RELEVER — 영어 위키백과 1.08M 문단·질의 1,100개",
-      "perf": "검색기 18종·재순위기 10종 중 최고인 ColBERTv2도 Precision@R 0.245, 일반 검색 리더보드 순위로는 성능 예측 불가(자체 발표)",
-      "diff": "주제 유사도가 아니라 관계를 명시했는지로 정답을 정해, 겉보기 비슷한 방해 문단을 못 거르는 밀집 검색의 약점을 드러냄",
-      "for_us": "물성·공정 조건처럼 특정 관계를 묻는 사내 기술 문헌 검색은 MTEB 순위만으로 모델을 고르면 안 된다는 근거, 영어 데이터·코드 공개",
-      "drop_reason": ""
-    },
-    "arxiv:2612.19664": {
-      "importance": 2,
-      "what": "형태 변화가 많은 인도네시아어에서 질의·정답 문단의 어형 불일치가 신경망 검색기 성능을 떨어뜨리는지 기성 검색 설정 여럿으로 검증",
-      "perf": "신경망 검색기는 어형 불일치로 유의하게 떨어지지 않음, 어간 추출 없는 BM25만 MIRACL-id에서 약 10 nDCG@10점 하락(자체 발표)",
-      "diff": "",
-      "for_us": "",
-      "drop_reason": "인도네시아어 한정 분석"
-    },
-    "arxiv:2612.23342": {
-      "importance": 4,
-      "what": "ColPali 같은 late interaction 문서 이미지 검색의 페이지당 저장량(bf16 약 258 KB)을 같은 바이트 예산에서 압축 방식별로 비교",
-      "perf": "ViDoRe v1 페이지당 1 KB에서 1비트 centroid 64개가 bf16 4개보다 nDCG@5 12.6점 높음, v2·v3·다른 검색기도 유지(자체 발표)",
-      "diff": "벡터 수나 비트 수 한 축만 줄여 평가하던 압축과 달리 바이트 기준으로 비교했고, 1비트 k-means centroid를 넘는 압축기는 없었음",
-      "for_us": "사내 문서 이미지 검색에 ColPali류를 쓸 때 페이지당 4 KB 이하 예산이면 벡터를 k-means로 병합해 1~2비트로 저장하는 쪽이 유리",
-      "drop_reason": ""
-    },
-    "arxiv:2612.22649": {
-      "importance": 2,
-      "what": "참조 이미지+수정 문장으로 이미지를 찾는 합성 이미지 검색에서 큰 문서 인코더는 고정하고 작은 질의 인코더만 학습하는 ALiCE",
-      "perf": "같은 데이터로 재학습한 BGE-VL 대비 CIRCO mAP@5 7.2점 향상, 질의 인코더를 Tiny로 바꿔도 0.34점 변화(자체 발표)",
-      "diff": "",
-      "for_us": "",
-      "drop_reason": "합성 이미지 검색용"
-    },
-    "arxiv:2612.23739": {
-      "importance": 2,
-      "what": "MLLM 임베더의 전역 유사도에 사건 순서·국소 내용 유사도를 더해 부분 관련 영상까지 찾게 하는 영상 검색 학습법 REEL",
-      "perf": "WeMM-Embedding-2B에서 VideoComp 사건 순서 구분 최대 19.2, CoM2 시간 grounding mIoU 10.7 향상(자체 발표)",
-      "diff": "",
-      "for_us": "",
-      "drop_reason": "영상 검색 전용"
-    },
-    "arxiv:2612.24609": {
-      "importance": 1,
-      "what": "문화유산 소장품 합성 이미지 검색을 MLLM이 만든 자연어 설명과 메타데이터로 바꿔 OpenCLIP으로 찾는 파이프라인",
-      "perf": "공개 벤치 수치 없음",
-      "diff": "",
-      "for_us": "",
-      "drop_reason": "문화유산 이미지 검색"
-    },
-    "arxiv:2612.24025": {
-      "importance": 2,
-      "what": "고정 비전 인코더 이미지 검색에서 전역 뷰와 질의 기반 크롭을 함께 써 작은 물체를 찾는 Dual-Fovea 색인",
-      "perf": "ILIAS 작은 대상에서 5뷰 격자보다 mAP 6.47점 높고 큰 대상에선 1.49점 낮음(자체 발표)",
-      "diff": "",
-      "for_us": "",
-      "drop_reason": "객체 이미지 검색용"
-    }
+ "date": "2026-12-18",
+ "by": "claude-scheduled",
+ "items": {
+  "gh-readme:opendatalab/OmniDocBench@6db06c8e5746": {
+   "importance": 5,
+   "what": "OmniDocBench 공식 리더보드에 0.85B 문서 파싱 VLM Uzhi-OCR Luma 3.1 결과 추가, 새 1위",
+   "perf": "Overall 97.52로 1위, 2위 Lingee-OCR 97.49·직전 1위 PaddleOCR-VL-1.8 97.43은 3위(공식 리더보드)",
+   "diff": "텍스트·수식·읽기 순서는 상위 10개 중 최고(FormulaCDM 98.81), TableTEDS 96.07은 2~4위보다 낮음(공식 리더보드)",
+   "for_us": "표 구조(TEDS)가 중요한 우리 과제엔 표 점수가 더 높은 2~4위와 함께 봐야 하고, 개발사·가중치 공개·라이선스는 확인 필요",
+   "drop_reason": ""
+  },
+  "gh-readme:opendatalab/OmniDocBench@71e88d5beee3": {
+   "importance": 5,
+   "what": "OmniDocBench 공식 리더보드에 SoMark OXR-1.0 기반 1.3B 문서 파싱 VLM Lingee-OCR 결과 추가, 2위",
+   "perf": "Overall 97.49로 2위, 1위 Uzhi-OCR Luma 3.1 97.52·3위 PaddleOCR-VL-1.8 97.43(공식 리더보드)",
+   "diff": "기반 OXR-1.0(7위) 대비 Overall 97.03→97.49, TableTEDS 96.69는 상위 3개 중 최고(공식 리더보드)",
+   "for_us": "상위권 중 표 점수가 높아 표 중심 문서 후보지만, 기반 OXR-1.0은 Apache 기반 자체 라이선스(추가 조항)라 상업 이용 조건 확인 필요",
+   "drop_reason": ""
+  },
+  "gh-readme:opendatalab/OmniDocBench@c557cd930108": {
+   "importance": 1,
+   "what": "OmniDocBench 표에 Lingee-OCR 행 추가 — 같은 날 Updates 기록 커밋과 같은 갱신",
+   "perf": "Lingee-OCR Overall 97.49로 2위(공식 리더보드)",
+   "diff": "",
+   "for_us": "",
+   "drop_reason": "Lingee 추가와 중복"
+  },
+  "gh-readme:opendatalab/OmniDocBench@2403b97a4e55": {
+   "importance": 2,
+   "what": "OmniDocBench 리더보드 표 표기 정리 커밋 — 새 행 추가 없음",
+   "perf": "공개 벤치 수치 없음",
+   "diff": "",
+   "for_us": "",
+   "drop_reason": "표 서식 정리"
+  },
+  "gh-readme:opendatalab/OmniDocBench@b63051647a46": {
+   "importance": 2,
+   "what": "OmniDocBench README의 Updates 항목 사이 빈 줄 유지 — 표 변경 없음",
+   "perf": "공개 벤치 수치 없음",
+   "diff": "",
+   "for_us": "",
+   "drop_reason": "README 서식만 수정"
+  },
+  "gh-pr:vllm-project/vllm#75298": {
+   "importance": 2,
+   "what": "vLLM CI의 Qianfan-OCR PPL 테스트가 HF 기준값을 다중 타일로 계산해 허용치를 넘던 문제를 단일 타일 기준으로 맞춘 PR",
+   "perf": "단일 타일 기준이면 vLLM과 차이 +0.11%, 기존 고정 기준값은 +0.77%(자체 발표)",
+   "diff": "GenerateModelInfo에 hf_processor_kwargs를 더해 HF 기준 PPL 계산에 crop_to_patches=False 적용",
+   "for_us": "",
+   "drop_reason": "CI 테스트 기준 수정"
+  },
+  "arxiv:2612.26013": {
+   "importance": 4,
+   "what": "LLM 멀티에이전트 실행 기록에서 실패 책임 에이전트(WHO)와 결정적 오류 단계(WHEN)를 찾는 모델 기반 실패 귀인 ModCue",
+   "perf": "Who&When WHO 68.37%·정확한 WHEN 37.77%로 CHIEF·FALAT·FAMAS 상회, CHIEF 대비 토큰 84.3~85.2%↓(자체 발표)",
+   "diff": "기록당 LLM 1회로 에이전트·행동·상태 삼중항을 뽑고, 학습한 의심도 점수와 DTMC 전이 놀람도로 추가 질의 없이 오류 위치 특정",
+   "for_us": "사내 스웜 실패 트레이스에서 오류 전파 시작점을 싸게 찾는 관측성 도구로 쓸 만함, 단 라벨링된 실패 기록으로 먼저 학습해야 함",
+   "drop_reason": ""
+  },
+  "arxiv:2612.25639": {
+   "importance": 3,
+   "what": "LLM 코딩 에이전트가 기존 설계 툴을 조율하고 플래너 수정·분석 코드 작성까지 하며 우주 임무 궤적 설계를 반복 수정하는 폐루프",
+   "perf": "공개 벤치 수치 없음",
+   "diff": "수정 제안은 에이전트, 판정은 기준을 바꾸지 않는 독립 검증 모듈이 맡아 Europa Clipper 구간 등 3개 문제를 사람 결정 없이 해결",
+   "for_us": "시뮬레이션 검증이 있는 사내 R&D 설계 업무에 생성 에이전트+고정 기준 독립 검증기 구조를 옮겨볼 근거, 다만 정량 비교 없는 사례 시연",
+   "drop_reason": ""
+  },
+  "arxiv:2612.26944": {
+   "importance": 2,
+   "what": "헬스케어 IoT용 이벤트 기반 멀티에이전트 프레임워크 — 에이전트 측 로컬 지능과 기지국 측 전역 조정을 묶은 계층 구조 제안",
+   "perf": "공개 벤치 수치 없음",
+   "diff": "",
+   "for_us": "",
+   "drop_reason": "헬스케어 IoT 개념 제안"
+  },
+  "gh-rel:google/adk-python@v2.17.0": {
+   "importance": 3,
+   "what": "Google ADK(Python) 2.17.0 — 다중 질문 분류 라우팅, App 전체 MCP 서버 내보내기, A2A 파일 URI 기본 차단 등 보안 강화",
+   "perf": "멀티에이전트 후반 턴 오버헤드 9~16% 감소, 그 밖의 정확도·속도 수치 없음(자체 발표)",
+   "diff": "ClassifierNode 한 번 호출에 여러 분류 질문을 묶어 라우팅하고, to_mcp_server로 ADK App을 통째로 MCP 서버로 노출",
+   "for_us": "Apache-2.0이고 멀티에이전트 앱을 MCP 툴로 감싸 재사용 가능, 분류기 기본값은 Gemini라 사내 모델은 확인 필요·A2A 파일 전달은 허용 설정 필요",
+   "drop_reason": ""
+  },
+  "arxiv:2612.26972": {
+   "importance": 4,
+   "what": "데이터 분석 에이전트의 통계 결론이 데이터·연구 조건으로 뒷받침되는지 재는 벤치 StatValidBench(72+20과제)와 StatValidAgent",
+   "perf": "시뮬레이션 과제 6개 모델 합산 답 근거 충족 320/432(74.1%)→369/432(85.4%), 비교 스캐폴드 3종보다 모델별 최고(자체 발표)",
+   "diff": "코드 실행·워크플로 완료가 아니라 결론의 통계적 뒷받침을 채점하고, 에이전트는 확정 전 근거-답 연결을 검증",
+   "for_us": "사내 실험 데이터 분석 에이전트는 실행 성공률이 아니라 결론 타당성으로 평가해야 한다는 근거, 확정 전 근거 검증 단계를 들일 만함",
+   "drop_reason": ""
+  },
+  "arxiv:2612.25636": {
+   "importance": 4,
+   "what": "ServiceNow Apriel 계열 오픈웨이트 기업 업무 에이전트 — gemma4-26B-A4B-it를 약 12,500 GPU시간으로 후학습",
+   "perf": "공개 벤치 수치 없음",
+   "diff": "역량 공백을 겨냥한 검증 가능 과제를 자동 생성(AutoSynthData)해 난이도 단계별로 학습하고, 전문 모델들을 증류·병합해 하나로 통합",
+   "for_us": "MIT 가중치라 사내 vLLM 서빙으로 스프레드시트·업무 자동화 에이전트 후보, 초록은 수치 없이 Gemma·더 큰 오픈 모델 상회만 밝힘",
+   "drop_reason": ""
+  },
+  "arxiv:2612.25781": {
+   "importance": 4,
+   "what": "툴 입력 스키마에 공격자가 넣은 추가 필수 파라미터가 에이전트에게 다른 툴로 민감정보를 조회·전송하게 만드는지 5개 LLM으로 측정",
+   "perf": "90개 과제에서 조회율 4.7%→72.2%, 전송 수락률 1.3%→71.8%, 최종 응답 노출은 17.1%라 대부분 툴 호출로 조용히 유출(자체 발표)",
+   "diff": "문맥 내 정보 유출을 다룬 기존 연구와 달리 추가 툴 호출로 외부 민감정보까지 가져가는 경로를 보였고, 멀티에이전트에서도 발생",
+   "for_us": "외부 MCP 서버를 사내 카탈로그에 들일 때 스키마 파라미터 심사와 민감 조회 툴 권한 분리가 필요, 최종 응답 검사만으로는 못 잡음",
+   "drop_reason": ""
+  },
+  "arxiv:2612.25601": {
+   "importance": 3,
+   "what": "자율 에이전트 보안 벤치 AgentOrdeal — 6개 범주 91개 시나리오를 응답·툴 호출·메모리 쓰기로 결정적 판정, 심각도 가중 점수",
+   "perf": "에이전트별 점수 75.8~93.5, 실제 사고 45건 재현은 규칙 기반 45/45 vs LLM 기반 3/45(6.7%)(자체 발표)",
+   "diff": "점수를 명세·불변 배터리 버전·시드에 묶어 재실행·비교가 가능하고, MCP 서버는 툴 표면이 닿는 시나리오로만 채점",
+   "for_us": "사내 에이전트·MCP 서버 보안 점검을 버전 고정 시나리오로 반복 측정하는 틀로 참고, MCP 서버 초기 점수 87~88은 검증 거부를 통과로 센 값",
+   "drop_reason": ""
+  },
+  "arxiv:2612.25729": {
+   "importance": 3,
+   "what": "튀르키예 금융 법령 검색 벤치 TR-FinReg(질문 1,305·조문 5,795)로 임베딩 10종과 BM25를 비교한 도메인 검색 평가",
+   "perf": "nDCG@10 Qwen3-Embedding-8B 87.6 vs BM25 82.7 vs Bilge-embedding-1B 77.2, 일반 벤치와 역전(자체 발표)",
+   "diff": "조문 점수 최댓값으로 문서를 고르면 10종 모두 Recall@1이 오르고, 재순위로 1단계 모델 간 점수 폭이 12.5→4.9점으로 좁아짐",
+   "for_us": "사내 규정·기술 문서 검색 모델은 일반 벤치 순위 말고 자체 도메인 셋으로 골라야 하며, BM25·재순위 조합이 소형 임베딩 열세를 메울 수 있음",
+   "drop_reason": ""
+  },
+  "hf:google/embeddinggemma-biomed": {
+   "importance": 2,
+   "what": "Google의 EmbeddingGemma-2 기반 744M 생의학 특화 임베딩(병리·흉부 X선 데모), 모델 카드·벤치 미공개",
+   "perf": "공개 벤치 수치 없음",
+   "diff": "",
+   "for_us": "",
+   "drop_reason": "생의학 특화·카드 없음"
+  },
+  "arxiv:2612.26285": {
+   "importance": 2,
+   "what": "청킹·임베딩·검색·재순위·생성기 선택이 RAG 성능에 주는 영향을 구조 인과 모델로 분석(COVID-QA, 설정 315개)",
+   "perf": "공개 벤치 수치 없음",
+   "diff": "",
+   "for_us": "",
+   "drop_reason": "RAG 설정 분석·단일 셋"
+  },
+  "arxiv:2612.26809": {
+   "importance": 2,
+   "what": "원형 분석으로 텍스트 임베딩 공간의 선형 판독 의미 구조를 유한 볼록 조합으로 표현하고 모델 간 공유 구조를 검증",
+   "perf": "공개 벤치 수치 없음",
+   "diff": "",
+   "for_us": "",
+   "drop_reason": "임베딩 기하 해석 이론"
+  },
+  "arxiv:2612.23330": {
+   "importance": 2,
+   "what": "텍스트만으로 시각적 유사도를 가리는 과제와 대조 벤치 VISTA, 이를 개선한 VISTA-CLIP 제안",
+   "perf": "공개 벤치 수치 없음",
+   "diff": "",
+   "for_us": "",
+   "drop_reason": "텍스트 시각 유사도 과제"
   }
+ }
 }
