@@ -1,5 +1,5 @@
 {
- "generated_at": 1797505713,
+ "generated_at": 1797507519,
  "levels": {
   "arcus": "ALERT",
   "extended": "WATCH",
@@ -9,20 +9,12 @@
   "qfex": "WATCH",
   "risex": "WATCH",
   "titanx": "NONE",
-  "txflow": "WATCH",
+  "txflow": "NONE",
   "variational": "WATCH"
  },
  "outbox": null,
  "outboxes": [],
  "runs": [
-  [
-   1797419325,
-   "d"
-  ],
-  [
-   1797421110,
-   "d"
-  ],
   [
    1797422926,
    "d"
@@ -142,6 +134,10 @@
   [
    1797505713,
    "d"
+  ],
+  [
+   1797507519,
+   "d"
   ]
  ],
  "status": {
@@ -202,12 +198,12 @@
   },
   "titanx": {
    "docs": true,
-   "news": true,
+   "news": false,
    "x:TitanExchange_": true
   },
   "txflow": {
-   "api_watch": true,
-   "docs": true,
+   "api_watch": false,
+   "docs": false,
    "news": true,
    "polymarket": true,
    "x:TxFlow_L1": true
