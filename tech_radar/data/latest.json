@@ -1,61 +1,156 @@
 {
- "as_of_kst": "2026-12-19 07:42",
- "candidates": 359,
- "inbox": {
-  "embed": [
-   "arxiv:2612.28382",
-   "arxiv:2612.27849",
-   "arxiv:2612.28349",
-   "arxiv:2612.29110",
-   "arxiv:2612.28510",
-   "arxiv:2612.28734"
-  ],
-  "ocr": [
-   "hf:greasebird/myna-ocr",
-   "hf:stockmark/Stockmark-OCR",
-   "arxiv:2612.28429",
-   "gh-pr:vllm-project/vllm#75585"
-  ],
-  "swarm": [
-   "arxiv:2612.28759",
-   "arxiv:2612.28226",
-   "arxiv:2612.28492",
-   "gh-rel:crewAIInc/crewAI@1.15.53",
-   "gh-rel:openai/openai-agents-python@v0.28.0",
-   "gh-rel:langchain-ai/langgraph@1.3.5",
-   "gh-rel:microsoft/agent-framework@python-1.29.0",
-   "gh-rel:google/adk-python@v1.40.0"
-  ],
-  "tools": [
-   "arxiv:2612.28037",
-   "arxiv:2612.29131",
-   "arxiv:2612.28010",
-   "arxiv:2612.29305",
-   "arxiv:2612.29081"
-  ]
- },
- "mode": "normal",
- "stage": "collect",
- "status": {
-  "arxiv": {
-   "errors": [],
-   "fail": 0,
-   "ok": 7
+ "as_of_kst": "2026-12-19 08:02",
+ "brief": {
+  "embed": {
+   "dropped": [
+    [
+     "arxiv:2612.28510",
+     "양자 영감 MMR 변형"
+    ],
+    [
+     "arxiv:2612.28734",
+     "지리 위치 추정용"
+    ]
+   ],
+   "kept": [
+    [
+     "arxiv:2612.28382",
+     4
+    ],
+    [
+     "arxiv:2612.28349",
+     4
+    ],
+    [
+     "arxiv:2612.27849",
+     3
+    ],
+    [
+     "arxiv:2612.29110",
+     3
+    ]
+   ],
+   "pending": []
   },
-  "github": {
-   "errors": [],
-   "fail": 0,
-   "ok": 36
+  "ocr": {
+   "dropped": [
+    [
+     "arxiv:2612.28429",
+     "인도 문자 전용·수치 없음"
+    ],
+    [
+     "gh-pr:vllm-project/vllm#75585",
+     "전처리 위치 최적화"
+    ]
+   ],
+   "kept": [
+    [
+     "hf:greasebird/myna-ocr",
+     4
+    ],
+    [
+     "hf:stockmark/Stockmark-OCR",
+     3
+    ]
+   ],
+   "pending": []
   },
-  "hf": {
-   "errors": [],
-   "fail": 0,
-   "ok": 83
+  "swarm": {
+   "dropped": [
+    [
+     "gh-rel:crewAIInc/crewAI@1.15.53",
+     "버그 수정 위주"
+    ],
+    [
+     "gh-rel:langchain-ai/langgraph@1.3.5",
+     "소규모 기능 추가"
+    ]
+   ],
+   "kept": [
+    [
+     "arxiv:2612.28759",
+     5
+    ],
+    [
+     "arxiv:2612.28226",
+     3
+    ],
+    [
+     "arxiv:2612.28492",
+     3
+    ],
+    [
+     "gh-rel:openai/openai-agents-python@v0.28.0",
+     3
+    ],
+    [
+     "gh-rel:microsoft/agent-framework@python-1.29.0",
+     3
+    ],
+    [
+     "gh-rel:google/adk-python@v1.40.0",
+     3
+    ]
+   ],
+   "pending": []
   },
-  "papers": {
-   "errors": [],
-   "fail": 0,
-   "ok": 0
+  "tools": {
+   "dropped": [
+    [
+     "arxiv:2612.29305",
+     "영상 생성 에이전트용"
+    ]
+   ],
+   "kept": [
+    [
+     "arxiv:2612.29131",
+     4
+    ],
+    [
+     "arxiv:2612.28010",
+     4
+    ],
+    [
+     "arxiv:2612.28037",
+     3
+    ],
+    [
+     "arxiv:2612.29081",
+     3
+    ]
+   ],
+   "pending": []
   }
- }
+ },
+ "briefs_by": "claude-scheduled",
+ "inbox_date": "2026-12-19",
+ "messages": [
+  "<b>OCR·문서 파싱 신기술</b> · 12/19(토)\n후보 4건 중 2건 선별\n기준표: OmniDocBench v1.6_full 1위 Uzhi-OCR Luma 3.1 Overall 97.52 (12/17 갱신)\n\n<b>1. greasebird/myna-ocr</b> · 발표 12/18 · apache-2.0(상업 가능) · 한국어 · 좋아요 14\n무엇 — greasebird의 CPU 문서 파서 Myna OCR — 소형 ONNX 망 21개(가중치 11.0M)로 PDF·이미지→읽기 순서 HTML·표·LaTeX 수식\nSOTA 대비 — OmniParseBench 83.0 vs Indra 78.2·OCRia-nano 78.3, olmOCR-Bench 67.1 vs 62.8·58.9(자체 발표)\n핵심 차이 — GPU 없이 CPU 8워커 초당 6.76쪽 vs Indra OCR 2.38쪽으로 빠르고, 표·수식·레이아웃 라벨을 한 번에 출력(자체 발표)\n우리 과제 — Apache-2.0에 한국어 포함 다국어 표기라 GPU 없는 대량 디지털 PDF 전처리 후보, 단 한국어 수치가 없고 촬영·실문서 페이지는 경쟁 모델보다 약함\n<a href=\"https://huggingface.co/greasebird/myna-ocr\">모델</a> · <a href=\"https://arxiv.org/abs/2612.29204\">논문</a>\n\n<b>2. stockmark/Stockmark-OCR</b> · 발표 12/02 · apache-2.0(상업 가능) · 873M · 좋아요 10\n무엇 — Stockmark의 873M 일본어 문서 구조화 OCR(Qwen3.5-0.8B-Base 미세조정) 가중치 Apache-2.0 공개, 세로쓰기·손글씨 대응\nSOTA 대비 — 일본어판 OmniDocBench-JASyn Overall 93.58 vs MistralOCR-4.1 93.07·MinerU2.5-Pro 92.08(자체 발표)\n핵심 차이 — 렌더링 합성 데이터와 디지털 PDF 텍스트층 정답의 DPO→DAPO로 학습, vLLM 서빙 땐 학습 해상도로 리사이즈하고 프롬프트 &#x27;STMK OCR&#x27; 고정 필요\n우리 과제 — 일본어 전용이라 한국어 문서엔 바로 못 쓰지만, Apache-2.0·0.8B·vLLM 구성이라 한국어 스캔 OCR 자체 학습 시 비교 기준·출발점으로 참고\n<a href=\"https://huggingface.co/stockmark/Stockmark-OCR\">모델</a> · <a href=\"https://arxiv.org/abs/2612.12515\">논문</a>\n\n제외 2건: Label-Free Adaptation of Indic Printe…(인도 문자 전용·수치 없음) · vllm #75585 [MM] Support mm_device_do…(전처리 위치 최적화)",
+  "<b>스웜 에이전트 오케스트레이션 신기술</b> · 12/19(토)\n후보 10건 중 6건 선별\n\n<b>1. [주목] What Do Additional Agents Buy? A Controlled Comparison of Single- &amp; Multi-Agent Systems</b> · 발표 12/17 · cs.AI · multi-agent system · subagent\n무엇 — 최적화한 단일 에이전트(SAS)와 멀티에이전트(MAS)를 같은 테스트 시 연산량으로 추론·업무 자동화·문서 조사·SW 과제에서 통제 비교한 연구\nSOTA 대비 — Sonnet 5·Gemini 3.8 Flash에선 SAS가 모든 MAS와 같거나 앞서며 비용·중앙 지연은 최대 3배 낮음(자체 발표)\n핵심 차이 — MAS가 앞선 건 Sonnet 4.6·Qwen3-235B 같은 구형·약한 백본뿐으로, 새 서브에이전트 문맥이 긴 궤적의 조기 종료·정체를 상쇄한 경우\n우리 과제 — 사내 플랫폼은 SAS를 먼저 최적화하고 통제 비교로 이득이 확인될 때만 에이전트를 늘리되, 약한 사내 오픈모델에선 서브에이전트 분할이 유효할 수 있음\n<a href=\"https://arxiv.org/abs/2612.28759\">논문</a>\n\n<b>2. LOKI: Debate Network Safety via Local Kernels</b> · 발표 12/17 · cs.MA · LLM swarm\n무엇 — 적대 에이전트가 섞인 멀티에이전트 토론에서 각 에이전트 판단을 질문·자기 답·이웃 수·적대 답 이웃 수 4변수 국소 커널로 근사한 LOKI\nSOTA 대비 — 미관측 52개 설정의 적대 포획을 평균 오차 0.009로 예측, 고른 그래프 초과 포획 0.002 vs NetSafe 등 0.012~0.016(자체 발표)\n핵심 차이 — 6-에이전트 연결 그래프 112개를 순위화해 한 에이전트에 링크가 몰린 구조가 최악임을 보이고, 희석 강도에 따라 조밀·희소 그래프를 고르는 규칙 제시\n우리 과제 — 사내 스웜의 토론·합의 단계에서 허브형 연결을 피하고 모델별 소수 설정 보정 뒤 토폴로지를 고르는 안전 규칙으로 참고, 8B 오픈모델 3종에서만 검증\n<a href=\"https://arxiv.org/abs/2612.28226\">논문</a>\n\n<b>3. Rules, Not Roles: Evolving Mechanisms for Collective Search in Multi-Agent MLE</b> · 발표 12/16 · cs.MA · orchestration\n무엇 — 멀티에이전트 ML 엔지니어링에서 에이전트 대신 환경 규칙(제안·할당·보상·정보 공개·기여 귀속)을 라운드마다 진화시키는 AMMA\nSOTA 대비 — 공개 벤치 수치 없음\n핵심 차이 — 공유 보상의 제안 다양성 붕괴와 최종 제출자 독식에 따른 정보 독점을 규칙 계층으로 막고, 이 계층이 없으면 워커가 늘수록 성능이 떨어짐을 보임\n우리 과제 — 사내 스웜에서 에이전트 수를 늘릴 때 보상·기여 귀속·정보 공개 규칙을 별도 계층으로 설계할 근거, 단 KuaiRec·MLE-Bench-Lite에서만 검증\n<a href=\"https://arxiv.org/abs/2612.28492\">논문</a>\n\n<b>4. openai-agents-python v0.28.0</b> · 발표 12/19\n무엇 — OpenAI Agents SDK(Python) v0.28.0: 타입 지정 A2A 클라이언트, 로컬 MCP 툴 호출 에이전트별 승인, 만료 MCP 세션 갱신 추가\n성능 변화 — 공개 벤치 수치 없음\n핵심 변경 — A2A 클라이언트로 타 프레임워크 에이전트를 호출하고, 스트리밍 실행에서 모델 실패와 가드레일 실패를 구분해 보고\n우리 과제 — MIT 라이선스로 사내 이기종 에이전트를 A2A로 잇고 로컬 MCP 툴 호출을 에이전트 단위로 승인 통제하는 구성에 참고할 만함\n<a href=\"https://github.com/openai/openai-agents-python/releases/tag/v0.28.0\">릴리스 노트</a>\n\n<b>5. agent-framework python-1.29.0</b> · 발표 12/19\n무엇 — MS Agent Framework Python 1.29.0: 에이전트 루프에 토큰·비용·시간 예산과 중단 신호를 두고, 텔레메트리 스팬에 MCP 서버 식별 추가\n성능 변화 — 공개 벤치 수치 없음\n핵심 변경 — AgentLoopMiddleware가 토큰·비용·시간 한도로 자율 실행을 멈추게 하고, 툴·프롬프트 트레이스에 호출한 MCP 서버를 남김\n우리 과제 — 자율 루프 폭주·비용을 예산으로 막고 MCP 호출을 서버 단위로 추적할 수 있어 사내 플랫폼 비용 통제·관측성 설계에 참고, MIT 라이선스\n<a href=\"https://github.com/microsoft/agent-framework/releases/tag/python-1.29.0\">릴리스 노트</a>\n\n<b>6. adk-python v1.40.0</b> · 발표 12/18 · +이전 1개\n무엇 — Google ADK(Python) 1.40.0 보안 강화: YAML 설정 역직렬화 차단, 툴 SSRF 방어, BigQuery SQL 인젝션 방지\n성능 변화 — 공개 벤치 수치 없음\n핵심 변경 — 툴 호출에 호스트·IP 검증·리다이렉트 차단을 기본 적용하고, LiteLLM Proxy 요청에 ADK 세션 ID를 실어 보냄(2.17.1에도 반영)\n우리 과제 — 사내망 API 툴은 allow_private_network_access를 켜야 호출되니 업그레이드 전 확인, LiteLLM 경유 사내 모델은 세션 추적 쉬워짐\n<a href=\"https://github.com/google/adk-python/releases/tag/v1.40.0\">릴리스 노트</a>\n\n제외 2건: crewAI 1.15.53(버그 수정 위주) · langgraph 1.3.5(소규모 기능 추가)",
+  "<b>연구개발·사무 특화 툴 신기술</b> · 12/19(토)\n후보 5건 중 4건 선별\n기준표: BFCL 1위 Claude-Opus-4-5-20251101 (FC) Overall Acc 77.47% (04/12 갱신)\n\n<b>1. EvoSynth: Self-Evolving Data Synthesis for Tool-Use Agents via Capability Diagnosis</b> · 발표 12/18 · cs.AI · MCP-Universe\n무엇 — 평가 실패를 분석해 역량 트리를 세분화하고 약점을 겨냥한 툴 사용 궤적을 실행 환경 없이 LLM 월드 시뮬레이터로 합성하는 EvoSynth\nSOTA 대비 — Qwen3-8B에서 MCP-Universe +26.8%·MCP-Atlas +34.3%·Claw-Eval +17.2%·Toolathlon +5.9%(자체 발표)\n핵심 차이 — 실행 환경 없이 LLM이 흉내 낸 툴 관찰값으로 만든 데이터에 SFT만 해 8B~14B 에이전트 학습 기법을 모두 상회, 합성 분포는 실패 진단으로 조정\n우리 과제 — 사내 시스템을 실제로 호출하지 않고 합성 궤적 SFT로 사내 8B급 모델의 MCP 툴 콜링을 올릴 수 있어 내부 툴 학습 데이터 구축 비용을 줄일 근거\n<a href=\"https://arxiv.org/abs/2612.29131\">논문</a>\n\n<b>2. ODFuse: Observation-Dependency-Guided Step Fusion for Efficient Tool-Use Agents</b> · 발표 12/17 · cs.CL · MCP-Universe\n무엇 — CodeAct 에이전트가 관찰 의존성이 풀린 연산은 한 단계로 묶고 안 풀린 연산은 결과를 본 뒤로 미루게 하는 프롬프트 전용 확장 ODFuse\nSOTA 대비 — AppWorld·MCP-Universe에서 vanilla CodeAct 대비 단계 27~78%↓·과제당 비용 대개 최대 50%↓, 정확도 소폭 하락(자체 발표)\n핵심 차이 — 무조건 묶는 에이전트보다 과잉 결합(보지 않은 결과로 행동)이 평균 86% 적고(그 에이전트 오류 최다 벤치), 단계별 재추론 호출을 줄임\n우리 과제 — 학습 없이 프롬프트만 바꿔 사내 코드 실행형 에이전트의 연쇄 툴 호출 단계·토큰을 줄일 수 있어 바로 시험해볼 만함, 과제별 정확도 손실은 확인 필요\n<a href=\"https://arxiv.org/abs/2612.28010\">논문</a>\n\n<b>3. How Much Can Small Language Models Learn on the Job? Measuring the Learning Potential of Notes, Retrieval and…</b> · 발표 12/17 · cs.LG · function call · BFCL\n무엇 — 0.8B~1.7B 소형 모델 6종이 BFCL 툴 기반 다중 턴 과제 1,200개를 연습하며 메모·예시 검색·LoRA 중 무엇으로 현장 학습하는지 측정\nSOTA 대비 — LoRA만 크게 배워 연습형 미관측 과제 최대 56점 향상, BFCL에선 향상 폭이 크게 줄고 메모·예시는 못 풀던 모델에 거의 효과 없음(자체 발표)\n핵심 차이 — 정답 예시로 미세조정하면 맞는 툴이 없어도 호출하고 추론 모델은 다른 능력을 잃지만, 풀 수 있는 모델은 자기 성공 사례로도 BFCL 다중 턴 향상이 뒤지지 않음\n우리 과제 — 사내 소형 모델 툴 콜링은 메모·RAG보다 LoRA가 효과적이나, &#x27;맞는 툴 없음&#x27; 사례로 과호출을 막고 범주별 홀드아웃으로 평가해야 함\n<a href=\"https://arxiv.org/abs/2612.28037\">논문</a>\n\n<b>4. From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Age…</b> · 발표 12/18 · cs.AI · ToolBench\n무엇 — 반복 업무 영역에서 쌓인 실행 궤적으로 메모리 단위의 하류 성과 기여(결정 가치)를 추정해 추가 학습 없이 Top-K 메모리를 고르는 VAM\nSOTA 대비 — 공개 벤치 수치 없음\n핵심 차이 — 관련성·새로움 대신 질의 조건부 결정 가치로 메모리를 평가하고, 궤적 증거가 평가 신뢰에 충분한지 재는 VRA를 함께 제시\n우리 과제 — 결재·보고서처럼 같은 흐름을 반복하는 사내 업무 에이전트가 쌓인 성공 이력으로 예시·메모리를 고르는 저비용 방법, 정량 이득은 초록에 없음\n<a href=\"https://arxiv.org/abs/2612.29081\">논문</a>\n\n제외 1건: ReelBranch: Reinforcement Learning fo…(영상 생성 에이전트용)",
+  "<b>임베딩·리랭커 신기술</b> · 12/19(토)\n후보 6건 중 4건 선별\n\n<b>1. WorldSeek-Embedding-Mini: 196 MB Multimodal Embeddings via Grid-Native Distillation</b> · 발표 12/17 · cs.CL · embedding model · multimodal embedding\n무엇 — WorldSeek-Embedding-Mini: EmbeddingGemma 2 구조의 0.44B 텍스트·이미지 임베딩을 99.7% 3·4비트로 저장(196.2MB)\nSOTA 대비 — MMEB-V2 이미지 36과제 Hit@1 60.8 vs bf16 원본 57.3(저장 22%), MMTEB 57.8로 원본보다 2.7 낮고 검색은 동급(자체 발표)\n핵심 차이 — 저비트 배포 형식 자체를 학습 공간으로 삼아 큰 교사의 배치 내 유사도 순위를 증류하고, vLLM이 압축 가중치를 그대로 서빙\n우리 과제 — Apache 2.0에 vLLM·ONNX CPU 서빙이라 사내 문서 이미지·텍스트 검색 경량 후보, 한국어 검색 수치는 없어 사내 셋 검증 필요\n<a href=\"https://arxiv.org/abs/2612.28382\">논문</a>\n\n<b>2. Already Compressed: A Study of Projection Heads and Index Compression in Visual Late-Interaction Retrieval</b> · 발표 12/17 · cs.IR · ViDoRe · late-interaction\n무엇 — ColPali류 시각 late-interaction 검색기 체크포인트 열한 개·코퍼스 세 개에서 투영 헤드 유무가 사후 인덱스 압축 여유를 좌우하는지 분석\nSOTA 대비 — 1비트 이진화 시 nDCG@10 손실 헤드 없음 최대 0.0043 vs 투영 헤드 0.007~0.048, ViDoRe에선 헤드 없으면 8배 축소 인증(자체 발표)\n핵심 차이 — 헤드 없는 ColEmbed는 이진화 전 PCA 1,024방향으로 인덱스를 32배 줄여도 nDCG@10이 그대로이고, 헤드 유무는 가중치만 보고 판별 가능\n우리 과제 — 사내 문서 이미지 검색은 헤드 없는 체크포인트를 골라 이진화하면 인덱스를 크게 줄일 수 있으나, 압축 손실은 사내 코퍼스로 다시 인증해야 함\n<a href=\"https://arxiv.org/abs/2612.28349\">논문</a>\n\n<b>3. Consensus-Anchored Expansion for Noise-Resilient Re-ranking</b> · 발표 12/17 · cs.IR · reranking · cross-encoder\n무엇 — BM25와 밀집 검색이 함께 높게 본 앵커 문서로 질의를 확장하고 기하 게이팅으로 의도 이탈을 막는 학습 불필요 재순위 기법 AgreRank\nSOTA 대비 — TREC DL 2021·2022에서 RRF+CE 대비 3.7~5.6%↑, 33M 교차 인코더로 nDCG@10 0.706·0.627(자체 발표)\n핵심 차이 — 단일 검색기 신뢰도 대신 희소·밀집 합의 구간을 근거로 삼고, 파라미터·학습 추가 없이 같은 검색·재순위 모델로 효과를 냄\n우리 과제 — 사내 BM25+임베딩 하이브리드 RAG에 모델 교체 없이 얹어볼 수 있는 재순위 단계, 영어 TREC에서만 검증돼 한국어 사내 셋 확인 필요\n<a href=\"https://arxiv.org/abs/2612.27849\">논문</a>\n\n<b>4. J2List: Two-Level Listwise Scoring with JEV for Long-Document Reranking</b> · 발표 12/18 · cs.IR · reranker · reranking\n무엇 — Jev 판정 모델로 문서 안 블록을 함께 채점해 증거를 고르고 그 증거로 문서끼리 비교하는 학습 불필요 2단 listwise 장문 재순위기 J2List\nSOTA 대비 — TREC DL19·DL23 문서 순위 nDCG@10 0.759·0.481, 선두 블록·Qwen3 기반 선택보다 유의하게 높음(자체 발표)\n핵심 차이 — 블록 독립 채점 대비 DL19에서 요청 97.4%·입력 토큰 57.3%를 줄이면서 효과는 비슷하거나 높고, 이득은 주로 바깥 문서 비교 단계에서 나옴\n우리 과제 — 판정 모델 Jev는 API 전용 상용 모델이라 사내 배포는 어렵고, 블록 공동 채점→증거 기반 문서 비교 구조만 사내 LLM 리랭커에 옮겨볼 만함\n<a href=\"https://arxiv.org/abs/2612.29110\">논문</a>\n\n제외 2건: QMMR: Quantum-Inspired Redundancy Con…(양자 영감 MMR 변형) · Street to Earth: Image Geo-localizati…(지리 위치 추정용)"
+ ],
+ "sent": [
+  {
+   "at_kst": "08:02:49",
+   "message_id": 60,
+   "topic": "ocr"
+  },
+  {
+   "at_kst": "08:02:49",
+   "message_id": 61,
+   "topic": "swarm"
+  },
+  {
+   "at_kst": "08:02:50",
+   "message_id": 62,
+   "topic": "tools"
+  },
+  {
+   "at_kst": "08:02:50",
+   "message_id": 63,
+   "topic": "embed"
+  }
+ ],
+ "stage": "send"
 }
