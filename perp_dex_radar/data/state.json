@@ -19,14 +19,6 @@
  ],
  "runs": [
   [
-   1797422926,
-   "d"
-  ],
-  [
-   1797424715,
-   "d"
-  ],
-  [
    1797430498,
    "s"
   ],
@@ -276,6 +268,10 @@
   ],
   [
    1797595715,
+   "d"
+  ],
+  [
+   1797597539,
    "d"
   ]
  ],
@@ -906,39 +902,39 @@
    },
    "status": {
     "api": {
-     "at": 1797595715,
+     "at": 1797597539,
      "note": "항목 19개",
      "ok": true
     },
     "blog": {
-     "at": 1797595715,
+     "at": 1797597539,
      "note": "32건",
      "ok": true
     },
     "docs": {
-     "at": 1797595715,
+     "at": 1797597539,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797595715,
+     "at": 1797597539,
      "note": "33건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797595715,
+     "at": 1797597539,
      "note": "열린 시장 0개",
      "ok": true
     },
     "telegram": {
-     "at": 1797595715,
+     "at": 1797597539,
      "note": "20건",
      "ok": true
     },
     "x:arcus_xyz": {
-     "at": 1797595715,
-     "note": "11건",
-     "ok": true
+     "at": 1797597539,
+     "err": "X 수집 실패: https://xcancel.com/arcus_xyz/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/arcus_xyz/statuses → HTTP 404",
+     "ok": false
     }
    }
   },
@@ -2897,10 +2893,6 @@
     ],
     "extended-listed-on-bybit-within-30-days-of-tge": [
      [
-      1796387926,
-      26.5
-     ],
-     [
       1796401478,
       27.0
      ],
@@ -3599,14 +3591,6 @@
     ],
     "extended-listed-on-coinbase-within-30-days-of-tge": [
      [
-      1796386115,
-      27.5
-     ],
-     [
-      1796387926,
-      28.0
-     ],
-     [
       1796419866,
       25.0
      ],
@@ -4056,14 +4040,6 @@
      ]
     ],
     "extended-listed-on-okx-within-30-days-of-tge": [
-     [
-      1796386115,
-      23.5
-     ],
-     [
-      1796387926,
-      23.0
-     ],
      [
       1796401478,
       20.0
@@ -5363,6 +5339,10 @@
      [
       1797575929,
       5.5
+     ],
+     [
+      1797597539,
+      5.5
      ]
     ]
    },
@@ -5610,34 +5590,35 @@
      "d589123bbb77",
      "753d7c078705",
      "275ffe563903",
-     "f1912678e642"
+     "f1912678e642",
+     "b58a3bfe96a0"
     ]
    },
    "status": {
     "docs": {
-     "at": 1797595715,
+     "at": 1797597539,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797595715,
-     "note": "54건",
+     "at": 1797597539,
+     "note": "55건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797595715,
+     "at": 1797597539,
      "note": "열린 시장 6개",
      "ok": true
     },
     "telegram": {
-     "at": 1797595715,
+     "at": 1797597539,
      "note": "20건",
      "ok": true
     },
     "x:extendedapp": {
-     "at": 1797595715,
-     "err": "X 수집 실패: https://xcancel.com/extendedapp/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/extendedapp/statuses → HTTP 404",
-     "ok": false
+     "at": 1797597539,
+     "note": "21건",
+     "ok": true
     }
    }
   },
@@ -5843,24 +5824,24 @@
    },
    "status": {
     "docs": {
-     "at": 1797595715,
+     "at": 1797597539,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797595715,
-     "note": "6건",
+     "at": 1797597539,
+     "note": "7건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797595715,
+     "at": 1797597539,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:hellotradeapp": {
-     "at": 1797595715,
-     "note": "12건",
-     "ok": true
+     "at": 1797597539,
+     "err": "X 수집 실패: https://xcancel.com/hellotradeapp/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/hellotradeapp/statuses → HTTP 500",
+     "ok": false
     }
    }
   },
@@ -6319,8 +6300,8 @@
    "api_flat": null,
    "calm_since": null,
    "cursors": {
-    "eth": 26657135,
-    "rh": 141109809
+    "eth": 26657286,
+    "rh": 141126357
    },
    "doc_moves": {
     "https://docs.lighter.xyz/points-program.md": {
@@ -10120,11 +10101,6 @@
     }
    ],
    "lb_hist": [
-    [
-     1795300710,
-     331042.751,
-     83982.16
-    ],
     [
      1795302506,
      331060.044,
@@ -14119,6 +14095,11 @@
      1797595715,
      395617.828,
      112421.02
+    ],
+    [
+     1797597539,
+     395628.86,
+     112424.88
     ]
    ],
    "level": "ALERT",
@@ -14202,6 +14183,7 @@
     "3c0ac42068e8",
     "3c0e5d97f7ed",
     "3c1d534f8acf",
+    "3de18f07249d",
     "3e7a8fc8e1fc",
     "3f992f527d07",
     "421742901fd8",
@@ -14465,14 +14447,6 @@
    "odds_titles": {},
    "pm_seen": [],
    "rh_supply_hist": [
-    [
-     1796386115,
-     529116.09
-    ],
-    [
-     1796387926,
-     529116.09
-    ],
     [
      1796401478,
      529116.09
@@ -16232,6 +16206,10 @@
     [
      1797595715,
      539659.87
+    ],
+    [
+     1797597539,
+     539659.87
     ]
    ],
    "seeded": true,
@@ -16429,57 +16407,57 @@
    },
    "status": {
     "ann": {
-     "at": 1797595715,
+     "at": 1797597539,
      "note": "22건",
      "ok": true
     },
     "board": {
-     "at": 1797595715,
-     "note": "상위 10명 합계 395,618",
+     "at": 1797597539,
+     "note": "상위 10명 합계 395,629",
      "ok": true
     },
     "docs": {
-     "at": 1797595715,
+     "at": 1797597539,
      "note": "4/4 페이지",
      "ok": true
     },
     "eth_transfers": {
-     "at": 1797595715,
-     "note": "148블록 · 대량 0건",
+     "at": 1797597539,
+     "note": "151블록 · 대량 0건",
      "ok": true
     },
     "frontend": {
-     "at": 1797595715,
+     "at": 1797597539,
      "note": "모듈 182 · API 160",
      "ok": true
     },
     "news": {
-     "at": 1797595715,
-     "note": "139건",
+     "at": 1797597539,
+     "note": "142건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797595715,
+     "at": 1797597539,
      "note": "열린 시장 0개",
      "ok": true
     },
     "rh_supply": {
-     "at": 1797595715,
+     "at": 1797597539,
      "note": "539,660 LIT",
      "ok": true
     },
     "rh_transfers": {
-     "at": 1797595715,
+     "at": 1797597539,
      "note": "대량 0건",
      "ok": true
     },
     "x:Lighter_xyz": {
-     "at": 1797595715,
-     "note": "8건",
-     "ok": true
+     "at": 1797597539,
+     "err": "X 수집 실패: https://xcancel.com/Lighter_xyz/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/Lighter_xyz/statuses → HTTP 404",
+     "ok": false
     },
     "x:vnovakovski": {
-     "at": 1797595715,
+     "at": 1797597539,
      "note": "20건",
      "ok": true
     }
@@ -17459,13 +17437,13 @@
      [
       1797574115,
       1.2
+     ],
+     [
+      1797597539,
+      1.2
      ]
     ],
     "pacifica-fdv-above-1b-one-day-after-launch-995-562": [
-     [
-      1796387926,
-      1.7
-     ],
      [
       1796401478,
       1.6
@@ -17820,6 +17798,10 @@
      ],
      [
       1797575929,
+      1.2
+     ],
+     [
+      1797597539,
       1.2
      ]
     ],
@@ -18621,6 +18603,10 @@
      [
       1797575929,
       1.2
+     ],
+     [
+      1797597539,
+      1.2
      ]
     ],
     "pacifica-fdv-above-300m-one-day-after-launch-488": [
@@ -19047,17 +19033,13 @@
      [
       1797575929,
       1.3
+     ],
+     [
+      1797597539,
+      1.3
      ]
     ],
     "pacifica-fdv-above-3b-one-day-after-launch-755-395": [
-     [
-      1796386115,
-      1.2
-     ],
-     [
-      1796387926,
-      1.1
-     ],
      [
       1796419866,
       1.1
@@ -19709,6 +19691,10 @@
      [
       1797574115,
       0.3
+     ],
+     [
+      1797597539,
+      0.3
      ]
     ],
     "pacifica-fdv-above-500m-one-day-after-launch-171-173": [
@@ -19979,13 +19965,13 @@
      [
       1797575929,
       1.2
+     ],
+     [
+      1797597539,
+      1.2
      ]
     ],
     "pacifica-fdv-above-50m-one-day-after-launch": [
-     [
-      1796386115,
-      3.2
-     ],
      [
       1796419866,
       3.4
@@ -20469,14 +20455,6 @@
     ],
     "pacifica-fdv-above-800m-one-day-after-launch-685-634": [
      [
-      1796386115,
-      2.1
-     ],
-     [
-      1796387926,
-      2.0
-     ],
-     [
       1796401478,
       2.1
      ],
@@ -20814,6 +20792,10 @@
      ],
      [
       1797575929,
+      1.4
+     ],
+     [
+      1797597539,
       1.4
      ]
     ],
@@ -21168,6 +21150,10 @@
      ],
      [
       1797575929,
+      0.4
+     ],
+     [
+      1797597539,
       0.4
      ]
     ],
@@ -21647,6 +21633,10 @@
      [
       1797595715,
       75.0
+     ],
+     [
+      1797597539,
+      76.0
      ]
     ],
     "will-pacifica-launch-a-token-by-june-30-2027": [
@@ -22045,13 +22035,13 @@
      [
       1797595715,
       63.0
+     ],
+     [
+      1797597539,
+      63.5
      ]
     ],
     "will-pacifica-launch-a-token-by-march-31-2027": [
-     [
-      1796557100,
-      30.5
-     ],
      [
       1796557573,
       29.5
@@ -22847,6 +22837,10 @@
      [
       1797581322,
       48.5
+     ],
+     [
+      1797597539,
+      48.0
      ]
     ]
    },
@@ -23119,29 +23113,29 @@
    },
    "status": {
     "ann": {
-     "at": 1797595715,
+     "at": 1797597539,
      "note": "4건",
      "ok": true
     },
     "docs": {
-     "at": 1797595715,
+     "at": 1797597539,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797595715,
+     "at": 1797597539,
      "note": "23건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797595715,
+     "at": 1797597539,
      "note": "열린 시장 13개",
      "ok": true
     },
     "x:pacifica_fi": {
-     "at": 1797595715,
-     "note": "11건",
-     "ok": true
+     "at": 1797597539,
+     "err": "X 수집 실패: https://xcancel.com/pacifica_fi/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/pacifica_fi/statuses → HTTP 404",
+     "ok": false
     }
    }
   },
@@ -23166,9 +23160,9 @@
      "url": "https://docs.qfex.com/qfex/fees.md"
     },
     "https://docs.qfex.com/websocket/changelog.md": {
-     "changed": 1797545312,
-     "hash": "2b00892c18aae43b",
-     "text": "---\nagent:\n  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.\n  endpoint: https://docs.qfex.com/.well-known/search?q={query}\n  method: GET\n  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/\n---\n\n# Changelog\n\n> Product updates and announcements\n\n**17th December 2026**\n\nDocs Update\n\n**A minimum withdrawal amount applies only to certain subaccount types.**\n\nEndpoints: `POST /user/transfer`.\n\nTransfers out of these subaccounts must meet the applicable minimum.\n\n**17th December 2026**\n\nNew Endpoint\n\n**Fetch a year of daily realized PnL and fill counts by product.**\n\nEndpoints: `GET /user/pnl-calendar`.\n\nSpecify the UTC year with the year query parameter. The endpoint requires view\\_orders and includes isolated margin history for the selected account. Each active day and product has one row with realized PnL after trading fees, total fills, wins and losses. Fills with zero gross realized PnL count toward total fills and fees but do not count as wins or losses.\n\n**17th December 2026**\n\nAPI Update\n\n**Both affiliate challenge views now report qualifying\\_taker\\_volume\\_usd per participant.**\n\nEndpoints: `GET /affiliate-challenges/{challenge_id}/owner-leaderboard`, `GET /affiliate-challenges/{challenge_id}/owner-volume`.\n\nAll affiliate challenge standings and prize estimates now use personal taker volume for quantities held at least 60 seconds. This can change standings for past challenges. Only CIC requires \\$300,000 for payout eligibility. Raw maker and taker volumes and the owner-volume total are unchanged.\n\n**17th December 2026**\n\nNew Endpoint\n\n**Expose the balance snapshot timestamp in user positions.**\n\nEndpoints: `GET /user/positions`.\n\nThe optional balance.timestamp field contains the logical account balance snapshot time in Unix seconds with fractional seconds. It is omitted when no source timestamp is available. This is not an execution cutoff; positions and linked isolated balances may have different snapshot times.\n\n**17th December 2026**\n\nBreaking Change\n\n**Public leaderboard entries no longer expose equity.**\n\nEndpoints: `GET /public/leaderboard`.\n\nEach entry shows rank, account details, PnL and return.\n\n**Migration:** Display pnl and return\\_percent without requiring start\\_equity or end\\_equity.\n\n**15th December 2026**\n\nNew Endpoint\n\n**Affiliates can fetch participant trading volume separately from standings.**\n\nEndpoints: `GET /affiliate-challenges/{challenge_id}/owner-volume`, `GET /affiliate-challenges/{challenge_id}/owner-leaderboard`.\n\nThe new owner-volume endpoint returns maker, taker and total USD volume for each participant over complete UTC hours. It requires the same view\\_balance permission and challenge ownership as owner-leaderboard. Both routes exclude managed accounts and their isolated margin accounts. This also corrects leaderboard PnL, scores and volume-based prize estimates. Existing leaderboard response fields are unchanged.\n\n**13th December 2026**\n\nBreaking Change\n\n**Funded-account transfers require the full withdrawable balance and an available withdrawal allowance.**\n\nEndpoints: `POST /user/transfer`.\n\nEach funded-account transfer must use the full currently withdrawable balance and meet the existing configured minimum. Transfers and external withdrawals share a per-account withdrawal count limit. Each distinct registered withdrawal intent consumes one count, including failed or refunded withdrawals. Reprocessing the same intent does not consume another count.\n\n**Migration:** Transfer the full withdrawable balance. Once the account's withdrawal allowance is exhausted, further withdrawals are rejected.\n\n**13th December 2026**\n\nDocs Update\n\n**Clarify the withdrawable balance response and withdrawal validation.**\n\nEndpoints: `GET /user/withdrawable-balance`.\n\nThe response provides withdrawable\\_balance in USD before payout fees and as\\_of for the balance snapshot. The amount is rechecked when a withdrawal is submitted; a returned balance does not guarantee that a withdrawal will be accepted. Response fields and endpoint behavior are unchanged.\n\n**11th December 2026**\n\nFix\n\n**Account ownership lookup failures return 503.**\n\nEndpoints: `POST /user/transfer`.\n\nAccount ownership lookup failures return HTTP 503 instead of HTTP 500.\n\n**11th December 2026**\n\nAPI Update\n\n**Transfers enforce configured withdrawal minimums.**\n\nEndpoints: `POST /user/transfer`.\n\nApplicable transfers must meet the configured minimum percentage and the existing 1 USDC minimum.\n\n**9th December 2026**\n\nExchange Funded Accounts documentation\n\nAdded the [Exchange Funded Accounts rulebook](https://docs.qfex.com/qfex/funded-trading.md), covering account prices, 25× initial equity, lifetime loss limits, trading fees and hourly funding. The product terms specify a 5% initial-equity profit threshold for optional full-profit withdrawals, free payouts and unlimited withdrawals while the account remains open. External withdrawals from Exchange Funded Accounts are available only on Arbitrum and Solana.\n\n**8th December 2026**\n\nBreaking Change\n\n**Market history requests are limited to 10,000 time buckets by default.**\n\nEndpoints: `GET /funding/{symbol}`, `GET /open-interest/{symbol}`, `GET /taker-volume/{symbol}`.\n\nThe API counts the requested buckets at the selected interval and returns HTTP 400 when the request exceeds the limit.\n\n**Migration:** Use a larger interval or split your date range into shorter requests.\n\n**8th December 2026**\n\nAPI Update\n\n**Withdrawable balance uses buffered maintenance and initial margin limits.**\n\nEndpoints: `GET /user/withdrawable-balance`, `POST /user/transfer`.\n\nThe wallet limit is account equity excluding unrealized PnL, minus 110% of maintenance position margin. The equity limit is account equity minus 110% of initial margin, including isolated order funding committed by the main account. The closeout limit is account equity minus adverse closeout costs within the price bands, accounting for pending fills and trading fees. The withdrawable balance is the lowest of these three limits, with a minimum of zero. The same check applies to outbound transfers and isolated margin removal. Funded accounts use the same collateral checks and are also capped by their funded profit entitlement.\n\n**6th December 2026**\n\nBreaking Change\n\n**Funded account withdrawals now require a minimum amount.**\n\nEndpoints: `POST /user/transfer`.\n\nOutbound transfers from funded accounts must be at least 1% of the account's initial equity and at least 1 USDC. Existing profit and collateral limits still apply. Other accounts are unchanged.\n\n**Migration:** Submit funded account transfers for at least the larger of 1 USDC or 1% of initial equity, provided sufficient profit is withdrawable.\n\n**6th December 2026**\n\nFix\n\n**Enforce the requested leverage tier's position limit for open isolated positions.**\n\nEndpoints: `POST /user/leverage`.\n\nAn increase returns HTTP 400 if the open position's notional at the current mark price exceeds the requested tier's limit. Reduce the position or choose a tier that supports its current notional before retrying.\n\n**6th December 2026**\n\nFix\n\n**Reject malformed market symbols in leverage changes with HTTP 400.**\n\nEndpoints: `POST /user/leverage`.\n\nSupply the exact symbol shown in market reference data. Requests with noncanonical or unlisted symbols return HTTP 400.\n\n**6th December 2026**\n\nAPI Update\n\n**Unrealized gains can count toward your withdrawable balance.**\n\nEndpoints: `GET /user/withdrawable-balance`, `POST /user/transfer`.\n\nFor standard trading accounts, QFEX includes unrealized gains and losses in equity when calculating the withdrawal limit. It keeps the greater of position margin at the selected leverage and 10% of gross open position notional. For this calculation, position margin is the sum of each open position's absolute marked value divided by its leverage. The price-band stress check can reduce the limit further and protects collateral committed to open orders. The same check applies to withdrawals, outbound account transfers, and isolated margin removals. When the balances WebSocket channel has a published limit, it sends withdrawable\\_balance in USD before withdrawal fees.\n\n**4th December 2026**\n\nBreaking Change\n\n**Positions returns the available cached account data.**\n\nEndpoints: `GET /user/positions`.\n\nAvailable positions and balances are returned even when cached data is old or partial. A new subaccount with no cached data returns HTTP 200 with an empty positions array and a zero balance.\n\n**Migration:** Treat the positions array and balance as the data currently available in the cache. An empty array can also indicate a cache miss.\n\n**4th December 2026**\n\nFix\n\n**Correct default account labels.**\n\nFixed an issue where subaccounts could incorrectly be named main.\n\n**4th December 2026**\n\nBreaking Change\n\n**Positions returns HTTP 503 when account data is unavailable.**\n\nEndpoints: `GET /user/positions`.\n\nA successful response uses a current, complete snapshot for the selected account and its linked isolated accounts. A missing, incomplete, or stale snapshot returns HTTP 503 with an X-Request-Id header.\n\n**Migration:** On HTTP 503, retain the last successful result and retry with backoff. Treat an empty positions array in a successful response as confirmation that the account has no positions.\n\n**4th December 2026**\n\nDocs Update\n\n**Name the withdrawable balance response schema in OpenAPI.**\n\nEndpoints: `GET /user/withdrawable-balance`.\n\nThe response body now references the shared WithdrawableBalanceData schema. The JSON fields withdrawable\\_balance and as\\_of, their required status, and endpoint behavior are unchanged.\n\n**3rd December 2026**\n\nNew Endpoint\n\n**Publish funding schedules and open-interest limits on public endpoints.**\n\nEndpoints: `GET /funding-schedules`, `GET /refdata`.\n\nGET /funding-schedules gives the configured weekly funding schedule in local time and supports the optional ticker query parameter. GET /refdata includes open\\_interest\\_limits, with the participant concentration threshold and market cap in base-asset units. The market cap is omitted for uncapped instruments. Both endpoints are available without authentication.\n\n**2nd December 2026**\n\nMarket and limit order speed bump\n\nMarket orders now pass through the same 500 ms speed bump as non-ALO limit orders. The delay applies to new submissions and modifications. Among `MARKET`, `LIMIT` and `ALO` orders, only new and modified `ALO` (Add Liquidity Only / post-only) orders bypass it. Cancel and cancel-all requests continue to bypass the delay.\n\nNon-ALO limit orders remain subject to the delay even if they would rest without immediately trading. For `IOC` and `FOK` market/limit orders, execution is evaluated at the matching engine after the delay. These rules apply equally to displayed and private orders.\n\nSee [Speed bump implementation](https://docs.qfex.com/qfex/architecture.md#speed-bump-implementation), [Order types](https://docs.qfex.com/qfex/order-types.md), [Add order](https://docs.qfex.com/websocket/channels/trade/add_order.md#speed-bump) and [Modify order](https://docs.qfex.com/websocket/channels/trade/modify_order.md#speed-bump).\n\n**2nd December 2026**\n\nNew Endpoint\n\n**Account balances now include net\\_deposits.**\n\nEndpoints: `GET /user/positions`.\n\nnet\\_deposits sums deposits minus withdrawals across the logical account and its linked isolated accounts. The existing deposit field is unchanged.\n\n**26th November 2026**\n\nFix\n\n**Affiliate challenge standings include isolated margin accounts.**\n\nEndpoints: `GET /affiliate-challenges/{challenge_id}/owner-leaderboard`.\n\nCIC standings use qualifying perpetual futures taker volume for the score and prize pool. Opening and closing fills count for quantities held at least one minute, matched oldest first. Entrants need \\$300,000 of qualifying volume for a ranked payout estimate. The owner response's maker and taker split continues to report raw volume.\n\n**26th November 2026**\n\nBreaking Change\n\n**Wallet-only builder key issuance can require 2FA in QFEX.**\n\nEndpoints: `POST /builder/web3/api-key`.\n\nFor accounts with a verified second factor, wallet-only key creation or replacement can return HTTP 403 with a message to complete 2FA in QFEX.\n\n**Migration:** When the endpoint returns the 2FA requirement, direct the user to QFEX Developer Settings to verify 2FA and create an API key with the permissions the integration needs. For programmatic withdrawals, select Withdraw to approved crypto addresses. We recommend that builders migrate to QFEX OAuth for user-approved, revocable app access and short-lived access tokens that can be refreshed.\n\n**25th November 2026**\n\nNew Endpoint\n\n**Builders can read their attributed volume by user and inspect individual fills.**\n\nEndpoints: `GET /builder/user-volume`, `GET /builder/fills`.\n\nAuthenticate with a builder primary-account API key with view\\_balance. Both endpoints report recorded builder-owner attribution. Volume and fill notional are exact USD decimal strings, and pagination uses a fixed snapshot.\n\n**25th November 2026**\n\nAPI Update\n\n**Fetch balance and equity with API keys scoped to a single account.**\n\nEndpoints: `GET /user/subaccounts/balance`, `GET /user/subaccounts/equity`.\n\nBoth endpoints can now be called with an API key that has view\\_balance permission for only one account. Only that account's balance or equity is returned. API keys with access to all accounts and subaccount\\_ops permission continue to receive balances or equities for all accounts.\n\n**24th November 2026**\n\nAPI Update\n\n**Affiliate competition standings support global enrollment and host removals.**\n\nEndpoints: `GET /affiliate-challenges/owned`, `GET /affiliate-challenges/{challenge_id}/owner-leaderboard`.\n\nChallenge responses include is\\_global. Global competitions rank signed-in users who opt in. Referral-only competitions retain their direct-referral eligibility. Removed entrants are excluded from standings, prize pool calculations, and payouts.\n\n**23rd November 2026**\n\nFix\n\n**Return the withdrawable balance when an older balance snapshot is current.**\n\nEndpoints: `GET /user/withdrawable-balance`.\n\nThe endpoint can now calculate the amount from a current balance snapshot that does not include a precomputed withdrawable balance. Missing or stale snapshots still return HTTP 503.\n\n**23rd November 2026**\n\nAPI Update\n\n**Confirm leverage changes in Kafka before returning success.**\n\nEndpoints: `POST /user/leverage`.\n\nIf confirmation takes too long, the request returns HTTP 503 and the change may still complete. Check the current leverage before retrying. New exposure and isolated collateral removals for the position are blocked until confirmation.\n\n**23rd November 2026**\n\nNew Endpoint\n\n**Publish the endpoint for setting a symbol to cross or isolated margin.**\n\nEndpoints: `POST /user/margin-mode`.\n\nSend the symbol and margin\\_mode for the authenticated account. API keys require the execute\\_orders permission. Close the position and cancel open orders for the symbol before switching modes. Switching to cross margin also requires removing any isolated collateral for the symbol and a market that supports cross margin for your account.\n\n**23rd November 2026**\n\nNew Endpoint\n\n**Check the withdrawable balance of your primary account.**\n\nEndpoints: `GET /user/withdrawable-balance`.\n\nThe response includes the maximum withdrawal amount in USD and the balance snapshot timestamp in as\\_of. API keys require View Balance permission and primary account scope. If a current snapshot is unavailable, the endpoint returns HTTP 503 and clients can retry. Withdrawal submission checks the current balance again.\n\n**20th November 2026**\n\nAPI Update\n\n**Staff can disable affiliate trading challenges.**\n\nEndpoints: `GET /affiliate-challenges/owned`, `GET /affiliate-challenges/{challenge_id}/owner-leaderboard`.\n\nDisabled challenges are omitted from the owned challenges list and their leaderboard returns 404. Re-enabling a challenge restores access for eligible users and preserves the existing settings and enrollment.\n\n**18th November 2026**\n\nAPI Update\n\n**Multiple affiliates can share a trading challenge leaderboard.**\n\nEndpoints: `GET /affiliate-challenges/owned`, `GET /affiliate-challenges/{challenge_id}/owner-leaderboard`.\n\nEach configured affiliate can list the shared challenge and fetch its merged referral standings and prize pool. Responses include additional\\_affiliate\\_user\\_ids alongside the existing primary affiliate\\_user\\_id.\n\n**18th November 2026**\n\nNew Endpoint\n\n**Publish default-account leverage tiers, position notional caps and margin-mode availability through a dedicated public leverage endpoint.**\n\nEndpoints: `GET /leverage`.\n\nGET /leverage accepts an optional ticker filter and publishes only the configured default margin group's schedule. Each symbol includes risk\\_limits\\_available and margin\\_mode. When available, max\\_leverage, max\\_position\\_notional, max\\_position\\_notional\\_at\\_max\\_leverage, position\\_limit\\_currency, risk\\_limits\\_scope and leverage\\_tiers describe exact leverage-dependent limits. Position notionals are precise decimal strings in quote-currency units and include same-side open-order exposure. Unavailable or invalid margin data omits numeric risk fields. Custom groups and account overrides remain private. GET /refdata and its legacy default\\_max\\_leverage behavior are unchanged.\n\n**17th November 2026**\n\nNew Endpoint\n\n**Affiliates can retrieve their own challenge standings for website display.**\n\nEndpoints: `GET /affiliate-challenges/owned`, `GET /affiliate-challenges/{challenge_id}/owner-leaderboard`.\n\nAuthenticated affiliates can list their challenges and fetch each competition's configuration, prize pool, payout distribution, and participant standings. Each participant includes username, maker volume, taker volume, PnL, score, and projected payout. The routes require an HMAC API key with view\\_balance permission; the detail route rejects keys that do not belong to the challenge owner. Website publishers must protect their own viewer access.\n\n**1st November 2026**\n\nFix\n\n**Reference data now populates underlier\\_price and price\\_change\\_24h.**\n\nEndpoints: `GET /refdata`.\n\nunderlier\\_price returns the latest available underlier price. price\\_change\\_24h returns the rolling 24-hour percentage change in mark price using minute-resolution history, rounded to eight decimal places. Mark prices are refreshed at most once every 30 seconds. Missing or invalid prices and unavailable history remain empty strings, and reference metadata remains available if the price lookup fails.\n\n**1st November 2026**\n\nNew Endpoint\n\n**Public reference-market holiday calendar.**\n\nEndpoints: `GET /market-holidays`.\n\nReturns holidays from a generated snapshot of the Entimos Slack calendar for inclusive date ranges up to 366 days, with an optional market filter. Includes coverage windows and incomplete markets so missing schedules are explicit. These dates are not QFEX trading halts or instrument-specific session times.\n\n**1st November 2026**\n\nDocs Update\n\n**Link public market hours, holidays, and earnings and economic calendars.**\n\nEndpoints: `GET /refdata`, `GET /calendar`.\n\nClarify that symbol market hours are available in refdata without authentication and cross-link the public calendar endpoints in their operation descriptions.\n\n**30th October 2026**\n\nBreaking Change\n\n**Publish API version 2026-10-30 with source-free earnings metadata.**\n\nEndpoints: `GET /calendar`.\n\nThe latest API contract is now 2026-10-30. Calendar earnings metadata omits source, sources, source\\_name and source\\_url keys, including nested release-time attribution. Financial results, release timing and economic events are unchanged. The 2026-10-29 contract preserves its original response.\n\n**Migration:** Pin api\\_version=2026-10-29 to keep earnings attribution. Omitted api\\_version, latest and 2026-10-30 select the new response. Clients using earnings sources must pin the previous version or stop relying on those fields.\n\n**30th October 2026**\n\nNew Endpoint\n\n**Public earnings and economic calendar endpoint.**\n\nEndpoints: `GET /calendar`.\n\nReturns earnings and economic events for an inclusive from/to date range of up to 93 days without authentication. Economic events include the last successful sync timestamp and stale status. Missing financial results and release times remain null. Invalid ranges are rejected and upstream failures return 503. CloudFront caching is capped at five minutes and varies only by api\\_version, from and to query parameters, with hostname and CORS-origin separation.\n\n**29th October 2026**\n\nTrade WebSocket documentation correction\n\nCorrected the [Balances](https://docs.qfex.com/websocket/channels/trade/balance.md) and [Positions](https://docs.qfex.com/websocket/channels/trade/positions.md) references and Trade Playground schema: both channels have a 60-second periodic refresh plus event-driven updates.\n\nDocumented immediate cached snapshots on subscription and coalesced updates when placing or cancelling orders changes reserved margin. Clarified that subscribers receive `balance_response` and per-symbol `position_response` snapshots, and removed the obsolete v4 envelopes from the Trade schema. This corrects the documentation; it does not announce a protocol change.\n\n**29th October 2026**\n\nNew Endpoint\n\n**Select a dated REST API contract with the api\\_version query parameter.**\n\nOmitting api\\_version or using latest selects the latest contract. The first published contract is 2026-10-29. Unsupported, empty, or repeated versions return HTTP 400. Qfex-Api-Version reports the selected contract. OpenAPI exports accept the same selector, and documentation and schema links have stable dated metadata URLs.\n\n**27th October 2026**\n\nBreaking Change\n\n**Builder wallet messages accept a website domain and default to qfex.com.**\n\nEndpoints: `GET /builder/web3/message`.\n\nThe optional domain query parameter accepts non-QFEX hostnames and sets the message domain and HTTPS URI. If the domain is not provided  the default website uri in the message is [www.qfex.com](http://www.qfex.com). Browser access still requires the website origin in the API CORS configuration. Registration requires the generated URI in the Supabase Auth Redirect URLs allowlist.\n\n**Migration:** Pass domain=[www.qfex.com](http://www.qfex.com) to retain the previous message domain, or supply your website hostname without a scheme, path, port, or credentials.\n\n**23rd October 2026**\n\nPrivate-order API reference\n\nPrivate orders now use one optional JSON boolean, `dark`, defaulting to `false`. For `LIMIT GTC` and `ALO GTC`, `true` makes resting quantity private. For `LIMIT IOC`, `LIMIT FOK` and `MARKET IOC/FOK`, it selects only private passive liquidity. Private FOK fills completely or cancels without fills. There is no displayed-BBO comparison, quote requirement or displayed fallback.\n\nIndividual trade publication depends only on the passive order: displayed passives publish; private passives do not. A private GTC can produce public entry fills and private passive fills after resting. Funding, marks, candles, volume and authenticated execution records still include all activity.\n\nOrder responses and active-order queries return `dark: true` for private instructions and omit default `false`. Modifications preserve the flag. The earlier draft fields `visibility` and `liquidity_pool` are retired and ignored in add-order requests; migrate those requests to `dark`. Private-order entry must be enabled by the exchange before `dark: true` requests are accepted.\n\nSee [Private-order API](https://docs.qfex.com/api-reference/private-orders.md), [Add order](https://docs.qfex.com/websocket/channels/trade/add_order.md), [Order responses](https://docs.qfex.com/websocket/channels/trade/order.md#private-order-fields) and [Private flag](https://docs.qfex.com/api-reference/enums.md#darkflag).\n\n**23rd October 2026**\n\nNew Endpoint\n\n**Isolated positions now expose cash collateral separately from equity.**\n\nEndpoints: `GET /user/positions`.\n\nIsolated positions include isolated\\_collateral, which excludes unrealised PnL and includes settled fees, funding and realised PnL. Their existing margin field continues to report equity including unrealised PnL.\n\n**22nd October 2026**\n\nNew Endpoint\n\n**Symbol reference data now includes isolated\\_only.**\n\nEndpoints: `GET /refdata`.\n\nEach symbol returns an explicit boolean indicating whether it requires isolated margin. Flagged symbols require isolated route registration before trading. Existing cross exposure can still be cancelled or closed with reduce-only orders.\n\n**14th October 2026**\n\nMarket Data Update\n\n`market_stats` wildcard subscriptions (`symbols: [\"*\"]`) now receive all-symbol snapshots every 10 seconds. Named-symbol subscriptions continue to update once per second. An initial snapshot is sent on subscription when data is available.\n\nThe [Market Stats reference](https://docs.qfex.com/websocket/channels/mds/market_stats.md) and MDS Playground schema now document funding rates, rolling 24-hour traded quantity, and rolling 24-hour USD notional volume.\n\n**14th October 2026**\n\nAPI Update\n\n**Initial invitation qualification now uses lifetime personal trading volume.**\n\nEndpoints: `POST /user/invitation-codes/job`, `GET /user/referrals/notional-volume`.\n\nCreators receive their initial five invitations after reaching \\$100,000 of all-time personal trading volume, including subaccounts, rather than volume in the last 14 days. The qualification responses add self\\_lifetime\\_notional\\_volume; existing self\\_notional\\_volume remains the 14-day value. Referred volume does not count toward initial qualification. Existing grants and recurring invitation rules are unchanged.\n\n**13th October 2026**\n\nDocs Update\n\n**REST API release notes now follow production deployments.**\n\nPublic REST API changes now appear in the REST API changelog after the corresponding API revision is available in production. The reference is rebuilt from the production OpenAPI document with each tracked release.\n\n**13th October 2026**\n\nBreaking Change\n\n**Builder Web3 signed messages now link to the QFEX Client Agreement.**\n\nEndpoints: `GET /builder/web3/message`, `POST /builder/web3/api-key`.\n\nThe legal consent statement includes [https://docs.qfex.com/legal/client-agreement](https://docs.qfex.com/legal/client-agreement.md) beside the Client Agreement. Key issuance requires the updated statement, including this link.\n\n**Migration:** Request and sign a fresh message from GET /builder/web3/message. Submit that string unchanged to POST /builder/web3/api-key; messages without the agreement link are rejected.\n\n**13th October 2026**\n\nBreaking Change\n\n**Builder Web3 registration now includes legal consent and an Arbitrum withdrawal address.**\n\nEndpoints: `GET /builder/web3/message`, `POST /builder/web3/api-key`.\n\nThe signed message now authorizes a trading API key and includes acceptance of the QFEX Client Agreement, Privacy Policy, and Cookie Policy. Messages without this consent are rejected. Successful key issuance records the acceptance date and registers the verified wallet address on ARBITRUM\\_ONE without duplicating an existing address.\n\n**Migration:** Request a fresh message from GET /builder/web3/message and sign the returned string unchanged before submitting it to POST /builder/web3/api-key. Clients that construct messages themselves must include the updated consent statement.\n\n**9th September 2026**\n\nBreaking Change\n\n`modify_order` now requires the `reduce_only` field. It must match the order being modified, as a modify cannot change reduce-only.\n\nRequests that omit it are rejected with `InvalidJSONFormat`, and a value that does not match the resting order is rejected with `CANNOT_MODIFY_NO_SUCH_ORDER`.\n\nSee [here](https://docs.qfex.com/websocket/channels/trade/modify_order.md) for further details\n\n**7th September 2026**\n\nDocs Update\n\nAdded builder codes: create and view a code over REST, then attach it on the Trade WebSocket auth message as `params.builder_code`. Public balances expose credited share as `builder_rewards`.\n\nSee [here](https://docs.qfex.com/qfex/builder-code.md) and [here](https://docs.qfex.com/websocket/channels/trade/authenticate.md) for further details\n\n**17th February 2026**\n\nDocs Update\n\nAdded default\\_max\\_leverage field to refdata response.\n\nSee [here](https://docs.qfex.com/websocket/channels/mds/refdata.md) for further details\n\n**9th February 2026**\n\nDocs Update\n\nAdded funding scaling documentation. The final funding rate is now documented as scaled by `1/100`, and the funding stream reflects the post-scaling value.\n\nSee [here](https://docs.qfex.com/websocket/channels/mds/funding_rate.md), [here](https://docs.qfex.com/qfex/contract-specifications.md), and [here](https://docs.qfex.com/qfex/faq.md) for further details\n\n**26th January 2026**\n\nDocs Update\n\nAdded the `fills` channel and fill response payload documentation.\n\nSee [here](https://docs.qfex.com/websocket/channels/trade/fills.md) for further details\n\n**12th November 2025**\n\nDocs Update\n\nUpdated trades response to include `execution_type`.\n\nSee [here](https://docs.qfex.com/websocket/channels/mds/trades.md) for further details\n\n**12th November 2025**\n\nDocs Update\n\nUpdated order response to include trade\\_id. This is used for order responses with a status of FILLED, it provides the unique trade id of that fill.\n\nSee [here](https://docs.qfex.com/websocket/channels/trade/order.md) for further details\n\n**11th November 2025**\n\nDocs Update\n\nUpdated get\\_user\\_trades endpoint to support more filtering.\n\nSee [here](https://docs.qfex.com/websocket/channels/trade/get_user_trades.md) for further details\n\n**30th October 2025**\n\nDocs Update\n\nUpdated stop order response type. Type is now `STOP_LOSS` and `TAKE_PROFIT`. Stop orders are shown in the `orders` key in `get_orders_response`\n\nSee [here](https://docs.qfex.com/websocket/channels/trade/get_user_orders.md) and [here](https://docs.qfex.com/api-reference/enums.md) for further details\n\n**27th October 2025**\n\nDocs Update\n\nAdded documentation for stop orders.\n\nSee [here](https://docs.qfex.com/websocket/channels/trade/stop_add_order.md), [here](https://docs.qfex.com/websocket/channels/trade/stop_modify_order.md) and [here](https://docs.qfex.com/websocket/channels/trade/stop_cancel_order.md) for further details\n\n**17th October 2025**\n\nDocs Update\n\nAdded Close Position request.\n\nSee [here](https://docs.qfex.com/websocket/channels/trade/close_position.md) for further details\n\nThis is only intended for use in the frontend as a quick way to close a position.\n\n**15th October 2025**\n\nDocs Update\n\nAdded HMAC-SHA256 authentication requirements for the trade WebSocket, including refreshed client samples.\n\nSee [here](https://docs.qfex.com/websocket/channels/trade/authenticate.md) for further details\n\nDocumented the new cancel-on-disconnect channel with end-to-end examples for Python, Node.js, Go, and Java.\n\nSee [here](https://docs.qfex.com/websocket/channels/trade/cancel_on_disconnect.md) for further details\n\n**13th October 2025**\n\nv0.0.10\n\nYou must now include order type in a modify order\n\nSee [here](https://docs.qfex.com/websocket/channels/trade/modify_order.md) for further details.\n\n**25th September 2025**\n\nv0.0.10\n\nYou must now subscribe to order responses.\n\nSee [here](https://docs.qfex.com/websocket/channels/trade/order.md) for further details.",
+     "changed": 1797597539,
+     "hash": "b2f9ddc9ef6e37ce",
+     "text": "---\nagent:\n  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.\n  endpoint: https://docs.qfex.com/.well-known/search?q={query}\n  method: GET\n  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/\n---\n\n# Changelog\n\n> Product updates and announcements\n\n**18th December 2026**\n\nBreaking Change\n\n**QFEX will decommission all endpoints on `http.qfex.com` at 00:00 UTC on Sunday, 20 December 2026.**\n\nMigrate affected requests to `https://api.qfex.com` before the cutoff. For `GET /refdata`, change only the hostname. For `POST /candles`, send one `GET /candles/{symbol}` request per symbol with the `resolution`, `fromISO`, and `toISO` query parameters.\n\nCheck the [REST API reference](https://api.qfex.com/docs) for supported endpoints and response formats.\n\n**17th December 2026**\n\nDocs Update\n\n**A minimum withdrawal amount applies only to certain subaccount types.**\n\nEndpoints: `POST /user/transfer`.\n\nTransfers out of these subaccounts must meet the applicable minimum.\n\n**17th December 2026**\n\nNew Endpoint\n\n**Fetch a year of daily realized PnL and fill counts by product.**\n\nEndpoints: `GET /user/pnl-calendar`.\n\nSpecify the UTC year with the year query parameter. The endpoint requires view\\_orders and includes isolated margin history for the selected account. Each active day and product has one row with realized PnL after trading fees, total fills, wins and losses. Fills with zero gross realized PnL count toward total fills and fees but do not count as wins or losses.\n\n**17th December 2026**\n\nAPI Update\n\n**Both affiliate challenge views now report qualifying\\_taker\\_volume\\_usd per participant.**\n\nEndpoints: `GET /affiliate-challenges/{challenge_id}/owner-leaderboard`, `GET /affiliate-challenges/{challenge_id}/owner-volume`.\n\nAll affiliate challenge standings and prize estimates now use personal taker volume for quantities held at least 60 seconds. This can change standings for past challenges. Only CIC requires \\$300,000 for payout eligibility. Raw maker and taker volumes and the owner-volume total are unchanged.\n\n**17th December 2026**\n\nNew Endpoint\n\n**Expose the balance snapshot timestamp in user positions.**\n\nEndpoints: `GET /user/positions`.\n\nThe optional balance.timestamp field contains the logical account balance snapshot time in Unix seconds with fractional seconds. It is omitted when no source timestamp is available. This is not an execution cutoff; positions and linked isolated balances may have different snapshot times.\n\n**17th December 2026**\n\nBreaking Change\n\n**Public leaderboard entries no longer expose equity.**\n\nEndpoints: `GET /public/leaderboard`.\n\nEach entry shows rank, account details, PnL and return.\n\n**Migration:** Display pnl and return\\_percent without requiring start\\_equity or end\\_equity.\n\n**15th December 2026**\n\nNew Endpoint\n\n**Affiliates can fetch participant trading volume separately from standings.**\n\nEndpoints: `GET /affiliate-challenges/{challenge_id}/owner-volume`, `GET /affiliate-challenges/{challenge_id}/owner-leaderboard`.\n\nThe new owner-volume endpoint returns maker, taker and total USD volume for each participant over complete UTC hours. It requires the same view\\_balance permission and challenge ownership as owner-leaderboard. Both routes exclude managed accounts and their isolated margin accounts. This also corrects leaderboard PnL, scores and volume-based prize estimates. Existing leaderboard response fields are unchanged.\n\n**13th December 2026**\n\nBreaking Change\n\n**Funded-account transfers require the full withdrawable balance and an available withdrawal allowance.**\n\nEndpoints: `POST /user/transfer`.\n\nEach funded-account transfer must use the full currently withdrawable balance and meet the existing configured minimum. Transfers and external withdrawals share a per-account withdrawal count limit. Each distinct registered withdrawal intent consumes one count, including failed or refunded withdrawals. Reprocessing the same intent does not consume another count.\n\n**Migration:** Transfer the full withdrawable balance. Once the account's withdrawal allowance is exhausted, further withdrawals are rejected.\n\n**13th December 2026**\n\nDocs Update\n\n**Clarify the withdrawable balance response and withdrawal validation.**\n\nEndpoints: `GET /user/withdrawable-balance`.\n\nThe response provides withdrawable\\_balance in USD before payout fees and as\\_of for the balance snapshot. The amount is rechecked when a withdrawal is submitted; a returned balance does not guarantee that a withdrawal will be accepted. Response fields and endpoint behavior are unchanged.\n\n**11th December 2026**\n\nFix\n\n**Account ownership lookup failures return 503.**\n\nEndpoints: `POST /user/transfer`.\n\nAccount ownership lookup failures return HTTP 503 instead of HTTP 500.\n\n**11th December 2026**\n\nAPI Update\n\n**Transfers enforce configured withdrawal minimums.**\n\nEndpoints: `POST /user/transfer`.\n\nApplicable transfers must meet the configured minimum percentage and the existing 1 USDC minimum.\n\n**9th December 2026**\n\nExchange Funded Accounts documentation\n\nAdded the [Exchange Funded Accounts rulebook](https://docs.qfex.com/qfex/funded-trading.md), covering account prices, 25× initial equity, lifetime loss limits, trading fees and hourly funding. The product terms specify a 5% initial-equity profit threshold for optional full-profit withdrawals, free payouts and unlimited withdrawals while the account remains open. External withdrawals from Exchange Funded Accounts are available only on Arbitrum and Solana.\n\n**8th December 2026**\n\nBreaking Change\n\n**Market history requests are limited to 10,000 time buckets by default.**\n\nEndpoints: `GET /funding/{symbol}`, `GET /open-interest/{symbol}`, `GET /taker-volume/{symbol}`.\n\nThe API counts the requested buckets at the selected interval and returns HTTP 400 when the request exceeds the limit.\n\n**Migration:** Use a larger interval or split your date range into shorter requests.\n\n**8th December 2026**\n\nAPI Update\n\n**Withdrawable balance uses buffered maintenance and initial margin limits.**\n\nEndpoints: `GET /user/withdrawable-balance`, `POST /user/transfer`.\n\nThe wallet limit is account equity excluding unrealized PnL, minus 110% of maintenance position margin. The equity limit is account equity minus 110% of initial margin, including isolated order funding committed by the main account. The closeout limit is account equity minus adverse closeout costs within the price bands, accounting for pending fills and trading fees. The withdrawable balance is the lowest of these three limits, with a minimum of zero. The same check applies to outbound transfers and isolated margin removal. Funded accounts use the same collateral checks and are also capped by their funded profit entitlement.\n\n**6th December 2026**\n\nBreaking Change\n\n**Funded account withdrawals now require a minimum amount.**\n\nEndpoints: `POST /user/transfer`.\n\nOutbound transfers from funded accounts must be at least 1% of the account's initial equity and at least 1 USDC. Existing profit and collateral limits still apply. Other accounts are unchanged.\n\n**Migration:** Submit funded account transfers for at least the larger of 1 USDC or 1% of initial equity, provided sufficient profit is withdrawable.\n\n**6th December 2026**\n\nFix\n\n**Enforce the requested leverage tier's position limit for open isolated positions.**\n\nEndpoints: `POST /user/leverage`.\n\nAn increase returns HTTP 400 if the open position's notional at the current mark price exceeds the requested tier's limit. Reduce the position or choose a tier that supports its current notional before retrying.\n\n**6th December 2026**\n\nFix\n\n**Reject malformed market symbols in leverage changes with HTTP 400.**\n\nEndpoints: `POST /user/leverage`.\n\nSupply the exact symbol shown in market reference data. Requests with noncanonical or unlisted symbols return HTTP 400.\n\n**6th December 2026**\n\nAPI Update\n\n**Unrealized gains can count toward your withdrawable balance.**\n\nEndpoints: `GET /user/withdrawable-balance`, `POST /user/transfer`.\n\nFor standard trading accounts, QFEX includes unrealized gains and losses in equity when calculating the withdrawal limit. It keeps the greater of position margin at the selected leverage and 10% of gross open position notional. For this calculation, position margin is the sum of each open position's absolute marked value divided by its leverage. The price-band stress check can reduce the limit further and protects collateral committed to open orders. The same check applies to withdrawals, outbound account transfers, and isolated margin removals. When the balances WebSocket channel has a published limit, it sends withdrawable\\_balance in USD before withdrawal fees.\n\n**4th December 2026**\n\nBreaking Change\n\n**Positions returns the available cached account data.**\n\nEndpoints: `GET /user/positions`.\n\nAvailable positions and balances are returned even when cached data is old or partial. A new subaccount with no cached data returns HTTP 200 with an empty positions array and a zero balance.\n\n**Migration:** Treat the positions array and balance as the data currently available in the cache. An empty array can also indicate a cache miss.\n\n**4th December 2026**\n\nFix\n\n**Correct default account labels.**\n\nFixed an issue where subaccounts could incorrectly be named main.\n\n**4th December 2026**\n\nBreaking Change\n\n**Positions returns HTTP 503 when account data is unavailable.**\n\nEndpoints: `GET /user/positions`.\n\nA successful response uses a current, complete snapshot for the selected account and its linked isolated accounts. A missing, incomplete, or stale snapshot returns HTTP 503 with an X-Request-Id header.\n\n**Migration:** On HTTP 503, retain the last successful result and retry with backoff. Treat an empty positions array in a successful response as confirmation that the account has no positions.\n\n**4th December 2026**\n\nDocs Update\n\n**Name the withdrawable balance response schema in OpenAPI.**\n\nEndpoints: `GET /user/withdrawable-balance`.\n\nThe response body now references the shared WithdrawableBalanceData schema. The JSON fields withdrawable\\_balance and as\\_of, their required status, and endpoint behavior are unchanged.\n\n**3rd December 2026**\n\nNew Endpoint\n\n**Publish funding schedules and open-interest limits on public endpoints.**\n\nEndpoints: `GET /funding-schedules`, `GET /refdata`.\n\nGET /funding-schedules gives the configured weekly funding schedule in local time and supports the optional ticker query parameter. GET /refdata includes open\\_interest\\_limits, with the participant concentration threshold and market cap in base-asset units. The market cap is omitted for uncapped instruments. Both endpoints are available without authentication.\n\n**2nd December 2026**\n\nMarket and limit order speed bump\n\nMarket orders now pass through the same 500 ms speed bump as non-ALO limit orders. The delay applies to new submissions and modifications. Among `MARKET`, `LIMIT` and `ALO` orders, only new and modified `ALO` (Add Liquidity Only / post-only) orders bypass it. Cancel and cancel-all requests continue to bypass the delay.\n\nNon-ALO limit orders remain subject to the delay even if they would rest without immediately trading. For `IOC` and `FOK` market/limit orders, execution is evaluated at the matching engine after the delay. These rules apply equally to displayed and private orders.\n\nSee [Speed bump implementation](https://docs.qfex.com/qfex/architecture.md#speed-bump-implementation), [Order types](https://docs.qfex.com/qfex/order-types.md), [Add order](https://docs.qfex.com/websocket/channels/trade/add_order.md#speed-bump) and [Modify order](https://docs.qfex.com/websocket/channels/trade/modify_order.md#speed-bump).\n\n**2nd December 2026**\n\nNew Endpoint\n\n**Account balances now include net\\_deposits.**\n\nEndpoints: `GET /user/positions`.\n\nnet\\_deposits sums deposits minus withdrawals across the logical account and its linked isolated accounts. The existing deposit field is unchanged.\n\n**26th November 2026**\n\nFix\n\n**Affiliate challenge standings include isolated margin accounts.**\n\nEndpoints: `GET /affiliate-challenges/{challenge_id}/owner-leaderboard`.\n\nCIC standings use qualifying perpetual futures taker volume for the score and prize pool. Opening and closing fills count for quantities held at least one minute, matched oldest first. Entrants need \\$300,000 of qualifying volume for a ranked payout estimate. The owner response's maker and taker split continues to report raw volume.\n\n**26th November 2026**\n\nBreaking Change\n\n**Wallet-only builder key issuance can require 2FA in QFEX.**\n\nEndpoints: `POST /builder/web3/api-key`.\n\nFor accounts with a verified second factor, wallet-only key creation or replacement can return HTTP 403 with a message to complete 2FA in QFEX.\n\n**Migration:** When the endpoint returns the 2FA requirement, direct the user to QFEX Developer Settings to verify 2FA and create an API key with the permissions the integration needs. For programmatic withdrawals, select Withdraw to approved crypto addresses. We recommend that builders migrate to QFEX OAuth for user-approved, revocable app access and short-lived access tokens that can be refreshed.\n\n**25th November 2026**\n\nNew Endpoint\n\n**Builders can read their attributed volume by user and inspect individual fills.**\n\nEndpoints: `GET /builder/user-volume`, `GET /builder/fills`.\n\nAuthenticate with a builder primary-account API key with view\\_balance. Both endpoints report recorded builder-owner attribution. Volume and fill notional are exact USD decimal strings, and pagination uses a fixed snapshot.\n\n**25th November 2026**\n\nAPI Update\n\n**Fetch balance and equity with API keys scoped to a single account.**\n\nEndpoints: `GET /user/subaccounts/balance`, `GET /user/subaccounts/equity`.\n\nBoth endpoints can now be called with an API key that has view\\_balance permission for only one account. Only that account's balance or equity is returned. API keys with access to all accounts and subaccount\\_ops permission continue to receive balances or equities for all accounts.\n\n**24th November 2026**\n\nAPI Update\n\n**Affiliate competition standings support global enrollment and host removals.**\n\nEndpoints: `GET /affiliate-challenges/owned`, `GET /affiliate-challenges/{challenge_id}/owner-leaderboard`.\n\nChallenge responses include is\\_global. Global competitions rank signed-in users who opt in. Referral-only competitions retain their direct-referral eligibility. Removed entrants are excluded from standings, prize pool calculations, and payouts.\n\n**23rd November 2026**\n\nFix\n\n**Return the withdrawable balance when an older balance snapshot is current.**\n\nEndpoints: `GET /user/withdrawable-balance`.\n\nThe endpoint can now calculate the amount from a current balance snapshot that does not include a precomputed withdrawable balance. Missing or stale snapshots still return HTTP 503.\n\n**23rd November 2026**\n\nAPI Update\n\n**Confirm leverage changes in Kafka before returning success.**\n\nEndpoints: `POST /user/leverage`.\n\nIf confirmation takes too long, the request returns HTTP 503 and the change may still complete. Check the current leverage before retrying. New exposure and isolated collateral removals for the position are blocked until confirmation.\n\n**23rd November 2026**\n\nNew Endpoint\n\n**Publish the endpoint for setting a symbol to cross or isolated margin.**\n\nEndpoints: `POST /user/margin-mode`.\n\nSend the symbol and margin\\_mode for the authenticated account. API keys require the execute\\_orders permission. Close the position and cancel open orders for the symbol before switching modes. Switching to cross margin also requires removing any isolated collateral for the symbol and a market that supports cross margin for your account.\n\n**23rd November 2026**\n\nNew Endpoint\n\n**Check the withdrawable balance of your primary account.**\n\nEndpoints: `GET /user/withdrawable-balance`.\n\nThe response includes the maximum withdrawal amount in USD and the balance snapshot timestamp in as\\_of. API keys require View Balance permission and primary account scope. If a current snapshot is unavailable, the endpoint returns HTTP 503 and clients can retry. Withdrawal submission checks the current balance again.\n\n**20th November 2026**\n\nAPI Update\n\n**Staff can disable affiliate trading challenges.**\n\nEndpoints: `GET /affiliate-challenges/owned`, `GET /affiliate-challenges/{challenge_id}/owner-leaderboard`.\n\nDisabled challenges are omitted from the owned challenges list and their leaderboard returns 404. Re-enabling a challenge restores access for eligible users and preserves the existing settings and enrollment.\n\n**18th November 2026**\n\nAPI Update\n\n**Multiple affiliates can share a trading challenge leaderboard.**\n\nEndpoints: `GET /affiliate-challenges/owned`, `GET /affiliate-challenges/{challenge_id}/owner-leaderboard`.\n\nEach configured affiliate can list the shared challenge and fetch its merged referral standings and prize pool. Responses include additional\\_affiliate\\_user\\_ids alongside the existing primary affiliate\\_user\\_id.\n\n**18th November 2026**\n\nNew Endpoint\n\n**Publish default-account leverage tiers, position notional caps and margin-mode availability through a dedicated public leverage endpoint.**\n\nEndpoints: `GET /leverage`.\n\nGET /leverage accepts an optional ticker filter and publishes only the configured default margin group's schedule. Each symbol includes risk\\_limits\\_available and margin\\_mode. When available, max\\_leverage, max\\_position\\_notional, max\\_position\\_notional\\_at\\_max\\_leverage, position\\_limit\\_currency, risk\\_limits\\_scope and leverage\\_tiers describe exact leverage-dependent limits. Position notionals are precise decimal strings in quote-currency units and include same-side open-order exposure. Unavailable or invalid margin data omits numeric risk fields. Custom groups and account overrides remain private. GET /refdata and its legacy default\\_max\\_leverage behavior are unchanged.\n\n**17th November 2026**\n\nNew Endpoint\n\n**Affiliates can retrieve their own challenge standings for website display.**\n\nEndpoints: `GET /affiliate-challenges/owned`, `GET /affiliate-challenges/{challenge_id}/owner-leaderboard`.\n\nAuthenticated affiliates can list their challenges and fetch each competition's configuration, prize pool, payout distribution, and participant standings. Each participant includes username, maker volume, taker volume, PnL, score, and projected payout. The routes require an HMAC API key with view\\_balance permission; the detail route rejects keys that do not belong to the challenge owner. Website publishers must protect their own viewer access.\n\n**1st November 2026**\n\nFix\n\n**Reference data now populates underlier\\_price and price\\_change\\_24h.**\n\nEndpoints: `GET /refdata`.\n\nunderlier\\_price returns the latest available underlier price. price\\_change\\_24h returns the rolling 24-hour percentage change in mark price using minute-resolution history, rounded to eight decimal places. Mark prices are refreshed at most once every 30 seconds. Missing or invalid prices and unavailable history remain empty strings, and reference metadata remains available if the price lookup fails.\n\n**1st November 2026**\n\nNew Endpoint\n\n**Public reference-market holiday calendar.**\n\nEndpoints: `GET /market-holidays`.\n\nReturns holidays from a generated snapshot of the Entimos Slack calendar for inclusive date ranges up to 366 days, with an optional market filter. Includes coverage windows and incomplete markets so missing schedules are explicit. These dates are not QFEX trading halts or instrument-specific session times.\n\n**1st November 2026**\n\nDocs Update\n\n**Link public market hours, holidays, and earnings and economic calendars.**\n\nEndpoints: `GET /refdata`, `GET /calendar`.\n\nClarify that symbol market hours are available in refdata without authentication and cross-link the public calendar endpoints in their operation descriptions.\n\n**30th October 2026**\n\nBreaking Change\n\n**Publish API version 2026-10-30 with source-free earnings metadata.**\n\nEndpoints: `GET /calendar`.\n\nThe latest API contract is now 2026-10-30. Calendar earnings metadata omits source, sources, source\\_name and source\\_url keys, including nested release-time attribution. Financial results, release timing and economic events are unchanged. The 2026-10-29 contract preserves its original response.\n\n**Migration:** Pin api\\_version=2026-10-29 to keep earnings attribution. Omitted api\\_version, latest and 2026-10-30 select the new response. Clients using earnings sources must pin the previous version or stop relying on those fields.\n\n**30th October 2026**\n\nNew Endpoint\n\n**Public earnings and economic calendar endpoint.**\n\nEndpoints: `GET /calendar`.\n\nReturns earnings and economic events for an inclusive from/to date range of up to 93 days without authentication. Economic events include the last successful sync timestamp and stale status. Missing financial results and release times remain null. Invalid ranges are rejected and upstream failures return 503. CloudFront caching is capped at five minutes and varies only by api\\_version, from and to query parameters, with hostname and CORS-origin separation.\n\n**29th October 2026**\n\nTrade WebSocket documentation correction\n\nCorrected the [Balances](https://docs.qfex.com/websocket/channels/trade/balance.md) and [Positions](https://docs.qfex.com/websocket/channels/trade/positions.md) references and Trade Playground schema: both channels have a 60-second periodic refresh plus event-driven updates.\n\nDocumented immediate cached snapshots on subscription and coalesced updates when placing or cancelling orders changes reserved margin. Clarified that subscribers receive `balance_response` and per-symbol `position_response` snapshots, and removed the obsolete v4 envelopes from the Trade schema. This corrects the documentation; it does not announce a protocol change.\n\n**29th October 2026**\n\nNew Endpoint\n\n**Select a dated REST API contract with the api\\_version query parameter.**\n\nOmitting api\\_version or using latest selects the latest contract. The first published contract is 2026-10-29. Unsupported, empty, or repeated versions return HTTP 400. Qfex-Api-Version reports the selected contract. OpenAPI exports accept the same selector, and documentation and schema links have stable dated metadata URLs.\n\n**27th October 2026**\n\nBreaking Change\n\n**Builder wallet messages accept a website domain and default to qfex.com.**\n\nEndpoints: `GET /builder/web3/message`.\n\nThe optional domain query parameter accepts non-QFEX hostnames and sets the message domain and HTTPS URI. If the domain is not provided  the default website uri in the message is [www.qfex.com](http://www.qfex.com). Browser access still requires the website origin in the API CORS configuration. Registration requires the generated URI in the Supabase Auth Redirect URLs allowlist.\n\n**Migration:** Pass domain=[www.qfex.com](http://www.qfex.com) to retain the previous message domain, or supply your website hostname without a scheme, path, port, or credentials.\n\n**23rd October 2026**\n\nPrivate-order API reference\n\nPrivate orders now use one optional JSON boolean, `dark`, defaulting to `false`. For `LIMIT GTC` and `ALO GTC`, `true` makes resting quantity private. For `LIMIT IOC`, `LIMIT FOK` and `MARKET IOC/FOK`, it selects only private passive liquidity. Private FOK fills completely or cancels without fills. There is no displayed-BBO comparison, quote requirement or displayed fallback.\n\nIndividual trade publication depends only on the passive order: displayed passives publish; private passives do not. A private GTC can produce public entry fills and private passive fills after resting. Funding, marks, candles, volume and authenticated execution records still include all activity.\n\nOrder responses and active-order queries return `dark: true` for private instructions and omit default `false`. Modifications preserve the flag. The earlier draft fields `visibility` and `liquidity_pool` are retired and ignored in add-order requests; migrate those requests to `dark`. Private-order entry must be enabled by the exchange before `dark: true` requests are accepted.\n\nSee [Private-order API](https://docs.qfex.com/api-reference/private-orders.md), [Add order](https://docs.qfex.com/websocket/channels/trade/add_order.md), [Order responses](https://docs.qfex.com/websocket/channels/trade/order.md#private-order-fields) and [Private flag](https://docs.qfex.com/api-reference/enums.md#darkflag).\n\n**23rd October 2026**\n\nNew Endpoint\n\n**Isolated positions now expose cash collateral separately from equity.**\n\nEndpoints: `GET /user/positions`.\n\nIsolated positions include isolated\\_collateral, which excludes unrealised PnL and includes settled fees, funding and realised PnL. Their existing margin field continues to report equity including unrealised PnL.\n\n**22nd October 2026**\n\nNew Endpoint\n\n**Symbol reference data now includes isolated\\_only.**\n\nEndpoints: `GET /refdata`.\n\nEach symbol returns an explicit boolean indicating whether it requires isolated margin. Flagged symbols require isolated route registration before trading. Existing cross exposure can still be cancelled or closed with reduce-only orders.\n\n**14th October 2026**\n\nMarket Data Update\n\n`market_stats` wildcard subscriptions (`symbols: [\"*\"]`) now receive all-symbol snapshots every 10 seconds. Named-symbol subscriptions continue to update once per second. An initial snapshot is sent on subscription when data is available.\n\nThe [Market Stats reference](https://docs.qfex.com/websocket/channels/mds/market_stats.md) and MDS Playground schema now document funding rates, rolling 24-hour traded quantity, and rolling 24-hour USD notional volume.\n\n**14th October 2026**\n\nAPI Update\n\n**Initial invitation qualification now uses lifetime personal trading volume.**\n\nEndpoints: `POST /user/invitation-codes/job`, `GET /user/referrals/notional-volume`.\n\nCreators receive their initial five invitations after reaching \\$100,000 of all-time personal trading volume, including subaccounts, rather than volume in the last 14 days. The qualification responses add self\\_lifetime\\_notional\\_volume; existing self\\_notional\\_volume remains the 14-day value. Referred volume does not count toward initial qualification. Existing grants and recurring invitation rules are unchanged.\n\n**13th October 2026**\n\nDocs Update\n\n**REST API release notes now follow production deployments.**\n\nPublic REST API changes now appear in the REST API changelog after the corresponding API revision is available in production. The reference is rebuilt from the production OpenAPI document with each tracked release.\n\n**13th October 2026**\n\nBreaking Change\n\n**Builder Web3 signed messages now link to the QFEX Client Agreement.**\n\nEndpoints: `GET /builder/web3/message`, `POST /builder/web3/api-key`.\n\nThe legal consent statement includes [https://docs.qfex.com/legal/client-agreement](https://docs.qfex.com/legal/client-agreement.md) beside the Client Agreement. Key issuance requires the updated statement, including this link.\n\n**Migration:** Request and sign a fresh message from GET /builder/web3/message. Submit that string unchanged to POST /builder/web3/api-key; messages without the agreement link are rejected.\n\n**13th October 2026**\n\nBreaking Change\n\n**Builder Web3 registration now includes legal consent and an Arbitrum withdrawal address.**\n\nEndpoints: `GET /builder/web3/message`, `POST /builder/web3/api-key`.\n\nThe signed message now authorizes a trading API key and includes acceptance of the QFEX Client Agreement, Privacy Policy, and Cookie Policy. Messages without this consent are rejected. Successful key issuance records the acceptance date and registers the verified wallet address on ARBITRUM\\_ONE without duplicating an existing address.\n\n**Migration:** Request a fresh message from GET /builder/web3/message and sign the returned string unchanged before submitting it to POST /builder/web3/api-key. Clients that construct messages themselves must include the updated consent statement.\n\n**9th September 2026**\n\nBreaking Change\n\n`modify_order` now requires the `reduce_only` field. It must match the order being modified, as a modify cannot change reduce-only.\n\nRequests that omit it are rejected with `InvalidJSONFormat`, and a value that does not match the resting order is rejected with `CANNOT_MODIFY_NO_SUCH_ORDER`.\n\nSee [here](https://docs.qfex.com/websocket/channels/trade/modify_order.md) for further details\n\n**7th September 2026**\n\nDocs Update\n\nAdded builder codes: create and view a code over REST, then attach it on the Trade WebSocket auth message as `params.builder_code`. Public balances expose credited share as `builder_rewards`.\n\nSee [here](https://docs.qfex.com/qfex/builder-code.md) and [here](https://docs.qfex.com/websocket/channels/trade/authenticate.md) for further details\n\n**17th February 2026**\n\nDocs Update\n\nAdded default\\_max\\_leverage field to refdata response.\n\nSee [here](https://docs.qfex.com/websocket/channels/mds/refdata.md) for further details\n\n**9th February 2026**\n\nDocs Update\n\nAdded funding scaling documentation. The final funding rate is now documented as scaled by `1/100`, and the funding stream reflects the post-scaling value.\n\nSee [here](https://docs.qfex.com/websocket/channels/mds/funding_rate.md), [here](https://docs.qfex.com/qfex/contract-specifications.md), and [here](https://docs.qfex.com/qfex/faq.md) for further details\n\n**26th January 2026**\n\nDocs Update\n\nAdded the `fills` channel and fill response payload documentation.\n\nSee [here](https://docs.qfex.com/websocket/channels/trade/fills.md) for further details\n\n**12th November 2025**\n\nDocs Update\n\nUpdated trades response to include `execution_type`.\n\nSee [here](https://docs.qfex.com/websocket/channels/mds/trades.md) for further details\n\n**12th November 2025**\n\nDocs Update\n\nUpdated order response to include trade\\_id. This is used for order responses with a status of FILLED, it provides the unique trade id of that fill.\n\nSee [here](https://docs.qfex.com/websocket/channels/trade/order.md) for further details\n\n**11th November 2025**\n\nDocs Update\n\nUpdated get\\_user\\_trades endpoint to support more filtering.\n\nSee [here](https://docs.qfex.com/websocket/channels/trade/get_user_trades.md) for further details\n\n**30th October 2025**\n\nDocs Update\n\nUpdated stop order response type. Type is now `STOP_LOSS` and `TAKE_PROFIT`. Stop orders are shown in the `orders` key in `get_orders_response`\n\nSee [here](https://docs.qfex.com/websocket/channels/trade/get_user_orders.md) and [here](https://docs.qfex.com/api-reference/enums.md) for further details\n\n**27th October 2025**\n\nDocs Update\n\nAdded documentation for stop orders.\n\nSee [here](https://docs.qfex.com/websocket/channels/trade/stop_add_order.md), [here](https://docs.qfex.com/websocket/channels/trade/stop_modify_order.md) and [here](https://docs.qfex.com/websocket/channels/trade/stop_cancel_order.md) for further details\n\n**17th October 2025**\n\nDocs Update\n\nAdded Close Position request.\n\nSee [here](https://docs.qfex.com/websocket/channels/trade/close_position.md) for further details\n\nThis is only intended for use in the frontend as a quick way to close a position.\n\n**15th October 2025**\n\nDocs Update\n\nAdded HMAC-SHA256 authentication requirements for the trade WebSocket, including refreshed client samples.\n\nSee [here](https://docs.qfex.com/websocket/channels/trade/authenticate.md) for further details\n\nDocumented the new cancel-on-disconnect channel with end-to-end examples for Python, Node.js, Go, and Java.\n\nSee [here](https://docs.qfex.com/websocket/channels/trade/cancel_on_disconnect.md) for further details\n\n**13th October 2025**\n\nv0.0.10\n\nYou must now include order type in a modify order\n\nSee [here](https://docs.qfex.com/websocket/channels/trade/modify_order.md) for further details.\n\n**25th September 2025**\n\nv0.0.10\n\nYou must now subscribe to order responses.\n\nSee [here](https://docs.qfex.com/websocket/channels/trade/order.md) for further details.",
      "url": "https://docs.qfex.com/websocket/changelog.md"
     }
    },
@@ -24195,6 +24189,30 @@
      "title": "공식 문서 '변경 기록' 문구 변경",
      "ts": 1797545312,
      "venue": "qfex"
+    },
+    {
+     "detail": "18th December 2026",
+     "family": "S2",
+     "grade": "WATCH",
+     "id": "6c09e7f46a19",
+     "ref": {
+      "added": [
+       "**18th December 2026**",
+       "Breaking Change",
+       "**QFEX will decommission all endpoints on `http.qfex.com` at 00:00 UTC on Sunday, 20 December 2026.**",
+       "Migrate affected requests to `https://api.qfex.com` before the cutoff. For `GET /refdata`, change only the hostname. For `POST /candles`, send one `GET /candles/{symbol}` request per symbol with the `resolution`, `fromISO`, and `toISO` query parameters.",
+       "Check the [REST API reference](https://api.qfex.com/docs) for supported endpoints and response formats."
+      ],
+      "name": "변경 기록",
+      "removed": 0,
+      "url": "https://docs.qfex.com/websocket/changelog.md"
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "doc_change",
+     "title": "공식 문서 '변경 기록' 문구 변경",
+     "ts": 1797597539,
+     "venue": "qfex"
     }
    ],
    "frontend": null,
@@ -25080,14 +25098,6 @@
     ],
     "qfex-fdv-above-200m-one-day-after-launch": [
      [
-      1796386115,
-      45.5
-     ],
-     [
-      1796387926,
-      46.0
-     ],
-     [
       1796401478,
       43.5
      ],
@@ -25658,6 +25668,10 @@
      [
       1797593937,
       46.0
+     ],
+     [
+      1797597539,
+      46.5
      ]
     ],
     "qfex-fdv-above-300m-one-day-after-launch": [
@@ -26578,10 +26592,6 @@
     ],
     "qfex-fdv-above-50m-one-day-after-launch": [
      [
-      1796695721,
-      64.5
-     ],
-     [
       1796697515,
       65.0
      ],
@@ -27376,13 +27386,13 @@
      [
       1797590317,
       71.0
+     ],
+     [
+      1797597539,
+      71.5
      ]
     ],
     "qfex-fdv-above-80m-one-day-after-launch": [
-     [
-      1796401478,
-      59.0
-     ],
      [
       1796419866,
       53.0
@@ -28178,6 +28188,10 @@
      [
       1797595715,
       69.5
+     ],
+     [
+      1797597539,
+      72.5
      ]
     ],
     "will-qfex-launch-a-token-by-december-31-2026": [
@@ -28419,14 +28433,6 @@
      ]
     ],
     "will-qfex-launch-a-token-by-december-31-2027": [
-     [
-      1796386115,
-      50.0
-     ],
-     [
-      1796387926,
-      52.0
-     ],
      [
       1796401478,
       51.0
@@ -29214,6 +29220,10 @@
      [
       1797595715,
       67.0
+     ],
+     [
+      1797597539,
+      68.0
      ]
     ],
     "will-qfex-launch-a-token-by-june-30-2027": [
@@ -29924,17 +29934,13 @@
      [
       1797595715,
       14.5
+     ],
+     [
+      1797597539,
+      14.0
      ]
     ],
     "will-qfex-launch-a-token-by-march-31-2027": [
-     [
-      1796386115,
-      12.8
-     ],
-     [
-      1796387926,
-      12.6
-     ],
      [
       1796419866,
       14.0
@@ -30445,10 +30451,6 @@
      ]
     ],
     "will-qfex-launch-a-token-by-september-30-2027": [
-     [
-      1796463506,
-      32.5
-     ],
      [
       1796465312,
       33.5
@@ -31244,6 +31246,10 @@
      [
       1797595715,
       26.5
+     ],
+     [
+      1797597539,
+      28.0
      ]
     ]
    },
@@ -31431,29 +31437,29 @@
    },
    "status": {
     "docs": {
-     "at": 1797595715,
+     "at": 1797597539,
      "note": "3/3 페이지",
      "ok": true
     },
     "feed": {
-     "at": 1797595715,
+     "at": 1797597539,
      "note": "18건",
      "ok": true
     },
     "news": {
-     "at": 1797595715,
+     "at": 1797597539,
      "note": "22건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797595715,
+     "at": 1797597539,
      "note": "열린 시장 11개",
      "ok": true
     },
     "x:QFEX": {
-     "at": 1797595715,
-     "note": "12건",
-     "ok": true
+     "at": 1797597539,
+     "err": "X 수집 실패: https://xcancel.com/QFEX/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/QFEX/statuses → HTTP 404",
+     "ok": false
     }
    }
   },
@@ -32510,14 +32516,6 @@
     ],
     "will-risex-launch-a-token-by-june-30-2027-20260708174012705": [
      [
-      1796386115,
-      39.0
-     ],
-     [
-      1796387926,
-      40.0
-     ],
-     [
       1796419866,
       40.0
      ],
@@ -33104,6 +33102,10 @@
      [
       1797595715,
       38.5
+     ],
+     [
+      1797597539,
+      39.5
      ]
     ]
    },
@@ -33324,24 +33326,24 @@
    },
    "status": {
     "docs": {
-     "at": 1797595715,
+     "at": 1797597539,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797595715,
+     "at": 1797597539,
      "note": "24건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797595715,
+     "at": 1797597539,
      "note": "열린 시장 3개",
      "ok": true
     },
     "x:risextrade": {
-     "at": 1797595715,
-     "note": "15건",
-     "ok": true
+     "at": 1797597539,
+     "err": "X 수집 실패: https://xcancel.com/risextrade/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/risextrade/statuses → HTTP 404",
+     "ok": false
     }
    }
   },
@@ -34841,19 +34843,19 @@
    },
    "status": {
     "docs": {
-     "at": 1797595715,
+     "at": 1797597539,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797595715,
+     "at": 1797597539,
      "note": "6건",
      "ok": true
     },
     "x:TitanExchange_": {
-     "at": 1797595715,
-     "note": "5건",
-     "ok": true
+     "at": 1797597539,
+     "err": "X 수집 실패: https://xcancel.com/TitanExchange_/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/TitanExchange_/statuses → HTTP 404",
+     "ok": false
     }
    }
   },
@@ -34864,7 +34866,7 @@
    "api_watch": {
     "pages": {
      "https://docs.txflow.com/api/exchange.md": {
-      "at": 1797595715,
+      "at": 1797597539,
       "state": "closed"
      }
     },
@@ -35267,29 +35269,29 @@
    },
    "status": {
     "api_watch": {
-     "at": 1797595715,
+     "at": 1797597539,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1797595715,
+     "at": 1797597539,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797595715,
+     "at": 1797597539,
      "note": "15건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797595715,
+     "at": 1797597539,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:TxFlow_L1": {
-     "at": 1797595715,
-     "note": "4건",
-     "ok": true
+     "at": 1797597539,
+     "err": "X 수집 실패: https://xcancel.com/TxFlow_L1/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/TxFlow_L1/statuses → HTTP 404",
+     "ok": false
     }
    }
   },
@@ -35300,11 +35302,11 @@
    "api_watch": {
     "pages": {
      "https://docs.variational.io/technical-documentation/api.md": {
-      "at": 1797595715,
+      "at": 1797597539,
       "state": "closed"
      },
      "https://help.variational.io/en/articles/14766804-variational-api-access": {
-      "at": 1797595715,
+      "at": 1797597539,
       "state": "closed"
      }
     },
@@ -36058,14 +36060,6 @@
    "odds": {
     "variational-fdv-above-100m-one-day-after-launch-519": [
      [
-      1796386115,
-      97.6
-     ],
-     [
-      1796387926,
-      97.2
-     ],
-     [
       1796401478,
       97.9
      ],
@@ -36812,14 +36806,6 @@
     ],
     "variational-fdv-above-1b-one-day-after-launch-636-229-681": [
      [
-      1796386115,
-      48.0
-     ],
-     [
-      1796387926,
-      48.5
-     ],
-     [
       1796419866,
       47.0
      ],
@@ -37149,10 +37135,6 @@
      ]
     ],
     "variational-fdv-above-1pt5b-one-day-after-launch": [
-     [
-      1796387926,
-      25.5
-     ],
      [
       1796401478,
       22.0
@@ -37575,14 +37557,6 @@
      ]
     ],
     "variational-fdv-above-200m-one-day-after-launch-918": [
-     [
-      1796386115,
-      97.3
-     ],
-     [
-      1796387926,
-      97.1
-     ],
      [
       1796401478,
       97.3
@@ -38069,14 +38043,6 @@
      ]
     ],
     "variational-fdv-above-2b-one-day-after-launch-713-376-681": [
-     [
-      1796386115,
-      11.0
-     ],
-     [
-      1796387926,
-      10.9
-     ],
      [
       1796401478,
       10.8
@@ -38620,13 +38586,13 @@
      [
       1797595715,
       6.3
+     ],
+     [
+      1797597539,
+      6.6
      ]
     ],
     "variational-fdv-above-300m-one-day-after-launch-777-637": [
-     [
-      1796387926,
-      95.6
-     ],
      [
       1796401478,
       96.1
@@ -39037,10 +39003,6 @@
      ]
     ],
     "variational-fdv-above-3b-one-day-after-launch-846-887-175": [
-     [
-      1796387926,
-      6.2
-     ],
      [
       1796401478,
       4.6
@@ -39456,13 +39418,13 @@
      [
       1797595715,
       2.8
+     ],
+     [
+      1797597539,
+      2.9
      ]
     ],
     "variational-fdv-above-4b-one-day-after-launch-174-657-695": [
-     [
-      1796387926,
-      2.9
-     ],
      [
       1796401478,
       2.7
@@ -39694,17 +39656,13 @@
      [
       1797575929,
       1.8
+     ],
+     [
+      1797597539,
+      1.8
      ]
     ],
     "variational-fdv-above-500m-one-day-after-launch-547-272": [
-     [
-      1796386115,
-      89.5
-     ],
-     [
-      1796387926,
-      90.0
-     ],
      [
       1796419866,
       90.0
@@ -40142,17 +40100,13 @@
      [
       1797575929,
       1.1
+     ],
+     [
+      1797597539,
+      1.1
      ]
     ],
     "variational-fdv-above-800m-one-day-after-launch-842-835-884": [
-     [
-      1796386115,
-      71.5
-     ],
-     [
-      1796387926,
-      74.0
-     ],
      [
       1796401478,
       71.0
@@ -40527,10 +40481,6 @@
      ]
     ],
     "will-variational-launch-a-token-by-december-31-2026-577-621": [
-     [
-      1796803712,
-      82.0
-     ],
      [
       1796805504,
       81.9
@@ -41326,6 +41276,10 @@
      [
       1797595715,
       49.6
+     ],
+     [
+      1797597539,
+      50.2
      ]
     ]
    },
@@ -41648,34 +41602,34 @@
    },
    "status": {
     "api_watch": {
-     "at": 1797595715,
+     "at": 1797597539,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1797595715,
+     "at": 1797597539,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797595715,
-     "note": "22건",
+     "at": 1797597539,
+     "note": "23건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797595715,
+     "at": 1797597539,
      "note": "열린 시장 12개",
      "ok": true
     },
     "telegram": {
-     "at": 1797595715,
+     "at": 1797597539,
      "note": "20건",
      "ok": true
     },
     "x:variational_io": {
-     "at": 1797595715,
-     "note": "12건",
-     "ok": true
+     "at": 1797597539,
+     "err": "X 수집 실패: https://xcancel.com/variational_io/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/variational_io/statuses → HTTP 404",
+     "ok": false
     }
    }
   }
