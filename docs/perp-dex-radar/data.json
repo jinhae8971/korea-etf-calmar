@@ -1,7 +1,32 @@
 {
- "generated_at": 1797597539,
+ "generated_at": 1797601706,
  "name": "퍼프덱스 레이더",
  "recent_all": [
+  {
+   "detail": "18th December 2026",
+   "family": "S2",
+   "grade": "WATCH",
+   "id": "3815f81473f0",
+   "ref": {
+    "added": [
+     "**18th December 2026**",
+     "New Endpoint",
+     "**Added 8-hour and 12-hour chart intervals.**",
+     "Endpoints: `GET /candles/{symbol}`, `GET /underlier/{symbol}`, `GET /symbol-long-short/{symbol}`.",
+     "Request 8HOURS or 12HOURS as the candle resolution, or 8h or 12h as the underlier and long/short interval. Eight-hour windows start at 00:00, 08:00 and 16:00 UTC. Twelve-hour windows start at 00:00 and 12:00 UTC."
+    ],
+    "name": "변경 기록",
+    "removed": 0,
+    "url": "https://docs.qfex.com/websocket/changelog.md"
+   },
+   "refute": "",
+   "refuted": false,
+   "signal": "doc_change",
+   "title": "공식 문서 '변경 기록' 문구 변경",
+   "ts": 1797601706,
+   "venue": "qfex",
+   "venue_name": "QFEX"
+  },
   {
    "detail": "18th December 2026",
    "family": "S2",
@@ -5125,28 +5150,6 @@
    "ts": 1795955733,
    "venue": "extended",
    "venue_name": "Extended"
-  },
-  {
-   "detail": "https://x.com/extendedapp/status/2127017123658477897",
-   "family": "S2",
-   "grade": "WATCH",
-   "id": "1ff7224c1741",
-   "ref": {
-    "label": "공식 X",
-    "text": "XTEN Distribution Update The initial XTEN distribution is complete. If you signed the T&Cs before the cutoff and passed all checks, your XTEN has been credited to your Extended account. If you haven’t signed yet, XTEN will be credited daily on a rolling basis once you sign. Staking is live. Stake your XTEN in the Extended app. Your League tier applies the moment you stake. Rewards are credited onc.",
-    "url": "https://x.com/extendedapp/status/2127017123658477897",
-    "words": [
-     "Distribution",
-     "Rewards"
-    ]
-   },
-   "refute": "",
-   "refuted": false,
-   "signal": "x_post",
-   "title": "Extended 공식 X: XTEN Distribution Update The initial XTEN distribution is complete. If you signed the T&Cs before the cutoff and passed ",
-   "ts": 1795955375,
-   "venue": "extended",
-   "venue_name": "Extended"
   }
  ],
  "runs": [
@@ -5281,6 +5284,10 @@
   [
    1797597539,
    "d"
+  ],
+  [
+   1797601706,
+   "s"
   ]
  ],
  "venues": [
@@ -5317,39 +5324,39 @@
    "site": "https://app.arcus.xyz/rewards",
    "sources": {
     "api": {
-     "at": 1797597539,
+     "at": 1797601706,
      "note": "항목 19개",
      "ok": true
     },
     "blog": {
-     "at": 1797597539,
+     "at": 1797601706,
      "note": "32건",
      "ok": true
     },
     "docs": {
-     "at": 1797597539,
+     "at": 1797601706,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797597539,
+     "at": 1797601706,
      "note": "33건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797597539,
+     "at": 1797601706,
      "note": "열린 시장 0개",
      "ok": true
     },
     "telegram": {
-     "at": 1797597539,
+     "at": 1797601706,
      "note": "20건",
      "ok": true
     },
     "x:arcus_xyz": {
-     "at": 1797597539,
-     "err": "X 수집 실패: https://xcancel.com/arcus_xyz/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/arcus_xyz/statuses → HTTP 404",
-     "ok": false
+     "at": 1797601706,
+     "note": "11건",
+     "ok": true
     }
    },
    "sources_all": 4,
@@ -5816,11 +5823,6 @@
    ],
    "id": "lighter-rh",
    "lb_hist": [
-    [
-     1796521105,
-     374977.487,
-     102232.08
-    ],
     [
      1796522909,
      374984.56,
@@ -7815,6 +7817,11 @@
      1797597539,
      395628.86,
      112424.88
+    ],
+    [
+     1797601706,
+     395652.303,
+     112434.5
     ]
    ],
    "level": "ALERT",
@@ -9585,62 +9592,66 @@
     [
      1797597539,
      539659.87
+    ],
+    [
+     1797601706,
+     539659.87
     ]
    ],
    "site": "https://robinhoodchain.lighter.xyz",
    "sources": {
     "ann": {
-     "at": 1797597539,
+     "at": 1797601706,
      "note": "22건",
      "ok": true
     },
     "board": {
-     "at": 1797597539,
-     "note": "상위 10명 합계 395,629",
+     "at": 1797601706,
+     "note": "상위 10명 합계 395,652",
      "ok": true
     },
     "docs": {
-     "at": 1797597539,
+     "at": 1797601706,
      "note": "4/4 페이지",
      "ok": true
     },
     "eth_transfers": {
-     "at": 1797597539,
-     "note": "151블록 · 대량 0건",
+     "at": 1797601706,
+     "note": "344블록 · 대량 0건",
      "ok": true
     },
     "frontend": {
-     "at": 1797597539,
+     "at": 1797601706,
      "note": "모듈 182 · API 160",
      "ok": true
     },
     "news": {
-     "at": 1797597539,
-     "note": "142건",
+     "at": 1797601706,
+     "note": "139건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797597539,
+     "at": 1797601706,
      "note": "열린 시장 0개",
      "ok": true
     },
     "rh_supply": {
-     "at": 1797597539,
+     "at": 1797601706,
      "note": "539,660 LIT",
      "ok": true
     },
     "rh_transfers": {
-     "at": 1797597539,
+     "at": 1797601706,
      "note": "대량 0건",
      "ok": true
     },
     "x:Lighter_xyz": {
-     "at": 1797597539,
-     "err": "X 수집 실패: https://xcancel.com/Lighter_xyz/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/Lighter_xyz/statuses → HTTP 404",
-     "ok": false
+     "at": 1797601706,
+     "note": "8건",
+     "ok": true
     },
     "x:vnovakovski": {
-     "at": 1797597539,
+     "at": 1797601706,
      "note": "20건",
      "ok": true
     }
@@ -9653,6 +9664,30 @@
   {
    "api_watch": null,
    "events": [
+    {
+     "detail": "18th December 2026",
+     "family": "S2",
+     "grade": "WATCH",
+     "id": "3815f81473f0",
+     "ref": {
+      "added": [
+       "**18th December 2026**",
+       "New Endpoint",
+       "**Added 8-hour and 12-hour chart intervals.**",
+       "Endpoints: `GET /candles/{symbol}`, `GET /underlier/{symbol}`, `GET /symbol-long-short/{symbol}`.",
+       "Request 8HOURS or 12HOURS as the candle resolution, or 8h or 12h as the underlier and long/short interval. Eight-hour windows start at 00:00, 08:00 and 16:00 UTC. Twelve-hour windows start at 00:00 and 12:00 UTC."
+      ],
+      "name": "변경 기록",
+      "removed": 0,
+      "url": "https://docs.qfex.com/websocket/changelog.md"
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "doc_change",
+     "title": "공식 문서 '변경 기록' 문구 변경",
+     "ts": 1797601706,
+     "venue": "qfex"
+    },
     {
      "detail": "18th December 2026",
      "family": "S2",
@@ -9885,34 +9920,34 @@
    "level": "WATCH",
    "links": {},
    "name": "QFEX",
-   "odds": "토큰 출시 확률 12/31까지 1% · 27년 3/31까지 2% · 27년 6/30까지 14%",
+   "odds": "토큰 출시 확률 12/31까지 1% · 27년 3/31까지 2% · 27년 6/30까지 16%",
    "rh_supply_hist": null,
    "site": "https://www.qfex.com",
    "sources": {
     "docs": {
-     "at": 1797597539,
+     "at": 1797601706,
      "note": "3/3 페이지",
      "ok": true
     },
     "feed": {
-     "at": 1797597539,
+     "at": 1797601706,
      "note": "18건",
      "ok": true
     },
     "news": {
-     "at": 1797597539,
-     "note": "22건",
+     "at": 1797601706,
+     "note": "21건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797597539,
+     "at": 1797601706,
      "note": "열린 시장 11개",
      "ok": true
     },
     "x:QFEX": {
-     "at": 1797597539,
-     "err": "X 수집 실패: https://xcancel.com/QFEX/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/QFEX/statuses → HTTP 404",
-     "ok": false
+     "at": 1797601706,
+     "note": "12건",
+     "ok": true
     }
    },
    "sources_all": 2,
@@ -10193,28 +10228,28 @@
    "site": "https://app.extended.exchange",
    "sources": {
     "docs": {
-     "at": 1797597539,
+     "at": 1797601706,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797597539,
-     "note": "55건",
+     "at": 1797601706,
+     "note": "54건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797597539,
+     "at": 1797601706,
      "note": "열린 시장 6개",
      "ok": true
     },
     "telegram": {
-     "at": 1797597539,
+     "at": 1797601706,
      "note": "20건",
      "ok": true
     },
     "x:extendedapp": {
-     "at": 1797597539,
-     "note": "21건",
+     "at": 1797601706,
+     "note": "14건",
      "ok": true
     }
    },
@@ -10322,34 +10357,34 @@
    "site": "https://omni.variational.io",
    "sources": {
     "api_watch": {
-     "at": 1797597539,
+     "at": 1797601706,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1797597539,
+     "at": 1797601706,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797597539,
-     "note": "23건",
+     "at": 1797601706,
+     "note": "22건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797597539,
+     "at": 1797601706,
      "note": "열린 시장 12개",
      "ok": true
     },
     "telegram": {
-     "at": 1797597539,
+     "at": 1797601706,
      "note": "20건",
      "ok": true
     },
     "x:variational_io": {
-     "at": 1797597539,
-     "err": "X 수집 실패: https://xcancel.com/variational_io/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/variational_io/statuses → HTTP 404",
-     "ok": false
+     "at": 1797601706,
+     "note": "12건",
+     "ok": true
     }
    },
    "sources_all": 2,
@@ -10444,29 +10479,29 @@
    "site": "https://app.pacifica.fi",
    "sources": {
     "ann": {
-     "at": 1797597539,
+     "at": 1797601706,
      "note": "4건",
      "ok": true
     },
     "docs": {
-     "at": 1797597539,
+     "at": 1797601706,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797597539,
-     "note": "23건",
+     "at": 1797601706,
+     "note": "24건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797597539,
+     "at": 1797601706,
      "note": "열린 시장 13개",
      "ok": true
     },
     "x:pacifica_fi": {
-     "at": 1797597539,
-     "err": "X 수집 실패: https://xcancel.com/pacifica_fi/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/pacifica_fi/statuses → HTTP 404",
-     "ok": false
+     "at": 1797601706,
+     "note": "19건",
+     "ok": true
     }
    },
    "sources_all": 2,
@@ -10488,29 +10523,29 @@
    "site": "https://app.txflow.com",
    "sources": {
     "api_watch": {
-     "at": 1797597539,
+     "at": 1797601706,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1797597539,
+     "at": 1797601706,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797597539,
+     "at": 1797601706,
      "note": "15건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797597539,
+     "at": 1797601706,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:TxFlow_L1": {
-     "at": 1797597539,
-     "err": "X 수집 실패: https://xcancel.com/TxFlow_L1/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/TxFlow_L1/statuses → HTTP 404",
-     "ok": false
+     "at": 1797601706,
+     "note": "4건",
+     "ok": true
     }
    },
    "sources_all": 1,
@@ -10532,24 +10567,24 @@
    "site": "https://www.hello.trade",
    "sources": {
     "docs": {
-     "at": 1797597539,
+     "at": 1797601706,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797597539,
-     "note": "7건",
+     "at": 1797601706,
+     "note": "6건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797597539,
+     "at": 1797601706,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:hellotradeapp": {
-     "at": 1797597539,
-     "err": "X 수집 실패: https://xcancel.com/hellotradeapp/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/hellotradeapp/statuses → HTTP 500",
-     "ok": false
+     "at": 1797601706,
+     "note": "12건",
+     "ok": true
     }
    },
    "sources_all": 1,
@@ -10571,19 +10606,19 @@
    "site": "https://titanx.cc",
    "sources": {
     "docs": {
-     "at": 1797597539,
+     "at": 1797601706,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797597539,
+     "at": 1797601706,
      "note": "6건",
      "ok": true
     },
     "x:TitanExchange_": {
-     "at": 1797597539,
-     "err": "X 수집 실패: https://xcancel.com/TitanExchange_/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/TitanExchange_/statuses → HTTP 404",
-     "ok": false
+     "at": 1797601706,
+     "note": "5건",
+     "ok": true
     }
    },
    "sources_all": 1,
@@ -10633,29 +10668,29 @@
    "level": "WATCH",
    "links": {},
    "name": "RISEx",
-   "odds": "토큰 출시 확률 12/31까지 2% · 27년 6/30까지 40% · 27년 12/31까지 65%",
+   "odds": "토큰 출시 확률 12/31까지 2% · 27년 6/30까지 38% · 27년 12/31까지 65%",
    "rh_supply_hist": null,
    "site": "https://www.rise.trade",
    "sources": {
     "docs": {
-     "at": 1797597539,
+     "at": 1797601706,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797597539,
+     "at": 1797601706,
      "note": "24건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797597539,
+     "at": 1797601706,
      "note": "열린 시장 3개",
      "ok": true
     },
     "x:risextrade": {
-     "at": 1797597539,
-     "err": "X 수집 실패: https://xcancel.com/risextrade/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/risextrade/statuses → HTTP 404",
-     "ok": false
+     "at": 1797601706,
+     "note": "15건",
+     "ok": true
     }
    },
    "sources_all": 1,
