@@ -4604,6 +4604,32 @@
     "what": "평가 실패를 분석해 역량 트리를 세분화하고 약점을 겨냥한 툴 사용 궤적을 실행 환경 없이 LLM 월드 시뮬레이터로 합성하는 EvoSynth"
    },
    "topic": "tools"
+  },
+  {
+   "date": "2026-12-20",
+   "item": {
+    "extra": {
+     "repo": "modelcontextprotocol/python-sdk"
+    },
+    "facts": [
+     "12/19"
+    ],
+    "id": "gh-rel:modelcontextprotocol/python-sdk@v2.4.0",
+    "kind": "release",
+    "score": 0,
+    "title": "modelcontextprotocol/python-sdk v2.4.0",
+    "topic": "tools",
+    "url": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0",
+    "when": "2026-12-18T23:33:21+00:00"
+   },
+   "s": {
+    "diff": "OAuth는 CLI·데스크톱·다중 사용자 웹앱·서비스·기존 토큰 방식과 토큰 저장·갱신·scope 상향을 지원하고, 미들웨어로 나가는 툴 호출을 검사·수정·거부",
+    "for_us": "MIT라 사내 MCP 게이트웨이의 사용자별 인증·툴 호출 감사·차단을 SDK 기본 기능으로 구현 가능, 미들웨어·Skills는 잠정 API라 버전 고정 필요",
+    "importance": 4,
+    "perf": "공개 벤치 수치 없음",
+    "what": "MCP 공식 Python SDK v2.4.0: OAuth 클라이언트 내장, Agent Skills·확장점·미들웨어(잠정) 추가, Python 3.10 지원 중단"
+   },
+   "topic": "tools"
   }
  ],
  "version": 1
