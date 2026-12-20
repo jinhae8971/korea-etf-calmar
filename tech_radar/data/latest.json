@@ -1,38 +1,29 @@
 {
- "as_of_kst": "2026-12-20 08:01",
- "brief": {
-  "swarm": {
-   "dropped": [
-    [
-     "gh-rel:crewAIInc/crewAI@1.15.54",
-     "기본 설치 임포트 수정"
-    ]
-   ],
-   "kept": [],
-   "pending": []
+ "as_of_kst": "2026-12-21 07:42",
+ "candidates": 358,
+ "inbox": {},
+ "mode": "normal",
+ "stage": "collect",
+ "status": {
+  "arxiv": {
+   "errors": [],
+   "fail": 0,
+   "ok": 7
   },
-  "tools": {
-   "dropped": [],
-   "kept": [
-    [
-     "gh-rel:modelcontextprotocol/python-sdk@v2.4.0",
-     4
-    ]
-   ],
-   "pending": []
+  "github": {
+   "errors": [],
+   "fail": 0,
+   "ok": 36
+  },
+  "hf": {
+   "errors": [],
+   "fail": 0,
+   "ok": 83
+  },
+  "papers": {
+   "errors": [],
+   "fail": 0,
+   "ok": 0
   }
- },
- "briefs_by": "claude-scheduled",
- "inbox_date": "2026-12-20",
- "messages": [
-  "<b>연구개발·사무 특화 툴 신기술</b> · 12/20(일)\n후보 1건 중 1건 선별\n기준표: BFCL 1위 Claude-Opus-4-5-20251101 (FC) Overall Acc 77.47% (04/12 갱신)\n\n<b>1. python-sdk v2.4.0</b> · 발표 12/19\n무엇 — MCP 공식 Python SDK v2.4.0: OAuth 클라이언트 내장, Agent Skills·확장점·미들웨어(잠정) 추가, Python 3.10 지원 중단\n성능 변화 — 공개 벤치 수치 없음\n핵심 변경 — OAuth는 CLI·데스크톱·다중 사용자 웹앱·서비스·기존 토큰 방식과 토큰 저장·갱신·scope 상향을 지원하고, 미들웨어로 나가는 툴 호출을 검사·수정·거부\n우리 과제 — MIT라 사내 MCP 게이트웨이의 사용자별 인증·툴 호출 감사·차단을 SDK 기본 기능으로 구현 가능, 미들웨어·Skills는 잠정 API라 버전 고정 필요\n<a href=\"https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0\">릴리스 노트</a>"
- ],
- "sent": [
-  {
-   "at_kst": "08:01:05",
-   "message_id": 64,
-   "topic": "tools"
-  }
- ],
- "stage": "send"
+ }
 }

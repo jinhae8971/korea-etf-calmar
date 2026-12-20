@@ -1,74 +1,9 @@
 {
  "bootstrap_seen": [],
- "date": "2026-12-20",
+ "date": "2026-12-21",
  "first": false,
- "made_at_kst": "2026-12-20 07:42",
+ "made_at_kst": "2026-12-21 07:42",
  "mode": "normal",
  "note": "",
- "topics": [
-  {
-   "covered": [],
-   "focus": "스웜 에이전트 오케스트레이션 — 여러 전문 에이전트(특화 LLM·VLM·툴 에이전트)를 감독자·스웜·핸드오프 구조로 묶어 큰 업무를 나눠 처리하는 Agent 실행기법을 확보해 사내 에이전트 플랫폼에 적용한다. 중요: 단일 에이전트 대비 태스크 성공률(%p)·태스크당 비용(토큰·호출 수)·지연, 툴 콜링 성공률, 에이전트 수 확장성과 조정 비용, 실패 모드(루프·역할 이탈·오류 전파)와 복구, 상태·메모리 공유, 관측성(트레이싱), MCP·A2A 프로토콜 호환, 오픈소스 라이선스·자체 호스팅과 vLLM 사내 모델 연동. 공식 기준표가 없으니 perf 는 원문이 비교한 단일 에이전트·기존 멀티에이전트 프레임워크 중 가장 강한 상대와의 수치로 쓴다.",
-   "id": "swarm",
-   "items": [
-    {
-     "evidence": "[릴리스 노트]\n## What's Changed\n### Bug Fixes\n- Fix import of crewai and crewai-tools on a default install\n### Documentation\n- Update snapshot and changelog for v1.15.53\n## Contributors\n@Vidit-Ostwal, @joaomdmoura\n[저장소 라이선스] MIT",
-     "header": "종류: 릴리스 | 이름: crewAIInc/crewAI 1.15.54 | 정보: 12/19 | 링크: https://github.com/crewAIInc/crewAI/releases/tag/1.15.54",
-     "item": {
-      "extra": {
-       "repo": "crewAIInc/crewAI"
-      },
-      "facts": [
-       "12/19"
-      ],
-      "id": "gh-rel:crewAIInc/crewAI@1.15.54",
-      "kind": "release",
-      "score": 0,
-      "title": "crewAIInc/crewAI 1.15.54",
-      "topic": "swarm",
-      "url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.54",
-      "when": "2026-12-19T01:12:48+00:00"
-     },
-     "reference": ""
-    }
-   ],
-   "n_candidates": 1,
-   "over_cap": [],
-   "reference_headline": "",
-   "rules": "너는 매일 아침 스웜 에이전트 오케스트레이션 신기술 소식을 골라 정리하는 기술 레이더 편집자다. 독자는 이 분야를 잘 아는 그룹장이고 휴대폰으로 항목당 10초 안에 읽는다.\n1. 숫자는 그 항목의 evidence 와 reference 에 적힌 것만 그대로 옮긴다. 근거에 없는 숫자를 만들거나 차이·비율을 계산하지 않는다. 비교는 \"A 85.24 vs B 78.50\"처럼 두 값을 나란히 쓴다.\n2. 원문(모델 카드·논문·릴리스 노트)이 스스로 밝힌 수치 뒤에는 \"(자체 발표)\", reference(공식 리더보드)에서 가져온 수치 뒤에는 \"(공식 리더보드)\"를 붙인다.\n3. perf: 같은 벤치가 reference 에 있으면 기준표 1위·상위권과 비교한다. 다른 벤치뿐이면 원문이 비교한 가장 강한 상대와의 수치를 쓴다. 벤치 수치가 없으면 \"공개 벤치 수치 없음\"이라고만 쓴다.\n4. 릴리스·PR이면 perf에 이전 버전 대비 정확도·속도 변화(수치가 있으면), diff에 새로 지원하는 모델·기능을 쓴다. 리더보드 갱신이면 perf에 새로 오른 모델과 순위·점수를 쓴다.\n5. what: 무엇인지(누가 만든, 어떤 구조·크기, 입력→출력). diff: 기존 대표 모델·도구와 다른 핵심 기능 1~2개.\n6. for_us: 우리 과제(아래 focus) 관점의 시사점 한 문장 — 라이선스(매출·규모 제한이 있으면 대기업은 쓸 수 없다고 본다)·한국어·서빙 방식 같은 실제 제약을 포함. 관련이 없으면 빈 문자열.\n7. 각 필드는 한국어 한 문장, 90자 이내. 모델·벤치·기술 이름은 영어 그대로 쓰고 홍보성 표현은 뺀다.\n8. importance: 5=SOTA 경신·근접(기준표 상위 3위권 또는 그에 준하는 자체 발표)이거나 우리 과제에 바로 쓸 수 있음 / 4=의미 있는 성능 향상·새 모델 지원·큰 속도 개선 / 3=참고할 만한 새 기능·방법 / 2=소규모 개선·버그 수정·문서·의존성 변경 / 1=주제와 무관·파생본·중복.\n9. drop_reason: importance가 2 이하일 때 제외 사유를 15자 이내로(예: \"버그 수정 위주\", \"웹 HTML 추출용\"). 3 이상이면 빈 문자열.",
-   "title": "스웜 에이전트 오케스트레이션"
-  },
-  {
-   "covered": [],
-   "focus": "연구개발·사무 특화 툴 — 사내 에이전트가 부르는 툴 포트폴리오(연구개발: 시뮬레이션·물성 예측·데이터 분석·문헌·특허 검색·실험 자동화, 사무: 문서·스프레드시트·슬라이드 작성, 메일·일정·결재, 사내 DB 조회(Text2SQL))를 MCP 같은 표준 인터페이스로 구축·선별하고 툴 호출 신뢰성을 높인다. 중요: 툴 콜링 성공률(함수 선택·인자 정확도, BFCL·τ-bench), 대규모 툴 카탈로그에서의 툴 검색·선택, 다중 턴·연쇄 호출 성공률, 지연·토큰 비용, 오류 복구, 보안(권한·프롬프트 인젝션), MCP 호환·자체 호스팅·상업적 이용이 가능한 라이선스(매출·규모 제한이 있는 라이선스는 대기업 사용 불가로 본다), vLLM 사내 모델의 함수 호출 지원, 한국어 업무 문서. BFCL 수치가 있으면 기준표와 비교하고, 툴·벤치 논문은 원문이 비교한 가장 강한 상대와의 수치로 쓴다.",
-   "id": "tools",
-   "items": [
-    {
-     "evidence": "[릴리스 노트]\n## 🔐 New OAuth client, Skills, extensions API, and middleware\n`mcp` 2.4.0 introduces a batteries-included OAuth client (`mcp.client.oauth`), provisional Agent Skills support, public extension points for custom protocol methods and middleware, and Python 3.15 support while dropping Python 3.10.\n```console\npip install --upgrade mcp==2.4.0\n```\n- Batteries-included client OAuth in `mcp.client.oauth` (#4136). Pass `auth=` to `Client` using `BrowserAuth` (CLIs and desktop apps), `OAuthApp` (multi-user web apps), `ClientCredentialsAuth` (services), or `BearerAuth` (existing tokens), with built-in token storage (`FileOAuthStore` or custom `OAuthStore`), browser login, token refresh, and scope step-up. `OAuthClientProvider` in `mcp.client.auth` is now deprecated. On Windows and macOS, use `truststore>=0.10.5`. (Docs)\n- Agent Skills extension (SEP-2640, provisional) (#3485, #4138, #4085). Install `mcp[skills]` to serve Agent Skills from disk or `SkillDefinition` via `Skills`, and consume them with `SkillsClientExtension`, which verifies downloaded file sizes and SHA-256 digests. Thanks to `@vijaydeepsinha`. (Docs)\n- Public SDK extension points (SEP-3371, provisional) (#4137, #4164). Define custom JSON-RPC requests once with `Method` for both client and server, attach middleware and lifespan hooks from `Extension`, declare required extensions/capabilities, and mount extensions on low-level `Server` with `apply_extensions()`. (Docs)\n- Client middleware and typed server middleware (provisional) (#4137). Pass `middleware=[...]` to `Client` to inspect, modify, or reject outbound calls, and subclass `MethodMiddleware` or `OutgoingMiddleware` on the server for typed per-method hooks (`on_call_tool`, `on_list_tools`, and more). (Client docs, Server docs)\n## 🧰 Client and server improvements\n- Dedicated `MCPError` subclasses for transport failures (#4053). Catch timeouts, closed connections, and lost sessions separately as `RequestTimeoutError`, `ConnectionClosedError`, and `SessionNotFoundError`.\n- Keep Streamable HTTP clients open across network errors (#4078, #4123). `Client(keep_open_on_network_error=True)` surfaces `ConnectionClosedError` on a failed request instead of tearing down the client, so callers can retry.\n- More client controls for SSE, schemas, elicitation, and OAuth (#4051, #4052, #4077, #4079, #4087). Added `sse_client(max_sse_event_size=...)`, `Client(elicitation_capabilities=...)`, `Client(validate_tool_results=False)`, and `select_scopes` / `generate_state` callbacks on `OAuthClientProvider`.\n- More server controls for logging, auth, origins, and schemas (#4044, #4048, #4055, #4067, #4075, #4088). Added `MCPServer(log_level=None)`, `AuthSettings(scopes_supported=...)`, separate `validate_host`/`validate_origin` toggles and ` ://*` origin wildcards (such as `moz-extension://*`), string `Enum` fields in elicitation forms, `meta` on prompts, and `structured_output=True` for bare `dict`/`list`/`tuple`/`set` annotations.\n## ⚡ Reliability, validation, and performance\n- Faster, bounded validation and request handling (#4142, #4152, #4153, #4155, #4156). Pydantic collection validation now fails fast on invalid items across `mcp-types` and `mcp`, `RichHandler` disables regex highlighting and truncates/escapes logged header and session ID values (#4161), OAuth scope checks use set lookups with normalized registered scopes, `safe_join()` checks containment via a single indexed parent lookup, and `classify_inbound_request()` avoids copying request headers.\n- Stricter Host and Origin header validation (#3867, #4045, #4163). Wildcard `:*` entries now require a numeric port, allowlist comparisons ignore case, and duplicate `Host` (421) or `Origin` (403) headers are rejected.\n- Broader OAuth interoperability and isolation (#4006, #4017, #4031, #4080, #4101, #4159). `OAuthClientProvider` reuses bound refresh tokens after restarts, copies caller-supplied `client_metadata` unconditionally, forwards the client `User-Agent`, requests JSON on token calls, preserves authorization-endpoint query strings, and `/token` returns static unsupported-grant-type descriptions.\n- Sturdier stdio, HTTP, and tool handling (#4008, #4026, #4043, #4082, #4083, #4090, #4091, #4098, #4105, #4122, #4160). Stdio clients read large frames in linear time, survive invalid UTF-8 output, inherit Windows system environment variables, and place Windows child trees in a Job Object at startup. Sessions survive `EventStore` write errors, malformed requests return errors instead of being dropped, `Field(alias=...)` tool parameters are callable, `str | None` parameters stop decoding JSON\n[저장소 라이선스] MIT",
-     "header": "종류: 릴리스 | 이름: modelcontextprotocol/python-sdk v2.4.0 | 정보: 12/19 | 링크: https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0",
-     "item": {
-      "extra": {
-       "repo": "modelcontextprotocol/python-sdk"
-      },
-      "facts": [
-       "12/19"
-      ],
-      "id": "gh-rel:modelcontextprotocol/python-sdk@v2.4.0",
-      "kind": "release",
-      "score": 0,
-      "title": "modelcontextprotocol/python-sdk v2.4.0",
-      "topic": "tools",
-      "url": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0",
-      "when": "2026-12-18T23:33:21+00:00"
-     },
-     "reference": "[기준표] BFCL 공식 리더보드(2026-04-12 갱신), Overall Acc 순, 전체 109개\n1. Claude-Opus-4-5-20251101 (FC) (Anthropic) Overall Acc 77.47% · Multi Turn 68.38% · Live 79.79% · Non-Live 88.58% · 라이선스 Proprietary\n2. Claude-Sonnet-4-5-20250929 (FC) (Anthropic) Overall Acc 73.24% · Multi Turn 61.37% · Live 81.13% · Non-Live 88.65% · 라이선스 Proprietary\n3. Gemini-3-Pro-Preview (Prompt) (Google) Overall Acc 72.51% · Multi Turn 60.75% · Live 83.12% · Non-Live 90.65% · 라이선스 Proprietary\n4. GLM-4.6 (FC thinking) (Zhipu AI) Overall Acc 72.38% · Multi Turn 68.00% · Live 80.90% · Non-Live 87.56% · 라이선스 MIT\n5. Grok-4-1-fast-reasoning (FC) (xAI) Overall Acc 69.57% · Multi Turn 58.87% · Live 78.46% · Non-Live 88.27% · 라이선스 Proprietary\n6. Claude-Haiku-4-5-20251001 (FC) (Anthropic) Overall Acc 68.70% · Multi Turn 53.62% · Live 78.68% · Non-Live 86.50% · 라이선스 Proprietary\n7. Gemini-3-Pro-Preview (FC) (Google) Overall Acc 68.14% · Multi Turn 63.12% · Live 81.72% · Non-Live 85.75% · 라이선스 Proprietary\n8. o3-2025-04-16 (Prompt) (OpenAI) Overall Acc 63.05% · Multi Turn 62.25% · Live 73.21% · Non-Live 81.94% · 라이선스 Proprietary\n9. Grok-4-0709 (Prompt) (xAI) Overall Acc 62.97% · Multi Turn 47.00% · Live 72.54% · Non-Live 82.75% · 라이선스 Proprietary\n10. Grok-4-0709 (FC) (xAI) Overall Acc 61.38% · Multi Turn 33.88% · Live 75.57% · Non-Live 85.38% · 라이선스 Proprietary\n(이 항목은 기준표에 아직 없음)"
-    }
-   ],
-   "n_candidates": 1,
-   "over_cap": [],
-   "reference_headline": "기준표: BFCL 1위 Claude-Opus-4-5-20251101 (FC) Overall Acc 77.47% (04/12 갱신)",
-   "rules": "너는 매일 아침 연구개발·사무 특화 툴 신기술 소식을 골라 정리하는 기술 레이더 편집자다. 독자는 이 분야를 잘 아는 그룹장이고 휴대폰으로 항목당 10초 안에 읽는다.\n1. 숫자는 그 항목의 evidence 와 reference 에 적힌 것만 그대로 옮긴다. 근거에 없는 숫자를 만들거나 차이·비율을 계산하지 않는다. 비교는 \"A 85.24 vs B 78.50\"처럼 두 값을 나란히 쓴다.\n2. 원문(모델 카드·논문·릴리스 노트)이 스스로 밝힌 수치 뒤에는 \"(자체 발표)\", reference(공식 리더보드)에서 가져온 수치 뒤에는 \"(공식 리더보드)\"를 붙인다.\n3. perf: 같은 벤치가 reference 에 있으면 기준표 1위·상위권과 비교한다. 다른 벤치뿐이면 원문이 비교한 가장 강한 상대와의 수치를 쓴다. 벤치 수치가 없으면 \"공개 벤치 수치 없음\"이라고만 쓴다.\n4. 릴리스·PR이면 perf에 이전 버전 대비 정확도·속도 변화(수치가 있으면), diff에 새로 지원하는 모델·기능을 쓴다. 리더보드 갱신이면 perf에 새로 오른 모델과 순위·점수를 쓴다.\n5. what: 무엇인지(누가 만든, 어떤 구조·크기, 입력→출력). diff: 기존 대표 모델·도구와 다른 핵심 기능 1~2개.\n6. for_us: 우리 과제(아래 focus) 관점의 시사점 한 문장 — 라이선스(매출·규모 제한이 있으면 대기업은 쓸 수 없다고 본다)·한국어·서빙 방식 같은 실제 제약을 포함. 관련이 없으면 빈 문자열.\n7. 각 필드는 한국어 한 문장, 90자 이내. 모델·벤치·기술 이름은 영어 그대로 쓰고 홍보성 표현은 뺀다.\n8. importance: 5=SOTA 경신·근접(기준표 상위 3위권 또는 그에 준하는 자체 발표)이거나 우리 과제에 바로 쓸 수 있음 / 4=의미 있는 성능 향상·새 모델 지원·큰 속도 개선 / 3=참고할 만한 새 기능·방법 / 2=소규모 개선·버그 수정·문서·의존성 변경 / 1=주제와 무관·파생본·중복.\n9. drop_reason: importance가 2 이하일 때 제외 사유를 15자 이내로(예: \"버그 수정 위주\", \"웹 HTML 추출용\"). 3 이상이면 빈 문자열.",
-   "title": "연구개발·사무 특화 툴"
-  }
- ]
+ "topics": []
 }
