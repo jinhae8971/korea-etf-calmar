@@ -1,7 +1,27 @@
 {
- "generated_at": 1797871923,
+ "generated_at": 1797889377,
  "name": "퍼프덱스 레이더",
  "recent_all": [
+  {
+   "detail": "0xaa9f8b6c → 0xf8191d98",
+   "family": "S1",
+   "grade": "WATCH",
+   "id": "6c09f6bd9f04",
+   "ref": {
+    "amount": 1000000.0,
+    "chain": "eth",
+    "from": "0xaa9f8b6c6d1ca0d5abd96357a7871864173edb3c",
+    "to": "0xf8191d98ae98d2f7abdfb63a9b0b812b93c873aa",
+    "tx": "0x1eeb203cd23b044de31009316238cf8194ddb3da6133778d3296a85df2c07153"
+   },
+   "refute": "72시간 안에 받은 지갑에서 보낸 지갑으로 되돌아오면 해제",
+   "refuted": false,
+   "signal": "eth_large",
+   "title": "이더리움 LIT 1.00M개 대량 이동",
+   "ts": 1797884099,
+   "venue": "lighter-rh",
+   "venue_name": "Lighter RH"
+  },
   {
    "detail": "0x073f5644 → 0x91d40e48",
    "family": "S1",
@@ -5164,38 +5184,9 @@
    "ts": 1796062660,
    "venue": "extended",
    "venue_name": "Extended"
-  },
-  {
-   "detail": "https://x.com/extendedapp/status/2127466447895195838",
-   "family": "S2",
-   "grade": "WATCH",
-   "id": "b29587648ee7",
-   "ref": {
-    "label": "공식 X",
-    "text": "50,000,000 XTEN staked.\n\nThat's roughly 18.5% of the circulating supply since staking went live yesterday.\n\nStaked XTEN sets your League tier, from Pawn at 500 XTEN to King at 5,000,000 XTEN. Your tier sets your trading fee discount, Vault Extra Yield Boost and affiliate multiplier.\n\nStaked XTEN accrues rewards daily..",
-    "url": "https://x.com/extendedapp/status/2127466447895195838",
-    "words": [
-     "rewards"
-    ]
-   },
-   "refute": "",
-   "refuted": false,
-   "signal": "x_post",
-   "title": "Extended 공식 X: 50,000,000 XTEN staked. That's roughly 18.5% of the circulating supply since staking went live yesterday. Staked XTEN se",
-   "ts": 1796062502,
-   "venue": "extended",
-   "venue_name": "Extended"
   }
  ],
  "runs": [
-  [
-   1797786916,
-   "s"
-  ],
-  [
-   1797789025,
-   "s"
-  ],
   [
    1797804520,
    "d"
@@ -5319,6 +5310,10 @@
   [
    1797871923,
    "s"
+  ],
+  [
+   1797889377,
+   "s"
   ]
  ],
  "venues": [
@@ -5355,37 +5350,37 @@
    "site": "https://app.arcus.xyz/rewards",
    "sources": {
     "api": {
-     "at": 1797871923,
+     "at": 1797889377,
      "note": "항목 19개",
      "ok": true
     },
     "blog": {
-     "at": 1797871923,
+     "at": 1797889377,
      "note": "32건",
      "ok": true
     },
     "docs": {
-     "at": 1797871923,
+     "at": 1797889377,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797871923,
+     "at": 1797889377,
      "note": "30건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797871923,
+     "at": 1797889377,
      "note": "열린 시장 0개",
      "ok": true
     },
     "telegram": {
-     "at": 1797871923,
+     "at": 1797889377,
      "note": "20건",
      "ok": true
     },
     "x:arcus_xyz": {
-     "at": 1797871923,
+     "at": 1797889377,
      "err": "X 수집 실패: https://xcancel.com/arcus_xyz/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/arcus_xyz/statuses → HTTP 404",
      "ok": false
     }
@@ -5398,6 +5393,25 @@
   {
    "api_watch": null,
    "events": [
+    {
+     "detail": "0xaa9f8b6c → 0xf8191d98",
+     "family": "S1",
+     "grade": "WATCH",
+     "id": "6c09f6bd9f04",
+     "ref": {
+      "amount": 1000000.0,
+      "chain": "eth",
+      "from": "0xaa9f8b6c6d1ca0d5abd96357a7871864173edb3c",
+      "to": "0xf8191d98ae98d2f7abdfb63a9b0b812b93c873aa",
+      "tx": "0x1eeb203cd23b044de31009316238cf8194ddb3da6133778d3296a85df2c07153"
+     },
+     "refute": "72시간 안에 받은 지갑에서 보낸 지갑으로 되돌아오면 해제",
+     "refuted": false,
+     "signal": "eth_large",
+     "title": "이더리움 LIT 1.00M개 대량 이동",
+     "ts": 1797884099,
+     "venue": "lighter-rh"
+    },
     {
      "detail": "0x073f5644 → 0x91d40e48",
      "family": "S1",
@@ -5775,11 +5789,6 @@
    ],
    "id": "lighter-rh",
    "lb_hist": [
-    [
-     1796783908,
-     376552.997,
-     103138.46
-    ],
     [
      1796785714,
      376565.309,
@@ -7774,6 +7783,11 @@
      1797871923,
      414285.173,
      119228.13
+    ],
+    [
+     1797889377,
+     414374.034,
+     119258.45
     ]
    ],
    "level": "ALERT",
@@ -9548,62 +9562,66 @@
     [
      1797871923,
      537159.87
+    ],
+    [
+     1797889377,
+     537159.87
     ]
    ],
    "site": "https://robinhoodchain.lighter.xyz",
    "sources": {
     "ann": {
-     "at": 1797871923,
+     "at": 1797889377,
      "note": "22건",
      "ok": true
     },
     "board": {
-     "at": 1797871923,
-     "note": "상위 10명 합계 414,285",
+     "at": 1797889377,
+     "note": "상위 10명 합계 414,374",
      "ok": true
     },
     "docs": {
-     "at": 1797871923,
+     "at": 1797889377,
      "note": "4/4 페이지",
      "ok": true
     },
     "eth_transfers": {
-     "at": 1797871923,
-     "note": "1267블록 · 대량 1건",
+     "at": 1797889377,
+     "note": "1448블록 · 대량 1건",
      "ok": true
     },
     "frontend": {
-     "at": 1797871923,
+     "at": 1797889377,
      "note": "모듈 183 · API 160",
      "ok": true
     },
     "news": {
-     "at": 1797871923,
-     "note": "134건",
+     "at": 1797889377,
+     "note": "135건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797871923,
+     "at": 1797889377,
      "note": "열린 시장 0개",
      "ok": true
     },
     "rh_supply": {
-     "at": 1797871923,
+     "at": 1797889377,
      "note": "537,160 LIT",
      "ok": true
     },
     "rh_transfers": {
-     "at": 1797871923,
+     "at": 1797889377,
      "note": "대량 0건",
      "ok": true
     },
     "x:Lighter_xyz": {
-     "at": 1797871923,
+     "at": 1797889377,
      "err": "X 수집 실패: https://xcancel.com/Lighter_xyz/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/Lighter_xyz/statuses → HTTP 404",
      "ok": false
     },
     "x:vnovakovski": {
-     "at": 1797871923,
+     "at": 1797889377,
      "err": "X 수집 실패: https://xcancel.com/vnovakovski/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/vnovakovski/statuses → HTTP 404",
      "ok": false
     }
@@ -9822,32 +9840,32 @@
    "level": "WATCH",
    "links": {},
    "name": "QFEX",
-   "odds": "토큰 출시 확률 12/31까지 1% · 27년 3/31까지 2% · 27년 6/30까지 13%",
+   "odds": "토큰 출시 확률 12/31까지 1% · 27년 3/31까지 2% · 27년 6/30까지 12%",
    "rh_supply_hist": null,
    "site": "https://www.qfex.com",
    "sources": {
     "docs": {
-     "at": 1797871923,
+     "at": 1797889377,
      "note": "3/3 페이지",
      "ok": true
     },
     "feed": {
-     "at": 1797871923,
+     "at": 1797889377,
      "note": "18건",
      "ok": true
     },
     "news": {
-     "at": 1797871923,
+     "at": 1797889377,
      "note": "22건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797871923,
+     "at": 1797889377,
      "note": "열린 시장 11개",
      "ok": true
     },
     "x:QFEX": {
-     "at": 1797871923,
+     "at": 1797889377,
      "err": "X 수집 실패: https://xcancel.com/QFEX/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/QFEX/statuses → HTTP 404",
      "ok": false
     }
@@ -10196,86 +10214,6 @@
      "title": "뉴스: Extended Requires XTEN Stakers to Delegate to Earn Rewards - TOKENPOST",
      "ts": 1797286111,
      "venue": "extended"
-    },
-    {
-     "detail": "https://x.com/extendedapp/status/2132582120585633977",
-     "family": "S2",
-     "grade": "WATCH",
-     "id": "0dc4dd7961dc",
-     "ref": {
-      "label": "공식 X",
-      "text": "Beware of fake XTEN tokens and fake claim sites. The only official XTEN contract on Arc, Ethereum and Arbitrum is 0x10DEDcBc9601aeC2A941EDbB4D13FcA7Fc820f38.\n\nCrypto-asset marketing communication. XTEN white paper: http://docs.extended.exchange/extended-resources/xten/issuer-and-white-paper. Offeror: Extended Ecosystem Limited, legal@extended.exchange, +1 284 394 4030. This crypto-asset marketing.",
-      "url": "https://x.com/extendedapp/status/2132582120585633977",
-      "words": [
-       "claim"
-      ]
-     },
-     "refute": "",
-     "refuted": false,
-     "signal": "x_post",
-     "title": "Extended 공식 X: Beware of fake XTEN tokens and fake claim sites. The only official XTEN contract on Arc, Ethereum and Arbitrum is 0x10DE",
-     "ts": 1797282173,
-     "venue": "extended"
-    },
-    {
-     "detail": "https://t.me/extended_updates/425",
-     "family": "S2",
-     "grade": "WATCH",
-     "id": "4280cfb59159",
-     "ref": {
-      "label": "공식 텔레그램",
-      "text": "XTEN Validators Are Live You can now delegate your staked XTEN to the validator of your choice on the Staking page. • Staking rewards move from the default vault to validators over five days. • XTEN delegated before 00:00 UTC on 15 December accrues rewards without interruption. • From 19 December, only delegated XTEN accrues rewards. • Delegating does not change your League tier, and there is no s.",
-      "url": "https://t.me/extended_updates/425",
-      "words": [
-       "rewards"
-      ]
-     },
-     "refute": "",
-     "refuted": false,
-     "signal": "telegram_post",
-     "title": "Extended 공식 텔레그램: XTEN Validators Are Live You can now delegate your staked XTEN to the validator of your choice on the Staking page. • St",
-     "ts": 1797279955,
-     "venue": "extended"
-    },
-    {
-     "detail": "https://x.com/extendedapp/status/2132571927172780403",
-     "family": "S2",
-     "grade": "WATCH",
-     "id": "5395b5ae2de9",
-     "ref": {
-      "label": "공식 X",
-      "text": "Full details in the docs: https://docs.extended.exchange/xten/staking#validators-and-delegation\n\nBeware of fake XTEN tokens and fake claim sites. The only official XTEN contract on Arc, Ethereum and Arbitrum is 0x10DEDcBc9601aeC2A941EDbB4D13FcA7Fc820f38.\n\nCrypto-asset marketing communication. XTEN white paper: http://docs.extended.exchange/extended-resources/xten/issuer-and-white-paper. Offeror: E.",
-      "url": "https://x.com/extendedapp/status/2132571927172780403",
-      "words": [
-       "claim"
-      ]
-     },
-     "refute": "",
-     "refuted": false,
-     "signal": "x_post",
-     "title": "Extended 공식 X: Full details in the docs: https://docs.extended.exchange/xten/staking#validators-and-delegation Beware of fake XTEN toke",
-     "ts": 1797279743,
-     "venue": "extended"
-    },
-    {
-     "detail": "https://x.com/extendedapp/status/2132571925293723891",
-     "family": "S2",
-     "grade": "WATCH",
-     "id": "33629f4e60ec",
-     "ref": {
-      "label": "공식 X",
-      "text": "XTEN validators are live. You can now delegate your staked XTEN to the validator of your choice on the Staking page. Staking rewards move from the default vault to validators over five days. XTEN delegated before 00:00 UTC on 15 December accrues rewards without interruption. From 19 December, only delegated XTEN accrues rewards. Delegating does not change your League tier, and there is no slashing.",
-      "url": "https://x.com/extendedapp/status/2132571925293723891",
-      "words": [
-       "rewards"
-      ]
-     },
-     "refute": "",
-     "refuted": false,
-     "signal": "x_post",
-     "title": "Extended 공식 X: XTEN validators are live. You can now delegate your staked XTEN to the validator of your choice on the Staking page. Sta",
-     "ts": 1797279742,
-     "venue": "extended"
     }
    ],
    "groups": [],
@@ -10289,27 +10227,27 @@
    "site": "https://app.extended.exchange",
    "sources": {
     "docs": {
-     "at": 1797871923,
+     "at": 1797889377,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797871923,
+     "at": 1797889377,
      "note": "51건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797871923,
+     "at": 1797889377,
      "note": "열린 시장 6개",
      "ok": true
     },
     "telegram": {
-     "at": 1797871923,
+     "at": 1797889377,
      "note": "20건",
      "ok": true
     },
     "x:extendedapp": {
-     "at": 1797871923,
+     "at": 1797889377,
      "err": "X 수집 실패: https://xcancel.com/extendedapp/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/extendedapp/statuses → HTTP 404",
      "ok": false
     }
@@ -10374,37 +10312,37 @@
    "level": "WATCH",
    "links": {},
    "name": "Variational",
-   "odds": "토큰 출시 확률 12/31까지 38%",
+   "odds": "토큰 출시 확률 12/31까지 42%",
    "rh_supply_hist": null,
    "site": "https://omni.variational.io",
    "sources": {
     "api_watch": {
-     "at": 1797871923,
+     "at": 1797889377,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1797871923,
+     "at": 1797889377,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797871923,
+     "at": 1797889377,
      "note": "28건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797871923,
+     "at": 1797889377,
      "note": "열린 시장 12개",
      "ok": true
     },
     "telegram": {
-     "at": 1797871923,
+     "at": 1797889377,
      "note": "20건",
      "ok": true
     },
     "x:variational_io": {
-     "at": 1797871923,
+     "at": 1797889377,
      "err": "X 수집 실패: https://xcancel.com/variational_io/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/variational_io/statuses → HTTP 404",
      "ok": false
     }
@@ -10478,32 +10416,32 @@
    "level": "WATCH",
    "links": {},
    "name": "Pacifica",
-   "odds": "토큰 출시 확률 12/31까지 1% · 27년 3/31까지 47% · 27년 6/30까지 57%",
+   "odds": "토큰 출시 확률 12/31까지 2% · 27년 3/31까지 46% · 27년 6/30까지 57%",
    "rh_supply_hist": null,
    "site": "https://app.pacifica.fi",
    "sources": {
     "ann": {
-     "at": 1797871923,
+     "at": 1797889377,
      "note": "4건",
      "ok": true
     },
     "docs": {
-     "at": 1797871923,
+     "at": 1797889377,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797871923,
+     "at": 1797889377,
      "note": "26건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797871923,
+     "at": 1797889377,
      "note": "열린 시장 13개",
      "ok": true
     },
     "x:pacifica_fi": {
-     "at": 1797871923,
+     "at": 1797889377,
      "err": "X 수집 실패: https://xcancel.com/pacifica_fi/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/pacifica_fi/statuses → HTTP 404",
      "ok": false
     }
@@ -10527,27 +10465,27 @@
    "site": "https://app.txflow.com",
    "sources": {
     "api_watch": {
-     "at": 1797871923,
+     "at": 1797889377,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1797871923,
+     "at": 1797889377,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797871923,
-     "note": "11건",
+     "at": 1797889377,
+     "note": "12건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797871923,
+     "at": 1797889377,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:TxFlow_L1": {
-     "at": 1797871923,
+     "at": 1797889377,
      "err": "X 수집 실패: https://xcancel.com/TxFlow_L1/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/TxFlow_L1/statuses → HTTP 500",
      "ok": false
     }
@@ -10571,24 +10509,24 @@
    "site": "https://www.hello.trade",
    "sources": {
     "docs": {
-     "at": 1797871923,
+     "at": 1797889377,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797871923,
+     "at": 1797889377,
      "note": "8건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797871923,
+     "at": 1797889377,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:hellotradeapp": {
-     "at": 1797871923,
-     "note": "12건",
-     "ok": true
+     "at": 1797889377,
+     "err": "X 수집 실패: https://xcancel.com/hellotradeapp/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/hellotradeapp/statuses → HTTP 404",
+     "ok": false
     }
    },
    "sources_all": 1,
@@ -10610,17 +10548,17 @@
    "site": "https://titanx.cc",
    "sources": {
     "docs": {
-     "at": 1797871923,
+     "at": 1797889377,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797871923,
-     "note": "7건",
+     "at": 1797889377,
+     "note": "6건",
      "ok": true
     },
     "x:TitanExchange_": {
-     "at": 1797871923,
+     "at": 1797889377,
      "err": "X 수집 실패: https://xcancel.com/TitanExchange_/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/TitanExchange_/statuses → HTTP 404",
      "ok": false
     }
@@ -10688,29 +10626,29 @@
    "level": "WATCH",
    "links": {},
    "name": "RISEx",
-   "odds": "토큰 출시 확률 12/31까지 2% · 27년 6/30까지 18% · 27년 12/31까지 66%",
+   "odds": "토큰 출시 확률 12/31까지 2% · 27년 6/30까지 20% · 27년 12/31까지 66%",
    "rh_supply_hist": null,
    "site": "https://www.rise.trade",
    "sources": {
     "docs": {
-     "at": 1797871923,
+     "at": 1797889377,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1797871923,
+     "at": 1797889377,
      "note": "23건",
      "ok": true
     },
     "polymarket": {
-     "at": 1797871923,
+     "at": 1797889377,
      "note": "열린 시장 3개",
      "ok": true
     },
     "x:risextrade": {
-     "at": 1797871923,
-     "err": "X 수집 실패: https://xcancel.com/risextrade/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/risextrade/statuses → HTTP 404",
-     "ok": false
+     "at": 1797889377,
+     "note": "14건",
+     "ok": true
     }
    },
    "sources_all": 1,
