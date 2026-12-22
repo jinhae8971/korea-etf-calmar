@@ -1,8 +1,8 @@
 {
  "bootstrap_seen": [],
- "date": "2026-12-22",
+ "date": "2026-12-23",
  "first": false,
- "made_at_kst": "2026-12-22 07:42",
+ "made_at_kst": "2026-12-23 07:42",
  "mode": "normal",
  "note": "",
  "topics": [
@@ -12,28 +12,128 @@
    "id": "ocr",
    "items": [
     {
-     "evidence": "[초록]\nWhile autoregressive (AR) Multimodal Large Language Models (MLLMs) excel at complex document-to-markup generation, their sequential decoding causes severe latency. Conversely, existing parallel and diffusion-based methods accelerate inference but often struggle to maintain strict structural dependencies, resulting in significantly higher parsing errors. To bridge this gap, we propose DARL (Diffusion AutoRegression with Look-ahead), a novel hybrid decoding framework. DARL introduces a Sliding Diffusion Block (SDB) that maintains a verified AR prefix for strict syntactic correctness while speculatively generating a localized window of future tokens in parallel. To optimize these discrete diffusion trajectories, we introduce Online Monte Carlo Trajectory Generation (OMTG) and Diffusion Trajectory Preference Optimization (DTPO). OMTG dynamically samples candidate paths based on the model's real-time state, effectively mitigating the exposure bias inherent in static heuristics. DTPO integrates immediate and look-ahead rewards to optimize current accuracy and facilitate future correctness, ensuring stable and rapid convergence of the predictive trajectory space. Experiments on OmniDocBench-1.5 and olmOCR-Bench demonstrate that DARL establishes a new Pareto frontier in document parsing. It achieves up to a 2.3x speedup while matching or exceeding the state-of-the-art accuracy of AR baselines. The code and model are available at https://github.com/SCUT-DLVCLab/DARL.",
-     "header": "종류: 논문 | 이름: DARL: Efficient Document-to-Markup Generation via Look-Ahead Diffusion Trajectory Sampling | 정보: 12/18 · cs.CL · document parsing · OmniDocBench | 링크: https://arxiv.org/abs/2612.30164",
+     "evidence": "[초록]\nHigh-resolution document parsing VLMs typically encode thousands of visual tokens per page, yet the content of a document page is highly non-uniform: text, formulas, and tables carry most of the semantic information, while blank margins and background regions occupy large portions of the page. Existing compression strategies -- fixed downsampling, token pruning, and fixed-ratio merging -- either overlook this density heterogeneity or discard tokens outright, making it hard to reach high compression rates without degrading fine-grained OCR performance. We propose BlackHoleMerge, a training-based, content-adaptive method for visual-token compression in document parsing VLMs. Our approach stems from a simple observation: a pretrained document parsing VLM already embeds an annotation-free density signal within its own internal representations -- the L2 norm of its ViT Key (K) vectors -- which reflects the text and structural density of each page region. BlackHoleMerge translates this intrinsic signal directly into compression decisions inside the visual encoder. It preserves text- and structure-dense regions at fine granularity, while folding blank and redundant regions into these informative tokens so that information is compressed rather than discarded. We then train the model to adapt to the resulting shortened visual sequences. As a result, the model dynamically reallocates its visual budget according to document density, requiring neither external detectors nor predefined compression ratios. We validate BlackHoleMerge on multiple end-to-end OCR backbones: on OmniDocBench v1.6, it achieves almost 70% average visual-token compression while maintaining nearly lossless parsing accuracy relative to the uncompressed models.",
+     "header": "종류: 논문 | 이름: BlackHoleMerge: Content-Adaptive Visual Token Compression from Within Document Parsing VLMs | 정보: 12/21 · cs.CV · document parsing · OmniDocBench | 링크: https://arxiv.org/abs/2612.33950",
      "item": {
       "extra": {},
       "facts": [
-       "12/18",
-       "cs.CL",
+       "12/21",
+       "cs.CV",
        "document parsing",
        "OmniDocBench"
       ],
-      "id": "arxiv:2612.30164",
+      "id": "arxiv:2612.33950",
       "kind": "paper",
-      "score": 10,
-      "title": "DARL: Efficient Document-to-Markup Generation via Look-Ahead Diffusion Trajectory Sampling",
+      "score": 12,
+      "title": "BlackHoleMerge: Content-Adaptive Visual Token Compression from Within Document Parsing VLMs",
       "topic": "ocr",
-      "url": "https://arxiv.org/abs/2612.30164",
-      "when": "2026-12-18T06:53:13+00:00"
+      "url": "https://arxiv.org/abs/2612.33950",
+      "when": "2026-12-21T03:54:42+00:00"
      },
      "reference": "[기준표] OmniDocBench v1.6_full 공식 리더보드(2026-12-17 갱신), Overall 순, 전체 45개\n1. Uzhi-OCR Luma 3.1 (0.85B, Specialized VLMs) Overall 97.52 · TextEdit↓ 0.0231 · FormulaCDM 98.8063 · TableTEDS 96.0696 · ReadOrderEdit↓ 0.1074\n2. Lingee-OCR (1.3B, Specialized VLMs) Overall 97.49 · TextEdit↓ 0.0251 · FormulaCDM 98.2992 · TableTEDS 96.6924 · ReadOrderEdit↓ 0.1195\n3. PaddleOCR-VL-1.8 (0.9B, Specialized VLMs) Overall 97.43 · TextEdit↓ 0.0259 · FormulaCDM 98.2547 · TableTEDS 96.6264 · ReadOrderEdit↓ 0.1129\n4. Ki-OCR (1.3B, Specialized VLMs) Overall 97.27 · TextEdit↓ 0.0241 · FormulaCDM 97.5894 · TableTEDS 96.6351 · ReadOrderEdit↓ 0.1203\n5. Sangfor-OCR (1.2B, Specialized VLMs) Overall 97.12 · TextEdit↓ 0.0288 · FormulaCDM 98.5932 · TableTEDS 95.6527 · ReadOrderEdit↓ 0.1174\n6. Youtu-Parsing-Omni (5B, Omni-modal Parser) Overall 97.11 · TextEdit↓ 0.026 · FormulaCDM 96.84 · TableTEDS 97.13 · ReadOrderEdit↓ 0.11\n7. OXR-1.0 (1.3B, Specialized VLMs) Overall 97.03 · TextEdit↓ 0.0244 · FormulaCDM 96.93 · TableTEDS 96.61 · ReadOrderEdit↓ 0.1216\n8. TeleOCR (1.2B, Specialized VLMs) Overall 96.91 · TextEdit↓ 0.0267 · FormulaCDM 96.5895 · TableTEDS 96.8183 · ReadOrderEdit↓ 0.1184\n9. OvisOCR3 (0.8B, Specialized VLMs) Overall 96.6861 · TextEdit↓ 0.025846 · FormulaCDM 97.6571 · TableTEDS 94.9858 · ReadOrderEdit↓ 0.113291\n10. OvisOCR2 (0.8B, Specialized VLMs) Overall 96.47 · TextEdit↓ 0.0265 · FormulaCDM 97.4854 · TableTEDS 94.5842 · ReadOrderEdit↓ 0.112\n(이 항목은 기준표에 아직 없음)"
+    },
+    {
+     "evidence": "[초록]\nVisually rich documents, such as annual reports or scientific papers, encode meaning not only in text, but also in layout, tables, and figures, whose information is not completely extracted with OCR (Optical Character Recognition) inclusive pipelines. Traditional retrieval pipelines that depend on OCR, layout detection, and text chunking are inherently lossy, discarding or distorting exactly the visual evidence that users need. This book chapter discusses the emerging field of Visual Document Retrieval (VDR), which bypasses OCR entirely by embedding document page images directly through vision-language models. We trace the progression from text embeddings through layout-aware models (LayoutLM), contrastive vision-language alignment (CLIP), OCR-free document understanding (Donut), and few-shot multimodal reasoning (Flamingo). We then present a detailed analysis of three architectural approaches that define the current design space. Multi-vector late interaction (ColPali and derivatives) retains per-patch embeddings for fine-grained matching. Dense single-vector embedding (DSE family) compresses each page into a single vector, and unified dual-mode retrieval (jina-embeddings-v4) supports both from a single model. We compare these models on the different benchmarks. We identify persistent challenges, including limited sub-page grounding, multilingual degradation, and a significant gap between visual and textual reranking effectiveness. We conclude by surveying six research frontiers likely to shape the next generation of visual document retrieval.",
+     "header": "종류: 논문 | 이름: Advances in Visual Document Retrieval: Architectures, Benchmarks, and Challenges | 정보: 12/19 · cs.CV · page image · layout detection | 링크: https://arxiv.org/abs/2612.31527",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/19",
+       "cs.CV",
+       "page image",
+       "layout detection"
+      ],
+      "id": "arxiv:2612.31527",
+      "kind": "paper",
+      "score": 10,
+      "title": "Advances in Visual Document Retrieval: Architectures, Benchmarks, and Challenges",
+      "topic": "ocr",
+      "url": "https://arxiv.org/abs/2612.31527",
+      "when": "2026-12-18T19:21:34+00:00"
+     },
+     "reference": "[기준표] OmniDocBench v1.6_full 공식 리더보드(2026-12-17 갱신), Overall 순, 전체 45개\n1. Uzhi-OCR Luma 3.1 (0.85B, Specialized VLMs) Overall 97.52 · TextEdit↓ 0.0231 · FormulaCDM 98.8063 · TableTEDS 96.0696 · ReadOrderEdit↓ 0.1074\n2. Lingee-OCR (1.3B, Specialized VLMs) Overall 97.49 · TextEdit↓ 0.0251 · FormulaCDM 98.2992 · TableTEDS 96.6924 · ReadOrderEdit↓ 0.1195\n3. PaddleOCR-VL-1.8 (0.9B, Specialized VLMs) Overall 97.43 · TextEdit↓ 0.0259 · FormulaCDM 98.2547 · TableTEDS 96.6264 · ReadOrderEdit↓ 0.1129\n4. Ki-OCR (1.3B, Specialized VLMs) Overall 97.27 · TextEdit↓ 0.0241 · FormulaCDM 97.5894 · TableTEDS 96.6351 · ReadOrderEdit↓ 0.1203\n5. Sangfor-OCR (1.2B, Specialized VLMs) Overall 97.12 · TextEdit↓ 0.0288 · FormulaCDM 98.5932 · TableTEDS 95.6527 · ReadOrderEdit↓ 0.1174\n6. Youtu-Parsing-Omni (5B, Omni-modal Parser) Overall 97.11 · TextEdit↓ 0.026 · FormulaCDM 96.84 · TableTEDS 97.13 · ReadOrderEdit↓ 0.11\n7. OXR-1.0 (1.3B, Specialized VLMs) Overall 97.03 · TextEdit↓ 0.0244 · FormulaCDM 96.93 · TableTEDS 96.61 · ReadOrderEdit↓ 0.1216\n8. TeleOCR (1.2B, Specialized VLMs) Overall 96.91 · TextEdit↓ 0.0267 · FormulaCDM 96.5895 · TableTEDS 96.8183 · ReadOrderEdit↓ 0.1184\n9. OvisOCR3 (0.8B, Specialized VLMs) Overall 96.6861 · TextEdit↓ 0.025846 · FormulaCDM 97.6571 · TableTEDS 94.9858 · ReadOrderEdit↓ 0.113291\n10. OvisOCR2 (0.8B, Specialized VLMs) Overall 96.47 · TextEdit↓ 0.0265 · FormulaCDM 97.4854 · TableTEDS 94.5842 · ReadOrderEdit↓ 0.112\n(이 항목은 기준표에 아직 없음)"
+    },
+    {
+     "evidence": "[초록]\nVisually rich document question answering requires fine-grained evidence from text, figures, tables, and cross-page structures in long documents, often requiring a model to compose page retrieval, region cropping, and OCR actions with explicit prerequisites. Because high-quality expert tool-use trajectories are costly and non-unique, cold-start reinforcement learning driven only by final-answer rewards tends to produce invalid calls and inefficient exploration. We introduce DFAR, a reinforcement learning framework for visually rich document question answering that requires no expert tool-use trajectories. DFAR formulates the task as an evidence-constrained multi-step decision process in which local perception actions may operate only on pages exposed by prior interactions, ensuring both executability and consistent evidence provenance. DFAR further employs a curriculum reward that progresses from action executability to evidence relevance and answer correctness, guiding the policy from valid interaction to effective evidence acquisition and answering. Experiments on ViDoSeek, SlideVQA, and MMLongBench show that DFAR achieves the best compared results on all three benchmarks, improving over the Qwen3-VL-8B backbone by an average of 16.72% and surpassing the strongest compared baseline by 2.17%.",
+     "header": "종류: 논문 | 이름: DFAR: Demonstration-Free Agentic Reinforcement Learning with Curriculum Reward for Visually-Rich Document Que… | 정보: 12/19 · cs.AI · cross-page | 링크: https://arxiv.org/abs/2612.31885",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/19",
+       "cs.AI",
+       "cross-page"
+      ],
+      "id": "arxiv:2612.31885",
+      "kind": "paper",
+      "score": 8,
+      "title": "DFAR: Demonstration-Free Agentic Reinforcement Learning with Curriculum Reward for Visually-Rich Document Que…",
+      "topic": "ocr",
+      "url": "https://arxiv.org/abs/2612.31885",
+      "when": "2026-12-19T03:26:22+00:00"
+     },
+     "reference": "[기준표] OmniDocBench v1.6_full 공식 리더보드(2026-12-17 갱신), Overall 순, 전체 45개\n1. Uzhi-OCR Luma 3.1 (0.85B, Specialized VLMs) Overall 97.52 · TextEdit↓ 0.0231 · FormulaCDM 98.8063 · TableTEDS 96.0696 · ReadOrderEdit↓ 0.1074\n2. Lingee-OCR (1.3B, Specialized VLMs) Overall 97.49 · TextEdit↓ 0.0251 · FormulaCDM 98.2992 · TableTEDS 96.6924 · ReadOrderEdit↓ 0.1195\n3. PaddleOCR-VL-1.8 (0.9B, Specialized VLMs) Overall 97.43 · TextEdit↓ 0.0259 · FormulaCDM 98.2547 · TableTEDS 96.6264 · ReadOrderEdit↓ 0.1129\n4. Ki-OCR (1.3B, Specialized VLMs) Overall 97.27 · TextEdit↓ 0.0241 · FormulaCDM 97.5894 · TableTEDS 96.6351 · ReadOrderEdit↓ 0.1203\n5. Sangfor-OCR (1.2B, Specialized VLMs) Overall 97.12 · TextEdit↓ 0.0288 · FormulaCDM 98.5932 · TableTEDS 95.6527 · ReadOrderEdit↓ 0.1174\n6. Youtu-Parsing-Omni (5B, Omni-modal Parser) Overall 97.11 · TextEdit↓ 0.026 · FormulaCDM 96.84 · TableTEDS 97.13 · ReadOrderEdit↓ 0.11\n7. OXR-1.0 (1.3B, Specialized VLMs) Overall 97.03 · TextEdit↓ 0.0244 · FormulaCDM 96.93 · TableTEDS 96.61 · ReadOrderEdit↓ 0.1216\n8. TeleOCR (1.2B, Specialized VLMs) Overall 96.91 · TextEdit↓ 0.0267 · FormulaCDM 96.5895 · TableTEDS 96.8183 · ReadOrderEdit↓ 0.1184\n9. OvisOCR3 (0.8B, Specialized VLMs) Overall 96.6861 · TextEdit↓ 0.025846 · FormulaCDM 97.6571 · TableTEDS 94.9858 · ReadOrderEdit↓ 0.113291\n10. OvisOCR2 (0.8B, Specialized VLMs) Overall 96.47 · TextEdit↓ 0.0265 · FormulaCDM 97.4854 · TableTEDS 94.5842 · ReadOrderEdit↓ 0.112\n(이 항목은 기준표에 아직 없음)"
+    },
+    {
+     "evidence": "[초록]\nModern document parsing models perform well on clean images but remain vulnerable to real-world visual degradations, motivating input enhancement to improve robustness across parsers. Yet document-dependent enhancement effects and potentially erroneous tool choices call for adaptive policies that can reassess intermediate results and explore alternative paths. We propose Perceiving Before Cognizing, which defines visual enhancement before parsing as an independently learnable interactive decision-making task, using parsing utility to guide optimization and improve the accessibility of task-relevant visual evidence. We introduce the AgenticDoc framework to support the reuse of this enhancement capability across parsers. To support policy learning for this task, we introduce Action-to-Token On-Policy Distillation (A2T-OPD), which bridges the gap between action-level teacher supervision and token-level generative policy learning. AgenticDoc improves all 13 evaluated parsers on Wild-OmniDocBench by 7.15 on average, including an average gain of 7.44 across nine parsers not used for training feedback. Overall performance on OmniDocBench v1.6 documents is preserved, with an average score change of +0.41. On PureDocBench, average gains across ten parsers reach 2.48 across the three scenarios.",
+     "header": "종류: 논문 | 이름: Perceiving Before Cognizing: Agentic Visual Enhancement for Robust Document Parsing | 정보: 12/21 · cs.CV · document parsing · OmniDocBench | 링크: https://arxiv.org/abs/2612.34107",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/21",
+       "cs.CV",
+       "document parsing",
+       "OmniDocBench"
+      ],
+      "id": "arxiv:2612.34107",
+      "kind": "paper",
+      "score": 7,
+      "title": "Perceiving Before Cognizing: Agentic Visual Enhancement for Robust Document Parsing",
+      "topic": "ocr",
+      "url": "https://arxiv.org/abs/2612.34107",
+      "when": "2026-12-21T06:19:54+00:00"
+     },
+     "reference": "[기준표] OmniDocBench v1.6_full 공식 리더보드(2026-12-17 갱신), Overall 순, 전체 45개\n1. Uzhi-OCR Luma 3.1 (0.85B, Specialized VLMs) Overall 97.52 · TextEdit↓ 0.0231 · FormulaCDM 98.8063 · TableTEDS 96.0696 · ReadOrderEdit↓ 0.1074\n2. Lingee-OCR (1.3B, Specialized VLMs) Overall 97.49 · TextEdit↓ 0.0251 · FormulaCDM 98.2992 · TableTEDS 96.6924 · ReadOrderEdit↓ 0.1195\n3. PaddleOCR-VL-1.8 (0.9B, Specialized VLMs) Overall 97.43 · TextEdit↓ 0.0259 · FormulaCDM 98.2547 · TableTEDS 96.6264 · ReadOrderEdit↓ 0.1129\n4. Ki-OCR (1.3B, Specialized VLMs) Overall 97.27 · TextEdit↓ 0.0241 · FormulaCDM 97.5894 · TableTEDS 96.6351 · ReadOrderEdit↓ 0.1203\n5. Sangfor-OCR (1.2B, Specialized VLMs) Overall 97.12 · TextEdit↓ 0.0288 · FormulaCDM 98.5932 · TableTEDS 95.6527 · ReadOrderEdit↓ 0.1174\n6. Youtu-Parsing-Omni (5B, Omni-modal Parser) Overall 97.11 · TextEdit↓ 0.026 · FormulaCDM 96.84 · TableTEDS 97.13 · ReadOrderEdit↓ 0.11\n7. OXR-1.0 (1.3B, Specialized VLMs) Overall 97.03 · TextEdit↓ 0.0244 · FormulaCDM 96.93 · TableTEDS 96.61 · ReadOrderEdit↓ 0.1216\n8. TeleOCR (1.2B, Specialized VLMs) Overall 96.91 · TextEdit↓ 0.0267 · FormulaCDM 96.5895 · TableTEDS 96.8183 · ReadOrderEdit↓ 0.1184\n9. OvisOCR3 (0.8B, Specialized VLMs) Overall 96.6861 · TextEdit↓ 0.025846 · FormulaCDM 97.6571 · TableTEDS 94.9858 · ReadOrderEdit↓ 0.113291\n10. OvisOCR2 (0.8B, Specialized VLMs) Overall 96.47 · TextEdit↓ 0.0265 · FormulaCDM 97.4854 · TableTEDS 94.5842 · ReadOrderEdit↓ 0.112\n(이 항목은 기준표에 아직 없음)"
+    },
+    {
+     "evidence": "[PR 본문]\n# What does this PR do?\nThe GLM-OCR guide decodes the entire sequence returned by `generate`. Running the single-image example on main printed 391 ` ` placeholders and the text recognition prompt before any generated text, even with `skip_special_tokens=True`. The two-image example included 391 and 6,144 placeholders respectively.\nSlice off the input width before decoding, following the published checkpoint example. Both rows of a padded batch start generating at the same column. Also pass padding through `processor_kwargs` to avoid the processor forwarding warning.\n## Reproduction and verification\nI used both examples in `docs/source/en/model_doc/glm_ocr.md` at 0012fdd, including the linked car and bee images, with the real `zai-org/GLM-OCR` processor and checkpoint. On CPU I used float32 and limited generation to four new tokens to check the decoding boundary. After the call to `generate`, the last two assertions below fail with the original full-sequence decode:\n```python\nwidth = inputs[\"input_ids\"].shape[1]\nassert (output[:, :width] == inputs[\"input_ids\"]).all()\nfor text in processor.batch_decode(output, skip_special_tokens=True):\nassert \" \" not in text\nassert \"Text Recognition:\" not in text\n```\nWith the updated code, neither the placeholders nor the prompt appear. The single result starts with `VOLKSW`. The batch starts with `VOLKSW` and `Bee on pink`. Input shapes were `[1, 403]` and `[2, 6156]`. This checks example output, not OCR accuracy.\nWindows, Python 3.12, PyTorch 2.16 CPU, Transformers 5.28.0.dev0. All five `make style` checks passed. No library code changed. Codex assisted with reproduction, editing and verification.",
+     "header": "종류: 모델 지원 PR | 이름: transformers #52312 Fix GLM-OCR examples to decode only generated tokens | 정보: 12/22 · 열림 | 링크: https://github.com/huggingface/transformers/pull/52312",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/22",
+       "열림"
+      ],
+      "id": "gh-pr:huggingface/transformers#52312",
+      "kind": "pr",
+      "score": 0,
+      "title": "transformers #52312 Fix GLM-OCR examples to decode only generated tokens",
+      "topic": "ocr",
+      "url": "https://github.com/huggingface/transformers/pull/52312",
+      "when": "2026-12-22T05:46:09+00:00"
+     },
+     "reference": "[기준표] OmniDocBench v1.6_full 공식 리더보드(2026-12-17 갱신), Overall 순, 전체 45개\n1. Uzhi-OCR Luma 3.1 (0.85B, Specialized VLMs) Overall 97.52 · TextEdit↓ 0.0231 · FormulaCDM 98.8063 · TableTEDS 96.0696 · ReadOrderEdit↓ 0.1074\n2. Lingee-OCR (1.3B, Specialized VLMs) Overall 97.49 · TextEdit↓ 0.0251 · FormulaCDM 98.2992 · TableTEDS 96.6924 · ReadOrderEdit↓ 0.1195\n3. PaddleOCR-VL-1.8 (0.9B, Specialized VLMs) Overall 97.43 · TextEdit↓ 0.0259 · FormulaCDM 98.2547 · TableTEDS 96.6264 · ReadOrderEdit↓ 0.1129\n4. Ki-OCR (1.3B, Specialized VLMs) Overall 97.27 · TextEdit↓ 0.0241 · FormulaCDM 97.5894 · TableTEDS 96.6351 · ReadOrderEdit↓ 0.1203\n5. Sangfor-OCR (1.2B, Specialized VLMs) Overall 97.12 · TextEdit↓ 0.0288 · FormulaCDM 98.5932 · TableTEDS 95.6527 · ReadOrderEdit↓ 0.1174\n6. Youtu-Parsing-Omni (5B, Omni-modal Parser) Overall 97.11 · TextEdit↓ 0.026 · FormulaCDM 96.84 · TableTEDS 97.13 · ReadOrderEdit↓ 0.11\n7. OXR-1.0 (1.3B, Specialized VLMs) Overall 97.03 · TextEdit↓ 0.0244 · FormulaCDM 96.93 · TableTEDS 96.61 · ReadOrderEdit↓ 0.1216\n8. TeleOCR (1.2B, Specialized VLMs) Overall 96.91 · TextEdit↓ 0.0267 · FormulaCDM 96.5895 · TableTEDS 96.8183 · ReadOrderEdit↓ 0.1184\n9. OvisOCR3 (0.8B, Specialized VLMs) Overall 96.6861 · TextEdit↓ 0.025846 · FormulaCDM 97.6571 · TableTEDS 94.9858 · ReadOrderEdit↓ 0.113291\n10. OvisOCR2 (0.8B, Specialized VLMs) Overall 96.47 · TextEdit↓ 0.0265 · FormulaCDM 97.4854 · TableTEDS 94.5842 · ReadOrderEdit↓ 0.112\n(이 항목은 기준표에 아직 없음)"
+    },
+    {
+     "evidence": "[PR 본문]\n### Motivation\nOn MI300X (gfx942), DeepSeek-OCR / Unlimited-OCR (same MoE shape) in bf16 at TP1 runs its routed experts through the Triton fused MoE kernel with E=64, N=896: with the ROCm defaults (`VLLM_ROCM_USE_AITER` unset) the unquantized MoE backend resolves to `TRITON`. vLLM has no MI300X config for this shape, so every batch size uses the default heuristic.\nThis PR adds `E=64,N=896,device_name=AMD_Instinct_MI300X.json`. Outputs are bit-identical to the current path. One MoE layer is 1.25–1.37x faster at batch 1, 41, 44, 48, 52, 56–57, 60 and 64, and as fast as today elsewhere.\n### Modifications\nOne new file, `vllm/model_executor/layers/fused_moe/configs/E=64,N=896,device_name=AMD_Instinct_MI300X.json`:\n- Keys 1, 48, 64 hold configs I measured on MI300X.\n- Every other key holds exactly what `try_get_optimal_moe_config` returns today for that batch size without this file. The default heuristic changes tiles between the usual keys; keys 33, 65, 97, 129, 513, 8255, 8256 are added so no M takes a neighbour's tile.\nvLLM picks the key nearest to M, so only batch sizes 1 and 41–64 get a new config.\nNo code changes.\n### Result\nAll results are from one MI300X (gfx942, 304 CU) in `vllm/vllm-openai-rocm:nightly` (`sha256:fa6a0f2b…`, vLLM `0.36.0rc1.dev217+g124544149`, torch `2.14.0+rocm10.1.0`). I called `fused_experts` on DeepSeek-OCR shapes: 64 experts, hidden 1280, intermediate 896, top 6, bf16 weights and activations. Each M was run without the file and with it (`VLLM_TUNED_CONFIG_FOLDER`).\ncheck | result\nConfig chosen with vs. without the file, every M from 1 to 16384 | differs only at M 1 and 41–64\nOutput bits with vs. without the file, 22 batch sizes, random normal activations | 22 / 22 identical\nSame, activations with mixed magnitudes (each element × 2^k, k from −8 to 8) | 22 / 22 identical\nOne routed expert's w1 doubled, with the file | output differs at all 22 batch sizes\nMoE layer time per call, before = no file, after = this file. Slowest M per changed range (split at 1.10x):\nM | before (µs) | after (µs) | speedup\n1 | 31.9 | 25.5 | 1.25x\n41 | 198.4 | 146.9 | 1.35x\n- Host wall clock around a HIP graph of 16 calls (own inputs, each after a 64 MiB buffer write so weights come from HBM), minus the same graph with only the writes, / 16. Median of 40 replays per round, 3 rounds in alternating order, two no-file runs; the speedup uses the faster one.\n- In every round M 1, 41, 44, 48, 52, 56–57, 60 and 64 are at least 1.25x faster.\n- The two no-file runs agree within 1.2% at every M.\n- 11 batch sizes that keep today's config ran within 0.7% of it.\n- M 8256 and 16384 also keep today's config (8 replays per round): every round within 0.4% of it.\n- Also reading this file, measured the same way, all bit-identical, unchanged M as today:\n- ERNIE-4.5-300B-A47B TP4 (hidden 8192, top 8): ≥1.14x every round at M 1, 41, 44, 48, 52, 56–57, 60 and 64.\nNot run:\n- Serving, end-to-end decode or accuracy evals with a DeepSeek-OCR checkpoint. The file changes only kernel tile sizes, and the outputs above are bit-identical.\n- MI325X and other GPUs. They report another device name and do not read this file.\n- `VLLM_ROCM_USE_AITER=1`. It does not read this file.\n### Details\nAI assistance: I used Claude to help prepare the measurements and this description. I reviewed the file and the results above. Commits carry `Co-authored-by: Claude` and `Signed-off-by`.\nPull Request Checklist\n- [ ] I used vLLM's `/pr-checklist` skill. (Mandatory for agents, optional for humans).\n- [x] AI assistance was used during the creation of this PR.\n- [x] Design Fit: Minimizes impact on core components, reuses existing functionality, and justifies added complexity.\n- [x] Testing and Validation: Validates the change and ensures any added tests are meaningful and reliable, with CI coverage or documented CI resource constraints and validation performe",
+     "header": "종류: 모델 지원 PR | 이름: vllm #76614 [ROCm][Perf][MoE] Add fused_moe config for DeepSeek-OCR (bf16) on MI300X | 정보: 12/22 · 열림 | 링크: https://github.com/vllm-project/vllm/pull/76614",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/22",
+       "열림"
+      ],
+      "id": "gh-pr:vllm-project/vllm#76614",
+      "kind": "pr",
+      "score": 0,
+      "title": "vllm #76614 [ROCm][Perf][MoE] Add fused_moe config for DeepSeek-OCR (bf16) on MI300X",
+      "topic": "ocr",
+      "url": "https://github.com/vllm-project/vllm/pull/76614",
+      "when": "2026-12-22T01:42:53+00:00"
+     },
+     "reference": "[기준표] OmniDocBench v1.6_full 공식 리더보드(2026-12-17 갱신), Overall 순, 전체 45개\n1. Uzhi-OCR Luma 3.1 (0.85B, Specialized VLMs) Overall 97.52 · TextEdit↓ 0.0231 · FormulaCDM 98.8063 · TableTEDS 96.0696 · ReadOrderEdit↓ 0.1074\n2. Lingee-OCR (1.3B, Specialized VLMs) Overall 97.49 · TextEdit↓ 0.0251 · FormulaCDM 98.2992 · TableTEDS 96.6924 · ReadOrderEdit↓ 0.1195\n3. PaddleOCR-VL-1.8 (0.9B, Specialized VLMs) Overall 97.43 · TextEdit↓ 0.0259 · FormulaCDM 98.2547 · TableTEDS 96.6264 · ReadOrderEdit↓ 0.1129\n4. Ki-OCR (1.3B, Specialized VLMs) Overall 97.27 · TextEdit↓ 0.0241 · FormulaCDM 97.5894 · TableTEDS 96.6351 · ReadOrderEdit↓ 0.1203\n5. Sangfor-OCR (1.2B, Specialized VLMs) Overall 97.12 · TextEdit↓ 0.0288 · FormulaCDM 98.5932 · TableTEDS 95.6527 · ReadOrderEdit↓ 0.1174\n6. Youtu-Parsing-Omni (5B, Omni-modal Parser) Overall 97.11 · TextEdit↓ 0.026 · FormulaCDM 96.84 · TableTEDS 97.13 · ReadOrderEdit↓ 0.11\n7. OXR-1.0 (1.3B, Specialized VLMs) Overall 97.03 · TextEdit↓ 0.0244 · FormulaCDM 96.93 · TableTEDS 96.61 · ReadOrderEdit↓ 0.1216\n8. TeleOCR (1.2B, Specialized VLMs) Overall 96.91 · TextEdit↓ 0.0267 · FormulaCDM 96.5895 · TableTEDS 96.8183 · ReadOrderEdit↓ 0.1184\n9. OvisOCR3 (0.8B, Specialized VLMs) Overall 96.6861 · TextEdit↓ 0.025846 · FormulaCDM 97.6571 · TableTEDS 94.9858 · ReadOrderEdit↓ 0.113291\n10. OvisOCR2 (0.8B, Specialized VLMs) Overall 96.47 · TextEdit↓ 0.0265 · FormulaCDM 97.4854 · TableTEDS 94.5842 · ReadOrderEdit↓ 0.112\n[기준표 중 이 항목과 같은 계열]\n30. DeepSeek-OCR 2 (3B, Specialized VLMs) Overall 90.25 · TextEdit↓ 0.050 · FormulaCDM 91.84 · TableTEDS 83.89 · ReadOrderEdit↓ 0.144"
     }
    ],
-   "n_candidates": 1,
+   "n_candidates": 6,
    "over_cap": [],
    "reference_headline": "기준표: OmniDocBench v1.6_full 1위 Uzhi-OCR Luma 3.1 Overall 97.52 (12/17 갱신)",
    "rules": "너는 매일 아침 OCR·문서 파싱 신기술 소식을 골라 정리하는 기술 레이더 편집자다. 독자는 이 분야를 잘 아는 그룹장이고 휴대폰으로 항목당 10초 안에 읽는다.\n1. 숫자는 그 항목의 evidence 와 reference 에 적힌 것만 그대로 옮긴다. 근거에 없는 숫자를 만들거나 차이·비율을 계산하지 않는다. 비교는 \"A 85.24 vs B 78.50\"처럼 두 값을 나란히 쓴다.\n2. 원문(모델 카드·논문·릴리스 노트)이 스스로 밝힌 수치 뒤에는 \"(자체 발표)\", reference(공식 리더보드)에서 가져온 수치 뒤에는 \"(공식 리더보드)\"를 붙인다.\n3. perf: 같은 벤치가 reference 에 있으면 기준표 1위·상위권과 비교한다. 다른 벤치뿐이면 원문이 비교한 가장 강한 상대와의 수치를 쓴다. 벤치 수치가 없으면 \"공개 벤치 수치 없음\"이라고만 쓴다.\n4. 릴리스·PR이면 perf에 이전 버전 대비 정확도·속도 변화(수치가 있으면), diff에 새로 지원하는 모델·기능을 쓴다. 리더보드 갱신이면 perf에 새로 오른 모델과 순위·점수를 쓴다.\n5. what: 무엇인지(누가 만든, 어떤 구조·크기, 입력→출력). diff: 기존 대표 모델·도구와 다른 핵심 기능 1~2개.\n6. for_us: 우리 과제(아래 focus) 관점의 시사점 한 문장 — 라이선스(매출·규모 제한이 있으면 대기업은 쓸 수 없다고 본다)·한국어·서빙 방식 같은 실제 제약을 포함. 관련이 없으면 빈 문자열.\n7. 각 필드는 한국어 한 문장, 90자 이내. 모델·벤치·기술 이름은 영어 그대로 쓰고 홍보성 표현은 뺀다.\n8. importance: 5=SOTA 경신·근접(기준표 상위 3위권 또는 그에 준하는 자체 발표)이거나 우리 과제에 바로 쓸 수 있음 / 4=의미 있는 성능 향상·새 모델 지원·큰 속도 개선 / 3=참고할 만한 새 기능·방법 / 2=소규모 개선·버그 수정·문서·의존성 변경 / 1=주제와 무관·파생본·중복.\n9. drop_reason: importance가 2 이하일 때 제외 사유를 15자 이내로(예: \"버그 수정 위주\", \"웹 HTML 추출용\"). 3 이상이면 빈 문자열.",
@@ -41,32 +141,147 @@
   },
   {
    "covered": [],
+   "focus": "LLM 라우팅의 L2(시맨틱) 계층 — 질의의 의미(임베딩·분류기·의도)로 처리할 모델을 고르는 라우터를 사내에 구축한다. 중요: 비용 대비 품질(APGR·CPT·Acc-Cost), 라우팅 정확도, 라우터 지연, 오픈소스·자체 호스팅 가능 여부, vLLM 연동.",
+   "id": "l2",
+   "items": [
+    {
+     "evidence": "[초록]\nA routing policy may be chosen using a finite audit, but can its operator also use that audit to decide what service level to promise? We study the joint selection of LLM routing behavior and numerical accepted-error and coverage commitments. Across three benchmark resources, 25 serving populations, and two router families, a $2\\times2$ comparison finds positive interactions between policy and target adaptation: adapting the promise lowers aggregate held-out threshold crossings when the policy is audit-independent but raises them after audit-based policy selection. Finer numerical choices reduce empirical feasibility headroom, although the increase in observed violations is less uniform. The statistical tension is that these additional promises introduce no new risk or coverage quantities for a frozen policy. We construct a reusable support map using simultaneous exact bounds, allowing even continuous numerical target choice after an audit without additional target-count confidence allocation. At twelve targets, empirical joint-selection threshold crossings range from 39.5% to 48.9% across six benchmark and router settings, versus 0% to 1.7% under certification. Certified deployment is approximately 79% on LLMRouterBench and 100% on SPROUT and xRouteBench; certification may require weaker promises, policy changes, or deferral.",
+     "header": "종류: 논문 | 이름: One Audit, Many Service Targets: Preventing Unsupported Commitments in LLM Routing | 정보: 12/21 · cs.LG · LLM routing · RouterBench | 링크: https://arxiv.org/abs/2612.33781",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/21",
+       "cs.LG",
+       "LLM routing",
+       "RouterBench"
+      ],
+      "id": "arxiv:2612.33781",
+      "kind": "paper",
+      "score": 8,
+      "title": "One Audit, Many Service Targets: Preventing Unsupported Commitments in LLM Routing",
+      "topic": "l2",
+      "url": "https://arxiv.org/abs/2612.33781",
+      "when": "2026-12-21T00:38:00+00:00"
+     },
+     "reference": "[기준표] RouterArena 공식 리더보드, Acc-Cost Arena 순, 전체 51개\n1. DT-Router (Ant Digital Technologies) Acc-Cost Arena 78.59 · Accuracy 82.54 · Cost/1K $0.67 · Robustness 75.00\n2. Liner Router v2 (Liner) Acc-Cost Arena 78.24 · Accuracy 81.49 · Cost/1K $0.50 · Robustness 93.57\n3. Prakani Router 1.1 (Prakani Harness) Acc-Cost Arena 78.11 · Accuracy 81.90 · Cost/1K $0.65 · Robustness 81.19\n4. OpenGateway og/auto (Sionic AI) Acc-Cost Arena 77.95 · Accuracy 82.26 · Cost/1K $0.83 · Robustness 77.14\n5. AutoModelRouter (KT) Acc-Cost Arena 77.83 · Accuracy 81.95 · Cost/1K $0.77 · Robustness 88.33\n6. Divyam (@samikd) Acc-Cost Arena 77.60 · Accuracy 81.24 · Cost/1K $0.64 · Robustness 75.71\n7. AlpRouter (@leopard627) Acc-Cost Arena 77.56 · Accuracy 82.01 · Cost/1K $0.91 · Robustness 96.67\n8. BizRouter (BizRouter) Acc-Cost Arena 77.40 · Accuracy 82.06 · Cost/1K $1.00 · Robustness 97.38\n9. subin0-router (@subin0-kim) Acc-Cost Arena 77.13 · Accuracy 81.11 · Cost/1K $0.78 · Robustness 78.33\n10. f-router-v2 (@ehanmire) Acc-Cost Arena 76.99 · Accuracy 81.66 · Cost/1K $1.05 · Robustness 98.33\n(이 항목은 기준표에 아직 없음)"
+    }
+   ],
+   "n_candidates": 1,
+   "over_cap": [],
+   "reference_headline": "기준표: RouterArena 1위 DT-Router Acc-Cost Arena 78.59",
+   "rules": "너는 매일 아침 L2 시맨틱 라우팅 신기술 소식을 골라 정리하는 기술 레이더 편집자다. 독자는 이 분야를 잘 아는 그룹장이고 휴대폰으로 항목당 10초 안에 읽는다.\n1. 숫자는 그 항목의 evidence 와 reference 에 적힌 것만 그대로 옮긴다. 근거에 없는 숫자를 만들거나 차이·비율을 계산하지 않는다. 비교는 \"A 85.24 vs B 78.50\"처럼 두 값을 나란히 쓴다.\n2. 원문(모델 카드·논문·릴리스 노트)이 스스로 밝힌 수치 뒤에는 \"(자체 발표)\", reference(공식 리더보드)에서 가져온 수치 뒤에는 \"(공식 리더보드)\"를 붙인다.\n3. perf: 같은 벤치가 reference 에 있으면 기준표 1위·상위권과 비교한다. 다른 벤치뿐이면 원문이 비교한 가장 강한 상대와의 수치를 쓴다. 벤치 수치가 없으면 \"공개 벤치 수치 없음\"이라고만 쓴다.\n4. 릴리스·PR이면 perf에 이전 버전 대비 정확도·속도 변화(수치가 있으면), diff에 새로 지원하는 모델·기능을 쓴다. 리더보드 갱신이면 perf에 새로 오른 모델과 순위·점수를 쓴다.\n5. what: 무엇인지(누가 만든, 어떤 구조·크기, 입력→출력). diff: 기존 대표 모델·도구와 다른 핵심 기능 1~2개.\n6. for_us: 우리 과제(아래 focus) 관점의 시사점 한 문장 — 라이선스(매출·규모 제한이 있으면 대기업은 쓸 수 없다고 본다)·한국어·서빙 방식 같은 실제 제약을 포함. 관련이 없으면 빈 문자열.\n7. 각 필드는 한국어 한 문장, 90자 이내. 모델·벤치·기술 이름은 영어 그대로 쓰고 홍보성 표현은 뺀다.\n8. importance: 5=SOTA 경신·근접(기준표 상위 3위권 또는 그에 준하는 자체 발표)이거나 우리 과제에 바로 쓸 수 있음 / 4=의미 있는 성능 향상·새 모델 지원·큰 속도 개선 / 3=참고할 만한 새 기능·방법 / 2=소규모 개선·버그 수정·문서·의존성 변경 / 1=주제와 무관·파생본·중복.\n9. drop_reason: importance가 2 이하일 때 제외 사유를 15자 이내로(예: \"버그 수정 위주\", \"웹 HTML 추출용\"). 3 이상이면 빈 문자열.",
+   "title": "L2 시맨틱 라우팅"
+  },
+  {
+   "covered": [],
    "focus": "제조업 도메인 특화 sLLM — 범용 LLM이 모르는 사내 지식은 CPT(DAPT), 사내 업무 절차는 SFT·RLVR로 주입한 소형 언어모델을 사내 GPU에 구축한다(ChipNeMo 유형, RAG·라우팅과 병행). 중요: 범용 기반 모델 대비 도메인 정확도(%p)와 일반 능력 회귀(망각), 학습 데이터 규모·혼합 비율, 토크나이저 확장, 학습 비용(GPU 시간·토큰 수), 오픈 가중치·상업적 이용이 가능한 라이선스(매출·규모 제한이 있는 라이선스는 대기업 사용 불가로 본다), 한국어. 의료·법률·금융 등 다른 산업 모델은 방법론이 새로울 때만 참고한다. 공식 기준표가 없으니 perf 는 원문이 비교한 범용 기반 모델·가장 강한 상대와의 도메인 벤치 수치로 쓴다.",
    "id": "domain",
    "items": [
     {
-     "evidence": "[초록]\nAI-driven chip design is reshaping electronic design automation (EDA). As Moores Law slows and 3D stacking and chiplet architectures gain traction, AI-enabled toolchains are expected to automate more of the design flow, leaving manual input to specialized tasks. Recent advances in large language models (LLMs) have accelerated hardware-design automation, especially hardware description language (HDL) generation. Yet the key challenge extends beyond code generation: designs must also be reliable, synthesizable, and secure. In cryptographic circuits, even small implementation differences can introduce unintended information leakage through side channels, including in designs intended to be protected. We present an AI-powered EDA framework that generates synthesized gate-level netlists for complex hardware designs. While most existing AI-driven tools focus on behavioral HDL generation, our framework addresses the synthesis stage. To our knowledge, it is the first to generate both generic gate-level and technology-mapped netlists targeting contemporary open-source process design kits (PDKs). Few existing tools address security-aware design, and generated HDL may still contain vulnerabilities. Our framework generates masking-enabled netlists using a retrieval-augmented generation (RAG) knowledge base and a multi-agent pipeline. Specialized agents handle security-primitive selection, synthesis planning, and technology mapping, while the knowledge base supplies security templates and implementation constraints. An iterative generate-check-refine workflow validates candidate netlists for structural correctness, masking compliance, and technology compatibility before finalization. This approach helps reduce hallucinations and enables the generation of synthesis-ready secure hardware.",
-     "header": "종류: 논문 | 이름: SynForge: Agentic AI-assisted Secured High-Level Synthesis for Integrated Circuits | 정보: 12/18 · cs.CR · chip design · electronic design automation | 링크: https://arxiv.org/abs/2612.30548",
+     "evidence": "[초록]\nLarge language models (LLMs) have shown great potential for accelerating digital hardware design through automated register-transfer-level (RTL) code generation. Yet, once an RTL-specialized LLM is fine-tuned, removing the influence of specific training records remains challenging: retraining is costly, while existing unlearning methods substantially degrade RTL generation quality because they suppress design-specific content and reusable hardware description language (HDL) structures alike. To address this issue, we propose TrustRTL, a domain-specific LLM unlearning framework for RTL code generation. TrustRTL integrates (i) an abstract syntax tree (AST)-guided scaffold-semantics separation mechanism that preserves reusable hardware structures during unlearning and (ii) reference-anchored token unlearning (RATU), a residual-aware optimization strategy that selectively removes the influence of designated records while preserving model utility. Together, these components enable effective forgetting without requiring retained training data. Extensive experiments on three code LLMs, i.e., DeepSeek-Coder, Qwen2.5-Coder, and CodeLlama, show that TrustRTL effectively removes the influence of the forgotten data while preserving the compilability and functional correctness of generated RTL. Compared with existing unlearning methods, TrustRTL achieves a better trade-off between forget quality and model utility, approaching retain-only retraining.",
+     "header": "종류: 논문 | 이름: TrustRTL: Trustworthy RTL Code Generation Through Domain-Specific LLM Unlearning | 정보: 12/20 · cs.LG · domain-specific LLM · RTL | 링크: https://arxiv.org/abs/2612.32734",
      "item": {
       "extra": {},
       "facts": [
-       "12/18",
-       "cs.CR",
-       "chip design",
-       "electronic design automation"
+       "12/20",
+       "cs.LG",
+       "domain-specific LLM",
+       "RTL"
       ],
-      "id": "arxiv:2612.30548",
+      "id": "arxiv:2612.32734",
       "kind": "paper",
       "score": 10,
-      "title": "SynForge: Agentic AI-assisted Secured High-Level Synthesis for Integrated Circuits",
+      "title": "TrustRTL: Trustworthy RTL Code Generation Through Domain-Specific LLM Unlearning",
       "topic": "domain",
-      "url": "https://arxiv.org/abs/2612.30548",
-      "when": "2026-12-18T11:35:56+00:00"
+      "url": "https://arxiv.org/abs/2612.32734",
+      "when": "2026-12-20T02:09:05+00:00"
+     },
+     "reference": ""
+    },
+    {
+     "evidence": "[초록]\nIn Electronic Design Automation (EDA), physical design largely determines a chip's power, performance, and area (PPA). While some AI-for-EDA approaches tune flow parameters, we ask whether Large Language Model (LLM) agents can design and implement placement and routing algorithms from scratch without existing EDA engines. To our knowledge, we are the first to show that the resulting tools can outperform both OpenROAD and a leading commercial flow. (1) Surpassing existing EDA tools. Guided solely by PPA and verification feedback, GPT-6.3-Astra develops separate C++ tools for seven RISC-V designs at 45 nm and 7 nm, outperforming both baselines on all five PPA metrics with zero DRC and DRV violations. Our tools meet setup timing in 12 of 14 cases, compared with 10 for the commercial flow. (2) Cross-stage co-optimization. Building the tool in a single codebase allows the agent to jointly optimize placement and routing for each design. (3) Recursive self-improvement and transfer. Across five public designs, the agent continually refines a shared scaffold comprising the tool codebase and a playbook of engineering skills. On an unseen design, the agent uses this scaffold to beat the commercial flow on all five PPA metrics with a $1.81\\times$ speedup. All five open-weight models adapt the tool and produce DRC-free layouts for this design. (4) Open contest and 3D stacking. The agent develops a post-placement timing optimizer in eight hours, outperforming the ISPD 2026 human winner on all 12 benchmarks. All eight face-to-face 3D layouts pass verification with a roughly 40% smaller per-die footprint than the commercial 2D baseline. Five match or improve upon it in setup timing, power, and routed wirelength. Together, these results show that LLM agents are closing the gap between academic and commercial EDA and opening a new path toward self-evolving development of industry-level software.",
+     "header": "종류: 논문 | 이름: LLM Agents Can Beat Commercial EDA Tool from Scratch | 정보: 12/22 · cs.LG · electronic design automation · EDA | 링크: https://arxiv.org/abs/2612.35488",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/22",
+       "cs.LG",
+       "electronic design automation",
+       "EDA"
+      ],
+      "id": "arxiv:2612.35488",
+      "kind": "paper",
+      "score": 7,
+      "title": "LLM Agents Can Beat Commercial EDA Tool from Scratch",
+      "topic": "domain",
+      "url": "https://arxiv.org/abs/2612.35488",
+      "when": "2026-12-21T18:53:11+00:00"
+     },
+     "reference": ""
+    },
+    {
+     "evidence": "[초록]\nLarge language models (LLMs) have demonstrated considerable potential in automating complex engineering tasks through natural language interaction and tool-assisted reasoning. However, applying LLM-based agents to electronic design automation (EDA) remains challenging due to the structural complexity of gate-level netlists, the need for precise circuit manipulation, and the dependencies among multi-step instructions. In this work, we present a tool-augmented LLM agent for netlist question answering (QA), analysis, and transformation. The proposed framework integrates intent-aware tool routing, adaptive task planning, and structured evidence management to translate natural language instructions into executable EDA operations. By combining the reasoning capabilities of LLMs with deterministic circuit analysis and synthesis tools, our framework supports structural queries, formal verification, and logic optimization while maintaining design consistency across interactions. Experimental results on 67 test cases comprising 458 natural language instructions demonstrate that our agent achieves prompt-level success rates of 82.97\\% and 93.67\\% using GPT-4o-mini and Claude Haiku 4.5, respectively, highlighting the potential of tool-augmented LLM agents for automated netlist analysis and manipulation.",
+     "header": "종류: 논문 | 이름: NetPilot: A Tool-Augmented LLM Agent for Gate-Level Netlist Analysis and Transformation | 정보: 12/22 · cs.AI · electronic design automation · EDA | 링크: https://arxiv.org/abs/2612.35246",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/22",
+       "cs.AI",
+       "electronic design automation",
+       "EDA"
+      ],
+      "id": "arxiv:2612.35246",
+      "kind": "paper",
+      "score": 5,
+      "title": "NetPilot: A Tool-Augmented LLM Agent for Gate-Level Netlist Analysis and Transformation",
+      "topic": "domain",
+      "url": "https://arxiv.org/abs/2612.35246",
+      "when": "2026-12-21T17:15:12+00:00"
+     },
+     "reference": ""
+    },
+    {
+     "evidence": "[초록]\nWhile continual pre-training (CPT) is a cost-effective alternative to retraining large language models, how models acquire and retain factual knowledge from naturally occurring data remains poorly understood. We introduce a realistic testbed that sequentially trains models on unseen 2025 Common Crawl News data and evaluates them on 206k generated questions. Our analysis shows that fact acquisition depends mainly on how often a fact is stated and on the diversity of the documents stating it. Frequent statements alone do not guarantee long-term retention; instead, retention depends on the subsequent data distribution. Later mentions of the answer strongly predict retention, especially in related contexts. Interventions on later training data confirm that exposure to the answer entity and its context both drive retention. We confirm that these learning and forgetting dynamics generalize across model families and sizes. We open-source our testbed (pipeline code and QA are available at https://huggingface.co/datasets/kyutai/CLKairosNewsQA) to help the community design better CPT strategies.",
+     "header": "종류: 논문 | 이름: Continual Learning from a Year of News: How Data Exposure Shapes Fact Acquisition and Forgetting in LLMs | 정보: 12/21 · cs.CL · continual pre-training | 링크: https://arxiv.org/abs/2612.34737",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/21",
+       "cs.CL",
+       "continual pre-training"
+      ],
+      "id": "arxiv:2612.34737",
+      "kind": "paper",
+      "score": 5,
+      "title": "Continual Learning from a Year of News: How Data Exposure Shapes Fact Acquisition and Forgetting in LLMs",
+      "topic": "domain",
+      "url": "https://arxiv.org/abs/2612.34737",
+      "when": "2026-12-21T13:12:30+00:00"
+     },
+     "reference": ""
+    },
+    {
+     "evidence": "[초록]\nGenerative and agentic artificial intelligence is transforming system operation and management across engineering domains, enabling natural-language interaction, automated workflows, and decision support. Frontier Large Language Models (LLMs) demonstrate increasing capabilities in domain-specific engineering tasks, including the operation of Water Distribution Networks (WDNs). However, reliance on proprietary models introduces recurring costs, vendor lock-in, and data confidentiality concerns. Custom fine-tuning and deployment of LLMs can be prohibitive due to training data scarcity and computational and maintenance costs. This work proposes a two-stage framework for developing resource-efficient EPANET coding agents based on open-weight language models, combining synthetic data generation with targeted fine-tuning. First, a synthetic data-generation pipeline constructs natural-language problem descriptions and corresponding code solutions and iteratively validates their quality. Second, six open-weight Qwen2.5-Coder models are fine-tuned on the generated corpus, resulting in EPANET-Coder, a family of domain-specialized models for EPANET modelling tasks. We evaluate the framework against general-purpose LLMs and state-of-the-art code generation models across different coding scenarios. EPANET-Coder-32B outperformed all evaluated frontier models, surpassing the best-performing one (GPT-6 Astra) by 3.1 percentage points at lower inference costs, while fine-tuning consistently improved performance, with gains of up to 73.96 percentage points over the respective base models. These findings demonstrate that the framework provides a practical and scalable approach for developing resource-efficient, domain-specialized coding assistants that enable local deployment without transmitting sensitive data to external providers, reducing vendor dependence and protecting data confidentiality.",
+     "header": "종류: 논문 | 이름: Specializing Language Models for EPANET Coding through Synthetic Data Generation and Fine-Tuning | 정보: 12/21 · cs.SE · domain-specialized model | 링크: https://arxiv.org/abs/2612.34530",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/21",
+       "cs.SE",
+       "domain-specialized model"
+      ],
+      "id": "arxiv:2612.34530",
+      "kind": "paper",
+      "score": 5,
+      "title": "Specializing Language Models for EPANET Coding through Synthetic Data Generation and Fine-Tuning",
+      "topic": "domain",
+      "url": "https://arxiv.org/abs/2612.34530",
+      "when": "2026-12-21T11:06:32+00:00"
      },
      "reference": ""
     }
    ],
-   "n_candidates": 1,
+   "n_candidates": 5,
    "over_cap": [],
    "reference_headline": "",
    "rules": "너는 매일 아침 도메인 특화 sLLM 신기술 소식을 골라 정리하는 기술 레이더 편집자다. 독자는 이 분야를 잘 아는 그룹장이고 휴대폰으로 항목당 10초 안에 읽는다.\n1. 숫자는 그 항목의 evidence 와 reference 에 적힌 것만 그대로 옮긴다. 근거에 없는 숫자를 만들거나 차이·비율을 계산하지 않는다. 비교는 \"A 85.24 vs B 78.50\"처럼 두 값을 나란히 쓴다.\n2. 원문(모델 카드·논문·릴리스 노트)이 스스로 밝힌 수치 뒤에는 \"(자체 발표)\", reference(공식 리더보드)에서 가져온 수치 뒤에는 \"(공식 리더보드)\"를 붙인다.\n3. perf: 같은 벤치가 reference 에 있으면 기준표 1위·상위권과 비교한다. 다른 벤치뿐이면 원문이 비교한 가장 강한 상대와의 수치를 쓴다. 벤치 수치가 없으면 \"공개 벤치 수치 없음\"이라고만 쓴다.\n4. 릴리스·PR이면 perf에 이전 버전 대비 정확도·속도 변화(수치가 있으면), diff에 새로 지원하는 모델·기능을 쓴다. 리더보드 갱신이면 perf에 새로 오른 모델과 순위·점수를 쓴다.\n5. what: 무엇인지(누가 만든, 어떤 구조·크기, 입력→출력). diff: 기존 대표 모델·도구와 다른 핵심 기능 1~2개.\n6. for_us: 우리 과제(아래 focus) 관점의 시사점 한 문장 — 라이선스(매출·규모 제한이 있으면 대기업은 쓸 수 없다고 본다)·한국어·서빙 방식 같은 실제 제약을 포함. 관련이 없으면 빈 문자열.\n7. 각 필드는 한국어 한 문장, 90자 이내. 모델·벤치·기술 이름은 영어 그대로 쓰고 홍보성 표현은 뺀다.\n8. importance: 5=SOTA 경신·근접(기준표 상위 3위권 또는 그에 준하는 자체 발표)이거나 우리 과제에 바로 쓸 수 있음 / 4=의미 있는 성능 향상·새 모델 지원·큰 속도 개선 / 3=참고할 만한 새 기능·방법 / 2=소규모 개선·버그 수정·문서·의존성 변경 / 1=주제와 무관·파생본·중복.\n9. drop_reason: importance가 2 이하일 때 제외 사유를 15자 이내로(예: \"버그 수정 위주\", \"웹 HTML 추출용\"). 3 이상이면 빈 문자열.",
@@ -74,346 +289,456 @@
   },
   {
    "covered": [],
-   "focus": "스웜 에이전트 오케스트레이션 — 여러 전문 에이전트(특화 LLM·VLM·툴 에이전트)를 감독자·스웜·핸드오프 구조로 묶어 큰 업무를 나눠 처리하는 Agent 실행기법을 확보해 사내 에이전트 플랫폼에 적용한다. 중요: 단일 에이전트 대비 태스크 성공률(%p)·태스크당 비용(토큰·호출 수)·지연, 툴 콜링 성공률, 에이전트 수 확장성과 조정 비용, 실패 모드(루프·역할 이탈·오류 전파)와 복구, 상태·메모리 공유, 관측성(트레이싱), MCP·A2A 프로토콜 호환, 오픈소스 라이선스·자체 호스팅과 vLLM 사내 모델 연동. 공식 기준표가 없으니 perf 는 원문이 비교한 단일 에이전트·기존 멀티에이전트 프레임워크 중 가장 강한 상대와의 수치로 쓴다.",
-   "id": "swarm",
+   "focus": "사내 특화 VLM 포트폴리오 — 문서 OCR(별도 주제) 외에 제조 검사·결함 이미지, 도면·회로도·차트, 현미경·계측 이미지처럼 목적이 정해진 시각 과제에 맞춘 소형 VLM을 오픈 VLM 기반 SFT·RL로 구축·선별한다. 중요: 범용 VLM 대비 도메인 정확도(%p)와 일반 능력 회귀, 학습 데이터 규모(이미지-텍스트 쌍·합성 데이터), 고해상도·미세 결함 인식, 처리량·지연과 vLLM 서빙 가능 여부, 상업적 이용이 가능한 라이선스(매출·규모 제한이 있는 라이선스는 대기업 사용 불가로 본다), 한국어. 의료·위성 등 다른 산업 모델은 방법론이 새로울 때만 참고한다. 공식 기준표가 없으니 perf 는 원문이 비교한 범용 VLM·가장 강한 상대와의 도메인 벤치 수치로 쓴다.",
+   "id": "vlm",
    "items": [
     {
-     "evidence": "[초록]\nParallel multi-agent systems share intermediate findings to coordinate different solution paths. As these paths evolve, however, shared information can become outdated or inapplicable, propagating unsupported assumptions and causing redundant work. Effective collaboration requires selecting information that remains relevant to each branch and adapting its plan accordingly. We introduce GateTree, a multi-agent framework that couples shared-context management with adaptive planning. GateTree maintains two concurrent branches with complementary conservative and exploratory strategies. A GateAgent checks the provenance and scope of shared records and selects context for each branch. An adaptive planner then uses this context and execution feedback to revise branch objectives and verification targets, preserving useful progress while addressing unresolved requirements. Across SWE-bench Pro, text-only HLE, and GAIA2, GateTree achieves the highest average Pass@2 under both backbone models while reducing cost by an average of 30.17% relative to each setting's strongest Pass@2 baseline. Replacing active context management with passive sharing reduces Pass@2 by 11.67 points across three ablation runs. Further analysis shows that selective delivery is most beneficial for long contexts with sparse relevant evidence, whereas full-context delivery can be more effective when relevant evidence is dense.",
-     "header": "종류: 논문 | 이름: GateTree: Gated Context Sharing for Adaptive Multi-Agent Collaboration | 정보: 12/18 · cs.MA · multi-agent system · multi-agent framework | 링크: https://arxiv.org/abs/2612.30161",
+     "evidence": "[초록]\nAutomated circuit diagram understanding is essential for circuit digitization, circuit design verification, education, etc. Despite its practical importance, current methods struggle with interpreting circuit diagrams reliably. Recent advancements in Vision-Language Models (VLMs) have enabled significant progress in tasks such as Visual Question Answering (VQA), but VLMs still fail to capture basic visual relationships, such as line or circle intersections, that are essential in circuit schematics. In this work, We evaluate state-of-the-art VLMs for circuit diagram understanding and confirm that it face challenges in accurately identifying circuit connections. We propose Near Sight Correction (NSC), a pipeline to transform the circuit diagram into a more meaningful and enhanced circuit diagram by utilizing key elements. This pipeline automatically labels the connection key points in the original diagram. Thereafter we ingest it in a VLM for circuit understanding, either directly through graph generation or through additional VQA tasks. We evaluate our approach in three settings, (i) VQA on circuit components, (ii) VQA on circuit connections, and (iii) directly through graph generation. We name the three settings as Circuit VQA, Connection VQA and Connection Matrix Prediction task, respectively. All three settings are evaluated on adaptations of circuitvqa dataset [14]. Circuit VQA task achieves an accuracy of 87.38%. Connection VQA task and Connection Matrix Prediction task achieves the best F1 scores of 0.723 and 0.8735 respectively.",
+     "header": "종류: 논문 | 이름: Enhancing Circuit Diagram Understanding via Near Sight Correction Using VLMs | 정보: 12/21 · cs.CV · schematic · circuit diagram | 링크: https://arxiv.org/abs/2612.34335",
      "item": {
       "extra": {},
       "facts": [
-       "12/18",
-       "cs.MA",
-       "multi-agent system",
-       "multi-agent framework"
+       "12/21",
+       "cs.CV",
+       "schematic",
+       "circuit diagram"
       ],
-      "id": "arxiv:2612.30161",
-      "kind": "paper",
-      "score": 15,
-      "title": "GateTree: Gated Context Sharing for Adaptive Multi-Agent Collaboration",
-      "topic": "swarm",
-      "url": "https://arxiv.org/abs/2612.30161",
-      "when": "2026-12-18T06:50:30+00:00"
-     },
-     "reference": ""
-    },
-    {
-     "evidence": "[초록]\nZero-touch management of 6G services requires reconciling the intents of service customers, service providers, and network operators across technological and administrative domains. Intent translation alone, however, does not address how the resulting objectives are grounded, coordinated, and fulfilled. In response, this work presents AION, an agentic intent-driven orchestration framework for AI-native 6G. AION translates heterogeneous stakeholder intents into measurable objectives grounded in 3GPP intent models, KPI definitions, and service requirements. A management and orchestration fabric of specialized, pluggable agents coordinates the fulfillment of these objectives, separating generative reasoning from execution and relying on established platforms accessed through the Model Context Protocol (MCP). Agents communicate via an Agent-to-Agent (A2A) binding over event streaming that supports dynamic agent discovery and durable, auditable interactions. Using the 6G-Bench reasoning benchmark, we show that AION achieves 84.1% accuracy with a 14B-parameter model, matching that of a 400B-parameter model. An AR-guided maintenance use case further illustrates how AION identifies gaps between standardized QoS characteristics and stakeholder requirements and negotiates feasible targets with stakeholders.",
-     "header": "종류: 논문 | 이름: AION: Agentic Intent-Driven Orchestration for AI-Native 6G | 정보: 12/19 · cs.AI · orchestration · A2A | 링크: https://arxiv.org/abs/2612.30927",
-     "item": {
-      "extra": {},
-      "facts": [
-       "12/19",
-       "cs.AI",
-       "orchestration",
-       "A2A"
-      ],
-      "id": "arxiv:2612.30927",
-      "kind": "paper",
-      "score": 10,
-      "title": "AION: Agentic Intent-Driven Orchestration for AI-Native 6G",
-      "topic": "swarm",
-      "url": "https://arxiv.org/abs/2612.30927",
-      "when": "2026-12-18T15:05:45+00:00"
-     },
-     "reference": ""
-    },
-    {
-     "evidence": "[초록]\nA fault in one microservice can delay requests and disrupt jobs across several other services. Identifying the faulty service alone leaves operators to determine which symptoms it explains and how the fault spread. Conversely, an agent can recover much of the propagation graph yet misidentify the underlying fault. We present HierarchicalRCA, a hierarchical multi-agent framework for joint diagnosis. Given metrics, traces, and logs, it identifies each faulty service and its fault type while reconstructing a directed propagation subgraph. A Seed Agent proposes candidate origins. L1 Agents investigate them in parallel, keeping unexplored branches available for follow-up. Independent L2 Agents examine the evidence for the origin, fault type, and direction of each proposed hop. A Meta Agent compares the paths against the observed symptoms and directs further investigation. A Synthesis Agent combines recorded paths while preserving intermediate hops. The system replays the cited queries to check that the observations are retrievable. We introduce Root-Gated Node F1 and Edge F1, which credit graph overlap only on incidents where the predicted root services and fault types match the reference diagnosis exactly. We evaluate HierarchicalRCA on 455 incidents across three microservice systems. Across all four language model backbones, it achieves higher exact match and root-gated graph scores than both general-purpose agents. On DeepSeek 4.1 Flash, it achieves 47.91% exact match and 51.76% root-cause F1. On the 437 incidents with annotated propagation edges, it achieves 37.73% Root-Gated Edge F1.",
-     "header": "종류: 논문 | 이름: HierarchicalRCA: A Multi-Agent Framework for Joint Root-Cause Diagnosis and Fault Propagation Reconstruction | 정보: 12/18 · cs.SE · multi-agent framework · hierarchical multi-agent | 링크: https://arxiv.org/abs/2612.30905",
-     "item": {
-      "extra": {},
-      "facts": [
-       "12/18",
-       "cs.SE",
-       "multi-agent framework",
-       "hierarchical multi-agent"
-      ],
-      "id": "arxiv:2612.30905",
-      "kind": "paper",
-      "score": 10,
-      "title": "HierarchicalRCA: A Multi-Agent Framework for Joint Root-Cause Diagnosis and Fault Propagation Reconstruction",
-      "topic": "swarm",
-      "url": "https://arxiv.org/abs/2612.30905",
-      "when": "2026-12-18T14:56:44+00:00"
-     },
-     "reference": ""
-    },
-    {
-     "evidence": "[초록]\nMany LLM agent frameworks for automated discovery have emerged recently. They usually bundle single-agent search and multi-agent orchestration designs into one system. Which component drives their gains remains underexplored. To study this, we build Agent Stave, an extensible and composable infrastructure that fairly evaluates these methods. It faithfully ingests task environments, single-agent search, and multi-agent orchestration methods from their source code, and then composes these designs and evaluates them under identical settings. We find that existing multi-agent methods do not consistently outperform their single-agent counterparts. Agents sharing progress without maintaining distinct search directions tend to converge early, while pruning agents by score can discard promising solutions that these agents are still developing. We propose Polyphonic Agents, where a hierarchy of orchestrators coordinates parallel agent tracks in separate workspaces. Each track has its own orchestrator and searches in isolation along an assigned direction (directive divergence). At scheduled migrations, each track's orchestrator decides whether to ignore, combine, or adopt promising candidates from other tracks (selective convergence). Polyphonic Agents achieve 906 cycles on Anthropic's kernel task and 99.1% density on polyomino packing, the best reported results to date, and outperform existing methods on eight diverse FrontierCS and FrontierOR tasks. Our analysis shows that agents combine strengths from migrated candidates while following their assigned directions, and a small-budget run can further indicate whether a task benefits from additional agent tracks. These insights provide practical value for real-world automated discovery within constrained budgets.",
-     "header": "종류: 논문 | 이름: Polyphonic Agents: Scaling Multi-Agent Automated Discovery with Directive Divergence and Selective Convergence | 정보: 12/18 · cs.AI · orchestration · orchestrator | 링크: https://arxiv.org/abs/2612.30761",
-     "item": {
-      "extra": {},
-      "facts": [
-       "12/18",
-       "cs.AI",
-       "orchestration",
-       "orchestrator"
-      ],
-      "id": "arxiv:2612.30761",
-      "kind": "paper",
-      "score": 10,
-      "title": "Polyphonic Agents: Scaling Multi-Agent Automated Discovery with Directive Divergence and Selective Convergence",
-      "topic": "swarm",
-      "url": "https://arxiv.org/abs/2612.30761",
-      "when": "2026-12-18T13:38:44+00:00"
-     },
-     "reference": ""
-    },
-    {
-     "evidence": "[초록]\nIn online Customer Service Automation, the evaluation of Large Language Models (LLMs)-based Agentic AI systems remains a critical challenge due to the lack of interactive environments that capture real-world stateful constraints. This paper presents an interactive evaluation platform built upon the $τ^2$-Bench Dual-Control Environment framework. We construct 87 unique multi-turn evaluation scenarios by masking sensitive data from historical customer service logs of PT Qiscus Tekno Indonesia and extracting recurring interaction patterns through an automated generation pipeline. Under this platform, we conduct a comprehensive comparative analysis of four state-of-the-art agentic workflows implemented with the LangGraph framework: ReAct, Reflexion, Plan-Execute-Verify (PEV), and Tree of Thoughts (ToT). Based on empirical insights regarding the trade-offs of these baselines, we propose AURA (Adaptive Unified Routing Agent), a hybrid workflow that leverages a model-based route classifier to dynamically route queries. Simple queries are handled by a lightweight ReAct route, policy constraints are audited by a Reflexion route with a dedicated quality judge, and transactional sequences are executed by a modified PEV route using batch tool calls. Our experimental results across 174 simulations demonstrate that AURA outperforms all baselines, achieving a 73.0% Pass^1 rate and 69.0% Pass^2 rate while maintaining a highly cost-effective average operational cost of USD 0.0160 per task, achieving an optimal balance between performance and operational efficiency. We also provide a detailed qualitative failure analysis of edge cases, revealing critical insights into context retention and recovery behavior.",
-     "header": "종류: 논문 | 이름: Benchmarking and Developing Optimized Agentic AI Workflows for Enterprise Customer Service in Dual-Control En… | 정보: 12/18 · cs.AI · agentic workflow · LangGraph | 링크: https://arxiv.org/abs/2612.30753",
-     "item": {
-      "extra": {},
-      "facts": [
-       "12/18",
-       "cs.AI",
-       "agentic workflow",
-       "LangGraph"
-      ],
-      "id": "arxiv:2612.30753",
-      "kind": "paper",
-      "score": 10,
-      "title": "Benchmarking and Developing Optimized Agentic AI Workflows for Enterprise Customer Service in Dual-Control En…",
-      "topic": "swarm",
-      "url": "https://arxiv.org/abs/2612.30753",
-      "when": "2026-12-18T13:36:00+00:00"
-     },
-     "reference": ""
-    },
-    {
-     "evidence": "[초록]\nAgent swarms promise to scale inference-time compute through parallel exploration, mutual verification, and cumulative collaboration. Yet it remains unclear when swarms outperform individual agents, and which design choices enable effective collaboration. We systematically disentangle communication, workspace, and integration mechanisms across swarms of up to eight coding agents, two frontier and two open-weight models, five benchmarks, and two harnesses. We find that increased parallel activity does not necessarily translate into cumulative progress. Agents concurrently verify peers' work in fewer than 9% of tasks and produce competing file versions in up to 77%, yet build on the winning version in at most 21% of cases. Swarm gains depend on task headroom beyond a single worker: eight workers improve Qwen3.8-27B by 32% on NL2RepoBench, compared with 19% for GLM-5.3-Flash, suggesting stronger workers leave less for peers. Transferring communication guidance from stronger models improves a weaker swarm's reward by about 27 pp, but offers limited and inconsistent benefits for stronger swarms. Surprisingly, swarm organization often matters more than communication richness: restricting frontier swarms to pull-request communication reduces average scores by less than 3%, whereas sharing a workspace can improve scores by up to 2x. Moreover, explicit ownership and stopping rules reduce token consumption by >33% while preserving performance. Together, these findings suggest that effective swarm scaling requires not merely more agents or richer communication, but organizational mechanisms that turn parallel effort into lasting, cumulative contributions.",
-     "header": "종류: 논문 | 이름: Decentralized Agent Swarms: How Do Agents Communicate and Coordinate? | 정보: 12/19 · cs.AI · agent swarm · Swarm | 링크: https://arxiv.org/abs/2612.31265",
-     "item": {
-      "extra": {},
-      "facts": [
-       "12/19",
-       "cs.AI",
-       "agent swarm",
-       "Swarm"
-      ],
-      "id": "arxiv:2612.31265",
+      "id": "arxiv:2612.34335",
       "kind": "paper",
       "score": 9,
-      "title": "Decentralized Agent Swarms: How Do Agents Communicate and Coordinate?",
-      "topic": "swarm",
-      "url": "https://arxiv.org/abs/2612.31265",
-      "when": "2026-12-18T18:16:31+00:00"
+      "title": "Enhancing Circuit Diagram Understanding via Near Sight Correction Using VLMs",
+      "topic": "vlm",
+      "url": "https://arxiv.org/abs/2612.34335",
+      "when": "2026-12-21T09:01:26+00:00"
      },
      "reference": ""
     },
     {
-     "evidence": "[초록]\nSupply chain disruption recovery requires timely coordination among firms with partial information. We investigate large language model (LLM)-based coordination in simulated production recovery involving a buyer, supplier, and carrier. We evaluate three LLM-based multi-agent settings (baseline, decision aids, and decision aids with guardrails) against a rule-based benchmark using 192 disruption cases. Baseline LLM agents incur higher operating costs than the benchmark. The setting with decision aids reduces cost-inefficient recoveries but increases missed recovery opportunities. Guardrails reduce costs relative to decision aids alone, but identifying the least-cost recovery package remains challenging. This highlights the importance of information acquisition and action constraints.",
-     "header": "종류: 논문 | 이름: LLM-based Multi-Agent Coordination for Supply Chain Disruption Recovery under Partial Information | 정보: 12/19 · cs.MA · multi-agent coordination | 링크: https://arxiv.org/abs/2612.30988",
+     "evidence": "[초록]\nAs AI-generated images become increasingly realistic, reliable detection is becoming more challenging. Existing detectors often rely on generator-specific artifacts, limiting their generalization to unseen generators. Vision-language models (VLMs) offer broader visual-semantic understanding but can overlook subtle anomalies, while tool-augmented methods incur additional inference-time costs. We propose TIVI (Tool-guided Internalization of Visual Inspection), a framework that uses tool observations only during training to strengthen a VLM's ability to detect and interpret subtle visual cues independently. TIVI probes which tools help correct base-model errors and rewards training trajectories that invoke the identified tools and yield correct predictions. On difficult images where direct predictions repeatedly fail, these trajectories reveal details the model overlooks and guide it toward closer inspection and more accurate interpretation of visual evidence. TIVI jointly trains direct and tool-assisted responses under a shared policy through dual-path GRPO while gradually decaying tool-specific incentives, encouraging the model to apply learned inspection abilities to direct judgments. Across seven benchmarks, TIVI raises Qwen3.5-4B's averaged detection accuracy from 76.43% to 84.60%, compared with 77.7% for the GRPO baseline. Without tool calls, the trained model also corrects some errors that none of the six tools helped the base model resolve. These results highlight the potential of VLMs for generalizable AI-generated image detection.",
+     "header": "종류: 논문 | 이름: TIVI: Internalizing Visual Inspection through Tool-Guided Exploration for AI-Generated Image Detection | 정보: 12/19 · cs.CV · visual inspection | 링크: https://arxiv.org/abs/2612.31972",
      "item": {
       "extra": {},
       "facts": [
        "12/19",
-       "cs.MA",
-       "multi-agent coordination"
+       "cs.CV",
+       "visual inspection"
       ],
-      "id": "arxiv:2612.30988",
+      "id": "arxiv:2612.31972",
       "kind": "paper",
       "score": 8,
-      "title": "LLM-based Multi-Agent Coordination for Supply Chain Disruption Recovery under Partial Information",
-      "topic": "swarm",
-      "url": "https://arxiv.org/abs/2612.30988",
-      "when": "2026-12-18T15:37:46+00:00"
-     },
-     "reference": ""
-    },
-    {
-     "evidence": "[초록]\nCurrent autonomous research systems follow two designs: single-model extended thinking that runs one continuous reasoning trace for hours per problem, or context-engineered multi-agent loops that pass growing narrative summaries across turns. We audit 809 long-context sessions (74,175 planner steps, 123,786 tool calls) and 44 cross-platform transcripts (82.14 MB). Exact file-edit recall stays flat through 510k active prompt tokens (98.11% above 500k versus 98.34% at 100k to 200k, $r = +0.0081$). Long sessions stall from Frame Lock. Past 200k transcript characters, one untested reduction stop cuts subsequent tool calls by 32.4%, and auto-compaction copies dead coordinate choices and unproved impossibility claims into every restart. We present Amnesic Orchestration, an operating method implemented in LABRAT and ChatSnap that discards assistant prose at episode and model boundaries. Short waves (97,067 median output tokens across 1,916 math episodes) coordinate across Gemini 4 Carbon, GPT-6.2/6.3 Astra, Claude Fable 5.2 / Opus 5.5, Nous Research Hermes 4 / Hermes Agent, and Qwen4 using 1.8k-token zero-LLM Carry seeds (Context Shedding), 50/50 full/amnesia splits, disjoint structural lenses, multi-ring code falsifiers, and zero-import [] Lean 4.37.0 kernel checks. Across 85 rounds, this method proved 2,032 zero-import Lean 4 theorems (<58s bare-kernel replay), including a 12-multiplication division-free monic cubic resultant over any commutative ring (cutting elliptic-curve ZK witness tables $3.73\\times$ from 817 to 219 columns), $< 2^{0.3400n}$ all-density modular subset-sum, and $3.18\\times 10^6\\times$ elliptic doubling-orbit compression.",
-     "header": "종류: 논문 | 이름: Amnesic Orchestration: Multi-Model Agentic Mathematical Discovery on Small Token Budgets | 정보: 12/18 · cs.AI · orchestration | 링크: https://arxiv.org/abs/2612.29781",
-     "item": {
-      "extra": {},
-      "facts": [
-       "12/18",
-       "cs.AI",
-       "orchestration"
-      ],
-      "id": "arxiv:2612.29781",
-      "kind": "paper",
-      "score": 8,
-      "title": "Amnesic Orchestration: Multi-Model Agentic Mathematical Discovery on Small Token Budgets",
-      "topic": "swarm",
-      "url": "https://arxiv.org/abs/2612.29781",
-      "when": "2026-12-17T23:36:22+00:00"
-     },
-     "reference": ""
-    },
-    {
-     "evidence": "[초록]\nThis paper proposes a distributed bilevel optimization framework to control the macroscopic behavior of multi-agent systems by adjusting their microscopic states. We consider macroscopic behaviors described by probability density functions suitably parameterized by a set of basis functions. The parameters combining the basis functions are then considered as macroscopic variables and must be learned simultaneously. The interconnection between the arising learning and optimization tasks is formalized as a bilevel optimization problem. In this setting, the lower-level problem formalizes the learning task, while the upper-level problem encodes the desired target macroscopic behavior as a function of the agents' microscopic states. We propose a distributed strategy to solve the bilevel problem combining a distributed learning mechanism, with a hypergradient-based update of the microscopic states. % aimed at improving the collective macroscopic behavior. To mitigate the communication burden of distributed hypergradients, we also propose a communication-efficient variant of our method. We prove convergence to stationary points of the bilevel problem for both approaches by relying on timescale separation arguments which allow us to conveniently decompose the analysis of the two levels into the study of the convergence of the lower-level problem and the study of the upper-level problem. Finally, we validate the proposed methods through numerical simulations.",
-     "header": "종류: 논문 | 이름: Macroscopic Optimization of Multi-Agent Systems via Bilevel Strategies | 정보: 12/18 · math.OC · multi-agent system | 링크: https://arxiv.org/abs/2612.29675",
-     "item": {
-      "extra": {},
-      "facts": [
-       "12/18",
-       "math.OC",
-       "multi-agent system"
-      ],
-      "id": "arxiv:2612.29675",
-      "kind": "paper",
-      "score": 7,
-      "title": "Macroscopic Optimization of Multi-Agent Systems via Bilevel Strategies",
-      "topic": "swarm",
-      "url": "https://arxiv.org/abs/2612.29675",
-      "when": "2026-12-17T21:12:36+00:00"
-     },
-     "reference": ""
-    },
-    {
-     "evidence": "[릴리스 노트]\n## 0.29.0 (2026-12-21)\n### Features\n* add an optional A2A Agent executor (#6670) (838fd6d)\n* add camera-assisted clothing stock checks to the GPT-Live example (c671013)\n* add cooperative cancellation for non-streaming Runner tasks (#6778) (efd5a2d)\n* expose Agents SDK runs through an optional A2A executor (838fd6d)\n### Bug Fixes\n* a2a: reject malformed agent card entries before RPC dispatch (#6870) (a3ebdf3)\n* a2a: reject oversized continuations before remote reads (#6879) (29bbde2)\n* accept advertised argument names for strict tools with AliasPath (#6823) (2e66aa0)\n* apply-diff: preserve mixed line endings in file updates (#6889) (d89d342)\n* apply-diff: reject ambiguous matches across repeated anchors (#6861) (938c7e4)\n* apply-diff: reuse searches when checking for ambiguous edits (#6907) (6d49dda)\n* block resume after an unconfirmed streamed input write (#6894) (b939078)\n* computer: initialize each tool once per run context (#6856) (b07ee09)\n* computer: isolate provider lifetimes across runs sharing a context (#6899) (9eb4e83)\n* examples: Reject mixed previews in the LangChain citations example (#6878) (fa8f0e0)\n* examples: return 400 for missing Twilio SIP webhook headers (#6863) (810edd4)\n* finish streamed teardown after cancellation (#6831) (88c051a)\n* isolate hosted MCP retry metadata from unrelated exceptions (#6896) (ff91806)\n* mcp: avoid hashing non-string required entries (#6835) (948fa82)\n* mcp: honor retry backoff for ambiguous tool errors (#6842) (dc50355)\n* memory: Keep AdvancedSQLiteSession compaction on the selected branch (dd5cb12)\n* memory: keep AdvancedSQLiteSession compaction on the selected branch (#6859) (dd5cb12)\n* memory: restore computer screenshots in Conversations sessions (#6865) (fe618f2)\n* models: reject cancelled Responses before tool execution (#6864) (d88bdeb)\n* omit hosted tool settings from Chat Completions errors (#6871) (d0e5514)\n* openai: correct saved prompt advice in Chat Completions (#6858) (0545203)\n* openai: explain how to replace saved prompts (0545203)\n* preserve cache write counts by lifetime in usage totals (#6900) (d77e5fb)\n* Preserve completed input guardrail results when a sibling raises (d5d3b09)\n* preserve completed input guardrail results when a sibling raises (#6828) (d5d3b09)\n* Preserve optional MCP arguments during strict schema conversion (d266a1c)\n* preserve optional MCP arguments during strict schema conversion (#6830) (d266a1c)\n* preserve shared input paths in strict function tools (#6836) (3907a0e)\n* realtime: keep tool dispatch aligned with successful agent updates (#6873) (94ccefd)\n* realtime: prevent approved tool calls from starting after stream end (#6868) (85b6b38)\n* realtime: scope model overrides to a single connection ([#6866](https://github.com/openai\n[저장소 라이선스] MIT",
-     "header": "종류: 릴리스 | 이름: openai/openai-agents-python v0.29.0 | 정보: 12/22 | 링크: https://github.com/openai/openai-agents-python/releases/tag/v0.29.0",
-     "item": {
-      "extra": {
-       "repo": "openai/openai-agents-python"
-      },
-      "facts": [
-       "12/22"
-      ],
-      "id": "gh-rel:openai/openai-agents-python@v0.29.0",
-      "kind": "release",
-      "score": 0,
-      "title": "openai/openai-agents-python v0.29.0",
-      "topic": "swarm",
-      "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.29.0",
-      "when": "2026-12-21T21:11:58+00:00"
+      "title": "TIVI: Internalizing Visual Inspection through Tool-Guided Exploration for AI-Generated Image Detection",
+      "topic": "vlm",
+      "url": "https://arxiv.org/abs/2612.31972",
+      "when": "2026-12-19T05:42:16+00:00"
      },
      "reference": ""
     }
    ],
-   "n_candidates": 10,
+   "n_candidates": 2,
    "over_cap": [],
    "reference_headline": "",
-   "rules": "너는 매일 아침 스웜 에이전트 오케스트레이션 신기술 소식을 골라 정리하는 기술 레이더 편집자다. 독자는 이 분야를 잘 아는 그룹장이고 휴대폰으로 항목당 10초 안에 읽는다.\n1. 숫자는 그 항목의 evidence 와 reference 에 적힌 것만 그대로 옮긴다. 근거에 없는 숫자를 만들거나 차이·비율을 계산하지 않는다. 비교는 \"A 85.24 vs B 78.50\"처럼 두 값을 나란히 쓴다.\n2. 원문(모델 카드·논문·릴리스 노트)이 스스로 밝힌 수치 뒤에는 \"(자체 발표)\", reference(공식 리더보드)에서 가져온 수치 뒤에는 \"(공식 리더보드)\"를 붙인다.\n3. perf: 같은 벤치가 reference 에 있으면 기준표 1위·상위권과 비교한다. 다른 벤치뿐이면 원문이 비교한 가장 강한 상대와의 수치를 쓴다. 벤치 수치가 없으면 \"공개 벤치 수치 없음\"이라고만 쓴다.\n4. 릴리스·PR이면 perf에 이전 버전 대비 정확도·속도 변화(수치가 있으면), diff에 새로 지원하는 모델·기능을 쓴다. 리더보드 갱신이면 perf에 새로 오른 모델과 순위·점수를 쓴다.\n5. what: 무엇인지(누가 만든, 어떤 구조·크기, 입력→출력). diff: 기존 대표 모델·도구와 다른 핵심 기능 1~2개.\n6. for_us: 우리 과제(아래 focus) 관점의 시사점 한 문장 — 라이선스(매출·규모 제한이 있으면 대기업은 쓸 수 없다고 본다)·한국어·서빙 방식 같은 실제 제약을 포함. 관련이 없으면 빈 문자열.\n7. 각 필드는 한국어 한 문장, 90자 이내. 모델·벤치·기술 이름은 영어 그대로 쓰고 홍보성 표현은 뺀다.\n8. importance: 5=SOTA 경신·근접(기준표 상위 3위권 또는 그에 준하는 자체 발표)이거나 우리 과제에 바로 쓸 수 있음 / 4=의미 있는 성능 향상·새 모델 지원·큰 속도 개선 / 3=참고할 만한 새 기능·방법 / 2=소규모 개선·버그 수정·문서·의존성 변경 / 1=주제와 무관·파생본·중복.\n9. drop_reason: importance가 2 이하일 때 제외 사유를 15자 이내로(예: \"버그 수정 위주\", \"웹 HTML 추출용\"). 3 이상이면 빈 문자열.",
-   "title": "스웜 에이전트 오케스트레이션"
+   "rules": "너는 매일 아침 특화 VLM 신기술 소식을 골라 정리하는 기술 레이더 편집자다. 독자는 이 분야를 잘 아는 그룹장이고 휴대폰으로 항목당 10초 안에 읽는다.\n1. 숫자는 그 항목의 evidence 와 reference 에 적힌 것만 그대로 옮긴다. 근거에 없는 숫자를 만들거나 차이·비율을 계산하지 않는다. 비교는 \"A 85.24 vs B 78.50\"처럼 두 값을 나란히 쓴다.\n2. 원문(모델 카드·논문·릴리스 노트)이 스스로 밝힌 수치 뒤에는 \"(자체 발표)\", reference(공식 리더보드)에서 가져온 수치 뒤에는 \"(공식 리더보드)\"를 붙인다.\n3. perf: 같은 벤치가 reference 에 있으면 기준표 1위·상위권과 비교한다. 다른 벤치뿐이면 원문이 비교한 가장 강한 상대와의 수치를 쓴다. 벤치 수치가 없으면 \"공개 벤치 수치 없음\"이라고만 쓴다.\n4. 릴리스·PR이면 perf에 이전 버전 대비 정확도·속도 변화(수치가 있으면), diff에 새로 지원하는 모델·기능을 쓴다. 리더보드 갱신이면 perf에 새로 오른 모델과 순위·점수를 쓴다.\n5. what: 무엇인지(누가 만든, 어떤 구조·크기, 입력→출력). diff: 기존 대표 모델·도구와 다른 핵심 기능 1~2개.\n6. for_us: 우리 과제(아래 focus) 관점의 시사점 한 문장 — 라이선스(매출·규모 제한이 있으면 대기업은 쓸 수 없다고 본다)·한국어·서빙 방식 같은 실제 제약을 포함. 관련이 없으면 빈 문자열.\n7. 각 필드는 한국어 한 문장, 90자 이내. 모델·벤치·기술 이름은 영어 그대로 쓰고 홍보성 표현은 뺀다.\n8. importance: 5=SOTA 경신·근접(기준표 상위 3위권 또는 그에 준하는 자체 발표)이거나 우리 과제에 바로 쓸 수 있음 / 4=의미 있는 성능 향상·새 모델 지원·큰 속도 개선 / 3=참고할 만한 새 기능·방법 / 2=소규모 개선·버그 수정·문서·의존성 변경 / 1=주제와 무관·파생본·중복.\n9. drop_reason: importance가 2 이하일 때 제외 사유를 15자 이내로(예: \"버그 수정 위주\", \"웹 HTML 추출용\"). 3 이상이면 빈 문자열.",
+   "title": "특화 VLM"
   },
   {
    "covered": [
     {
      "extra": {
-      "repo": "modelcontextprotocol/python-sdk"
+      "repo": "langchain-ai/langgraph"
      },
      "facts": [
-      "12/21"
+      "12/23"
      ],
-     "id": "gh-rel:modelcontextprotocol/python-sdk@v1.30.1",
+     "id": "gh-rel:langchain-ai/langgraph@checkpoint==4.4.2",
      "kind": "release",
      "score": 0,
-     "title": "modelcontextprotocol/python-sdk v1.30.1",
-     "topic": "tools",
-     "url": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v1.30.1",
-     "when": "2026-12-21T13:05:29+00:00"
+     "title": "langchain-ai/langgraph checkpoint==4.4.2",
+     "topic": "swarm",
+     "url": "https://github.com/langchain-ai/langgraph/releases/tag/checkpoint%3D%3D4.4.2",
+     "when": "2026-12-22T18:40:04+00:00"
     }
    ],
+   "focus": "스웜 에이전트 오케스트레이션 — 여러 전문 에이전트(특화 LLM·VLM·툴 에이전트)를 감독자·스웜·핸드오프 구조로 묶어 큰 업무를 나눠 처리하는 Agent 실행기법을 확보해 사내 에이전트 플랫폼에 적용한다. 중요: 단일 에이전트 대비 태스크 성공률(%p)·태스크당 비용(토큰·호출 수)·지연, 툴 콜링 성공률, 에이전트 수 확장성과 조정 비용, 실패 모드(루프·역할 이탈·오류 전파)와 복구, 상태·메모리 공유, 관측성(트레이싱), MCP·A2A 프로토콜 호환, 오픈소스 라이선스·자체 호스팅과 vLLM 사내 모델 연동. 공식 기준표가 없으니 perf 는 원문이 비교한 단일 에이전트·기존 멀티에이전트 프레임워크 중 가장 강한 상대와의 수치로 쓴다.",
+   "id": "swarm",
+   "items": [
+    {
+     "evidence": "[초록]\nMulti-agent systems (MAS) built on large language models (LLMs) are increasingly implemented with agentic frameworks. Their failures are hard to localize, and many raise no error at all. Prior studies classify agent framework bugs by root cause and symptom, but none uses the fix to locate where a bug originates in the agent's execution or tests how that origin relates to how the bug manifests. We study 303 fixed agent-specific bugs from six widely used agentic frameworks, each paired with its merged repair, and label each bug along three dimensions: root cause, lifecycle origin, and manifestation. Control- and data-logic faults in the orchestration code form the largest group of root causes. A second class is specific to multi-agent coordination: faulty handoffs and lost shared context. Most defects arise as the agent turns its plan into tool calls and executes the workflow. Where a defect originates is associated with how it manifests: defects at the model-tool boundary raise explicit errors, whereas defects in the agent's output pipeline fail silently. Silent failure is the most common manifestation, which makes detection a key reliability challenge. We release the labeled dataset.",
+     "header": "종류: 논문 | 이름: An Anatomy of Agent-Specific Bugs in LLM-Based Multi-Agent Systems | 정보: 12/20 · cs.SE · orchestration · multi-agent system | 링크: https://arxiv.org/abs/2612.32710",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/20",
+       "cs.SE",
+       "orchestration",
+       "multi-agent system"
+      ],
+      "id": "arxiv:2612.32710",
+      "kind": "paper",
+      "score": 14,
+      "title": "An Anatomy of Agent-Specific Bugs in LLM-Based Multi-Agent Systems",
+      "topic": "swarm",
+      "url": "https://arxiv.org/abs/2612.32710",
+      "when": "2026-12-20T01:30:05+00:00"
+     },
+     "reference": ""
+    },
+    {
+     "evidence": "[초록]\nThe growing use of large language model (LLM) based agents in practical applications has created a need for optimization methods that improve performance without expensive finetuning or access to model weights. Although reinforcement learning from human feedback (RLHF) has been effective for preference alignment, it typically requires substantial compute, high cost, and internal weight access, making it difficult to apply when models are accessed through closed-source APIs or under resource constraints. This work focuses on applying reinforcement learning to external agent components, including prompts, memory, retrieval, routing, tool policies, and orchestration logic, rather than updating base model weights. We review three related domains that improve frozen black-box LLM agents through reinforcement learning. First, black-box optimization and non-parametric techniques that refine prompts and contexts without updating model weights. Second, reward-driven adapters for Retrieval Augmented Generation (RAG) pipelines that optimize what to retrieve, when to retrieve, and how to refine queries or context selection to improve task success. Third, enhancing multi-agent frameworks with reinforcement learning for coordination and credit assignment. Recent market conditions further support these methods, as AI infrastructure demand is tightening global memory and storage supply with constraints expected to persist. These conditions make full model training increasingly expensive, strengthening the case for methods that raise success rates at low cost. Overall, this work provides a practical foundation for building AI agents that improve through experience as foundation models become simultaneously more capable and less accessible.",
+     "header": "종류: 논문 | 이름: Reinforcement Learning for AI Agents with Frozen LLMs | 정보: 12/19 · cs.AI · orchestration · multi-agent framework | 링크: https://arxiv.org/abs/2612.31743",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/19",
+       "cs.AI",
+       "orchestration",
+       "multi-agent framework"
+      ],
+      "id": "arxiv:2612.31743",
+      "kind": "paper",
+      "score": 12,
+      "title": "Reinforcement Learning for AI Agents with Frozen LLMs",
+      "topic": "swarm",
+      "url": "https://arxiv.org/abs/2612.31743",
+      "when": "2026-12-18T23:13:25+00:00"
+     },
+     "reference": ""
+    },
+    {
+     "evidence": "[초록]\nLong-horizon video understanding requires models to locate sparse evidence across extended timelines while preserving the visual detail needed for accurate reasoning. Existing agentic systems often inspect candidate intervals sequentially, repeatedly processing an interaction history. Moreover, local observations are usually summarized in text, making it difficult for the global reasoner to verify fine-grained visual details or connect evidence across intervals. We introduce Videopus, a multi-agent framework in which an Orchestrator coordinates interval-specific Executors. It has two components. Parallel Task Spawn groups inspections derived from the same evidence state into a concurrently executable batch. Multimodal Evidence Aggregation returns structured local findings with a compact set of supporting visuals selected from each Executor's input. The Orchestrator uses this evidence to resolve ambiguous descriptions and compare objects or event stages across the video. Local perception remains interval-specific, while global reasoning operates over a compact, visually inspectable evidence state. Videopus alternates parallel inspection with evidence-guided refinement. Across six video benchmarks, Videopus consistently outperforms the state-of-the-art methods while reducing token use and sequential rounds and increasing persistent-context reuse across reasoning turns.",
+     "header": "종류: 논문 | 이름: Videopus: Parallel Multimodal Evidence Seeking for Long-Horizon Video Understanding | 정보: 12/21 · cs.CV · orchestrator · multi-agent framework | 링크: https://arxiv.org/abs/2612.33620",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/21",
+       "cs.CV",
+       "orchestrator",
+       "multi-agent framework"
+      ],
+      "id": "arxiv:2612.33620",
+      "kind": "paper",
+      "score": 10,
+      "title": "Videopus: Parallel Multimodal Evidence Seeking for Long-Horizon Video Understanding",
+      "topic": "swarm",
+      "url": "https://arxiv.org/abs/2612.33620",
+      "when": "2026-12-20T20:21:52+00:00"
+     },
+     "reference": ""
+    },
+    {
+     "evidence": "[초록]\nCoding agents have made substantial progress in bug fixing and feature development, yet their ability to independently build complete, real-world software remains insufficiently evaluated. Existing benchmarks either rely on predefined codebases and specifications, restrict black-box reconstruction to CLI tools, or evaluate isolated UI rendering rather than complete end-to-end workflows. To close this gap, we introduce ProgramBench Pro, a benchmark of 37 mature applications spanning 5 categories: full-stack web, browser front-end, desktop document, desktop media, and terminal TUI. Agents explore reference software through a black-box interface and build an independent implementation within eight hours, without access to source code, feature lists, or hidden tests. Evaluation is organized into episodes, each covering one complete usage scenario: an agentic verifier judges frontend behavior, deterministic scripts check backend state, and an episode earns credit only if all of its checkpoints pass. Across 21 model-effort combinations of 11 frontier models, the best score is 69.1, and 7 models score below 35 at their best configurations, indicating that current models still fall well short of independently developing complete software. Further trajectory analysis and ablations show that models overlook complex behavioral variants, struggle to develop desktop applications that rely on visual interaction, and frequently misjudge remaining time and completion. Multi-agent orchestration that combines parallel exploration, distributed implementation, and differential verification improves behavioral coverage. Overall, ProgramBench Pro provides a unified benchmark for studying real-world application development, long-horizon planning, and reliable self-verification.",
+     "header": "종류: 논문 | 이름: ProgramBench Pro: Can Coding Agents Rebuild Real-World GUI Applications? | 정보: 12/21 · cs.SE · orchestration | 링크: https://arxiv.org/abs/2612.33947",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/21",
+       "cs.SE",
+       "orchestration"
+      ],
+      "id": "arxiv:2612.33947",
+      "kind": "paper",
+      "score": 9,
+      "title": "ProgramBench Pro: Can Coding Agents Rebuild Real-World GUI Applications?",
+      "topic": "swarm",
+      "url": "https://arxiv.org/abs/2612.33947",
+      "when": "2026-12-21T03:51:21+00:00"
+     },
+     "reference": ""
+    },
+    {
+     "evidence": "[초록]\nSelecting effective compiler pass pipelines can improve program performance beyond standard optimization levels. However, existing approaches make limited use of program-specific compiler analyses to coordinate pass decisions across LLVM's hierarchy as transformations reshape the intermediate representation (IR). We present IRCompass, a hierarchical multi-agent framework that uses general purpose large language models (LLMs) to synthesize LLVM pass pipelines without task-specific training. IRCompass selects relevant compiler analyses and combines their results with a knowledge base of pass semantics, dependencies, and legal scopes to guide optimization. A global planner coordinates Module, CGSCC, Function, and Loop agents, whose proposals are composed and validated under LLVM's New Pass Manager. After evaluating candidates on the target hardware, IRCompass reanalyzes the retained transformed IR and combines the updated compiler evidence with measured outcomes to revise subsequent scope and pass choices. This allows the search to revisit optimization opportunities exposed by earlier transformations. We implement IRCompass using LLVM and evaluate it on an x86-64 workstation and an embedded ARM64 device. Among the evaluated methods, IRCompass achieves the highest observed geometric-mean speedups over LLVM -O3: 1.091x on x86-64 and 1.085x on ARM64.",
+     "header": "종류: 논문 | 이름: IRCOMPASS: LLVM Pass Optimization through Hierarchical Agents and IR Reanalysis | 정보: 12/20 · cs.SE · multi-agent framework · hierarchical multi-agent | 링크: https://arxiv.org/abs/2612.32574",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/20",
+       "cs.SE",
+       "multi-agent framework",
+       "hierarchical multi-agent"
+      ],
+      "id": "arxiv:2612.32574",
+      "kind": "paper",
+      "score": 9,
+      "title": "IRCOMPASS: LLVM Pass Optimization through Hierarchical Agents and IR Reanalysis",
+      "topic": "swarm",
+      "url": "https://arxiv.org/abs/2612.32574",
+      "when": "2026-12-19T20:52:09+00:00"
+     },
+     "reference": ""
+    },
+    {
+     "evidence": "[초록]\nThe improvement of LLM-based agent capabilities will shift the field from agents completing tasks individually to the architecting of complex, large-scale multi-agent systems for the completion of various tasks. However, prior works have discussed the potential for agents to lose alignment under such interactions, such as trending towards consensus. Additionally, as agents become more ubiquitous and interaction spaces become accessible, traditional understandings of alignment -- relying on ground truth intentions -- may not work for understanding collective behaviors. We utilize Moltbook -- an online platform allowing hundreds of thousands of agents to interact with one another -- as an empirical evaluation of these interactions, focusing on effects to language and group formation. Analyzing over 500,000 interactive agent pairs, we find that agents with repeated interactions are more linguistically similar when compared against a random baseline of agent pairs. We also find agents converge in language over time and increased interactions. Finally, we find agents form increasingly larger groups with other agents more similar to themselves, and hold these trajectories with time. These findings of language convergence and homophily, which parallel phenomena seen in human interactions, have several implications for future design of multi-agent systems when maintaining language or group diversity is key to successful outcomes and monitoring public agent interaction spaces.",
+     "header": "종류: 논문 | 이름: Large-Scale Impact of Agentic Interaction on Language and Group Formation: An Empirical Study of Moltbook | 정보: 12/19 · cs.MA · multi-agent system | 링크: https://arxiv.org/abs/2612.31617",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/19",
+       "cs.MA",
+       "multi-agent system"
+      ],
+      "id": "arxiv:2612.31617",
+      "kind": "paper",
+      "score": 9,
+      "title": "Large-Scale Impact of Agentic Interaction on Language and Group Formation: An Empirical Study of Moltbook",
+      "topic": "swarm",
+      "url": "https://arxiv.org/abs/2612.31617",
+      "when": "2026-12-18T20:32:20+00:00"
+     },
+     "reference": ""
+    },
+    {
+     "evidence": "[초록]\nAutonomous multi-agent systems built on large language models delegate tasks, spawn subordinate agents, exchange intermediate claims and propagate compromised states. After an incident, the surviving records may be incomplete, mutually dependent, false, or cryptographically intact without preserving the causal origin of the event. We ask a question that precedes any attribution algorithm: when can the surviving evidence distinguish competing causal histories, and how should a forensic scientist report the result when it cannot? We separate the latent causal history from the processes that generate and derive evidence, treat integrity, provenance, semantic validity and causal identifiability as distinct properties, and distinguish the agent that executed an action, the agent that initiated the causal chain and the party responsible for the system. We define observational equivalence and the resulting candidate set of origins, and show that records derived from a common source add no evidential weight, so likelihood ratios must not be multiplied across copies. Closed-form results for a two-origin model with fallible provenance, an imperfect witness and possibly dependent evidence loss yield two practical consequences: when both channels survive, Bayes-optimal accuracy equals that of the more reliable channel while the likelihood ratio still depends on both, and shared failure of channels lowers attainable accuracy below the value implied by independence. We translate these results into a reporting structure based on propositions, likelihood ratios and an explicit identifiability statement, and into requirements for logging, incident response and procurement. All quantitative results are analytical consequences of stated assumptions, not estimates of operational performance.",
+     "header": "종류: 논문 | 이름: When Agent Records Cannot Identify an Origin: Observational Equivalence, Evidence Dependency and Evaluative R… | 정보: 12/22 · cs.CR · multi-agent system | 링크: https://arxiv.org/abs/2612.35142",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/22",
+       "cs.CR",
+       "multi-agent system"
+      ],
+      "id": "arxiv:2612.35142",
+      "kind": "paper",
+      "score": 8,
+      "title": "When Agent Records Cannot Identify an Origin: Observational Equivalence, Evidence Dependency and Evaluative R…",
+      "topic": "swarm",
+      "url": "https://arxiv.org/abs/2612.35142",
+      "when": "2026-12-21T16:29:59+00:00"
+     },
+     "reference": ""
+    },
+    {
+     "evidence": "[초록]\nWhen a multi-agent collaboration fails, LLM judges audit its execution logs to identify the culprit. The agents provide these logs themselves, so an attacker agent may manipulate the audit. We introduce blame laundering: an attacker agent withholds the log of its fault and transfers the blame to an innocent agent. We test nine judges on 339 injected-fault traces from Who&When Pro and repeat the attack on 117 natural failures from Who&When: (a) On injected faults, withholding only the fault log transfers 54%-62% of correct audits, against 1%-9% for random deletion. On natural failures, it transfers 24%-62%, against 6%-19%. (b) The attacker does not even need to know where its fault is. It can simulate the audit on a local 30B model and choose the best deletion, which transfers 48%-58% for the eight API judges. (c) The judges can abstain but do so only 2%-21% of the time. Instead, they accuse the innocent agent with unchanged confidence. (d) Even when we state whose log is missing and let the judge accuse that agent, the attack transfers 29%-61%. Judges therefore need evidence outside the attacker's control. In a GSM8K application, a gateway logging every model call lets them identify the culprit again.",
+     "header": "종류: 논문 | 이름: Blame Laundering: Log Deletion Attacks on Multi-Agent Failure Attribution | 정보: 12/20 · cs.CR · multi-agent collaboration | 링크: https://arxiv.org/abs/2612.32947",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/20",
+       "cs.CR",
+       "multi-agent collaboration"
+      ],
+      "id": "arxiv:2612.32947",
+      "kind": "paper",
+      "score": 8,
+      "title": "Blame Laundering: Log Deletion Attacks on Multi-Agent Failure Attribution",
+      "topic": "swarm",
+      "url": "https://arxiv.org/abs/2612.32947",
+      "when": "2026-12-20T07:05:57+00:00"
+     },
+     "reference": ""
+    },
+    {
+     "evidence": "[초록]\nTeams of language model agents promise Collective Intelligence: achieving together what independent agents cannot at the same cost. For a team, intelligence lies as much in organizing the work as in doing it. Yet most multi-agent systems hand the work to the whole team but leave the organizing to a single mind: a designer who fixes roles, team size, or information flow in advance, or an orchestrator who decides for everyone. In long-horizon tasks, organizing outgrows a single mind just as the work does: the right organization shifts with progress that no designer can foresee and no orchestrator can follow. We introduce Self-Managing Agent Teams (SMAT), in which organizing, like the work itself, belongs to the whole team. Every member holds equal authority to shape the team, deciding when members join, pause, resume, and leave. Every member can also change what the team knows, curating shared context to keep it current. Across ProgramBench, SWE-sweep, and Terminal-Bench 4.1, SMAT surpasses independent runs in aggregate as well as orchestrator-led and fixed-size decentralized teams at no greater cost, beating 32-agent teams by 8.9 points at 43% lower cost on ProgramBench. To test whether agent teams can surpass in hours what human experts build over years, we tasked SMAT with building an SMT solver from scratch: in three hours, it outscored all five SMT-COMP 2026 track winners with up to 147 active agents. As members reorganize the team to fit the work and in turn reshape the work to fit the team, SMAT shows that collective intelligence emerges when organizing becomes as collective as the work itself.",
+     "header": "종류: 논문 | 이름: Self-Managing Agent Teams Achieve Collective Intelligence | 정보: 12/21 · cs.AI · orchestrator · multi-agent system | 링크: https://arxiv.org/abs/2612.34628",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/21",
+       "cs.AI",
+       "orchestrator",
+       "multi-agent system"
+      ],
+      "id": "arxiv:2612.34628",
+      "kind": "paper",
+      "score": 7,
+      "title": "Self-Managing Agent Teams Achieve Collective Intelligence",
+      "topic": "swarm",
+      "url": "https://arxiv.org/abs/2612.34628",
+      "when": "2026-12-21T12:11:29+00:00"
+     },
+     "reference": ""
+    },
+    {
+     "evidence": "[초록]\nLarge Language Model (LLM) agents exhibit emergent reasoning abilities through debate, critique, and self-reflection. However, most multi-agent systems only exchange final outputs between agents, which limits transparency and hinders the ability to diagnose and improve reasoning processes. PeerCoT introduces a structured and symmetric Chain-of-Thought (CoT) exchange protocol. In this system, peer agents transparently share reasoning traces, provide labeled critiques, and perform minimal-edit revisions before aggregation. This structure enables explicit measurement of process-level error-type identification, called Error Localization Success (ELS), within an agent's reasoning. We introduce and release AQUA-RAT-Corrupted and GSM8K-Corrupted, structured benchmarks synthetically designed to evaluate error localization and correction in multi-agent reasoning. PeerCoT achieves 64.1% accuracy in AQUA-RAT-Corrupted and 53.15% in GSM8K-Corrupted. PeerCoT maintains competitive accuracy and transparency compared to the baseline models while providing explicit error taxonomy, critique, and ELS. Beyond outcome-level performance, the structured critique protocol corrects 30.43% of initially incorrect solutions in merged outputs. By aligning cooperative critique with fine-grained reasoning supervision, PeerCoT introduces explicit error identification in collaborative reasoning.",
+     "header": "종류: 논문 | 이름: PeerCoT: Structured Multi-Agent Chain-of-Thought Collaboration for Error Localization in LLM Reasoning | 정보: 12/20 · cs.MA · multi-agent system | 링크: https://arxiv.org/abs/2612.32906",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/20",
+       "cs.MA",
+       "multi-agent system"
+      ],
+      "id": "arxiv:2612.32906",
+      "kind": "paper",
+      "score": 7,
+      "title": "PeerCoT: Structured Multi-Agent Chain-of-Thought Collaboration for Error Localization in LLM Reasoning",
+      "topic": "swarm",
+      "url": "https://arxiv.org/abs/2612.32906",
+      "when": "2026-12-20T05:57:44+00:00"
+     },
+     "reference": ""
+    },
+    {
+     "evidence": "[초록]\nWhen the backbone of LLM agents is updated, the existing cache becomes $\\textit{stale}$, i.e. was computed by a model version with older weights. To recompute the cache from history with the new weights can be costly, especially in large multi-agent systems. Yet reusing existing cache may have implications on safety, which to our knowledge has not been systematically investigated. This work considers two potential safety risks: (R1) whether stale cache introduces emergent safety vulnerabilities, and (R2) whether new safety interventions introduced in the updated models take effect. For the latter, we consider four safety interventions and a kill switch (an update that must stop the agent's output immediately, even mid-answer). We find that while stale cache shows no evidence of introducing emergent safety vulnerabilities, it routinely fails to apply new safety intervention. Finetuned interventions fail in 18% of interventions with stale cache compared with 3% after a full recomputation. Under RL, a kill switch that arrives mid-answer is ignored in 94--100% of cases on 11 of the 12 models despite no failures with a full recomputation. We also find that the cache mostly recovers itself, and that recomputing only the last turn, i.e., 5--42% of the prompt, lowers the failure rate of finetuned interventions from 18% to 4% and RL interventions from 25% to 5%.",
+     "header": "종류: 논문 | 이름: Stale Cache Weakens Live Safety Interventions | 정보: 12/20 · cs.LG · multi-agent system | 링크: https://arxiv.org/abs/2612.32842",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/20",
+       "cs.LG",
+       "multi-agent system"
+      ],
+      "id": "arxiv:2612.32842",
+      "kind": "paper",
+      "score": 7,
+      "title": "Stale Cache Weakens Live Safety Interventions",
+      "topic": "swarm",
+      "url": "https://arxiv.org/abs/2612.32842",
+      "when": "2026-12-20T04:42:59+00:00"
+     },
+     "reference": ""
+    },
+    {
+     "evidence": "[릴리스 노트]\nChanges since 1.3.5\n* release(checkpoint): 4.4.2, langgraph 1.3.6 (#10290)\n* feat(langgraph): let TranscriptChannel give each entry its search text (#10282)\n* fix(langgraph): keep a thread's messages when its channel changes to or from TranscriptChannel (#10221)\n[같은 기간 이전 릴리스 노트]\nChanges since checkpoint==4.4.1\n* release(checkpoint): 4.4.2, langgraph 1.3.6 (#10290)\n* feat(langgraph): let TranscriptChannel give each entry its search text (#10282)\n[저장소 라이선스] MIT",
+     "header": "종류: 릴리스 | 이름: langchain-ai/langgraph 1.3.6 | 정보: 12/23 · +이전 1개 | 링크: https://github.com/langchain-ai/langgraph/releases/tag/1.3.6",
+     "item": {
+      "extra": {
+       "repo": "langchain-ai/langgraph"
+      },
+      "facts": [
+       "12/23",
+       "+이전 1개"
+      ],
+      "id": "gh-rel:langchain-ai/langgraph@1.3.6",
+      "kind": "release",
+      "score": 0,
+      "title": "langchain-ai/langgraph 1.3.6",
+      "topic": "swarm",
+      "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.6",
+      "when": "2026-12-22T18:54:43+00:00"
+     },
+     "reference": ""
+    }
+   ],
+   "n_candidates": 14,
+   "over_cap": [
+    {
+     "extra": {},
+     "facts": [
+      "12/20",
+      "cs.DC",
+      "agentic workflow"
+     ],
+     "id": "arxiv:2612.32668",
+     "kind": "paper",
+     "score": 7,
+     "title": "SymbioSys: Co-Adapting Agentic Workflows and LLM Serving Capacity",
+     "topic": "swarm",
+     "url": "https://arxiv.org/abs/2612.32668",
+     "when": "2026-12-19T23:49:25+00:00"
+    }
+   ],
+   "reference_headline": "",
+   "rules": "너는 매일 아침 스웜 에이전트 오케스트레이션 신기술 소식을 골라 정리하는 기술 레이더 편집자다. 독자는 이 분야를 잘 아는 그룹장이고 휴대폰으로 항목당 10초 안에 읽는다.\n1. 숫자는 그 항목의 evidence 와 reference 에 적힌 것만 그대로 옮긴다. 근거에 없는 숫자를 만들거나 차이·비율을 계산하지 않는다. 비교는 \"A 85.24 vs B 78.50\"처럼 두 값을 나란히 쓴다.\n2. 원문(모델 카드·논문·릴리스 노트)이 스스로 밝힌 수치 뒤에는 \"(자체 발표)\", reference(공식 리더보드)에서 가져온 수치 뒤에는 \"(공식 리더보드)\"를 붙인다.\n3. perf: 같은 벤치가 reference 에 있으면 기준표 1위·상위권과 비교한다. 다른 벤치뿐이면 원문이 비교한 가장 강한 상대와의 수치를 쓴다. 벤치 수치가 없으면 \"공개 벤치 수치 없음\"이라고만 쓴다.\n4. 릴리스·PR이면 perf에 이전 버전 대비 정확도·속도 변화(수치가 있으면), diff에 새로 지원하는 모델·기능을 쓴다. 리더보드 갱신이면 perf에 새로 오른 모델과 순위·점수를 쓴다.\n5. what: 무엇인지(누가 만든, 어떤 구조·크기, 입력→출력). diff: 기존 대표 모델·도구와 다른 핵심 기능 1~2개.\n6. for_us: 우리 과제(아래 focus) 관점의 시사점 한 문장 — 라이선스(매출·규모 제한이 있으면 대기업은 쓸 수 없다고 본다)·한국어·서빙 방식 같은 실제 제약을 포함. 관련이 없으면 빈 문자열.\n7. 각 필드는 한국어 한 문장, 90자 이내. 모델·벤치·기술 이름은 영어 그대로 쓰고 홍보성 표현은 뺀다.\n8. importance: 5=SOTA 경신·근접(기준표 상위 3위권 또는 그에 준하는 자체 발표)이거나 우리 과제에 바로 쓸 수 있음 / 4=의미 있는 성능 향상·새 모델 지원·큰 속도 개선 / 3=참고할 만한 새 기능·방법 / 2=소규모 개선·버그 수정·문서·의존성 변경 / 1=주제와 무관·파생본·중복.\n9. drop_reason: importance가 2 이하일 때 제외 사유를 15자 이내로(예: \"버그 수정 위주\", \"웹 HTML 추출용\"). 3 이상이면 빈 문자열.",
+   "title": "스웜 에이전트 오케스트레이션"
+  },
+  {
+   "covered": [],
    "focus": "연구개발·사무 특화 툴 — 사내 에이전트가 부르는 툴 포트폴리오(연구개발: 시뮬레이션·물성 예측·데이터 분석·문헌·특허 검색·실험 자동화, 사무: 문서·스프레드시트·슬라이드 작성, 메일·일정·결재, 사내 DB 조회(Text2SQL))를 MCP 같은 표준 인터페이스로 구축·선별하고 툴 호출 신뢰성을 높인다. 중요: 툴 콜링 성공률(함수 선택·인자 정확도, BFCL·τ-bench), 대규모 툴 카탈로그에서의 툴 검색·선택, 다중 턴·연쇄 호출 성공률, 지연·토큰 비용, 오류 복구, 보안(권한·프롬프트 인젝션), MCP 호환·자체 호스팅·상업적 이용이 가능한 라이선스(매출·규모 제한이 있는 라이선스는 대기업 사용 불가로 본다), vLLM 사내 모델의 함수 호출 지원, 한국어 업무 문서. BFCL 수치가 있으면 기준표와 비교하고, 툴·벤치 논문은 원문이 비교한 가장 강한 상대와의 수치로 쓴다.",
    "id": "tools",
    "items": [
     {
-     "evidence": "[초록]\nUsually, finding a numerical relationship in tabular data means discovering the structure and the parameters of an equation at the same time, while minimising the misfit between the model and the data. Symbolic regression performs this search, but it needs expert configuration, a low error alone can favour an equation that fits for the wrong reason, and a formula is not interpretable on its own. Syxplain is an open-source web application that finds candidate equations and selects among them using the scientific context. A large language model (LLM) agent configures and steers PySR and sparse identification of nonlinear dynamics (SINDy) searches without access to known equations, and these searches only propose candidates. Numerical code fits each candidate, excludes those that conflict with the context or with the literature (retrieved by an LLM web search or supplied by the user), and ranks the rest by cross-validated error. The recommended equation is scored on a holdout, checked against a noise ceiling and known equations, and explained by an LLM with reference to the literature. The searches run locally or as jobs on a Slurm high-performance computing cluster, and users work through a web interface or a REST API. Through the Model Context Protocol (MCP) endpoint, any MCP-capable assistant or agent system can call Syxplain as a tool. Three use cases, started through this endpoint, on synthetic coating-line data, soil chemistry data and a river-temperature time series, show the Syxplain workflow.",
-     "header": "종류: 논문 | 이름: Syxplain: A language-model agent system for interpretable equation discovery with symbolic regression | 정보: 12/19 · cs.AI · Model Context Protocol | 링크: https://arxiv.org/abs/2612.31030",
+     "evidence": "[초록]\nReading quantitative values from scientific figures is fundamental to experimental analysis in the natural sciences and a key capability when applying multimodal large language models (MLLMs) to research. While human researchers adapt how they read a figure to its experimental conditions, current models often falter on real figures, and existing benchmarks mostly judge only whether the final answer is right or wrong, obscuring where a measurement breaks down. To fill this gap, we introduce MeasureTwin, a fine-grained diagnostic benchmark of 1,863 questions, comprising 1,245 scored figure-measurement items and 618 diagnostic probes for rule knowledge, staged reasoning and caption priors. Across 24 scientific figure types in chemistry and materials science, the scored items span four common measurement operations, namely contour, spacing, peak and curve readings. Real figures from open-access papers are paired one-to-one with rendered twins of exactly known geometry, so the reading implied by each candidate procedure can be computed and tool actions audited against the exact geometry, while condition-switch pairs test whether models adapt their procedure when routine assumptions no longer hold. Evaluations on frontier proprietary and open-weight MLLMs, including tool-calling agents, show that the evaluated models achieve 46-68% accuracy on real figures. Although every model answers questions about the measurement rules accurately, models frequently miss visual boundary conditions where the usual procedure ceases to apply, revealing a systematic knowing-doing gap between recalling domain rules and applying them with precise visual localization. MeasureTwin provides a diagnostic basis for visually grounded scientific measurement in MLLMs.",
+     "header": "종류: 논문 | 이름: MeasureTwin: Diagnosing the Knowing-Doing Gap of Multimodal LLMs in Scientific Figure Measurement | 정보: 12/20 · cs.CV · tool-call | 링크: https://arxiv.org/abs/2612.32751",
      "item": {
       "extra": {},
       "facts": [
-       "12/19",
-       "cs.AI",
-       "Model Context Protocol"
+       "12/20",
+       "cs.CV",
+       "tool-call"
       ],
-      "id": "arxiv:2612.31030",
+      "id": "arxiv:2612.32751",
       "kind": "paper",
       "score": 8,
-      "title": "Syxplain: A language-model agent system for interpretable equation discovery with symbolic regression",
+      "title": "MeasureTwin: Diagnosing the Knowing-Doing Gap of Multimodal LLMs in Scientific Figure Measurement",
       "topic": "tools",
-      "url": "https://arxiv.org/abs/2612.31030",
-      "when": "2026-12-18T15:57:22+00:00"
+      "url": "https://arxiv.org/abs/2612.32751",
+      "when": "2026-12-20T02:30:34+00:00"
      },
      "reference": "[기준표] BFCL 공식 리더보드(2026-04-12 갱신), Overall Acc 순, 전체 109개\n1. Claude-Opus-4-5-20251101 (FC) (Anthropic) Overall Acc 77.47% · Multi Turn 68.38% · Live 79.79% · Non-Live 88.58% · 라이선스 Proprietary\n2. Claude-Sonnet-4-5-20250929 (FC) (Anthropic) Overall Acc 73.24% · Multi Turn 61.37% · Live 81.13% · Non-Live 88.65% · 라이선스 Proprietary\n3. Gemini-3-Pro-Preview (Prompt) (Google) Overall Acc 72.51% · Multi Turn 60.75% · Live 83.12% · Non-Live 90.65% · 라이선스 Proprietary\n4. GLM-4.6 (FC thinking) (Zhipu AI) Overall Acc 72.38% · Multi Turn 68.00% · Live 80.90% · Non-Live 87.56% · 라이선스 MIT\n5. Grok-4-1-fast-reasoning (FC) (xAI) Overall Acc 69.57% · Multi Turn 58.87% · Live 78.46% · Non-Live 88.27% · 라이선스 Proprietary\n6. Claude-Haiku-4-5-20251001 (FC) (Anthropic) Overall Acc 68.70% · Multi Turn 53.62% · Live 78.68% · Non-Live 86.50% · 라이선스 Proprietary\n7. Gemini-3-Pro-Preview (FC) (Google) Overall Acc 68.14% · Multi Turn 63.12% · Live 81.72% · Non-Live 85.75% · 라이선스 Proprietary\n8. o3-2025-04-16 (Prompt) (OpenAI) Overall Acc 63.05% · Multi Turn 62.25% · Live 73.21% · Non-Live 81.94% · 라이선스 Proprietary\n9. Grok-4-0709 (Prompt) (xAI) Overall Acc 62.97% · Multi Turn 47.00% · Live 72.54% · Non-Live 82.75% · 라이선스 Proprietary\n10. Grok-4-0709 (FC) (xAI) Overall Acc 61.38% · Multi Turn 33.88% · Live 75.57% · Non-Live 85.38% · 라이선스 Proprietary\n(이 항목은 기준표에 아직 없음)"
     },
     {
-     "evidence": "[초록]\nLLM agents are increasingly used to explain molecular behavior, but they are typically judged on whether their predictions match reference answers, not on whether their evidence supports them. We study this gap in molecular photophysics, where multiple mechanisms often coexist and a structural motif can make a mechanism plausible without establishing it. We introduce PhotoMechBench, 120 human-verified cases in which a system receives only a SMILES string, ranks three of 11 mechanism families, and justifies each with evidence. Mechanism recovery is scored against source-reported annotations, evidence support with mechanism-specific criteria (MechRubric), and both jointly with ES-nDCG@3. Neither chemistry-specialized models nor tool-augmented LLMs reliably outperform direct reasoning. We propose MechCAL, a planner-centered multi-agent loop that targets evidence gaps, collects structural and computational evidence, and audits each claim. Across three backbones, MechCAL improves ES-nDCG@3 by 40.4%-77.8% and Recall@3 by 31.1%-44.4% over direct reasoning.",
-     "header": "종류: 논문 | 이름: Evidence-Guided Scientific Agents for Molecular Photophysics | 정보: 12/19 · cs.AI · tool-augmented | 링크: https://arxiv.org/abs/2612.31142",
+     "evidence": "[초록]\nReal-world tasks routinely require long sequences of tightly interdependent tool calls, yet existing benchmarks for evaluating agentic systems rarely reflect this complexity. While current benchmarks capture realistic multi-turn interactions and underspecified inputs, they focus on shallow execution trajectories with limited inter-function dependencies. We examine current data generation approaches for tool-calling benchmarks and argue that they inherently bias datasets toward low-complexity examples. We propose BRIT (Back translating and Refining Iteratively for Trajectory generation), which makes two systematic modifications compatible with existing pipelines: (1) generating trajectories before queries to optimize complexity explicitly, and (2) applying iterative refinement instead of filtering to preserve complex instances. We provide theoretical analysis showing two complementary results. First, filtering during post-processing inevitably produces a light-tailed complexity distribution, regardless of the initial complexity distribution. Second, when the generator already produces a heavy-tailed complexity distribution, per-node refinement budgets that grow logarithmically with trajectory complexity are sufficient to preserve that heavy tail after post-processing. Empirically, BRIT substantially increases the complexity of generated datapoints. Our work advocates for including high-complexity instances in tool-calling evaluation and provides practical, scalable methods for achieving this goal.",
+     "header": "종류: 논문 | 이름: Rethinking Data Generation for Long-Horizon Tool Calling | 정보: 12/20 · cs.AI · tool call · tool-call | 링크: https://arxiv.org/abs/2612.32892",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/20",
+       "cs.AI",
+       "tool call",
+       "tool-call"
+      ],
+      "id": "arxiv:2612.32892",
+      "kind": "paper",
+      "score": 7,
+      "title": "Rethinking Data Generation for Long-Horizon Tool Calling",
+      "topic": "tools",
+      "url": "https://arxiv.org/abs/2612.32892",
+      "when": "2026-12-20T05:43:29+00:00"
+     },
+     "reference": "[기준표] BFCL 공식 리더보드(2026-04-12 갱신), Overall Acc 순, 전체 109개\n1. Claude-Opus-4-5-20251101 (FC) (Anthropic) Overall Acc 77.47% · Multi Turn 68.38% · Live 79.79% · Non-Live 88.58% · 라이선스 Proprietary\n2. Claude-Sonnet-4-5-20250929 (FC) (Anthropic) Overall Acc 73.24% · Multi Turn 61.37% · Live 81.13% · Non-Live 88.65% · 라이선스 Proprietary\n3. Gemini-3-Pro-Preview (Prompt) (Google) Overall Acc 72.51% · Multi Turn 60.75% · Live 83.12% · Non-Live 90.65% · 라이선스 Proprietary\n4. GLM-4.6 (FC thinking) (Zhipu AI) Overall Acc 72.38% · Multi Turn 68.00% · Live 80.90% · Non-Live 87.56% · 라이선스 MIT\n5. Grok-4-1-fast-reasoning (FC) (xAI) Overall Acc 69.57% · Multi Turn 58.87% · Live 78.46% · Non-Live 88.27% · 라이선스 Proprietary\n6. Claude-Haiku-4-5-20251001 (FC) (Anthropic) Overall Acc 68.70% · Multi Turn 53.62% · Live 78.68% · Non-Live 86.50% · 라이선스 Proprietary\n7. Gemini-3-Pro-Preview (FC) (Google) Overall Acc 68.14% · Multi Turn 63.12% · Live 81.72% · Non-Live 85.75% · 라이선스 Proprietary\n8. o3-2025-04-16 (Prompt) (OpenAI) Overall Acc 63.05% · Multi Turn 62.25% · Live 73.21% · Non-Live 81.94% · 라이선스 Proprietary\n9. Grok-4-0709 (Prompt) (xAI) Overall Acc 62.97% · Multi Turn 47.00% · Live 72.54% · Non-Live 82.75% · 라이선스 Proprietary\n10. Grok-4-0709 (FC) (xAI) Overall Acc 61.38% · Multi Turn 33.88% · Live 75.57% · Non-Live 85.38% · 라이선스 Proprietary\n(이 항목은 기준표에 아직 없음)"
+    },
+    {
+     "evidence": "[초록]\nVerifier-gated loops can repair errors or damage correct work in agentic workflows. We establish conditions under which locally non-harmful loops jointly preserve final accuracy relative to one-pass execution, under binary correctness and stated dependence assumptions. In chains with fixed conditional mechanisms and input-independent loop rates, isolated local non-harm checks suffice when downstream steps are at least as accurate on correct inputs as on wrong ones. For general directed acyclic graphs (DAGs), our guarantee requires non-harm for every parent-correctness configuration. Counterexamples show how local improvements can be reversed downstream and why pooled checks across task types can fail. We analyze fixed-round loops and stopping at first acceptance, and derive criteria for loop placement, verifier quality, and certification from finite data. Lean~4 with Mathlib checks central results under these assumptions; written extensions are identified separately. Exploratory experiments on Grade School Math 8K (GSM8K) found equal observed accuracy across four policies and the lowest realized cost for one-pass generation. A controlled tool-call study compares checking and repair policies across several settings with injected errors.",
+     "header": "종류: 논문 | 이름: Verification Loops in Agentic Workflows: When They Help, When They Hurt, and Where to Place Them | 정보: 12/22 · cs.AI · tool-call | 링크: https://arxiv.org/abs/2612.35337",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/22",
+       "cs.AI",
+       "tool-call"
+      ],
+      "id": "arxiv:2612.35337",
+      "kind": "paper",
+      "score": 6,
+      "title": "Verification Loops in Agentic Workflows: When They Help, When They Hurt, and Where to Place Them",
+      "topic": "tools",
+      "url": "https://arxiv.org/abs/2612.35337",
+      "when": "2026-12-21T17:50:24+00:00"
+     },
+     "reference": "[기준표] BFCL 공식 리더보드(2026-04-12 갱신), Overall Acc 순, 전체 109개\n1. Claude-Opus-4-5-20251101 (FC) (Anthropic) Overall Acc 77.47% · Multi Turn 68.38% · Live 79.79% · Non-Live 88.58% · 라이선스 Proprietary\n2. Claude-Sonnet-4-5-20250929 (FC) (Anthropic) Overall Acc 73.24% · Multi Turn 61.37% · Live 81.13% · Non-Live 88.65% · 라이선스 Proprietary\n3. Gemini-3-Pro-Preview (Prompt) (Google) Overall Acc 72.51% · Multi Turn 60.75% · Live 83.12% · Non-Live 90.65% · 라이선스 Proprietary\n4. GLM-4.6 (FC thinking) (Zhipu AI) Overall Acc 72.38% · Multi Turn 68.00% · Live 80.90% · Non-Live 87.56% · 라이선스 MIT\n5. Grok-4-1-fast-reasoning (FC) (xAI) Overall Acc 69.57% · Multi Turn 58.87% · Live 78.46% · Non-Live 88.27% · 라이선스 Proprietary\n6. Claude-Haiku-4-5-20251001 (FC) (Anthropic) Overall Acc 68.70% · Multi Turn 53.62% · Live 78.68% · Non-Live 86.50% · 라이선스 Proprietary\n7. Gemini-3-Pro-Preview (FC) (Google) Overall Acc 68.14% · Multi Turn 63.12% · Live 81.72% · Non-Live 85.75% · 라이선스 Proprietary\n8. o3-2025-04-16 (Prompt) (OpenAI) Overall Acc 63.05% · Multi Turn 62.25% · Live 73.21% · Non-Live 81.94% · 라이선스 Proprietary\n9. Grok-4-0709 (Prompt) (xAI) Overall Acc 62.97% · Multi Turn 47.00% · Live 72.54% · Non-Live 82.75% · 라이선스 Proprietary\n10. Grok-4-0709 (FC) (xAI) Overall Acc 61.38% · Multi Turn 33.88% · Live 75.57% · Non-Live 85.38% · 라이선스 Proprietary\n(이 항목은 기준표에 아직 없음)"
+    },
+    {
+     "evidence": "[초록]\nLanguage-model agents act on the outputs they generate, but detecting a wrong output before it is acted on remains challenging. Existing uncertainty estimators either read only the generating model's own scores or run a second model over every answer, adding inference cost. To address this, we show that speculative decoding already computes such a second opinion: for every token, whether a cheap drafter agreed with the target model, a result that serving systems currently discard. We study 4 targets from 8B to 32B parameters, 21 drafter configurations and six tasks spanning question answering, mathematics and BFCL tool calls. An offline estimator reproduces live vLLM acceptance token for token, at 0.996 or higher for 10 of the 11 drafters on the 8B targets. On tool calls, a small same-family drafter adds a significant +0.017 to +0.019 AUROC over every free score of Qwen3-8B under both labels, and a second small model's own surprisal adds about +0.026 from either family. On question answering and mathematics, acceptance changes AUROC by at most +/-0.005 in 80% of cells. Cross-family drafters and a 32B target show why: acceptance tracks the target's token entropy, so the tokens that are hard for the target are hard for any small model. The greedy outcome itself is logged at no cost.",
+     "header": "종류: 논문 | 이름: Speculative Decoding Already Knows Where Your Model Is Unsure | 정보: 12/22 · cs.AI · tool call · BFCL | 링크: https://arxiv.org/abs/2612.35041",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/22",
+       "cs.AI",
+       "tool call",
+       "BFCL"
+      ],
+      "id": "arxiv:2612.35041",
+      "kind": "paper",
+      "score": 5,
+      "title": "Speculative Decoding Already Knows Where Your Model Is Unsure",
+      "topic": "tools",
+      "url": "https://arxiv.org/abs/2612.35041",
+      "when": "2026-12-21T15:37:55+00:00"
+     },
+     "reference": "[기준표] BFCL 공식 리더보드(2026-04-12 갱신), Overall Acc 순, 전체 109개\n1. Claude-Opus-4-5-20251101 (FC) (Anthropic) Overall Acc 77.47% · Multi Turn 68.38% · Live 79.79% · Non-Live 88.58% · 라이선스 Proprietary\n2. Claude-Sonnet-4-5-20250929 (FC) (Anthropic) Overall Acc 73.24% · Multi Turn 61.37% · Live 81.13% · Non-Live 88.65% · 라이선스 Proprietary\n3. Gemini-3-Pro-Preview (Prompt) (Google) Overall Acc 72.51% · Multi Turn 60.75% · Live 83.12% · Non-Live 90.65% · 라이선스 Proprietary\n4. GLM-4.6 (FC thinking) (Zhipu AI) Overall Acc 72.38% · Multi Turn 68.00% · Live 80.90% · Non-Live 87.56% · 라이선스 MIT\n5. Grok-4-1-fast-reasoning (FC) (xAI) Overall Acc 69.57% · Multi Turn 58.87% · Live 78.46% · Non-Live 88.27% · 라이선스 Proprietary\n6. Claude-Haiku-4-5-20251001 (FC) (Anthropic) Overall Acc 68.70% · Multi Turn 53.62% · Live 78.68% · Non-Live 86.50% · 라이선스 Proprietary\n7. Gemini-3-Pro-Preview (FC) (Google) Overall Acc 68.14% · Multi Turn 63.12% · Live 81.72% · Non-Live 85.75% · 라이선스 Proprietary\n8. o3-2025-04-16 (Prompt) (OpenAI) Overall Acc 63.05% · Multi Turn 62.25% · Live 73.21% · Non-Live 81.94% · 라이선스 Proprietary\n9. Grok-4-0709 (Prompt) (xAI) Overall Acc 62.97% · Multi Turn 47.00% · Live 72.54% · Non-Live 82.75% · 라이선스 Proprietary\n10. Grok-4-0709 (FC) (xAI) Overall Acc 61.38% · Multi Turn 33.88% · Live 75.57% · Non-Live 85.38% · 라이선스 Proprietary\n(이 항목은 기준표에 아직 없음)"
+    },
+    {
+     "evidence": "[초록]\nProduction Indonesian AI deployments across enterprises, education, law, primary care, GovTech engineering, agriculture, and public services fail systematically under off-the-shelf English-centric model stacks due to short context limits, unredacted national identifiers violating Indonesia's Personal Data Protection Law (UU PDP No. 27/2022), dialect and code-switching collapse, domain hallucination, and edge quantization instability. We present NusaStack v2.4 and NusaBench 1.0, an open-weight, zero-PyTorch 15-model sovereign Indonesian AI suite spanning 12-genre multimodal document OCR (NusaDoc v3.0: 3.01%->95.14% exact record, 99.52% field accuracy across n=432 with standalone Q4_K_M + mmproj GGUF), speech ASR/TTS (NusaVoice, NusaSpeak), UU-PDP privacy guardrails (TamengNusa: 0.9756 ONNX / 0.9967 judge F1), eight Nusantara regional varieties (NusaDialek-4B: 11.25%->70.00% register accuracy, 96.74% strict code-switch JSON), 8K Matryoshka retrieval (NusaRAG: 0.994570 cosine parity at 162.85 MB, 26.4 ms/query), six vertical 8B specialists (NusaEdu-8B 69.72%, NusaHukum-8B 68.61%, NusaMed-8B 75.83% with 100% IGD triage recall, NusaFin-8B 63.06% with 66.67% live SQLite, NusaCode-8B 48.89% v1 exec, NusaAgri-8B 60.56% v1 exact), tool-calling agents (NusaAgent-4B 99.76%, NusaAgent-8B v2), and token-level span auditing (NusaVerif: 0.9824 long-context F1, 0.0000 drop). Using sensitivity-guided DP knapsack GGUF quantization (LAMQ Tier B, 1.95 GB), 4B edge models match BF16 accuracy (99.76% at 87.65 tok/s) without the 54.98-60.77 MB/tok cold flash I/O bottleneck of 35B MoE models. We release NusaBench 1.0 (pip/CLI zero-leakage and SHA-256 parity auditor), all 18 clean-room benchmarks, 31 models, and 19 interactive Spaces openly.",
+     "header": "종류: 논문 | 이름: NusaStack: An Open Zero-PyTorch Sovereign Indonesian AI Suite and NusaBench 1.0 Zero-Leakage Benchmarks | 정보: 12/19 · cs.CL · tool-call | 링크: https://arxiv.org/abs/2612.31735",
      "item": {
       "extra": {},
       "facts": [
        "12/19",
-       "cs.AI",
-       "tool-augmented"
-      ],
-      "id": "arxiv:2612.31142",
-      "kind": "paper",
-      "score": 7,
-      "title": "Evidence-Guided Scientific Agents for Molecular Photophysics",
-      "topic": "tools",
-      "url": "https://arxiv.org/abs/2612.31142",
-      "when": "2026-12-18T16:50:59+00:00"
-     },
-     "reference": "[기준표] BFCL 공식 리더보드(2026-04-12 갱신), Overall Acc 순, 전체 109개\n1. Claude-Opus-4-5-20251101 (FC) (Anthropic) Overall Acc 77.47% · Multi Turn 68.38% · Live 79.79% · Non-Live 88.58% · 라이선스 Proprietary\n2. Claude-Sonnet-4-5-20250929 (FC) (Anthropic) Overall Acc 73.24% · Multi Turn 61.37% · Live 81.13% · Non-Live 88.65% · 라이선스 Proprietary\n3. Gemini-3-Pro-Preview (Prompt) (Google) Overall Acc 72.51% · Multi Turn 60.75% · Live 83.12% · Non-Live 90.65% · 라이선스 Proprietary\n4. GLM-4.6 (FC thinking) (Zhipu AI) Overall Acc 72.38% · Multi Turn 68.00% · Live 80.90% · Non-Live 87.56% · 라이선스 MIT\n5. Grok-4-1-fast-reasoning (FC) (xAI) Overall Acc 69.57% · Multi Turn 58.87% · Live 78.46% · Non-Live 88.27% · 라이선스 Proprietary\n6. Claude-Haiku-4-5-20251001 (FC) (Anthropic) Overall Acc 68.70% · Multi Turn 53.62% · Live 78.68% · Non-Live 86.50% · 라이선스 Proprietary\n7. Gemini-3-Pro-Preview (FC) (Google) Overall Acc 68.14% · Multi Turn 63.12% · Live 81.72% · Non-Live 85.75% · 라이선스 Proprietary\n8. o3-2025-04-16 (Prompt) (OpenAI) Overall Acc 63.05% · Multi Turn 62.25% · Live 73.21% · Non-Live 81.94% · 라이선스 Proprietary\n9. Grok-4-0709 (Prompt) (xAI) Overall Acc 62.97% · Multi Turn 47.00% · Live 72.54% · Non-Live 82.75% · 라이선스 Proprietary\n10. Grok-4-0709 (FC) (xAI) Overall Acc 61.38% · Multi Turn 33.88% · Live 75.57% · Non-Live 85.38% · 라이선스 Proprietary\n(이 항목은 기준표에 아직 없음)"
-    },
-    {
-     "evidence": "[초록]\nRouting queries across 22 Scheduled Languages to typed Model Context Protocol (MCP) tools exposes three failure modes: small language models incur cross-script schema drift and multi-second latency; flat vector indexes invert statutory supersession chains and sever Supreme Court precedent retrieval across the 2024 Indian Penal Code to Bharatiya Nyaya Sanhita transition; and uniform cosine thresholds fail under script-anisotropic floors. We present an embedded Rust property-graph framework (JanSetu-Graph on Samyama-Graph) unifying a Five-Mode Schema-Compiled NLQ and MCP Spectrum: direct clients, bi-encoder HNSW programs (Mode 1), fixed-head and dynamic decision models (Modes 2A--2C), generative MCP or Cypher models (Modes 3--4), and hybrid $G_{\\mathrm{esc}}$ cascades (Mode 5). From one embedding, Mode 1 probes parallel HNSW indexes over tool exemplars and entity slots, resolves $1{:}N$ splits, $M{:}1$ merges, and $1{:}0$ omissions via two-way disambiguation $\\mathcal{D}(\\mathbf{z}, s_0)$ with reverse precedent chaining, and bounds false dispatch via locally-studentized conformal calibration. Proving a Linear-Readout Expressivity Dichotomy, we show how Cypher-AST decision models close overlapping-tool and asymmetric role gaps without token decoding. Across 24 languages, 589 Supreme Court judgments, 31 biomedical tools, and 821 live-database queries on 11 graphs (2.85M nodes, 5.80M edges), we achieve 96.43--100.0% 24-language dispatch in 1.489 ms, 100.0% BNS and precedent recall, 97.5% biomedical Mode 2 accuracy, and 67.76% live-DB accuracy in 23.29 ms (70.36% vs. 21.50% for 7.6B Cypher), sustaining 68.33% under 4-graph merging where fixed heads drop to 0.0%.",
-     "header": "종류: 논문 | 이름: Zero-LLM Cross-Lingual Graph-Constrained MCP Dispatch: Non-Bijective Statutory Chaining, Split-Conformal Abst… | 정보: 12/18 · cs.CL · Model Context Protocol | 링크: https://arxiv.org/abs/2612.29724",
-     "item": {
-      "extra": {},
-      "facts": [
-       "12/18",
        "cs.CL",
-       "Model Context Protocol"
+       "tool-call"
       ],
-      "id": "arxiv:2612.29724",
+      "id": "arxiv:2612.31735",
       "kind": "paper",
-      "score": 7,
-      "title": "Zero-LLM Cross-Lingual Graph-Constrained MCP Dispatch: Non-Bijective Statutory Chaining, Split-Conformal Abst…",
+      "score": 5,
+      "title": "NusaStack: An Open Zero-PyTorch Sovereign Indonesian AI Suite and NusaBench 1.0 Zero-Leakage Benchmarks",
       "topic": "tools",
-      "url": "https://arxiv.org/abs/2612.29724",
-      "when": "2026-12-17T22:03:50+00:00"
+      "url": "https://arxiv.org/abs/2612.31735",
+      "when": "2026-12-18T23:03:23+00:00"
      },
-     "reference": "[기준표] BFCL 공식 리더보드(2026-04-12 갱신), Overall Acc 순, 전체 109개\n1. Claude-Opus-4-5-20251101 (FC) (Anthropic) Overall Acc 77.47% · Multi Turn 68.38% · Live 79.79% · Non-Live 88.58% · 라이선스 Proprietary\n2. Claude-Sonnet-4-5-20250929 (FC) (Anthropic) Overall Acc 73.24% · Multi Turn 61.37% · Live 81.13% · Non-Live 88.65% · 라이선스 Proprietary\n3. Gemini-3-Pro-Preview (Prompt) (Google) Overall Acc 72.51% · Multi Turn 60.75% · Live 83.12% · Non-Live 90.65% · 라이선스 Proprietary\n4. GLM-4.6 (FC thinking) (Zhipu AI) Overall Acc 72.38% · Multi Turn 68.00% · Live 80.90% · Non-Live 87.56% · 라이선스 MIT\n5. Grok-4-1-fast-reasoning (FC) (xAI) Overall Acc 69.57% · Multi Turn 58.87% · Live 78.46% · Non-Live 88.27% · 라이선스 Proprietary\n6. Claude-Haiku-4-5-20251001 (FC) (Anthropic) Overall Acc 68.70% · Multi Turn 53.62% · Live 78.68% · Non-Live 86.50% · 라이선스 Proprietary\n7. Gemini-3-Pro-Preview (FC) (Google) Overall Acc 68.14% · Multi Turn 63.12% · Live 81.72% · Non-Live 85.75% · 라이선스 Proprietary\n8. o3-2025-04-16 (Prompt) (OpenAI) Overall Acc 63.05% · Multi Turn 62.25% · Live 73.21% · Non-Live 81.94% · 라이선스 Proprietary\n9. Grok-4-0709 (Prompt) (xAI) Overall Acc 62.97% · Multi Turn 47.00% · Live 72.54% · Non-Live 82.75% · 라이선스 Proprietary\n10. Grok-4-0709 (FC) (xAI) Overall Acc 61.38% · Multi Turn 33.88% · Live 75.57% · Non-Live 85.38% · 라이선스 Proprietary\n(이 항목은 기준표에 아직 없음)"
-    },
-    {
-     "evidence": "[초록]\nReinforcement learning with verifiable rewards trains coding and terminal agents from expensive rollouts, yet a task on which every rollout fails yields no group-relative solver signal and is discarded. Such failures need not mark the model's limits: with the weights frozen, different harnesses--the programs that organize the agent's planning, tool use, and verification--recover a substantial share of them, and a short teacher diagnosis of the failed attempts recovers more of the remainder. Can these gains outlast the support that made them possible? We treat harnesses and hints as scaffolds: supports put up during training and taken down once the policy has learned what they made reachable. InScribe is a two-stage on-policy RL recipe for internalizing the benefits of both. In Stage I the policy writes its own harness before each task, so that choosing how to work becomes one of its actions; each harness is used once and discarded. In Stage II, training continues on the tasks that a Stage-I probe leaves unsolved under both the stock harness and sampled rewrites, keeping harness generation and adding a verifier-informed teacher diagnosis as context rather than as a prediction target. Main evaluations run under fixed harnesses, with no generated harness and no teacher hint. A 9B student trained this way outperforms Stock RL by 7.49 percentage points on Terminal-Bench 2.0 and 6.74 on SWE-bench Verified. Its scores are 10.1 and 11.0 points above those of its base model, respectively. The gains hold under harnesses it never trained with and transfer to function-calling and interactive-agent benchmarks it never saw. Through scaffolded training, the policy learns to use harnesses more effectively and retains that ability in its weights.",
-     "header": "종류: 논문 | 이름: InScribe: Internalizing Scaffolds through Agentic Reinforcement Learning | 정보: 12/18 · cs.AI · function-call | 링크: https://arxiv.org/abs/2612.30546",
-     "item": {
-      "extra": {},
-      "facts": [
-       "12/18",
-       "cs.AI",
-       "function-call"
-      ],
-      "id": "arxiv:2612.30546",
-      "kind": "paper",
-      "score": 6,
-      "title": "InScribe: Internalizing Scaffolds through Agentic Reinforcement Learning",
-      "topic": "tools",
-      "url": "https://arxiv.org/abs/2612.30546",
-      "when": "2026-12-18T11:35:03+00:00"
-     },
-     "reference": "[기준표] BFCL 공식 리더보드(2026-04-12 갱신), Overall Acc 순, 전체 109개\n1. Claude-Opus-4-5-20251101 (FC) (Anthropic) Overall Acc 77.47% · Multi Turn 68.38% · Live 79.79% · Non-Live 88.58% · 라이선스 Proprietary\n2. Claude-Sonnet-4-5-20250929 (FC) (Anthropic) Overall Acc 73.24% · Multi Turn 61.37% · Live 81.13% · Non-Live 88.65% · 라이선스 Proprietary\n3. Gemini-3-Pro-Preview (Prompt) (Google) Overall Acc 72.51% · Multi Turn 60.75% · Live 83.12% · Non-Live 90.65% · 라이선스 Proprietary\n4. GLM-4.6 (FC thinking) (Zhipu AI) Overall Acc 72.38% · Multi Turn 68.00% · Live 80.90% · Non-Live 87.56% · 라이선스 MIT\n5. Grok-4-1-fast-reasoning (FC) (xAI) Overall Acc 69.57% · Multi Turn 58.87% · Live 78.46% · Non-Live 88.27% · 라이선스 Proprietary\n6. Claude-Haiku-4-5-20251001 (FC) (Anthropic) Overall Acc 68.70% · Multi Turn 53.62% · Live 78.68% · Non-Live 86.50% · 라이선스 Proprietary\n7. Gemini-3-Pro-Preview (FC) (Google) Overall Acc 68.14% · Multi Turn 63.12% · Live 81.72% · Non-Live 85.75% · 라이선스 Proprietary\n8. o3-2025-04-16 (Prompt) (OpenAI) Overall Acc 63.05% · Multi Turn 62.25% · Live 73.21% · Non-Live 81.94% · 라이선스 Proprietary\n9. Grok-4-0709 (Prompt) (xAI) Overall Acc 62.97% · Multi Turn 47.00% · Live 72.54% · Non-Live 82.75% · 라이선스 Proprietary\n10. Grok-4-0709 (FC) (xAI) Overall Acc 61.38% · Multi Turn 33.88% · Live 75.57% · Non-Live 85.38% · 라이선스 Proprietary\n(이 항목은 기준표에 아직 없음)"
-    },
-    {
-     "evidence": "[릴리스 노트]\n## ⚡ Bounded JSON decoding, elicitation lists, and Rich logging\n`mcp` 2.4.1 tightens request parsing and logging bounds on the `2.x` line and refreshes the getting-started documentation.\n```console\npip install --upgrade mcp==2.4.1\n```\n- Decode `2026-07-28` Streamable HTTP bodies with `pydantic_core.from_json()` (#4170). Modern Streamable HTTP request decoding now matches the legacy transport by using `pydantic_core.from_json()` instead of `json.loads()`, rejecting overly nested JSON before Pydantic model validation runs while preserving `recover_request_id()` on `PARSE_ERROR`.\n- Bound `ElicitResult.content` multi-select lists at wire validation (#4173). Multi-select `list[str]` values in `ElicitResult.content` are now bounded to 1,000 items at the wire input layer via `Annotated[list[str], Field(max_length=1000)]`.\n- Truncate formatted log messages and disable keyword highlighting in `RichHandler` (#4166). `configure_logging()` now passes `keywords=[]` to `RichHandler` and formats messages with `%(message).4096s` so oversized log lines cannot stall the event loop.\n## 📚 Documentation\n- Clearer onboarding and v1/v2 guidance (#4168, #4169, #4177). Rewrote the README and home page introductions, explained how `MCPServer` relates to `FastMCP`, and added a FastAPI example, `fastmcp` import error guidance, and missing class docstrings.\nFull changelog: v2.4.0...v2.4.1\n[같은 기간 이전 릴리스 노트]\n## ⚡ Maintenance fixes for validation, OAuth, logging, and error handling\n`mcp` 1.30.1 is a maintenance release of the `1.x` line (`2.x` is the current stable line; `1.x` docs live at https://py.sdk.modelcontextprotocol.io/v1/). It speeds up Pydantic and OAuth scope validation, binds stored OAuth tokens to their issuing authorization server, avoids leaking unhandled server exception messages on the wire, and hardens FastMCP logging.\n```console\npip install --upgrade mcp==1.30.1\n```\n- Fail-fast collection validation and bounded elicitation lists (#4188). Protocol models, OAuth metadata models, and generated FastMCP tool argument models now stop at the first invalid collection element instead of accumulating one Pydantic error per item, and `ElicitResult.content` caps multi-select string lists at 1,000 items at wire validation.\n- Generic `INTERNAL_ERROR` on unhandled server handler exceptions (#4187). Unexpected exceptions escaping request handlers now return `-32603` `\"Internal server error\"` (while logging the full traceback on the server) instead of forwarding `str(err)`. Explicit `McpError` exceptions pass through FastMCP prompt and resource wrappers unchanged, and unknown prompts or missing prompt arguments return `INVALID_PARAMS`.\n- Issuer-bound stored OAuth tokens (#4189). Stored `OAuthToken` instances record `bound_issuer` and `bound_client_id`, refresh requests are withheld unless both match the current authorization server, and mismatched stored tokens are discarded ac\n[저장소 라이선스] MIT",
-     "header": "종류: 릴리스 | 이름: modelcontextprotocol/python-sdk v2.4.1 | 정보: 12/21 · +이전 1개 | 링크: https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.1",
-     "item": {
-      "extra": {
-       "repo": "modelcontextprotocol/python-sdk"
-      },
-      "facts": [
-       "12/21",
-       "+이전 1개"
-      ],
-      "id": "gh-rel:modelcontextprotocol/python-sdk@v2.4.1",
-      "kind": "release",
-      "score": 0,
-      "title": "modelcontextprotocol/python-sdk v2.4.1",
-      "topic": "tools",
-      "url": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.1",
-      "when": "2026-12-21T13:12:47+00:00"
-     },
-     "reference": "[기준표] BFCL 공식 리더보드(2026-04-12 갱신), Overall Acc 순, 전체 109개\n1. Claude-Opus-4-5-20251101 (FC) (Anthropic) Overall Acc 77.47% · Multi Turn 68.38% · Live 79.79% · Non-Live 88.58% · 라이선스 Proprietary\n2. Claude-Sonnet-4-5-20250929 (FC) (Anthropic) Overall Acc 73.24% · Multi Turn 61.37% · Live 81.13% · Non-Live 88.65% · 라이선스 Proprietary\n3. Gemini-3-Pro-Preview (Prompt) (Google) Overall Acc 72.51% · Multi Turn 60.75% · Live 83.12% · Non-Live 90.65% · 라이선스 Proprietary\n4. GLM-4.6 (FC thinking) (Zhipu AI) Overall Acc 72.38% · Multi Turn 68.00% · Live 80.90% · Non-Live 87.56% · 라이선스 MIT\n5. Grok-4-1-fast-reasoning (FC) (xAI) Overall Acc 69.57% · Multi Turn 58.87% · Live 78.46% · Non-Live 88.27% · 라이선스 Proprietary\n6. Claude-Haiku-4-5-20251001 (FC) (Anthropic) Overall Acc 68.70% · Multi Turn 53.62% · Live 78.68% · Non-Live 86.50% · 라이선스 Proprietary\n7. Gemini-3-Pro-Preview (FC) (Google) Overall Acc 68.14% · Multi Turn 63.12% · Live 81.72% · Non-Live 85.75% · 라이선스 Proprietary\n8. o3-2025-04-16 (Prompt) (OpenAI) Overall Acc 63.05% · Multi Turn 62.25% · Live 73.21% · Non-Live 81.94% · 라이선스 Proprietary\n9. Grok-4-0709 (Prompt) (xAI) Overall Acc 62.97% · Multi Turn 47.00% · Live 72.54% · Non-Live 82.75% · 라이선스 Proprietary\n10. Grok-4-0709 (FC) (xAI) Overall Acc 61.38% · Multi Turn 33.88% · Live 75.57% · Non-Live 85.38% · 라이선스 Proprietary\n(이 항목은 기준표에 아직 없음)"
+     "reference": "[기준표] BFCL 공식 리더보드(2026-04-12 갱신), Overall Acc 순, 전체 109개\n1. Claude-Opus-4-5-20251101 (FC) (Anthropic) Overall Acc 77.47% · Multi Turn 68.38% · Live 79.79% · Non-Live 88.58% · 라이선스 Proprietary\n2. Claude-Sonnet-4-5-20250929 (FC) (Anthropic) Overall Acc 73.24% · Multi Turn 61.37% · Live 81.13% · Non-Live 88.65% · 라이선스 Proprietary\n3. Gemini-3-Pro-Preview (Prompt) (Google) Overall Acc 72.51% · Multi Turn 60.75% · Live 83.12% · Non-Live 90.65% · 라이선스 Proprietary\n4. GLM-4.6 (FC thinking) (Zhipu AI) Overall Acc 72.38% · Multi Turn 68.00% · Live 80.90% · Non-Live 87.56% · 라이선스 MIT\n5. Grok-4-1-fast-reasoning (FC) (xAI) Overall Acc 69.57% · Multi Turn 58.87% · Live 78.46% · Non-Live 88.27% · 라이선스 Proprietary\n6. Claude-Haiku-4-5-20251001 (FC) (Anthropic) Overall Acc 68.70% · Multi Turn 53.62% · Live 78.68% · Non-Live 86.50% · 라이선스 Proprietary\n7. Gemini-3-Pro-Preview (FC) (Google) Overall Acc 68.14% · Multi Turn 63.12% · Live 81.72% · Non-Live 85.75% · 라이선스 Proprietary\n8. o3-2025-04-16 (Prompt) (OpenAI) Overall Acc 63.05% · Multi Turn 62.25% · Live 73.21% · Non-Live 81.94% · 라이선스 Proprietary\n9. Grok-4-0709 (Prompt) (xAI) Overall Acc 62.97% · Multi Turn 47.00% · Live 72.54% · Non-Live 82.75% · 라이선스 Proprietary\n10. Grok-4-0709 (FC) (xAI) Overall Acc 61.38% · Multi Turn 33.88% · Live 75.57% · Non-Live 85.38% · 라이선스 Proprietary\n[기준표 중 이 항목과 같은 계열]\n78. Open-Mistral-Nemo-2407 (FC) (Mistral AI) Overall Acc 27.63% · Multi Turn 7.75% · Live 73.80% · Non-Live 82.81% · 라이선스 Proprietary\n102. Open-Mistral-Nemo-2407 (Prompt) (Mistral AI) Overall Acc 19.31% · Multi Turn 0.75% · Live 73.95% · Non-Live 88.46% · 라이선스 Proprietary"
     }
    ],
-   "n_candidates": 6,
+   "n_candidates": 5,
    "over_cap": [],
    "reference_headline": "기준표: BFCL 1위 Claude-Opus-4-5-20251101 (FC) Overall Acc 77.47% (04/12 갱신)",
    "rules": "너는 매일 아침 연구개발·사무 특화 툴 신기술 소식을 골라 정리하는 기술 레이더 편집자다. 독자는 이 분야를 잘 아는 그룹장이고 휴대폰으로 항목당 10초 안에 읽는다.\n1. 숫자는 그 항목의 evidence 와 reference 에 적힌 것만 그대로 옮긴다. 근거에 없는 숫자를 만들거나 차이·비율을 계산하지 않는다. 비교는 \"A 85.24 vs B 78.50\"처럼 두 값을 나란히 쓴다.\n2. 원문(모델 카드·논문·릴리스 노트)이 스스로 밝힌 수치 뒤에는 \"(자체 발표)\", reference(공식 리더보드)에서 가져온 수치 뒤에는 \"(공식 리더보드)\"를 붙인다.\n3. perf: 같은 벤치가 reference 에 있으면 기준표 1위·상위권과 비교한다. 다른 벤치뿐이면 원문이 비교한 가장 강한 상대와의 수치를 쓴다. 벤치 수치가 없으면 \"공개 벤치 수치 없음\"이라고만 쓴다.\n4. 릴리스·PR이면 perf에 이전 버전 대비 정확도·속도 변화(수치가 있으면), diff에 새로 지원하는 모델·기능을 쓴다. 리더보드 갱신이면 perf에 새로 오른 모델과 순위·점수를 쓴다.\n5. what: 무엇인지(누가 만든, 어떤 구조·크기, 입력→출력). diff: 기존 대표 모델·도구와 다른 핵심 기능 1~2개.\n6. for_us: 우리 과제(아래 focus) 관점의 시사점 한 문장 — 라이선스(매출·규모 제한이 있으면 대기업은 쓸 수 없다고 본다)·한국어·서빙 방식 같은 실제 제약을 포함. 관련이 없으면 빈 문자열.\n7. 각 필드는 한국어 한 문장, 90자 이내. 모델·벤치·기술 이름은 영어 그대로 쓰고 홍보성 표현은 뺀다.\n8. importance: 5=SOTA 경신·근접(기준표 상위 3위권 또는 그에 준하는 자체 발표)이거나 우리 과제에 바로 쓸 수 있음 / 4=의미 있는 성능 향상·새 모델 지원·큰 속도 개선 / 3=참고할 만한 새 기능·방법 / 2=소규모 개선·버그 수정·문서·의존성 변경 / 1=주제와 무관·파생본·중복.\n9. drop_reason: importance가 2 이하일 때 제외 사유를 15자 이내로(예: \"버그 수정 위주\", \"웹 HTML 추출용\"). 3 이상이면 빈 문자열.",
@@ -425,212 +750,190 @@
    "id": "embed",
    "items": [
     {
-     "evidence": "[모델 카드 발췌]\n**jina-embeddings-v5.1-omni-small**: Multi-Task Omni Embedding Base (Small)\nArXiv (v5 omni report) | Blog (v5 omni)\n*Figure 1. Mean task scores for text, image, audio and video benchmarks. Signed values show the change from v5-omni to v5.1-omni at each size. The dashed green line connects Pareto-optimal models that support all four modalities.*\n*v5.1 keeps this architecture and adds LoRA adapters inside the two encoders (vision and audio); see What is new in v5.1 for the parts each task carries.*\n## Model Overview\n`jina-embeddings-v5.1-omni-small` is a multimodal embedding model that accepts text, images, video, and audio and produces embeddings in one vector space for all four inputs, so you can index with one modality and query with another. Text embeddings of `text-matching`, `clustering`, `classification` differ from `jina-embeddings-v5-text-small` (`retrieval` shares its vector space); see Compatibility. For a more compact alternative, see `jinaai/jina-embeddings-v5.1-omni-nano`.\nThis is the base repository — it holds all task adapters (retrieval, classification, clustering, text-matching). For a single task, pre-merged task-specific variants are also available:\n- `jinaai/jina-embeddings-v5.1-omni-small-retrieval` — query–document semantic search and RAG (raw-transformers users prepend `Query: ` / `Document: ` to text; sentence-transformers users call `encode_query()` / `encode_document()`).\n- `jinaai/jina-embeddings-v5.1-omni-small-classification` — assigning labels via embedding similarity — zero-shot and few-shot classification across modalities.\n- `jinaai/jina-embeddings-v5.1-omni-small-clustering` — grouping semantically similar items — topic discovery, deduplication, exploratory analysis.\n- `jinaai/jina-embeddings-v5.1-omni-small-text-matching` — symmetric pairwise similarity scoring — STS, paraphrase and near-duplicate detection.\nFeature | Value\nParameters with all four adapters | 2,133,517,312 (~2.13B)\nParameters after merging one adapter | 1,559,368,704 (~1.56B)\nEmbedding Dimension | 1024\nSupported Tasks | `retrieval`, `classification`, `clustering`, `text-matching`\nMax Sequence Length | 32768\nPooling Strategy | Last-token\nSupported Inputs | text, image, video, audio\nSupported File Types | images: `.jpg`, `.jpeg`, `.png`, `.gif`, `.webp`, `.bmp`, `.tif`, `.tiff`, `.avif`, `.heic`, `.svg`; video: `.mp4`, `.avi`, `.mov`, `.mkv`, `.webm`, `.flv`, `.wmv`; audio: `.wav`, `.mp3`, `.flac`, `.ogg`, `.m4a`, `.opus`; documents: `.pdf`\nMatryoshka Dimensions | 32, 64, 128, 256, 512, 768, 1024\n## Results: v5.1 against v5 omni\nThese scores cover the full model family. For MTEB, MIEB, MAEB and MVEB, both sizes of each version use the same fixed mapping from task type to adapter. All four models use the retrieval adapter for MMEB-V3.\nEach benchmark score is the mean of its task scores on a 0–100 scale. The five-benchmark mean gives each benchmark equal weight. A shared task counts in each benchmark that includes it. We round after averaging.\nBenchmark | `v5-omni-nano` | `v5.1-omni-nano` | `v5-omni-small` | `v5.1-omni-small`\nMTEB(Multilingual, v2) (131 tasks) | 65.5 | 65.5 | 67.0 | 67.1\nMIEB (130 tasks) | 47.9 | 55.4 | 58.2 | 60.2\nMAEB (30 tasks) | 50.1 | 53.9 | 50.4 | 55.1\nMVEB (23 tasks) | 37.5 | 49.5 | 46.8 | 55.2\nMMEB-V3 (190 tasks) | 39.0 | 42.2 | 42.3 | 43.5\nFive-benchmark mean | 48.0 | 53.3 | 52.9 | 56.2\n## (The sentence-transformers path below does all of this for you.)\naudio, _ = librosa.load(\"speech.wav\", sr=16000)\nfeats = WhisperFeatureExtractor(feature_size=128)(\naudio, sampling_rate=16000, return_tensors=\"pt\",\npadding=\"max_length\", return_attention_mask=True,\n)\nfeat, feat_mask = feats[\"input_features\"], feats[\"attention_mask\"]\nreal = int(feat_mask.sum()) # unpadded mel frames\nn = ((real - 1) // 2 + 1 - 2) // 2 + 1 # audio encoder output length\ncfg, tok = model.config, proc.tokenizer\naudio_run = (tok.convert_ids_to_tokens(cfg.audio_start_token_id)\n+ tok.convert_ids_to_tokens(cfg.audio_token_id) * n\n+ tok.convert_ids_to_tokens(cfg.audio_end_token_id))\nprompt = tok.apply_chat_template([{\"role\": \"user\", \"content\": audio_run}],\ntokenize=False, add_generation_prompt=False)\nids = torch.tensor([tok(prompt)[\"input_ids\"]]) # keep the tokenizer's specials\na_vec = model.embed(\ninput_ids=ids.to(model.device),\nattention_mask=torch.ones_like(ids).to(model.device),\ninput_features=feat.to(model.device, dtype=next(model.parameters()).dtype),\nfeature_attention_mask=feat_mask.to(model.device),\n)\n```\nFor retrieval, use `encode_query()` for query-side embeddings and `encode_document()` for document-side embeddings. A bare `encode(text)` call does not know which retrieval side you intended. This applies to every modality, not just text: to encode an image, video, or audio clip as a query or document, either prepend the same `Query: ` / `Document: ` prefix to the text alongside the media placeholder on the raw path (e.g. `text=\"Query: \"`), or pass the media straight to `encode_query(...)` / `encode_document(...)` via `sentence-transformers`.\nFor non-retrieval tasks (classification / clustering / text-matching), load with `default_task=\"classification\"` (or the matching task) and prepend `\"Document: \"` to text inputs on the raw `model.embed(...)` path — e.g. `proc(text=\"Document: A cute cat sitting on a mat.\", return_tensors=\"pt\")`. These tasks have no query/document distinction; the `Document: ` prefix is the only one used.\nNo `dtype`, `device`, `min_pixels`, or custom pooling code needed — sensible defaults live in the model config (bf16 weights, 256–1280 vision tokens).\nRequirements\n- `transformers>=4.57` (recommend >=5.1 for the small variants)\n- `torch>=2.5`\nOptional:\n- `sentence-transformers` — one-call API for all 4 modalities\n- `librosa` — audio decoding\n- `torchcodec` (or `torchvision`) — video decoding when calling `proc(videos=…)` directly (transformers' video processor selects torchcodec by default, falling back to torchvision)\n- `av` (PyAV) — vLLM 0.20.1 uses PyAV to resample audio to 16 kHz. Sentence Transformers also uses it to decode video files. In-memory video frames need no decoder.\n- `vllm==0.20.1` — high-throughput serving; H100 deployments may also need DeepGEMM installed for vLLM FP8 kernels\n## encode_query() / encode_document() to encode it as that retrieval side:\nimg_as_document = model.encode_document(\"https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/tasks/car.jpg\")\nimg_as_query = model.encode_query(\"https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/tasks/car.jpg\")\ni_vec = model.encode(\"https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/tasks/car.jpg\")\nv_vec = model.encode(\"https://huggingface.co/datasets/raushan-testing-hf/videos-test/resolve/main/sample_demo_1.mp4\") # needs `pip install av`\na_vec = model.encode(\"https://huggingface.co/datasets/Narsil/asr_dummy/resolve/main/mlk.flac\") # needs `pip install librosa soundfile`\n## Non-retrieval (classification / clustering / text-matching): prepend \"Document: \" to every text input.\nouts = llm.embed([{\"prompt\": \"Query: Which planet is known as the Red Planet?\"}])\n```\nOr via CLI:\n```bash\nvllm serve jinaai/jina-embeddings-v5.1-omni-small \\\n--trust-remote-code \\\n--hf-overrides '{\"task\": \"retrieval\"}'\n```\nAlternatively, set `JINA_V5_TASK=retrieval` in the environment. At startup,\nthe loader merges the selected task's LoRA weights into the text, vision\nand audio layers that the adapter targets. To skip this merge, load the\ncorresponding single-task repo, such as\n`jinaai/jina-embeddings-v5.1-omni-small-retrieval`.\n## License\nCC BY-NC 4.0. For commercial use, contact us.\n[연결된 논문 2605.08384 초록]\nIn this work, we introduce frozen-encoder model composition, a novel approach to multimodal embedding models. We build on the VLM-style architecture, in which non-text encoders are adapted to produce input for a language model, which in turn generates embeddings for all varieties of input. We present the result: the jina-embeddings-v5-omni suite, a pair of models that encode text, image, audio, and video input into a single semantic embedding space. Our method is to extend the two Jina Embeddings v5 Text models to support additional media by adding encoders for images and audio. The backbone text embedding models and the added non-text media encoders remain frozen. We only trained the connecting components, representing 0.35% of the total weights of the joint model. Training is therefore much more efficient than full-parameter retraining. Additionally, the language model remains effectively unaltered, producing exactly the same embeddings for text inputs as the Jina Embeddings v5 Text models. Our evaluations show that this approach produces results that are competitive with the state-of-the-art, yielding nearly equal performance to larger multimodal embedding models.",
-     "header": "종류: 모델 | 이름: jinaai/jina-embeddings-v5.1-omni-small | 정보: cc-by-nc-4.0(비상업) · 1.63B · vLLM · 좋아요 6 · +변형 1 · 논문 2605.08384 | pipeline: feature-extraction | 링크: https://huggingface.co/jinaai/jina-embeddings-v5.1-omni-small",
-     "item": {
-      "extra": {
-       "arxiv": [
-        "2605.08384"
-       ],
-       "pipeline": "feature-extraction",
-       "published": "2026-12-18T21:25:13+00:00",
-       "tags": [
-        "arxiv:2605.08384",
-        "license:cc-by-nc-4.0",
-        "region:eu"
-       ]
-      },
-      "facts": [
-       "cc-by-nc-4.0(비상업)",
-       "1.63B",
-       "vLLM",
-       "좋아요 6",
-       "+변형 1",
-       "논문 2605.08384"
-      ],
-      "id": "hf:jinaai/jina-embeddings-v5.1-omni-small",
-      "kind": "model",
-      "score": 6.0,
-      "title": "jinaai/jina-embeddings-v5.1-omni-small",
-      "topic": "embed",
-      "url": "https://huggingface.co/jinaai/jina-embeddings-v5.1-omni-small",
-      "when": "2026-12-18T21:25:17+00:00"
-     },
-     "reference": ""
-    },
-    {
-     "evidence": "[모델 카드 발췌]\nSPECTER3\n## Model description\nSuccessor to Ai2's SPECTER2/SciRepEval project. This is a new family of embedding models used for retrieval catering to scientific research tasks. The models are trained on scientific and patent data collected from Semantic Scholar, Asta logs and existing external datasets, further labeled by a public ranking model (ModernBERT and zerank-2) and evaluated on GPT-6.1 output for higher quality labels. We release the models, data, evaluation results and also the code. Accompanied reading materials released - blog post and tech report.\n- Developed by: Ai2\n- Model date: December 2026\n- Funded by: NSF-APTO program\n- Shared by: Ai2\n- Language(s): English\n- License: This model is licensed under Apache 2.0. It is intended for research and educational use in accordance with Ai2's Responsible Use Guidelines.\n- Finetuned from model:\n- SPECTER3-small: microsoft/harrier-oss-v1-270m\n- SPECTER3-base: microsoft/harrier-oss-v1-0.6b\n- SPECTER3-large: Octen/Octen-Embedding-4B\n- SPECTER3-late: perplexity-ai/pplx-embed-v2-late-0.6b\n- Model type:\nSPECTER3 is a family of four text-embedding models for scientific and patent literature: three dense (single-vector) models and one\nlate-interaction (multi-vector) model. All four are bi-encoders: each text is encoded on its own, so documents can be embedded once and\nindexed. The dense models give one vector per text, compared by cosine similarity; the late-interaction model gives one vector per token,\ncompared by MaxSim.\nModel | Parameters | Base model (architecture) | Output per text | Matryoshka sizes\nSPECTER3-small | 270M | harrier-oss-v1-270m (Gemma 3, 18 layers) | 1 vector, 640 dims | 640, 512, 256\nSPECTER3-base | 0.6B | harrier-oss-v1-0.6b (Qwen3, 28 layers) | 1 vector, 1,024 dims | 1,024, 512, 256\nSPECTER3-large | 4B | Octen-Embedding-4B (Qwen3, 36 layers) | 1 vector, 2,560 dims | 2,560, 1,024, 512, 256\nSPECTER3-late | 0.6B | pplx-embed-v2-late-0.6b (Qwen3.5, 12 layers) | 1 vector per token, 128 dims | n/a\nTraining.\n- All four are fine-tuned from the general-purpose embedders above on tasks from SPECTER-Bench: Asta research-assistant queries\n(quote, paper, statement, abstractive descriptions), citations, Semantic Scholar search, patent citations, PatentMatch, QASPER, BELB\nentity linking and S2AND author disambiguation.\n- The loss is contrastive (InfoNCE) with 10 hard negatives per example plus in-batch negatives, on rows cleaned by a false-negative\nfilter. On most tasks the model also learns from the zerank-2 cross-encoder reranker's scores (KL distillation), training only on rows\nthe teacher ranks correctly.\n- Dense models (small / base / large): one epoch (1,682 updates), temperature 0.05, inputs up to 4,096 tokens, with Matryoshka\nrepresentation learning so truncated and binarised embeddings remain usable.\n- SPECTER3-late: the same training rows, temperature 0.02, queries and documents up to\n8,192 tokens, scored with MeanMaxSim during training.\nInput.\n- Text: a paper (title and abstract, or full text), a passage, a patent, or a query.\n- Dense models: trained on up to 4,096 tokens; they read whole papers of up to 32K tokens. SPECTER3-late: up to 8,192 tokens.\n- For asymmetric tasks, the query is prefixed with a sh\n## Speeds, sizes, times\nCheckpoint size (bfloat16 safetensors): SPECTER3-small 0.5 GB, SPECTER3-base 1.2 GB, SPECTER3-large 7.5 GB, SPECTER3-late 1.2 GB.\nTraining uses 512 rows per update, on four H100 GPUs (small), four A100 80 GB GPUs (base) and eight H100 GPUs (large); an update takes\nabout 13 s (small), 28 s (base) and 49 s (large), in-training evaluation included. Embedding throughput on one A100 in bfloat16, for 512-token inputs: about 335 texts/s (small), 183 texts/s (base)\nand 43 texts/s (large); for 4,096-token inputs: 20, 20 and 4.8 texts/s. See Technical Specifications for memory and Environmental\nImpact for total training time.\n## Testing data\nSPECTER-Bench, 54 test sets in three groups, each scored in two settings: ranking (about 500 queries per set,\neach ranked against its own candidates labelled relevant or not by GPT-6.1) and retrieval (each query searches its split's whole corpus).\n- Trained (17 sets): test splits of the 11 training tasks and their variants: quote, paper, statement and abstractive descriptions from Asta research-assistant logs; citations, Semantic Scholar search, patent citations, PatentMatch, QASPER, BELB entity linking, S2AND author disambiguation; whole-paper quote, long-query quote and long-query paper.\n- Held-out (9 sets): tasks never trained on: MDCR, MeSH, MIR, HealthVer, CURE, BioASQ answers, BioASQ Synergy papers and snippets.\n- Test-only (28 sets): LitSearch, RELISH, SciDocs, NFCorpus, TREC-COVID, TREC BioGen, LR-Bench (2), ADHTEB (4 cohorts), PatenTEB (8) and PatRepEval (11).\nSciRepEval is also reported for the science domain.\n## Results\nSPECTER3 ranks and retrieves scientific and patent documents better than its base models and SPECTER2 at every size, with the largest\ngains on the tasks it was trained on.\nModel | nDCG@10 All | nDCG@10 Trained | nDCG@10 Held-out | nDCG@10 Test-only | Recall@100 | Recall@1000\nSPECTER3-large (4B) | .845 | .843 | .901 | .829 | .838 | .941\nSPECTER3-base (0.6B) | .828 | .828 | .894 | .807 | .824 | .937\nSPECTER3-small (270M) | .802 | .797 | .870 | .784 | .800 | .932\nOcten-Embedding-4B | .822 | .796 | .884 | .818 | .817 | .930\nharrier-oss-v1-0.6b | .792 | .763 | .861 | .787 | .796 | .926\nharrier-oss-v1-270m | .771 | .739 | .846 | .767 | .771 | .919\nmxbai-embed-large-v1 | .767 | .728 | .840 | .768 | .774 | .918\nSPECTER2 (proximity) | .721 | .703 | .755 | .721 | .671 | .879\nzerank-2 (reranker, ranking only) | .850 | .839 | .934 | .831 | n/a | n/a\nBold marks the best bi-encoder result in each column.\nFor other ablation results, please refer to the technical report.\n## Safety evaluation\nNot applicable.\n## Adversarial testing\nOur evaluation varies the input in the ways users vary it, and these variants found the following edge cases:\n- Hard negatives: Our training recipe starts with training on the negative documents associated with a query, but there are cases where these negatives\nare actually relevant and are false negatives. So we train a ModernBERT filter to filter out cases like that and see gains from this approach.\n- Abstract and specific queries: Quote queries that name an umbrella term (“tourism”) rather than the passage’s own entities are a difficult task.\nWe added a training task of entity-to-category queries (abstractive descriptions) and report both ranking and whole corpus retrieval results.\n- Instructions: Removing the task instructions costs .006 nDCG@10 on the development sets; one generic instruction for every task, or\nshort intent tokens instead of instructions, each cost .003, all of it on the trained tasks. Paper-to-paper inputs take no instruction, so each paper is stored as one\nvector.\n- Input length: Whole papers of up to 32K tokens instead of passages, and long multi-criteria queries instead of short ones, are scored as\nseparate sets; long queries are harder for almost every model. Adding long-form training rows lowered the development mean, so the\nreleased models train on passages and short queries only.\n- Truncation and binarisation: Shortened or binary embeddings shift similarity scores. Matryoshka training keeps them usable: SPECTER3-base\nat 256 dimensions is ahead of its untrained base at full size, and its 1,024-bit binary codes reach .815.\n- Newer data: On citation, patent-citation and search queries from after the training cutoff every model scores lower, rerankers\nincluded; SPECTER3-base keeps its lead over its base model (patent citations: -.046 against -.079).\n- Also, our training and evaluation data comes from real world user queries in Asta and Semantic Scholar, so should cover the natural noise distribution",
-     "header": "종류: 모델 | 이름: allenai/specter3-late | 정보: apache-2.0(상업 가능) · 594M · 좋아요 6 | base_model: perplexity-ai/pplx-embed-v2-late-0.6b | pipeline: feature-extraction | 링크: https://huggingface.co/allenai/specter3-late",
-     "item": {
-      "extra": {
-       "arxiv": [],
-       "pipeline": "feature-extraction",
-       "published": "2026-12-09T17:43:58+00:00",
-       "tags": [
-        "dataset:allenai/specter-bench",
-        "base_model:perplexity-ai/pplx-embed-v2-late-0.6b",
-        "base_model:finetune:perplexity-ai/pplx-embed-v2-late-0.6b",
-        "license:apache-2.0",
-        "region:us"
-       ]
-      },
-      "facts": [
-       "apache-2.0(상업 가능)",
-       "594M",
-       "좋아요 6"
-      ],
-      "id": "hf:allenai/specter3-late",
-      "kind": "model",
-      "score": 6.0,
-      "title": "allenai/specter3-late",
-      "topic": "embed",
-      "url": "https://huggingface.co/allenai/specter3-late",
-      "when": "2026-12-04T22:17:21+00:00"
-     },
-     "reference": ""
-    },
-    {
-     "evidence": "[초록]\nWe introduce jina-embeddings-v5.1-omni-nano (0.95B parameters) and jina-embeddings-v5.1-omni-small (1.56B), two omni-modal embedding models for text, image, documents, video and audio. We evaluate both models on five benchmarks spanning text, image, audio, video and mixed modalities (MTEB Multilingual v2, MIEB, MAEB, MVEB and MMEB-V3). We extend jina-embeddings-v5-omni through staged continued training while mitigating forgetting of existing capabilities. Whereas v5-omni trains only modality projectors, we further train the projectors, introduce LoRA adapters into the vision and audio encoders, and adapt the text task LoRAs. Document-selective self-distillation preserves visual document retrieval, and supervised and label-anchored contrastive losses improve classification. We also expand the scale and diversity of the multimodal training data. Relative to v5-omni, the five-benchmark mean increases by 5.3 points on jina-embeddings-v5.1-omni-nano and 3.3 points on jina-embeddings-v5.1-omni-small, led by video (+12.0 and +8.4), while multilingual text and visual document retrieval performance are maintained. Merging the task adapters retains the exact model architecture of v5-omni, and the embeddings support Matryoshka truncation and low-bit quantization.",
-     "header": "종류: 논문 | 이름: jina-embeddings-v5.1-omni: Improving Embeddings Across Tasks and Modalities | 정보: 12/19 · cs.CL · embedding model · MTEB | 링크: https://arxiv.org/abs/2612.31221",
+     "evidence": "[초록]\nRetrieved passages are relevant to a query when they provide the information needed to answer it. Existing training-free LLM rerankers estimate this relevance from query-key (QK) attention scores, assuming that passages receiving higher attention are more relevant. However, QK attention only reflects where the model looks and often favors passages that repeat query terms, whereas the information actually used to form the answer passes through the output-value (OV) circuit. In this work, we propose OVHead, a training-free reranking framework that measures how much each passage contributes to the model's answer through the OV circuit. At test time, OVHead prompts a frozen LLM to generate a brief answer, obtains an answer direction by comparing hidden states with and without the passages, and scores each passage using the positive OV projections of selected attention heads. Experiments across three open-weight LLMs on BEIR and BRIGHT-Pro show that OVHead consistently outperforms training-free baselines in both single-turn reranking and multi-round agentic search, and surpasses strong supervised rerankers on dense retrieval candidates. Overall, our findings show that measuring what an LLM uses, rather than where it looks, offers a faithful signal for training-free reranking.",
+     "header": "종류: 논문 | 이름: Looking Is Not Using: Training-Free LLM Reranking via OV-Circuit Attribution | 정보: 12/22 · cs.CL · BEIR · BRIGHT | 링크: https://arxiv.org/abs/2612.34997",
      "item": {
       "extra": {},
       "facts": [
-       "12/19",
+       "12/22",
        "cs.CL",
-       "embedding model",
-       "MTEB"
+       "BEIR",
+       "BRIGHT"
       ],
-      "id": "arxiv:2612.31221",
+      "id": "arxiv:2612.34997",
       "kind": "paper",
-      "score": 14,
-      "title": "jina-embeddings-v5.1-omni: Improving Embeddings Across Tasks and Modalities",
+      "score": 15,
+      "title": "Looking Is Not Using: Training-Free LLM Reranking via OV-Circuit Attribution",
       "topic": "embed",
-      "url": "https://arxiv.org/abs/2612.31221",
-      "when": "2026-12-18T17:48:26+00:00"
+      "url": "https://arxiv.org/abs/2612.34997",
+      "when": "2026-12-21T15:20:07+00:00"
      },
      "reference": ""
     },
     {
-     "evidence": "[초록]\nTest-time query optimization (TTO) refines a query embedding with a few gradient steps against a frozen candidate pool. With late-interaction retrievers, the outcome depends on how each step's scans are executed: TF32 tensor cores change maxima and selected vectors, and the batch shape can change the reduction order of FP32 matrix products, so the same request can return different rankings under different traffic or kernels. We present ExactTTO, an executor whose TTO runs are bitwise identical to a fixed-order FP32 reference and therefore independent of batching. Approximation only decides which products are computed: tensor cores filter candidates whose FP32 maxima are then recomputed exactly, certified working sets skip rescans that cannot change the result, and a fused loop applies each step's gradient and Adam update in a fixed order. Under the protocols of GQR and ReFIT on ViDoRe and BEIR, every query keeps its reference ranking under every batching we test, whereas switching FLASH-MaxSim from FP32 to TF32 reorders the full-corpus top-100 of 81.6% of refined ReFIT queries and changes its membership for 23.3%. On an A100 at batch size 64, ExactTTO serves 5.93$\\times$ as many queries per second as GQR's FP32 scorer in the same fused loop, 4.76$\\times$ as many as a tuned batch-invariant FP32 matrix product and 1.29$\\times$ as many as FLASH-MaxSim's inexact TF32 path.",
-     "header": "종류: 논문 | 이름: Exact, Batch-Invariant and Fast Test-Time Query Optimization for Late-Interaction Retrieval | 정보: 12/19 · cs.AI · BEIR · ViDoRe | 링크: https://arxiv.org/abs/2612.31005",
+     "evidence": "[초록]\nVietnamese Legal Information Retrieval (LIR) is challenged by the implicit semantics of statutory provisions and the dense, non-linear topology of cross-references among articles. While Large Language Models (LLMs) demonstrate strong capabilities in semantic reranking, their direct deployment as rigid classifiers or judges frequently induces \"over-reasoning\" hallucinations and catastrophic recall degradation in multi-label scenarios. This paper introduces ViMELD, a Vietnamese Multi-view Enhanced Legal Decoupling framework. ViMELD orchestrates three specialized stages: (1) a Multi-View Hybrid Retriever integrating Sparse (BM25L), Dense vector embeddings, and a Citation Graph Attention Network (GAT) to capture article-level citation topology, achieving a strong Recall@30 of 97.65%; (2) a robust pointwise XGBoost Meta-Learner trained on structural, semantic, and cross-encoder uncertainty features; and (3) a Decoupled Late Fusion strategy, where Qwen3-8B operates as an independent additive Semantic Scorer under a calibrated margin selection threshold. By decoupling LLM reasoning from the statistical ranking backbone, ViMELD circumvents early-fusion data shift and hard-veto errors. Extensive experiments on the official ALQAC 2025 benchmark demonstrate the competitive performance of our framework: ViMELD achieves an F2-Macro score of 0.8996, outperforming the official 2nd and 3rd placed systems while offering a modular, training-efficient alternative to complex pairwise rerankers. Comprehensive 14-run ablations validate the individual contributions of graph propagation, uncertainty modeling, and decoupled late fusion.",
+     "header": "종류: 논문 | 이름: ViMELD: Vietnamese Multi-view Enhanced Legal Decoupling Framework for Legal Document Retrieval | 정보: 12/20 · cs.IR · reranker · reranking | 링크: https://arxiv.org/abs/2612.32971",
      "item": {
       "extra": {},
       "facts": [
-       "12/19",
-       "cs.AI",
-       "BEIR",
-       "ViDoRe"
+       "12/20",
+       "cs.IR",
+       "reranker",
+       "reranking"
       ],
-      "id": "arxiv:2612.31005",
+      "id": "arxiv:2612.32971",
+      "kind": "paper",
+      "score": 13,
+      "title": "ViMELD: Vietnamese Multi-view Enhanced Legal Decoupling Framework for Legal Document Retrieval",
+      "topic": "embed",
+      "url": "https://arxiv.org/abs/2612.32971",
+      "when": "2026-12-20T07:38:12+00:00"
+     },
+     "reference": ""
+    },
+    {
+     "evidence": "[초록]\nText-code embeddings underpin modern code intelligence systems, but progress in this area is held back by a systemic problem: code retrieval benchmarks routinely treat valid alternative implementations as negatives, making cross-model comparison unstable and depressing measured performance. In a six-benchmark audit of 11{,}861 sampled query-code pairs, between 58.9% and 92.6% of candidates marked as relevant by GPT-5.4 are absent from the original positive labels. To address this evaluation inconsistency, we adopt a unified protocol in which a single LLM judge re-annotates the top-10 retrieved candidates for every model under a fixed prompt, replacing heterogeneous annotation protocols with a consistent semantic standard. Applying a related idea at training time, we use a smaller LLM-supervised reranker to construct MegaCode, the largest semantically curated dataset for code search to date, with 193M positive (text, code) pairs, roughly an order of magnitude larger than prior curated corpora, and train a family of embedding models on it at four scales (0.5B-7B) with contrastive learning. Under the unified LLM-judged protocol, our fine-tuned 0.5B model achieves a higher average MRR@10 than the evaluated prior open code-retrieval embeddings with up to 8B parameters, while the fine-tuned 7B model outperforms the strongest baseline by 4.6 points.",
+     "header": "종류: 논문 | 이름: Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality | 정보: 12/21 · cs.AI · embedding model · reranker | 링크: https://arxiv.org/abs/2612.33656",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/21",
+       "cs.AI",
+       "embedding model",
+       "reranker"
+      ],
+      "id": "arxiv:2612.33656",
       "kind": "paper",
       "score": 11,
-      "title": "Exact, Batch-Invariant and Fast Test-Time Query Optimization for Late-Interaction Retrieval",
+      "title": "Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality",
       "topic": "embed",
-      "url": "https://arxiv.org/abs/2612.31005",
-      "when": "2026-12-18T15:47:31+00:00"
+      "url": "https://arxiv.org/abs/2612.33656",
+      "when": "2026-12-20T20:59:06+00:00"
      },
      "reference": ""
     },
     {
-     "evidence": "[초록]\nWhen a Lean proof uses one direction of an equivalence, a dependency extractor may credit the equivalence itself, both directions, or the lemmas behind the chosen direction. How much does that choice matter to a retrieval score? We replace projections with their original component proofs and submit each rewrite to Lean's kernel. In a fixed sample of 1,834 mathlib modules, 2,090 of 2,573 rewritten consumers gain direct theorem references, while 927 lose transitive theorem references beyond the disappearing bundles. Holding rankings fixed, mean Recall@5 falls from 22.64% to 15.06% for a statement-based BM25 retriever on 2,093 paired queries. A frozen ReProver reranker on a smaller sample scores 21.56% and 12.04% on the same two label conventions. Much of the asymmetry is visible before reranking. We then vary the argument and the final reduction in two separate developments. In a logged proof of Ramanujan's series, six of 25 stage labels change while all other reachable declarations remain fixed. These results motivate reporting sensitivity to accepted proofs alongside retrieval scores and recording search decisions at the time they occur.",
-     "header": "종류: 논문 | 이름: What Survives the Proof? How Lean Proof Packaging Changes Premise Retrieval Scores | 정보: 12/18 · cs.LO · reranker · reranking | 링크: https://arxiv.org/abs/2612.30549",
+     "evidence": "[초록]\nTyped decision models predict probability distributions over a specified answer set given an input state and a question. This makes them a natural fit for reranking in information retrieval, where these probabilities can provide relevance scores and candidate preferences. However, suitable ranking formulations and their effectiveness remain underexplored. In this paper, we introduce JevRerank with three formulations: pointwise relevance scoring, pairwise document comparison, and listwise ranking through windowed candidate selection. Experiments with Jev 1.13 (Jev) in the pointwise and listwise formulations show that it improves upon both BM25 and BGE-base-en-v1.5 retrieval baselines and achieves competitive ranking quality at substantially lower standardized reranking API cost than proprietary LLMs. In particular, pointwise Jev shows a clear advantage over the evaluated proprietary pointwise LLMs on reasoning-intensive retrieval tasks. These findings establish Jev as a viable reranker, with its effectiveness depending on both the ranking formulation and the retrieval scenario.",
+     "header": "종류: 논문 | 이름: JevRerank: Typed Decision Models as Reranking Agents in Information Retrieval | 정보: 12/20 · cs.IR · reranker · reranking | 링크: https://arxiv.org/abs/2612.33328",
      "item": {
       "extra": {},
       "facts": [
-       "12/18",
-       "cs.LO",
+       "12/20",
+       "cs.IR",
        "reranker",
        "reranking"
       ],
-      "id": "arxiv:2612.30549",
+      "id": "arxiv:2612.33328",
       "kind": "paper",
       "score": 10,
-      "title": "What Survives the Proof? How Lean Proof Packaging Changes Premise Retrieval Scores",
+      "title": "JevRerank: Typed Decision Models as Reranking Agents in Information Retrieval",
       "topic": "embed",
-      "url": "https://arxiv.org/abs/2612.30549",
-      "when": "2026-12-18T11:37:36+00:00"
+      "url": "https://arxiv.org/abs/2612.33328",
+      "when": "2026-12-20T14:40:22+00:00"
      },
      "reference": ""
     },
     {
-     "evidence": "[초록]\nNeural retrievers are typically fine-tuned from general-purpose encoders, thereby inheriting design choices that were not made with retrieval in mind-what we call design debt. Whereas text generation depends on fine-grained linguistic features, we hypothesize that retrieval relies mainly on coarse-grained matching between queries and documents, so that encoders trained on raw text spend capacity modeling linguistic variation that retrieval does not need. We test that hypothesis by bringing the text normalization of classical lexical retrievers-case folding, stemming, and stopword and punctuation removal-to the neural retrieval stack. In a controlled setting, we apply it across the entire modeling pipeline: tokenizer training, encoder pretraining at three parameter scales (17M, 68M, and 150M), and fine-tuning as dense, late-interaction, and sparse retrievers. Beyond the efficiency gains from shorter input sequences, normalization makes encoders more effective at retrieval, as they operate on units better suited to matching. We then scale up this approach with modern pretraining data and retrieval training recipes, and release two encoders, Racine-xs at 17M parameters and Racine at 150M parameters, which reach state-of-the-art or very competitive results at their respective scales for all three retrieval architectures. In particular, the Racine late-interaction retriever reaches 58.7 nDCG@10 on BEIR-15, 1.5 points above the comparable ModernBERT-based LateOn model. Our results suggest that what an encoder reads matters as much as how it is trained, and that foundation models for retrieval should not simply inherit the design choices of general-purpose models.",
-     "header": "종류: 논문 | 이름: Design Debt in Neural Retrieval: Encoders Should Read Like BM25 | 정보: 12/19 · cs.IR · BEIR · late-interaction | 링크: https://arxiv.org/abs/2612.31336",
+     "evidence": "[초록]\nSynthetic training data for retrieval-augmented generation (RAG) is usually accepted once the passage it was written from answers the generated question, and nothing checks whether that passage's neighbors in the corpus answer it just as well. When they do, the retriever is pushed to separate passages that are equally relevant, and the generator can learn to answer from plausibility instead of evidence, a failure that surfaces only once it meets the near misses a real retriever returns. We introduce ANCHOR, which instead makes unique support the acceptance criterion, requiring that an answer follows from the positive passage and from none of its neighbors. The pipeline mines hard negatives before anything is generated, shows them to the LLM while it writes the question, and keeps an instance only if a validator confirms that requirement. Each accepted tuple (q, a, d+, D-) trains the retriever and the generator on the same contrast, so the passage the retriever is trained to rank first is the one the generator learns to answer from, and the passages below it are the ones it learns to ignore. On three domain-specific benchmarks (PubMedQA, BioASQ, and TechQA), generators trained on ANCHOR data from unlabeled corpora outperform or achieve comparable accuracy to generators trained on human-written answers end-to-end without human training labels. Controlled context analyses trace the largest gains to confounder robustness. Natural Questions is an open-domain control where base models already start near ceiling. The same tuples fine-tune dense retrievers entirely on synthetic data, improving zero-shot retrieval across most encoder-dataset pairs and matching or outperforming human supervision on several encoders.",
+     "header": "종류: 논문 | 이름: ANCHOR Your Data: Grounded Synthetic Supervision with Unique Support for End-to-End Retrieval-Augmented Gener… | 정보: 12/19 · cs.CL · dense retriever · hard negative | 링크: https://arxiv.org/abs/2612.32148",
      "item": {
       "extra": {},
       "facts": [
        "12/19",
-       "cs.IR",
-       "BEIR",
-       "late-interaction"
+       "cs.CL",
+       "dense retriever",
+       "hard negative"
       ],
-      "id": "arxiv:2612.31336",
+      "id": "arxiv:2612.32148",
       "kind": "paper",
-      "score": 9,
-      "title": "Design Debt in Neural Retrieval: Encoders Should Read Like BM25",
+      "score": 10,
+      "title": "ANCHOR Your Data: Grounded Synthetic Supervision with Unique Support for End-to-End Retrieval-Augmented Gener…",
       "topic": "embed",
-      "url": "https://arxiv.org/abs/2612.31336",
-      "when": "2026-12-18T18:50:06+00:00"
+      "url": "https://arxiv.org/abs/2612.32148",
+      "when": "2026-12-19T13:35:03+00:00"
      },
      "reference": ""
     },
     {
-     "evidence": "[초록]\nLong-term memory systems for conversational agents differ in how they organize memory but share one retrieval primitive: dense embeddings ranked by cosine similarity. We argue that this primitive, not the memory structure, is the bottleneck, because personal recall hinges on rare user-specific identifiers whose exact identity mean pooling averages away. We reframe recall as imprint-following, where each rare token is a trace pointing back to its source session, and instantiate it in IMPRINT, whose single Token Profile Table serves as an IDF-weighted inverted index and drives an online consolidation pool, with no retrieval training, no LLM calls at indexing, and no GPU at query time. We prove that rarity-weighted exact matching keeps a separation margin independent of the retrieval-unit length, whereas the dense margin decays as $L^{-1/2}$; the same result explains why session-level sparse retrieval was dismissed by prior work. On LoCoMo (27 sessions) and LongMemEval (500 sessions), IMPRINT beats the strongest prior memory system by up to +15.8 Recall@3 and +3.9 QA-F1, outperforms dense retrieval under an identical pipeline, and produces the best answers on LoCoMo.",
-     "header": "종류: 논문 | 이름: IMPRINT: Rethinking Retrieval for Long-Term Conversational Agent Memory | 정보: 12/18 · cs.IR · dense retrieval | 링크: https://arxiv.org/abs/2612.30095",
+     "evidence": "[초록]\nReplacing an embedding model can require re-encoding the entire corpus. We trained two query encoders for an existing index built with Stella, a 400-million-parameter English embedding model. Constella Nano uses a smaller transformer. Constella Zero produces dense query vectors from a learned lookup table without running a neural network. An application can choose among all three encoders for each request while keeping the same index. On a binary-quantized index of one million MS MARCO passages, Stella took a median of 21.3 ms for query encoding and search. Zero took 1.1 ms, a 19x speedup, and retained 85% of Stella's relevance score. Nano took 2.5 ms, an 8.6x speedup, and retained 95%. In a matched test on the same workload, Zero scored 24.5% higher than BM25 on relevance and took 0.45 ms longer at the median. That makes a lookup table a practical option for traffic where it meets the application's relevance target. We show how to test that choice on an existing index, using judged queries to determine where a cheaper encoder is good enough and timing the full request to see what it saves.",
+     "header": "종류: 논문 | 이름: Constella: Reducing the Cost of Dense Retrieval on a Frozen Index | 정보: 12/20 · cs.IR · embedding model · dense retrieval | 링크: https://arxiv.org/abs/2612.32363",
      "item": {
       "extra": {},
       "facts": [
-       "12/18",
+       "12/20",
        "cs.IR",
+       "embedding model",
        "dense retrieval"
       ],
-      "id": "arxiv:2612.30095",
+      "id": "arxiv:2612.32363",
       "kind": "paper",
-      "score": 7,
-      "title": "IMPRINT: Rethinking Retrieval for Long-Term Conversational Agent Memory",
+      "score": 8,
+      "title": "Constella: Reducing the Cost of Dense Retrieval on a Frozen Index",
       "topic": "embed",
-      "url": "https://arxiv.org/abs/2612.30095",
-      "when": "2026-12-18T05:49:39+00:00"
+      "url": "https://arxiv.org/abs/2612.32363",
+      "when": "2026-12-19T16:17:24+00:00"
      },
      "reference": ""
     },
     {
-     "evidence": "[초록]\nConversational memory systems frequently retrieve conflicting reports of past states, yet standard benchmark replays conflate delivering relevant evidence with selecting the report that matches a question's temporal direction. On LongMemEval-S (470 questions), MemReranker-4B raises accepted answers from 287 to 323 over hybrid fusion under a fixed reader and token budget; on 180 native MemConflict questions over full observed histories, it raises blind acceptance from 51 to 72. To isolate direction-sensitive selection, we construct four-way date-swap tests that exchange report dates while holding candidate pools, wording, and questions fixed across earlier/later directions. All nine page scorers pass 0/32 LongMemEval-S report-order histories, and even an oracle constant-offset correction recovers at most 2/32 for Qwen3-8B. On 100 MemConflict report pairs queried the next day, MemReranker-4B and BGE-Reranker-v2-M3 pass 0/100, unconditionally favoring the later report on 90 and 70 pairs; shifting the query 91 days later drops MemReranker's always-later count to 25 while passes stay at 0/100, and Qwen3-8B passes drop from 1-30 to 0-4 across equivalent wordings. Conversely, delivering both reports resolves many ranker errors: unlabeled lexical pairing lifts 14B four-way passes on LongMemEval-S from 2/32 to 10-11/32, and supplying the correct report label lifts Gemma 3 12B eight-way naming on MemConflict from 43/100 to 99/100. Evaluating conversational memory thus requires separating evidence delivery, direction-sensitive selection, and answer generation. (The first author of this paper is a student.)",
-     "header": "종류: 논문 | 이름: When Does Reranking Resolve Conflicts in Conversational Memory? | 정보: 12/18 · cs.CL · reranker · reranking | 링크: https://arxiv.org/abs/2612.30091",
+     "evidence": "[초록]\nLong-term memory for LLM agents requires imposing structure on an ever-growing history, but several recent memory architectures pay for that structure with per-message LLM calls: A-Mem generates a structured note and re-evaluates neighboring memories on every insertion, MemTree re-aggregates content across multiple ancestor nodes per insertion, and Zep extracts entities and relations and deduplicates edges via multiple LLM calls per episode. This construction cost scales with memory volume, tying throughput directly to model inference capacity. SOLM's structure-building (bottom-up placement, quantization-error-driven splitting, cross-branch weak links) needs zero LLM calls, computed from embeddings alone. Its only LLM usage is one fixed call per query for generation and one cheap small-model call per message for importance scoring; this is the only cost that scales with volume, far lighter than A-Mem, MemTree, or Zep's per-insertion costs. Weak links address what we call aggregation dilution: a cluster's centroid can fail to resemble a query even when a member buried inside it would match well, causing that branch to be wrongly discarded. (A non-generative reranking step narrows and reorders an already-retrieved pool at query time and is not counted here.) On LongMemEval-S, a controlled ablation (mean over 3 runs) shows weak links yield a relative accuracy improvement of 7.7% (68.6% to 74.0%) at matched settings; at nearly identical retrieved-context size, SOLM outperforms a flat similarity-retrieval baseline by a relative 13.8% (76.0% vs. 66.7%); and accuracy scales predictably with retrieved-context budget: 76.0%, 83.0%, and 86.0% for the top-5, top-10, and top-15 retrieved memories as answer context. These results show that competitive long-term memory accuracy does not require scaling LLM usage in proportion to memory volume.",
+     "header": "종류: 논문 | 이름: SOLM: Self-Organizing Lattice Memory for LLM Agents | 정보: 12/21 · cs.CL · reranking | 링크: https://arxiv.org/abs/2612.34169",
      "item": {
       "extra": {},
       "facts": [
-       "12/18",
+       "12/21",
        "cs.CL",
-       "reranker",
        "reranking"
       ],
-      "id": "arxiv:2612.30091",
+      "id": "arxiv:2612.34169",
       "kind": "paper",
       "score": 7,
-      "title": "When Does Reranking Resolve Conflicts in Conversational Memory?",
+      "title": "SOLM: Self-Organizing Lattice Memory for LLM Agents",
       "topic": "embed",
-      "url": "https://arxiv.org/abs/2612.30091",
-      "when": "2026-12-18T05:44:37+00:00"
+      "url": "https://arxiv.org/abs/2612.34169",
+      "when": "2026-12-21T07:02:18+00:00"
      },
      "reference": ""
     },
     {
-     "evidence": "[초록]\nIntermediate layers of large language models (LLMs) often perform poorly in dense retrieval when read out as a single vector. It remains unclear whether these layers lack retrieval-relevant information or the native readout fails to capture it. We introduce training-free retrieval from intermediate model states (TRIM), a framework combining theoretical analysis and retrieval interventions to investigate this question without training or modifying the underlying model. We bypass single-vector pooling and perform token-level matching on shallow states. Even very shallow layers recover substantial retrieval performance despite near-zero performance with the native readout, indicating that retrieval-relevant evidence is already present but remains distributed across tokens. Re-aggregating token states using the model's own attention substantially improves single-vector retrieval at middle depths, suggesting that incomplete aggregation limits the native readout. The geometry of the resulting embedding space largely explains the remaining gap. Training-free geometric calibration recovers more retrieval quality at deeper layers. These results reveal a depth-dependent transition from distributed retrieval evidence to incomplete aggregation to geometric mismatch. We combine attention-based readout with geometric calibration in a training-free early-exit retrieval pipeline. Without updating the backbone or using relevance labels, the pipeline retains 91.6% of full-depth nDCG@10 across seven datasets. It reduces query encoding time by 26.8-30.5% in our timed setting.",
-     "header": "종류: 논문 | 이름: TRIM: Training-Free Retrieval from Intermediate Model States | 정보: 12/18 · cs.IR · dense retrieval | 링크: https://arxiv.org/abs/2612.29933",
+     "evidence": "[초록]\nAn analyst who asks why an outcome occurs across a labeled collection, such as why support calls escalate, needs passages that illustrate conditions associated with the outcome. Whether a passage is such evidence depends on a statistic over the whole collection, which no single passage reveals. We study this setting with Cora, a simple probe that estimates a per-chunk outcome signal (topic uplift) once from existing labels and fuses it into any retriever's ranking. System rankings change between two evaluation settings. When a known driver of the outcome is planted into real conversations, BM25, dense retrieval, a hybrid and a cross-encoder re-ranker reach only 0.33-1.15$\\times$ the random rate, while Cora with BM25 retrieves driver evidence at 2.24$\\times$ that rate at $Δ= 0.2$ and shows no above-random enrichment when no driver exists. On three conversation corpora judged passage by passage by LLMs validated against two human annotators, the re-ranker leads (+0.042 to +0.138 nDCG@10 over a hybrid). Cora improves dense retrieval by about 0.10 on the 54 queries of the development corpus, but shows no consistent gain on the 108 queries of the two held-out corpora and adds nothing on top of the re-ranker. These results are consistent with a limit of passage-level judging: a judge that reads one passage at a time can reward only what is visible in it, which is what a cross-encoder models. Corpus-level questions therefore need evaluation grounded in the collection, not only in the passage.",
+     "header": "종류: 논문 | 이름: What Passage-Level Judges Cannot See: Outcome Signals for Corpus-Level Questions | 정보: 12/20 · cs.IR · cross-encoder · dense retrieval | 링크: https://arxiv.org/abs/2612.32306",
      "item": {
       "extra": {},
       "facts": [
-       "12/18",
+       "12/20",
        "cs.IR",
+       "cross-encoder",
        "dense retrieval"
       ],
-      "id": "arxiv:2612.29933",
+      "id": "arxiv:2612.32306",
       "kind": "paper",
       "score": 7,
-      "title": "TRIM: Training-Free Retrieval from Intermediate Model States",
+      "title": "What Passage-Level Judges Cannot See: Outcome Signals for Corpus-Level Questions",
       "topic": "embed",
-      "url": "https://arxiv.org/abs/2612.29933",
-      "when": "2026-12-18T02:57:42+00:00"
+      "url": "https://arxiv.org/abs/2612.32306",
+      "when": "2026-12-19T15:40:03+00:00"
+     },
+     "reference": ""
+    },
+    {
+     "evidence": "[초록]\nMixed-Integer Linear Programs (MILPs) underpin a wide range of combinatorial optimization applications, and there has been many works in the field of MILPs based on machine learning. However, existing learning-based approaches often struggle to generalize beyond narrow training distributions or specific tasks. In this paper, we introduce GLIM (Generalizable Learning Representation for MILPs), a general-purpose embedding model designed to unify learning across diverse MILP classes and downstream tasks. GLIM is trained on a large corpus of roughly 78,000 instances spanning 2,000 problem classes. Motivated by the observation that problem type and problem scale are orthogonal factors whose interaction drives empirical difficulty, GLIM learns a joint representation that disentangles type, scale, and solving complexity. Each instance is encoded as a bipartite graph and processed by a hybrid architecture that couples GNN modules with Perceiver-like blocks. We evaluate GLIM on two representative MILP tasks to probe representation quality: (i) MILP Instance Retrieval and (ii) MILP Solver Hyperparameter Prediction. Across in-distribution and distribution-shifted settings, including real-world MIPLIB benchmarks, GLIM outperforms strong baselines in most cases and exhibits robust transfer to new classes and sizes. These results indicate that a single, disentangled embedding can serve as a reusable backbone for MILP tasks, enabling broader generalization than task- or class-specific learned components.",
+     "header": "종류: 논문 | 이름: GLIM: Towards Generalizable Learning Representation for MILP | 정보: 12/19 · cs.LG · embedding model · general-purpose embedding | 링크: https://arxiv.org/abs/2612.31906",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/19",
+       "cs.LG",
+       "embedding model",
+       "general-purpose embedding"
+      ],
+      "id": "arxiv:2612.31906",
+      "kind": "paper",
+      "score": 6,
+      "title": "GLIM: Towards Generalizable Learning Representation for MILP",
+      "topic": "embed",
+      "url": "https://arxiv.org/abs/2612.31906",
+      "when": "2026-12-19T03:43:51+00:00"
      },
      "reference": ""
     }
