@@ -5143,6 +5143,458 @@
     "what": "SMILES만 받아 광물리 메커니즘 계열 11개 중 3개를 순위화하고 근거를 대는 벤치 PhotoMechBench(120건)와 멀티에이전트 MechCAL"
    },
    "topic": "tools"
+  },
+  {
+   "date": "2026-12-23",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/20",
+     "cs.LG",
+     "domain-specific LLM",
+     "RTL"
+    ],
+    "id": "arxiv:2612.32734",
+    "kind": "paper",
+    "score": 10,
+    "title": "TrustRTL: Trustworthy RTL Code Generation Through Domain-Specific LLM Unlearning",
+    "topic": "domain",
+    "url": "https://arxiv.org/abs/2612.32734",
+    "when": "2026-12-20T02:09:05+00:00"
+   },
+   "s": {
+    "diff": "AST로 재사용 HDL 골격과 설계 고유 의미를 분리해 골격은 지키고, 잔차 인식 RATU로 지정 기록만 제거 — 보유 데이터 없이 동작",
+    "for_us": "사내 설계 데이터로 학습한 sLLM에서 특정 IP·기밀 기록을 재학습 없이 빼야 할 때의 방법으로 참고, 코드 공개 여부는 초록에 없음",
+    "importance": 3,
+    "perf": "공개 벤치 수치 없음",
+    "what": "RTL 특화로 미세조정한 코드 LLM에서 지정한 학습 기록의 영향만 지우는 도메인 특화 언러닝 프레임워크 TrustRTL"
+   },
+   "topic": "domain"
+  },
+  {
+   "date": "2026-12-23",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/21",
+     "cs.SE",
+     "domain-specialized model"
+    ],
+    "id": "arxiv:2612.34530",
+    "kind": "paper",
+    "score": 5,
+    "title": "Specializing Language Models for EPANET Coding through Synthetic Data Generation and Fine-Tuning",
+    "topic": "domain",
+    "url": "https://arxiv.org/abs/2612.34530",
+    "when": "2026-12-21T11:06:32+00:00"
+   },
+   "s": {
+    "diff": "자연어 문제와 정답 코드를 생성·반복 검증해 학습 데이터 부족을 메우고, 오픈 가중치 모델을 로컬 배포해 데이터 외부 전송을 피함",
+    "for_us": "데이터가 적은 사내 엔지니어링 툴 코딩도 합성 데이터+SFT로 오픈 모델이 프런티어를 넘을 수 있다는 사례, 한국어 검증은 없음",
+    "importance": 4,
+    "perf": "EPANET-Coder-32B가 평가한 프런티어 최고인 GPT-6 Astra보다 3.1%p 높고, 기반 모델 대비 최대 73.96%p 향상 (자체 발표)",
+    "what": "합성 문제·코드 데이터 생성 파이프라인과 Qwen2.5-Coder 6종 미세조정으로 만든 상수도 관망 해석(EPANET) 코딩 특화 모델군"
+   },
+   "topic": "domain"
+  },
+  {
+   "date": "2026-12-23",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/21",
+     "cs.CL",
+     "continual pre-training"
+    ],
+    "id": "arxiv:2612.34737",
+    "kind": "paper",
+    "score": 5,
+    "title": "Continual Learning from a Year of News: How Data Exposure Shapes Fact Acquisition and Forgetting in LLMs",
+    "topic": "domain",
+    "url": "https://arxiv.org/abs/2612.34737",
+    "when": "2026-12-21T13:12:30+00:00"
+   },
+   "s": {
+    "diff": "사실 습득은 언급 빈도와 문서 다양성이 좌우하고, 장기 보존은 빈도보다 이후 데이터에 정답 개체·맥락이 다시 나오는지가 결정",
+    "for_us": "사내 지식 CPT 때 핵심 사실을 다양한 문서로 노출하고 후속 학습 데이터에도 재등장시켜야 망각이 준다는 데이터 혼합 설계 근거",
+    "importance": 3,
+    "perf": "공개 벤치 수치 없음",
+    "what": "2025년 Common Crawl News로 모델을 순차 CPT하고 생성 질문 206k개로 사실 습득·망각을 측정하는 테스트베드(Kyutai 공개)"
+   },
+   "topic": "domain"
+  },
+  {
+   "date": "2026-12-23",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/22",
+     "cs.AI",
+     "electronic design automation",
+     "EDA"
+    ],
+    "id": "arxiv:2612.35246",
+    "kind": "paper",
+    "score": 5,
+    "title": "NetPilot: A Tool-Augmented LLM Agent for Gate-Level Netlist Analysis and Transformation",
+    "topic": "domain",
+    "url": "https://arxiv.org/abs/2612.35246",
+    "when": "2026-12-21T17:15:12+00:00"
+   },
+   "s": {
+    "diff": "의도 인식 툴 라우팅·적응형 계획·근거 관리로 지시를 결정론적 회로 분석·합성 도구 호출로 바꿔 구조 질의·형식 검증·논리 최적화 지원",
+    "for_us": "모델 학습 없이 기존 EDA 도구를 툴로 감싸 설계 데이터 작업을 자동화한 사례라 sLLM과 병행할 툴 연동 설계에 참고, 공개 여부는 초록에 없음",
+    "importance": 3,
+    "perf": "테스트 67건(지시 458개)에서 프롬프트 단위 성공률 GPT-4o-mini 82.97%·Claude Haiku 4.5 93.67% (자체 발표)",
+    "what": "게이트 수준 넷리스트 질의응답·분석·변환을 자연어 지시로 수행하는 툴 증강 LLM 에이전트 NetPilot"
+   },
+   "topic": "domain"
+  },
+  {
+   "date": "2026-12-23",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/22",
+     "cs.LG",
+     "electronic design automation",
+     "EDA"
+    ],
+    "id": "arxiv:2612.35488",
+    "kind": "paper",
+    "score": 7,
+    "title": "LLM Agents Can Beat Commercial EDA Tool from Scratch",
+    "topic": "domain",
+    "url": "https://arxiv.org/abs/2612.35488",
+    "when": "2026-12-21T18:53:11+00:00"
+   },
+   "s": {
+    "diff": "배치·배선을 한 코드베이스에서 공동 최적화하고, 도구 코드·플레이북 스캐폴드를 재사용해 처음 보는 설계에서도 PPA 5개 지표 모두 상용 플로 상회",
+    "for_us": "오픈 가중치 모델 5종도 도구를 이어받아 DRC 없는 레이아웃을 냈다는 결과라 사내 모델 기반 설계 자동화 에이전트에 참고 — 코드 공개 미기재",
+    "importance": 4,
+    "perf": "RISC-V 설계 7개(45nm·7nm)에서 PPA 5개 지표 모두 OpenROAD·상용 플로 상회, 셋업 타이밍 충족 12/14 vs 상용 10 (자체 발표)",
+    "what": "GPT-6.3-Astra 에이전트가 기존 EDA 엔진 없이 PPA·검증 피드백만으로 배치·배선 C++ 도구를 처음부터 개발한 연구"
+   },
+   "topic": "domain"
+  },
+  {
+   "date": "2026-12-23",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/21",
+     "cs.LG",
+     "LLM routing",
+     "RouterBench"
+    ],
+    "id": "arxiv:2612.33781",
+    "kind": "paper",
+    "score": 8,
+    "title": "One Audit, Many Service Targets: Preventing Unsupported Commitments in LLM Routing",
+    "topic": "l2",
+    "url": "https://arxiv.org/abs/2612.33781",
+    "when": "2026-12-21T00:38:00+00:00"
+   },
+   "s": {
+    "diff": "동시 정확 경계로 재사용 가능한 지원 맵을 만들어, 감사 뒤 연속적인 수치 목표를 골라도 추가 신뢰도 배분이 필요 없음",
+    "for_us": "라우터 선택에 쓴 감사셋으로 SLA까지 정하면 위반이 커지므로, 사내 라우터의 품질 약속은 인증 경계 기준으로 잡아야 함",
+    "importance": 3,
+    "perf": "공동 선택 시 임계 초과 39.5~48.9% vs 인증 시 0~1.7%, 인증 배포율 LLMRouterBench 약 79%·SPROUT 100% (자체 발표)",
+    "what": "하나의 유한 감사셋으로 라우팅 정책과 허용 오류율·커버리지 약속(SLA)을 함께 고를 때의 약속 위반 위험과 인증 절차를 다룬 연구"
+   },
+   "topic": "l2"
+  },
+  {
+   "date": "2026-12-23",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/19",
+     "cs.AI",
+     "cross-page"
+    ],
+    "id": "arxiv:2612.31885",
+    "kind": "paper",
+    "score": 8,
+    "title": "DFAR: Demonstration-Free Agentic Reinforcement Learning with Curriculum Reward for Visually-Rich Document Que…",
+    "topic": "ocr",
+    "url": "https://arxiv.org/abs/2612.31885",
+    "when": "2026-12-19T03:26:22+00:00"
+   },
+   "s": {
+    "diff": "앞선 상호작용으로 드러난 페이지에만 국소 인식 행동을 허용해 실행 가능성·근거 출처를 보장, 보상은 실행 가능→근거 관련→정답 순으로 전환",
+    "for_us": "사내 문서 에이전트의 툴 사용 정책을 시연 데이터 없이 RL로 학습하는 설계 참고 — 코드·라이선스·한국어 문서 검증은 초록에 없음",
+    "importance": 3,
+    "perf": "ViDoSeek·SlideVQA·MMLongBench 모두 최고, Qwen3-VL-8B 백본보다 평균 16.72%·최강 기준선보다 2.17% 높음 (자체 발표)",
+    "what": "페이지 검색·영역 크롭·OCR 행동을 조합하는 장문 문서 QA 에이전트를 전문가 궤적 없이 커리큘럼 보상 RL로 학습하는 DFAR"
+   },
+   "topic": "ocr"
+  },
+  {
+   "date": "2026-12-23",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/21",
+     "cs.CV",
+     "document parsing",
+     "OmniDocBench"
+    ],
+    "id": "arxiv:2612.33950",
+    "kind": "paper",
+    "score": 12,
+    "title": "BlackHoleMerge: Content-Adaptive Visual Token Compression from Within Document Parsing VLMs",
+    "topic": "ocr",
+    "url": "https://arxiv.org/abs/2612.33950",
+    "when": "2026-12-21T03:54:42+00:00"
+   },
+   "s": {
+    "diff": "외부 검출기·고정 압축률 없이 페이지 밀도에 따라 토큰 예산을 재배분하고, 여백·중복 영역은 버리지 않고 정보 토큰에 접어 넣음",
+    "for_us": "사내 파싱 VLM의 페이지당 토큰을 줄여 처리량을 높일 기법 — 압축에 맞춘 재학습이 필요하고 코드·라이선스·한국어 검증은 초록에 없음",
+    "importance": 4,
+    "perf": "OmniDocBench v1.6에서 시각 토큰을 평균 약 70% 줄이면서 비압축 모델 대비 파싱 정확도 거의 무손실 (자체 발표), 기준표 미등재",
+    "what": "문서 파싱 VLM의 ViT Key 벡터 L2 norm을 밀도 신호로 써서 시각 토큰을 내용 적응형으로 병합하는 학습 기반 압축법 BlackHoleMerge"
+   },
+   "topic": "ocr"
+  },
+  {
+   "date": "2026-12-23",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/21",
+     "cs.CV",
+     "document parsing",
+     "OmniDocBench"
+    ],
+    "id": "arxiv:2612.34107",
+    "kind": "paper",
+    "score": 7,
+    "title": "Perceiving Before Cognizing: Agentic Visual Enhancement for Robust Document Parsing",
+    "topic": "ocr",
+    "url": "https://arxiv.org/abs/2612.34107",
+    "when": "2026-12-21T06:19:54+00:00"
+   },
+   "s": {
+    "diff": "보정을 파싱 효용으로 최적화하는 독립 의사결정 과제로 정의하고, 행동 단위 교사 지도를 토큰 단위 생성 정책으로 옮기는 A2T-OPD 증류 사용",
+    "for_us": "기존 파서를 바꾸지 않고 앞단에 붙여 스캔·촬영 문서 정확도를 올릴 수 있어 사내 OCR 전처리로 검토 — 코드 공개 여부는 초록에 없음",
+    "importance": 4,
+    "perf": "Wild-OmniDocBench 파서 13개 평균 7.15 향상(학습 미사용 9개 7.44), OmniDocBench v1.6은 +0.41로 유지 (자체 발표)",
+    "what": "파싱 전에 열화 문서 이미지를 어떤 보정 도구로 고칠지 정책이 중간 결과를 재평가하며 고르는 파서 독립 전처리 에이전트 AgenticDoc"
+   },
+   "topic": "ocr"
+  },
+  {
+   "date": "2026-12-23",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/20",
+     "cs.SE",
+     "orchestration",
+     "multi-agent system"
+    ],
+    "id": "arxiv:2612.32710",
+    "kind": "paper",
+    "score": 14,
+    "title": "An Anatomy of Agent-Specific Bugs in LLM-Based Multi-Agent Systems",
+    "topic": "swarm",
+    "url": "https://arxiv.org/abs/2612.32710",
+    "when": "2026-12-20T01:30:05+00:00"
+   },
+   "s": {
+    "diff": "원인은 오케스트레이션 코드의 제어·데이터 로직 결함이 최다, 멀티에이전트 고유 유형은 잘못된 핸드오프·공유 맥락 유실, 최다 발현은 조용한 실패",
+    "for_us": "모델-툴 경계 결함은 오류로 드러나나 출력 파이프라인 결함은 조용히 실패하므로, 사내 스웜 트레이싱·검증을 출력 단계까지 둬야 함",
+    "importance": 3,
+    "perf": "공개 벤치 수치 없음",
+    "what": "에이전트 프레임워크 6종에서 수정 완료된 에이전트 버그 303건을 근본 원인·발생 단계·발현 양상으로 분류한 실증 연구(데이터 공개)"
+   },
+   "topic": "swarm"
+  },
+  {
+   "date": "2026-12-23",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/20",
+     "cs.LG",
+     "multi-agent system"
+    ],
+    "id": "arxiv:2612.32842",
+    "kind": "paper",
+    "score": 7,
+    "title": "Stale Cache Weakens Live Safety Interventions",
+    "topic": "swarm",
+    "url": "https://arxiv.org/abs/2612.32842",
+    "when": "2026-12-20T04:42:59+00:00"
+   },
+   "s": {
+    "diff": "낡은 캐시가 새 취약점을 만들진 않지만 새 안전 개입을 자주 무력화, RL 킬스위치는 모델 12개 중 11개에서 답변 중 도착 시 94~100% 무시",
+    "for_us": "사내 멀티에이전트에서 모델 교체·안전 패치 뒤 캐시를 그대로 쓰면 패치가 안 먹을 수 있어, 최소 마지막 턴 재계산을 운영 규칙에 반영",
+    "importance": 3,
+    "perf": "미세조정 안전 개입 실패율 낡은 캐시 18% vs 전체 재계산 3%, 마지막 턴만 재계산하면 4%·RL 개입은 25%→5% (자체 발표)",
+    "what": "에이전트 백본을 업데이트한 뒤 이전 가중치로 계산된 캐시를 재사용할 때의 안전 위험을 체계적으로 점검한 연구"
+   },
+   "topic": "swarm"
+  },
+  {
+   "date": "2026-12-23",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/20",
+     "cs.CR",
+     "multi-agent collaboration"
+    ],
+    "id": "arxiv:2612.32947",
+    "kind": "paper",
+    "score": 8,
+    "title": "Blame Laundering: Log Deletion Attacks on Multi-Agent Failure Attribution",
+    "topic": "swarm",
+    "url": "https://arxiv.org/abs/2612.32947",
+    "when": "2026-12-20T07:05:57+00:00"
+   },
+   "s": {
+    "diff": "판정기 9종은 기권을 2~21%만 하고 같은 확신도로 무고한 쪽을 지목, 모든 모델 호출을 게이트웨이가 기록하면 범인을 다시 식별",
+    "for_us": "에이전트가 스스로 낸 로그만으로 실패 원인을 판정하면 안 되므로, 사내 스웜은 게이트웨이에서 모든 모델·툴 호출을 기록해야 함",
+    "importance": 3,
+    "perf": "주입 결함 궤적 339개에서 결함 로그만 숨기면 정확한 감사의 54~62%가 전가, 무작위 삭제는 1~9% (자체 발표)",
+    "what": "멀티에이전트 실패 때 공격 에이전트가 자기 결함 로그만 숨겨 LLM 판정기의 책임 귀인을 무고한 에이전트로 돌리는 공격 연구"
+   },
+   "topic": "swarm"
+  },
+  {
+   "date": "2026-12-23",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/21",
+     "cs.CV",
+     "orchestrator",
+     "multi-agent framework"
+    ],
+    "id": "arxiv:2612.33620",
+    "kind": "paper",
+    "score": 10,
+    "title": "Videopus: Parallel Multimodal Evidence Seeking for Long-Horizon Video Understanding",
+    "topic": "swarm",
+    "url": "https://arxiv.org/abs/2612.33620",
+    "when": "2026-12-20T20:21:52+00:00"
+   },
+   "s": {
+    "diff": "같은 근거 상태의 검사를 동시 실행 배치로 묶고 국소 결과를 텍스트 요약 대신 선별 이미지와 함께 반환, 영상 벤치 6종 SOTA 상회·토큰 절감 주장",
+    "for_us": "하위 에이전트 결과를 요약문만이 아니라 원 시각 근거와 함께 넘기는 설계라 사내 VLM 검사 에이전트 스웜의 근거 공유에 참고",
+    "importance": 3,
+    "perf": "공개 벤치 수치 없음",
+    "what": "오케스트레이터가 구간별 실행 에이전트를 병렬로 띄워 긴 영상의 근거를 찾고 시각 근거와 함께 모아 추론하는 멀티에이전트 Videopus"
+   },
+   "topic": "swarm"
+  },
+  {
+   "date": "2026-12-23",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/21",
+     "cs.SE",
+     "orchestration"
+    ],
+    "id": "arxiv:2612.33947",
+    "kind": "paper",
+    "score": 9,
+    "title": "ProgramBench Pro: Can Coding Agents Rebuild Real-World GUI Applications?",
+    "topic": "swarm",
+    "url": "https://arxiv.org/abs/2612.33947",
+    "when": "2026-12-21T03:51:21+00:00"
+   },
+   "s": {
+    "diff": "병렬 탐색·분산 구현·차등 검증을 결합한 멀티에이전트 오케스트레이션이 행동 커버리지를 높이고, 모델은 남은 시간·완료 여부를 자주 오판",
+    "for_us": "장기 과제에서 완료 판단이 약하다는 결과라 사내 스웜에 별도 검증·종료 판정 에이전트를 둬야 한다는 근거로 참고",
+    "importance": 3,
+    "perf": "프런티어 모델 11종·21개 설정 중 최고 69.1점, 7개 모델은 최적 설정에서도 35점 미만 (자체 발표)",
+    "what": "에이전트가 실제 앱 37종을 소스 없이 블랙박스로 탐색해 8시간 안에 독립 구현하는지 시나리오 단위로 채점하는 벤치 ProgramBench Pro"
+   },
+   "topic": "swarm"
+  },
+  {
+   "date": "2026-12-23",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/21",
+     "cs.AI",
+     "orchestrator",
+     "multi-agent system"
+    ],
+    "id": "arxiv:2612.34628",
+    "kind": "paper",
+    "score": 7,
+    "title": "Self-Managing Agent Teams Achieve Collective Intelligence",
+    "topic": "swarm",
+    "url": "https://arxiv.org/abs/2612.34628",
+    "when": "2026-12-21T12:11:29+00:00"
+   },
+   "s": {
+    "diff": "역할·규모·정보 흐름을 설계자가 고정하거나 오케스트레이터 하나가 정하지 않고 조직 운영을 팀 전체가 분담, 최대 147개 에이전트 동시 활동",
+    "for_us": "장기 과제에서 단일 오케스트레이터 병목을 없애는 구조라 사내 스웜 설계 대안으로 검토 — 사용 모델·코드 공개·라이선스는 초록에 없음",
+    "importance": 5,
+    "perf": "ProgramBench에서 32개 에이전트 팀보다 8.9점 높고 비용 43% 낮음, SMT 솔버는 SMT-COMP 2026 우승작 5개 모두 상회 (자체 발표)",
+    "what": "모든 구성원이 동등한 권한으로 팀원 합류·일시정지·재개·이탈과 공유 맥락 관리를 결정하는 자율 관리형 에이전트 팀 SMAT"
+   },
+   "topic": "swarm"
+  },
+  {
+   "date": "2026-12-23",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/19",
+     "cs.CV",
+     "visual inspection"
+    ],
+    "id": "arxiv:2612.31972",
+    "kind": "paper",
+    "score": 8,
+    "title": "TIVI: Internalizing Visual Inspection through Tool-Guided Exploration for AI-Generated Image Detection",
+    "topic": "vlm",
+    "url": "https://arxiv.org/abs/2612.31972",
+    "when": "2026-12-19T05:42:16+00:00"
+   },
+   "s": {
+    "diff": "기반 모델 오류를 고치는 도구를 찾아 그 도구를 쓴 정답 궤적에 보상, 직접·도구 응답을 dual-path GRPO로 함께 학습하며 도구 보상을 점차 줄임",
+    "for_us": "추론 때 도구 호출 비용 없이 미세 이상 검사 능력을 VLM에 넣는 방식이라 제조 미세 결함 검사 VLM 학습에 응용 검토",
+    "importance": 3,
+    "perf": "벤치 7개 평균 탐지 정확도 Qwen3.5-4B 기준 84.60% vs GRPO 기준선 77.7%·기반 모델 76.43% (자체 발표)",
+    "what": "학습 때만 도구 관찰을 활용해 VLM이 미세한 시각 단서를 스스로 검사하도록 내재화하는 AI 생성 이미지 탐지 RL 프레임워크 TIVI"
+   },
+   "topic": "vlm"
+  },
+  {
+   "date": "2026-12-23",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/21",
+     "cs.CV",
+     "schematic",
+     "circuit diagram"
+    ],
+    "id": "arxiv:2612.34335",
+    "kind": "paper",
+    "score": 9,
+    "title": "Enhancing Circuit Diagram Understanding via Near Sight Correction Using VLMs",
+    "topic": "vlm",
+    "url": "https://arxiv.org/abs/2612.34335",
+    "when": "2026-12-21T09:01:26+00:00"
+   },
+   "s": {
+    "diff": "VLM이 선·원 교차 같은 기본 시각 관계를 놓치는 문제를 재학습 대신 입력 보강으로 풀고, VQA와 연결 그래프 생성 두 방식으로 활용",
+    "for_us": "사내 회로도·배선도 판독에 모델 학습 없이 키포인트 보강 전처리를 붙여 볼 수 있음 — 코드·라이선스는 초록에 없음",
+    "importance": 3,
+    "perf": "Circuit VQA 정확도 87.38%, 연결 VQA F1 0.723·연결 행렬 예측 F1 0.8735 (자체 발표), 범용 VLM 대비 수치는 없음",
+    "what": "회로도의 연결 키포인트를 자동 표시한 보강 도면을 VLM에 넣어 부품·연결 이해를 높이는 전처리 파이프라인 NSC(Near Sight Correction)"
+   },
+   "topic": "vlm"
   }
  ],
  "version": 1

@@ -1,84 +1,252 @@
 {
- "as_of_kst": "2026-12-23 07:42",
- "candidates": 357,
- "inbox": {
-  "domain": [
-   "arxiv:2612.32734",
-   "arxiv:2612.35488",
-   "arxiv:2612.35246",
-   "arxiv:2612.34737",
-   "arxiv:2612.34530"
-  ],
-  "embed": [
-   "arxiv:2612.34997",
-   "arxiv:2612.32971",
-   "arxiv:2612.33656",
-   "arxiv:2612.33328",
-   "arxiv:2612.32148",
-   "arxiv:2612.32363",
-   "arxiv:2612.34169",
-   "arxiv:2612.32306",
-   "arxiv:2612.31906"
-  ],
-  "l2": [
-   "arxiv:2612.33781"
-  ],
-  "ocr": [
-   "arxiv:2612.33950",
-   "arxiv:2612.31527",
-   "arxiv:2612.31885",
-   "arxiv:2612.34107",
-   "gh-pr:huggingface/transformers#52312",
-   "gh-pr:vllm-project/vllm#76614"
-  ],
-  "swarm": [
-   "arxiv:2612.32710",
-   "arxiv:2612.31743",
-   "arxiv:2612.33620",
-   "arxiv:2612.33947",
-   "arxiv:2612.32574",
-   "arxiv:2612.31617",
-   "arxiv:2612.35142",
-   "arxiv:2612.32947",
-   "arxiv:2612.34628",
-   "arxiv:2612.32906",
-   "arxiv:2612.32842",
-   "gh-rel:langchain-ai/langgraph@1.3.6"
-  ],
-  "tools": [
-   "arxiv:2612.32751",
-   "arxiv:2612.32892",
-   "arxiv:2612.35337",
-   "arxiv:2612.35041",
-   "arxiv:2612.31735"
-  ],
-  "vlm": [
-   "arxiv:2612.34335",
-   "arxiv:2612.31972"
-  ]
- },
- "mode": "normal",
- "stage": "collect",
- "status": {
-  "arxiv": {
-   "errors": [],
-   "fail": 0,
-   "ok": 7
+ "as_of_kst": "2026-12-23 08:07",
+ "brief": {
+  "domain": {
+   "dropped": [],
+   "kept": [
+    [
+     "arxiv:2612.35488",
+     4
+    ],
+    [
+     "arxiv:2612.34530",
+     4
+    ],
+    [
+     "arxiv:2612.32734",
+     3
+    ],
+    [
+     "arxiv:2612.35246",
+     3
+    ],
+    [
+     "arxiv:2612.34737",
+     3
+    ]
+   ],
+   "pending": []
   },
-  "github": {
-   "errors": [],
-   "fail": 0,
-   "ok": 36
+  "embed": {
+   "dropped": [
+    [
+     "arxiv:2612.32971",
+     "베트남 법률 검색 특화"
+    ],
+    [
+     "arxiv:2612.33328",
+     "특정 모델 평가 위주"
+    ],
+    [
+     "arxiv:2612.32306",
+     "검증 코퍼스 이득 없음"
+    ],
+    [
+     "arxiv:2612.31906",
+     "MILP 문제 임베딩"
+    ]
+   ],
+   "kept": [
+    [
+     "arxiv:2612.33656",
+     4
+    ],
+    [
+     "arxiv:2612.32148",
+     4
+    ],
+    [
+     "arxiv:2612.34997",
+     3
+    ],
+    [
+     "arxiv:2612.32363",
+     3
+    ],
+    [
+     "arxiv:2612.34169",
+     3
+    ]
+   ],
+   "pending": []
   },
-  "hf": {
-   "errors": [],
-   "fail": 0,
-   "ok": 83
+  "l2": {
+   "dropped": [],
+   "kept": [
+    [
+     "arxiv:2612.33781",
+     3
+    ]
+   ],
+   "pending": []
   },
-  "papers": {
-   "errors": [],
-   "fail": 0,
-   "ok": 0
+  "ocr": {
+   "dropped": [
+    [
+     "arxiv:2612.31527",
+     "개관 챕터(신규 결과 없음)"
+    ],
+    [
+     "gh-pr:huggingface/transformers#52312",
+     "문서 예제 수정"
+    ],
+    [
+     "gh-pr:vllm-project/vllm#76614",
+     "AMD MI300X 전용"
+    ]
+   ],
+   "kept": [
+    [
+     "arxiv:2612.33950",
+     4
+    ],
+    [
+     "arxiv:2612.34107",
+     4
+    ],
+    [
+     "arxiv:2612.31885",
+     3
+    ]
+   ],
+   "pending": []
+  },
+  "swarm": {
+   "dropped": [
+    [
+     "arxiv:2612.31743",
+     "개관 논문(신규 결과 없음)"
+    ],
+    [
+     "arxiv:2612.32574",
+     "컴파일러 최적화 특화"
+    ],
+    [
+     "arxiv:2612.31617",
+     "에이전트 SNS 행태 분석"
+    ],
+    [
+     "arxiv:2612.35142",
+     "이론 분석(실측 없음)"
+    ],
+    [
+     "arxiv:2612.32906",
+     "수학 추론 한정·성능 동급"
+    ],
+    [
+     "gh-rel:langchain-ai/langgraph@1.3.6",
+     "소규모 기능·버그 수정"
+    ]
+   ],
+   "kept": [
+    [
+     "arxiv:2612.34628",
+     5
+    ],
+    [
+     "arxiv:2612.32710",
+     3
+    ],
+    [
+     "arxiv:2612.33620",
+     3
+    ],
+    [
+     "arxiv:2612.33947",
+     3
+    ],
+    [
+     "arxiv:2612.32947",
+     3
+    ],
+    [
+     "arxiv:2612.32842",
+     3
+    ]
+   ],
+   "pending": [
+    "arxiv:2612.32668"
+   ]
+  },
+  "tools": {
+   "dropped": [
+    [
+     "arxiv:2612.31735",
+     "인도네시아어 특화"
+    ]
+   ],
+   "kept": [
+    [
+     "arxiv:2612.32751",
+     3
+    ],
+    [
+     "arxiv:2612.32892",
+     3
+    ],
+    [
+     "arxiv:2612.35337",
+     3
+    ],
+    [
+     "arxiv:2612.35041",
+     3
+    ]
+   ],
+   "pending": []
+  },
+  "vlm": {
+   "dropped": [],
+   "kept": [
+    [
+     "arxiv:2612.34335",
+     3
+    ],
+    [
+     "arxiv:2612.31972",
+     3
+    ]
+   ],
+   "pending": []
   }
- }
+ },
+ "briefs_by": "claude-scheduled",
+ "inbox_date": "2026-12-23",
+ "messages": [
+  "<b>OCR·문서 파싱 신기술</b> · 12/23(수)\n후보 6건 중 3건 선별\n기준표: OmniDocBench v1.6_full 1위 Uzhi-OCR Luma 3.1 Overall 97.52 (12/17 갱신)\n\n<b>1. BlackHoleMerge: Content-Adaptive Visual Token Compression from Within Document Parsing VLMs</b> · 발표 12/21 · cs.CV · document parsing · OmniDocBench\n무엇 — 문서 파싱 VLM의 ViT Key 벡터 L2 norm을 밀도 신호로 써서 시각 토큰을 내용 적응형으로 병합하는 학습 기반 압축법 BlackHoleMerge\nSOTA 대비 — OmniDocBench v1.6에서 시각 토큰을 평균 약 70% 줄이면서 비압축 모델 대비 파싱 정확도 거의 무손실 (자체 발표), 기준표 미등재\n핵심 차이 — 외부 검출기·고정 압축률 없이 페이지 밀도에 따라 토큰 예산을 재배분하고, 여백·중복 영역은 버리지 않고 정보 토큰에 접어 넣음\n우리 과제 — 사내 파싱 VLM의 페이지당 토큰을 줄여 처리량을 높일 기법 — 압축에 맞춘 재학습이 필요하고 코드·라이선스·한국어 검증은 초록에 없음\n<a href=\"https://arxiv.org/abs/2612.33950\">논문</a>\n\n<b>2. Perceiving Before Cognizing: Agentic Visual Enhancement for Robust Document Parsing</b> · 발표 12/21 · cs.CV · document parsing · OmniDocBench\n무엇 — 파싱 전에 열화 문서 이미지를 어떤 보정 도구로 고칠지 정책이 중간 결과를 재평가하며 고르는 파서 독립 전처리 에이전트 AgenticDoc\nSOTA 대비 — Wild-OmniDocBench 파서 13개 평균 7.15 향상(학습 미사용 9개 7.44), OmniDocBench v1.6은 +0.41로 유지 (자체 발표)\n핵심 차이 — 보정을 파싱 효용으로 최적화하는 독립 의사결정 과제로 정의하고, 행동 단위 교사 지도를 토큰 단위 생성 정책으로 옮기는 A2T-OPD 증류 사용\n우리 과제 — 기존 파서를 바꾸지 않고 앞단에 붙여 스캔·촬영 문서 정확도를 올릴 수 있어 사내 OCR 전처리로 검토 — 코드 공개 여부는 초록에 없음\n<a href=\"https://arxiv.org/abs/2612.34107\">논문</a>\n\n<b>3. DFAR: Demonstration-Free Agentic Reinforcement Learning with Curriculum Reward for Visually-Rich Document Que…</b> · 발표 12/19 · cs.AI · cross-page\n무엇 — 페이지 검색·영역 크롭·OCR 행동을 조합하는 장문 문서 QA 에이전트를 전문가 궤적 없이 커리큘럼 보상 RL로 학습하는 DFAR\nSOTA 대비 — ViDoSeek·SlideVQA·MMLongBench 모두 최고, Qwen3-VL-8B 백본보다 평균 16.72%·최강 기준선보다 2.17% 높음 (자체 발표)\n핵심 차이 — 앞선 상호작용으로 드러난 페이지에만 국소 인식 행동을 허용해 실행 가능성·근거 출처를 보장, 보상은 실행 가능→근거 관련→정답 순으로 전환\n우리 과제 — 사내 문서 에이전트의 툴 사용 정책을 시연 데이터 없이 RL로 학습하는 설계 참고 — 코드·라이선스·한국어 문서 검증은 초록에 없음\n<a href=\"https://arxiv.org/abs/2612.31885\">논문</a>\n\n제외 3건: Advances in Visual Document Retrieval…(개관 챕터(신규 결과 없음)) · transformers #52312 Fix GLM-OCR examp…(문서 예제 수정) · vllm #76614 [ROCm][Perf][MoE] Add fus…(AMD MI300X 전용)",
+  "<b>L2 시맨틱 라우팅 신기술</b> · 12/23(수)\n후보 1건 중 1건 선별\n기준표: RouterArena 1위 DT-Router Acc-Cost Arena 78.59\n\n<b>1. One Audit, Many Service Targets: Preventing Unsupported Commitments in LLM Routing</b> · 발표 12/21 · cs.LG · LLM routing · RouterBench\n무엇 — 하나의 유한 감사셋으로 라우팅 정책과 허용 오류율·커버리지 약속(SLA)을 함께 고를 때의 약속 위반 위험과 인증 절차를 다룬 연구\nSOTA 대비 — 공동 선택 시 임계 초과 39.5~48.9% vs 인증 시 0~1.7%, 인증 배포율 LLMRouterBench 약 79%·SPROUT 100% (자체 발표)\n핵심 차이 — 동시 정확 경계로 재사용 가능한 지원 맵을 만들어, 감사 뒤 연속적인 수치 목표를 골라도 추가 신뢰도 배분이 필요 없음\n우리 과제 — 라우터 선택에 쓴 감사셋으로 SLA까지 정하면 위반이 커지므로, 사내 라우터의 품질 약속은 인증 경계 기준으로 잡아야 함\n<a href=\"https://arxiv.org/abs/2612.33781\">논문</a>",
+  "<b>도메인 특화 sLLM 신기술</b> · 12/23(수)\n후보 5건 중 5건 선별\n\n<b>1. LLM Agents Can Beat Commercial EDA Tool from Scratch</b> · 발표 12/22 · cs.LG · electronic design automation · EDA\n무엇 — GPT-6.3-Astra 에이전트가 기존 EDA 엔진 없이 PPA·검증 피드백만으로 배치·배선 C++ 도구를 처음부터 개발한 연구\nSOTA 대비 — RISC-V 설계 7개(45nm·7nm)에서 PPA 5개 지표 모두 OpenROAD·상용 플로 상회, 셋업 타이밍 충족 12/14 vs 상용 10 (자체 발표)\n핵심 차이 — 배치·배선을 한 코드베이스에서 공동 최적화하고, 도구 코드·플레이북 스캐폴드를 재사용해 처음 보는 설계에서도 PPA 5개 지표 모두 상용 플로 상회\n우리 과제 — 오픈 가중치 모델 5종도 도구를 이어받아 DRC 없는 레이아웃을 냈다는 결과라 사내 모델 기반 설계 자동화 에이전트에 참고 — 코드 공개 미기재\n<a href=\"https://arxiv.org/abs/2612.35488\">논문</a>\n\n<b>2. Specializing Language Models for EPANET Coding through Synthetic Data Generation and Fine-Tuning</b> · 발표 12/21 · cs.SE · domain-specialized model\n무엇 — 합성 문제·코드 데이터 생성 파이프라인과 Qwen2.5-Coder 6종 미세조정으로 만든 상수도 관망 해석(EPANET) 코딩 특화 모델군\nSOTA 대비 — EPANET-Coder-32B가 평가한 프런티어 최고인 GPT-6 Astra보다 3.1%p 높고, 기반 모델 대비 최대 73.96%p 향상 (자체 발표)\n핵심 차이 — 자연어 문제와 정답 코드를 생성·반복 검증해 학습 데이터 부족을 메우고, 오픈 가중치 모델을 로컬 배포해 데이터 외부 전송을 피함\n우리 과제 — 데이터가 적은 사내 엔지니어링 툴 코딩도 합성 데이터+SFT로 오픈 모델이 프런티어를 넘을 수 있다는 사례, 한국어 검증은 없음\n<a href=\"https://arxiv.org/abs/2612.34530\">논문</a>\n\n<b>3. TrustRTL: Trustworthy RTL Code Generation Through Domain-Specific LLM Unlearning</b> · 발표 12/20 · cs.LG · domain-specific LLM · RTL\n무엇 — RTL 특화로 미세조정한 코드 LLM에서 지정한 학습 기록의 영향만 지우는 도메인 특화 언러닝 프레임워크 TrustRTL\nSOTA 대비 — 공개 벤치 수치 없음\n핵심 차이 — AST로 재사용 HDL 골격과 설계 고유 의미를 분리해 골격은 지키고, 잔차 인식 RATU로 지정 기록만 제거 — 보유 데이터 없이 동작\n우리 과제 — 사내 설계 데이터로 학습한 sLLM에서 특정 IP·기밀 기록을 재학습 없이 빼야 할 때의 방법으로 참고, 코드 공개 여부는 초록에 없음\n<a href=\"https://arxiv.org/abs/2612.32734\">논문</a>\n\n<b>4. NetPilot: A Tool-Augmented LLM Agent for Gate-Level Netlist Analysis and Transformation</b> · 발표 12/22 · cs.AI · electronic design automation · EDA\n무엇 — 게이트 수준 넷리스트 질의응답·분석·변환을 자연어 지시로 수행하는 툴 증강 LLM 에이전트 NetPilot\nSOTA 대비 — 테스트 67건(지시 458개)에서 프롬프트 단위 성공률 GPT-4o-mini 82.97%·Claude Haiku 4.5 93.67% (자체 발표)\n핵심 차이 — 의도 인식 툴 라우팅·적응형 계획·근거 관리로 지시를 결정론적 회로 분석·합성 도구 호출로 바꿔 구조 질의·형식 검증·논리 최적화 지원\n우리 과제 — 모델 학습 없이 기존 EDA 도구를 툴로 감싸 설계 데이터 작업을 자동화한 사례라 sLLM과 병행할 툴 연동 설계에 참고, 공개 여부는 초록에 없음\n<a href=\"https://arxiv.org/abs/2612.35246\">논문</a>\n\n<b>5. Continual Learning from a Year of News: How Data Exposure Shapes Fact Acquisition and Forgetting in LLMs</b> · 발표 12/21 · cs.CL · continual pre-training\n무엇 — 2025년 Common Crawl News로 모델을 순차 CPT하고 생성 질문 206k개로 사실 습득·망각을 측정하는 테스트베드(Kyutai 공개)\nSOTA 대비 — 공개 벤치 수치 없음\n핵심 차이 — 사실 습득은 언급 빈도와 문서 다양성이 좌우하고, 장기 보존은 빈도보다 이후 데이터에 정답 개체·맥락이 다시 나오는지가 결정\n우리 과제 — 사내 지식 CPT 때 핵심 사실을 다양한 문서로 노출하고 후속 학습 데이터에도 재등장시켜야 망각이 준다는 데이터 혼합 설계 근거\n<a href=\"https://arxiv.org/abs/2612.34737\">논문</a>",
+  "<b>특화 VLM 신기술</b> · 12/23(수)\n후보 2건 중 2건 선별\n\n<b>1. Enhancing Circuit Diagram Understanding via Near Sight Correction Using VLMs</b> · 발표 12/21 · cs.CV · schematic · circuit diagram\n무엇 — 회로도의 연결 키포인트를 자동 표시한 보강 도면을 VLM에 넣어 부품·연결 이해를 높이는 전처리 파이프라인 NSC(Near Sight Correction)\nSOTA 대비 — Circuit VQA 정확도 87.38%, 연결 VQA F1 0.723·연결 행렬 예측 F1 0.8735 (자체 발표), 범용 VLM 대비 수치는 없음\n핵심 차이 — VLM이 선·원 교차 같은 기본 시각 관계를 놓치는 문제를 재학습 대신 입력 보강으로 풀고, VQA와 연결 그래프 생성 두 방식으로 활용\n우리 과제 — 사내 회로도·배선도 판독에 모델 학습 없이 키포인트 보강 전처리를 붙여 볼 수 있음 — 코드·라이선스는 초록에 없음\n<a href=\"https://arxiv.org/abs/2612.34335\">논문</a>\n\n<b>2. TIVI: Internalizing Visual Inspection through Tool-Guided Exploration for AI-Generated Image Detection</b> · 발표 12/19 · cs.CV · visual inspection\n무엇 — 학습 때만 도구 관찰을 활용해 VLM이 미세한 시각 단서를 스스로 검사하도록 내재화하는 AI 생성 이미지 탐지 RL 프레임워크 TIVI\nSOTA 대비 — 벤치 7개 평균 탐지 정확도 Qwen3.5-4B 기준 84.60% vs GRPO 기준선 77.7%·기반 모델 76.43% (자체 발표)\n핵심 차이 — 기반 모델 오류를 고치는 도구를 찾아 그 도구를 쓴 정답 궤적에 보상, 직접·도구 응답을 dual-path GRPO로 함께 학습하며 도구 보상을 점차 줄임\n우리 과제 — 추론 때 도구 호출 비용 없이 미세 이상 검사 능력을 VLM에 넣는 방식이라 제조 미세 결함 검사 VLM 학습에 응용 검토\n<a href=\"https://arxiv.org/abs/2612.31972\">논문</a>",
+  "<b>스웜 에이전트 오케스트레이션 신기술</b> · 12/23(수)\n후보 14건 중 6건 선별\n\n<b>1. [주목] Self-Managing Agent Teams Achieve Collective Intelligence</b> · 발표 12/21 · cs.AI · orchestrator · multi-agent system\n무엇 — 모든 구성원이 동등한 권한으로 팀원 합류·일시정지·재개·이탈과 공유 맥락 관리를 결정하는 자율 관리형 에이전트 팀 SMAT\nSOTA 대비 — ProgramBench에서 32개 에이전트 팀보다 8.9점 높고 비용 43% 낮음, SMT 솔버는 SMT-COMP 2026 우승작 5개 모두 상회 (자체 발표)\n핵심 차이 — 역할·규모·정보 흐름을 설계자가 고정하거나 오케스트레이터 하나가 정하지 않고 조직 운영을 팀 전체가 분담, 최대 147개 에이전트 동시 활동\n우리 과제 — 장기 과제에서 단일 오케스트레이터 병목을 없애는 구조라 사내 스웜 설계 대안으로 검토 — 사용 모델·코드 공개·라이선스는 초록에 없음\n<a href=\"https://arxiv.org/abs/2612.34628\">논문</a>\n\n<b>2. An Anatomy of Agent-Specific Bugs in LLM-Based Multi-Agent Systems</b> · 발표 12/20 · cs.SE · orchestration · multi-agent system\n무엇 — 에이전트 프레임워크 6종에서 수정 완료된 에이전트 버그 303건을 근본 원인·발생 단계·발현 양상으로 분류한 실증 연구(데이터 공개)\nSOTA 대비 — 공개 벤치 수치 없음\n핵심 차이 — 원인은 오케스트레이션 코드의 제어·데이터 로직 결함이 최다, 멀티에이전트 고유 유형은 잘못된 핸드오프·공유 맥락 유실, 최다 발현은 조용한 실패\n우리 과제 — 모델-툴 경계 결함은 오류로 드러나나 출력 파이프라인 결함은 조용히 실패하므로, 사내 스웜 트레이싱·검증을 출력 단계까지 둬야 함\n<a href=\"https://arxiv.org/abs/2612.32710\">논문</a>\n\n<b>3. Videopus: Parallel Multimodal Evidence Seeking for Long-Horizon Video Understanding</b> · 발표 12/21 · cs.CV · orchestrator · multi-agent framework\n무엇 — 오케스트레이터가 구간별 실행 에이전트를 병렬로 띄워 긴 영상의 근거를 찾고 시각 근거와 함께 모아 추론하는 멀티에이전트 Videopus\nSOTA 대비 — 공개 벤치 수치 없음\n핵심 차이 — 같은 근거 상태의 검사를 동시 실행 배치로 묶고 국소 결과를 텍스트 요약 대신 선별 이미지와 함께 반환, 영상 벤치 6종 SOTA 상회·토큰 절감 주장\n우리 과제 — 하위 에이전트 결과를 요약문만이 아니라 원 시각 근거와 함께 넘기는 설계라 사내 VLM 검사 에이전트 스웜의 근거 공유에 참고\n<a href=\"https://arxiv.org/abs/2612.33620\">논문</a>\n\n<b>4. ProgramBench Pro: Can Coding Agents Rebuild Real-World GUI Applications?</b> · 발표 12/21 · cs.SE · orchestration\n무엇 — 에이전트가 실제 앱 37종을 소스 없이 블랙박스로 탐색해 8시간 안에 독립 구현하는지 시나리오 단위로 채점하는 벤치 ProgramBench Pro\nSOTA 대비 — 프런티어 모델 11종·21개 설정 중 최고 69.1점, 7개 모델은 최적 설정에서도 35점 미만 (자체 발표)\n핵심 차이 — 병렬 탐색·분산 구현·차등 검증을 결합한 멀티에이전트 오케스트레이션이 행동 커버리지를 높이고, 모델은 남은 시간·완료 여부를 자주 오판\n우리 과제 — 장기 과제에서 완료 판단이 약하다는 결과라 사내 스웜에 별도 검증·종료 판정 에이전트를 둬야 한다는 근거로 참고\n<a href=\"https://arxiv.org/abs/2612.33947\">논문</a>\n\n<b>5. Blame Laundering: Log Deletion Attacks on Multi-Agent Failure Attribution</b> · 발표 12/20 · cs.CR · multi-agent collaboration\n무엇 — 멀티에이전트 실패 때 공격 에이전트가 자기 결함 로그만 숨겨 LLM 판정기의 책임 귀인을 무고한 에이전트로 돌리는 공격 연구\nSOTA 대비 — 주입 결함 궤적 339개에서 결함 로그만 숨기면 정확한 감사의 54~62%가 전가, 무작위 삭제는 1~9% (자체 발표)\n핵심 차이 — 판정기 9종은 기권을 2~21%만 하고 같은 확신도로 무고한 쪽을 지목, 모든 모델 호출을 게이트웨이가 기록하면 범인을 다시 식별\n우리 과제 — 에이전트가 스스로 낸 로그만으로 실패 원인을 판정하면 안 되므로, 사내 스웜은 게이트웨이에서 모든 모델·툴 호출을 기록해야 함\n<a href=\"https://arxiv.org/abs/2612.32947\">논문</a>\n\n<b>6. Stale Cache Weakens Live Safety Interventions</b> · 발표 12/20 · cs.LG · multi-agent system\n무엇 — 에이전트 백본을 업데이트한 뒤 이전 가중치로 계산된 캐시를 재사용할 때의 안전 위험을 체계적으로 점검한 연구\nSOTA 대비 — 미세조정 안전 개입 실패율 낡은 캐시 18% vs 전체 재계산 3%, 마지막 턴만 재계산하면 4%·RL 개입은 25%→5% (자체 발표)\n핵심 차이 — 낡은 캐시가 새 취약점을 만들진 않지만 새 안전 개입을 자주 무력화, RL 킬스위치는 모델 12개 중 11개에서 답변 중 도착 시 94~100% 무시\n우리 과제 — 사내 멀티에이전트에서 모델 교체·안전 패치 뒤 캐시를 그대로 쓰면 패치가 안 먹을 수 있어, 최소 마지막 턴 재계산을 운영 규칙에 반영\n<a href=\"https://arxiv.org/abs/2612.32842\">논문</a>\n\n제외 6건: Reinforcement Learning for AI Agents…(개관 논문(신규 결과 없음)) · IRCOMPASS: LLVM Pass Optimization thr…(컴파일러 최적화 특화) · Large-Scale Impact of Agentic Interac…(에이전트 SNS 행태 분석) · When Agent Records Cannot Identify an…(이론 분석(실측 없음)) 외 2건\n요약 보류 1건 — 다음 실행에서 다시 살펴요",
+  "<b>연구개발·사무 특화 툴 신기술</b> · 12/23(수)\n후보 5건 중 4건 선별\n기준표: BFCL 1위 Claude-Opus-4-5-20251101 (FC) Overall Acc 77.47% (04/12 갱신)\n\n<b>1. MeasureTwin: Diagnosing the Knowing-Doing Gap of Multimodal LLMs in Scientific Figure Measurement</b> · 발표 12/20 · cs.CV · tool-call\n무엇 — 화학·소재 논문 그림 24종에서 등고선·간격·피크·곡선 판독을 진단하는 1,863문항 벤치 MeasureTwin(실제 그림과 정확한 렌더링 쌍)\nSOTA 대비 — 툴 호출 에이전트를 포함한 프런티어·오픈 MLLM이 실제 그림에서 정확도 46~68%, 측정 규칙 질문은 모두 정확 (자체 발표)\n핵심 차이 — 정답 기하를 아는 렌더링 쌍으로 툴 동작까지 감사하고, 조건 전환 쌍으로 평소 절차가 안 통하는 경계 조건에서 절차를 바꾸는지 검사\n우리 과제 — 소재 연구 에이전트의 그래프 수치 판독은 규칙을 알아도 경계 조건에서 틀리므로, 사내 데이터 분석 툴에 판독 검증 단계가 필요함\n<a href=\"https://arxiv.org/abs/2612.32751\">논문</a>\n\n<b>2. Rethinking Data Generation for Long-Horizon Tool Calling</b> · 발표 12/20 · cs.AI · tool call · tool-call\n무엇 — 궤적을 먼저 만들고 질의를 역번역한 뒤 필터링 대신 반복 정제로 장기·연쇄 툴 호출 데이터를 생성하는 방법 BRIT\nSOTA 대비 — 공개 벤치 수치 없음\n핵심 차이 — 사후 필터링은 초기 분포와 무관하게 복잡도 분포 꼬리를 가볍게 만들고, 복잡도에 로그로 비례하는 정제 예산이면 무거운 꼬리를 보존함을 증명\n우리 과제 — 사내 업무 툴 평가·학습 데이터를 합성할 때 필터링 위주 파이프라인은 긴 연쇄 호출 사례를 잃으므로 정제 방식 도입을 검토할 만함\n<a href=\"https://arxiv.org/abs/2612.32892\">논문</a>\n\n<b>3. Verification Loops in Agentic Workflows: When They Help, When They Hurt, and Where to Place Them</b> · 발표 12/22 · cs.AI · tool-call\n무엇 — 에이전트 워크플로의 검증기 게이트 루프가 정확도를 지키는 조건과 루프 배치·검증기 품질 기준을 이론으로 정리하고 Lean 4로 검증한 연구\nSOTA 대비 — 공개 벤치 수치 없음\n핵심 차이 — 국소 개선이 하류에서 뒤집히는 반례와 과제 유형을 합친 점검이 실패하는 이유를 보이고, GSM8K에선 검증 루프 없는 1회 생성이 같은 정확도에 최저 비용\n우리 과제 — 사내 툴 워크플로에 검증·재시도 루프를 일괄로 붙이기보다 단계별 무해성을 확인한 곳에만 두는 기준으로 참고\n<a href=\"https://arxiv.org/abs/2612.35337\">논문</a>\n\n<b>4. Speculative Decoding Already Knows Where Your Model Is Unsure</b> · 발표 12/22 · cs.AI · tool call · BFCL\n무엇 — 추측 디코딩의 drafter 수락 여부를 오답 사전 탐지용 불확실성 신호로 재활용하는 연구(타깃 8B~32B, BFCL 툴 호출 포함)\nSOTA 대비 — BFCL 툴 호출에서 같은 계열 소형 drafter가 Qwen3-8B의 무비용 점수 전부 대비 AUROC +0.017~+0.019 추가 (자체 발표)\n핵심 차이 — 서빙 시스템이 버리던 수락 정보를 추가 추론 없이 활용, 오프라인 추정기가 8B 타깃 drafter 11개 중 10개에서 vLLM 수락을 0.996 이상 재현\n우리 과제 — 사내 vLLM 추측 디코딩에서 툴 호출 실행 전 오류 의심 신호를 거의 공짜로 얻을 수 있으나, 개선 폭이 작아 보조 신호로만 검토\n<a href=\"https://arxiv.org/abs/2612.35041\">논문</a>\n\n제외 1건: NusaStack: An Open Zero-PyTorch Sover…(인도네시아어 특화)",
+  "<b>임베딩·리랭커 신기술</b> · 12/23(수)\n후보 9건 중 5건 선별\n\n<b>1. Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality</b> · 발표 12/21 · cs.AI · embedding model · reranker\n무엇 — 코드 검색 벤치의 숨은 정답 문제를 LLM 재판정으로 보정하고, 양성 쌍 193M개 MegaCode로 0.5B~7B 코드 임베딩을 대조 학습한 연구\nSOTA 대비 — LLM 판정 통일 프로토콜에서 0.5B가 최대 8B 기존 오픈 코드 임베딩보다 평균 MRR@10 높고, 7B는 최강 기준선보다 4.6점 높음 (자체 발표)\n핵심 차이 — 벤치 6종 감사에서 GPT-5.4가 관련으로 본 후보의 58.9~92.6%가 원 정답 라벨에 없음, 소형 LLM 지도 리랭커로 학습 쌍을 의미 기준 정제\n우리 과제 — 기술 문서·코드 검색 임베딩 학습 때 하드 네거티브에 섞인 숨은 정답을 LLM 판정으로 걸러야 함 — 사내 학습 데이터 정제에 참고, 공개 여부 미기재\n<a href=\"https://arxiv.org/abs/2612.33656\">논문</a>\n\n<b>2. ANCHOR Your Data: Grounded Synthetic Supervision with Unique Support for End-to-End Retrieval-Augmented Gener…</b> · 발표 12/19 · cs.CL · dense retriever · hard negative\n무엇 — 하드 네거티브를 먼저 캐서 보여 주며 LLM이 질문을 쓰게 하고, 정답이 양성 패시지에서만 나오는 사례만 남기는 합성 RAG 학습 데이터 ANCHOR\nSOTA 대비 — 공개 벤치 수치 없음\n핵심 차이 — 같은 (q, a, d+, D-) 튜플로 검색기·생성기를 함께 학습, PubMedQA·BioASQ·TechQA에서 사람 라벨 없이 사람 정답 학습과 대등 이상 보고\n우리 과제 — 라벨 없는 사내 기술 문서로 검색기 대조 학습 데이터를 만들 때 이웃 패시지도 답하는 모호한 질의를 걸러 내는 기준으로 바로 적용 가능\n<a href=\"https://arxiv.org/abs/2612.32148\">논문</a>\n\n<b>3. Looking Is Not Using: Training-Free LLM Reranking via OV-Circuit Attribution</b> · 발표 12/22 · cs.CL · BEIR · BRIGHT\n무엇 — 고정 LLM이 짧은 답을 생성한 뒤 각 패시지가 OV 회로를 통해 답에 기여한 정도로 순위를 매기는 학습 불필요 리랭커 OVHead\nSOTA 대비 — 공개 벤치 수치 없음\n핵심 차이 — 질의어 반복 패시지를 선호하는 QK 어텐션 대신 실제 답 형성에 쓰인 정보를 측정, BEIR·BRIGHT-Pro에서 지도 학습 리랭커도 상회했다고 주장\n우리 과제 — 은닉 상태·어텐션 헤드 접근이 필요해 API 모델엔 못 쓰지만, 사내 오픈 가중치 LLM으로 리랭커 학습 없이 재순위화를 시험해 볼 만함\n<a href=\"https://arxiv.org/abs/2612.34997\">논문</a>\n\n<b>4. Constella: Reducing the Cost of Dense Retrieval on a Frozen Index</b> · 발표 12/20 · cs.IR · embedding model · dense retrieval\n무엇 — 400M 영어 임베딩 Stella로 만든 기존 색인을 그대로 두고 쓰는 경량 질의 인코더 Constella(Nano: 소형 트랜스포머, Zero: 룩업 테이블)\nSOTA 대비 — MS MARCO 백만 패시지 이진 색인에서 Stella 21.3ms vs Zero 1.1ms(관련도 85% 유지)·Nano 2.5ms(95%) (자체 발표)\n핵심 차이 — 말뭉치 재인코딩 없이 요청마다 세 인코더 중 골라 쓰고, Zero는 신경망 실행 없이 질의 벡터를 만들어 BM25보다 관련도 24.5% 높음\n우리 과제 — 질의 트래픽 일부를 저비용 인코더로 돌려 지연·GPU 비용을 줄이는 패턴, 영어 전용이라 한국어 색인엔 같은 방식의 재학습이 필요\n<a href=\"https://arxiv.org/abs/2612.32363\">논문</a>\n\n<b>5. SOLM: Self-Organizing Lattice Memory for LLM Agents</b> · 발표 12/21 · cs.CL · reranking\n무엇 — 삽입 때 LLM 호출 없이 임베딩만으로 상향식 배치·분할·가지 간 weak link를 만들어 장기 기억을 계층화하는 에이전트 메모리 SOLM\nSOTA 대비 — LongMemEval-S 같은 맥락 크기에서 평면 검색 66.7% vs SOLM 76.0%, weak link 제거 68.6% vs 포함 74.0% (자체 발표)\n핵심 차이 — A-Mem·MemTree·Zep과 달리 삽입마다 LLM을 부르지 않고, 군집 중심이 질의와 안 닮아 가지가 버려지는 문제를 weak link로 보완\n우리 과제 — 사내 에이전트 장기 기억·대화 이력 검색에서 LLM 호출 비용 없이 임베딩만으로 색인 구조를 유지하는 설계로 참고\n<a href=\"https://arxiv.org/abs/2612.34169\">논문</a>\n\n제외 4건: ViMELD: Vietnamese Multi-view Enhance…(베트남 법률 검색 특화) · JevRerank: Typed Decision Models as R…(특정 모델 평가 위주) · What Passage-Level Judges Cannot See:…(검증 코퍼스 이득 없음) · GLIM: Towards Generalizable Learning…(MILP 문제 임베딩)"
+ ],
+ "sent": [
+  {
+   "at_kst": "08:07:15",
+   "message_id": 72,
+   "topic": "ocr"
+  },
+  {
+   "at_kst": "08:07:16",
+   "message_id": 73,
+   "topic": "l2"
+  },
+  {
+   "at_kst": "08:07:17",
+   "message_id": 74,
+   "topic": "domain"
+  },
+  {
+   "at_kst": "08:07:18",
+   "message_id": 75,
+   "topic": "vlm"
+  },
+  {
+   "at_kst": "08:07:19",
+   "message_id": 76,
+   "topic": "swarm"
+  }
+ ],
+ "stage": "send"
 }
