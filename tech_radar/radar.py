@@ -16,6 +16,7 @@
   ③ 발송(이 스크립트, send): 근거에 없는 숫자는 지우고 중요도 3 이상만 '무엇·SOTA 대비·핵심 차이·우리 과제'로 보낸다.
      요약이 없는 항목은 보내지 않고 다음 날 다시. 요약 단계가 이틀 연속 비면 경보 1회.
      보낸 항목은 검증된 요약과 함께 data/archive.json 에 쌓는다(주간 요약 재료, 21일 보관).
+     연결이 끊기면 다시 시도하고, 그래도 빠진 주제는 같은 날 send 를 다시 돌리면 그 주제만 이어 보낸다.
   ④ 주간 요약(2026-12-14 영길님 요청 "매주 월요일에는 직전 한주 요약해서 가장 중요한 정보들만 모아서 다시 한번 보내줘"):
      월요일 예약 Claude 작업이 WEEKLY_RULES.md 대로 지난주(월~일) 보관분에서 핵심을 골라 data/weekly.json 을 쓰고
      tech_radar/.run 을 "weekly" 로 push → 이 스크립트(weekly)가 검증해 보낸다. 같은 주는 한 번만, 결과는 data/weekly_latest.json.
@@ -67,6 +68,7 @@ WD = "월화수목금토일"
 KINDS = (("model", "모델"), ("paper", "논문"), ("release", "릴리스"), ("pr", "모델 지원 PR"), ("readme", "리더보드"))
 PERMISSIVE = ("apache-2.0", "mit", "bsd-2-clause", "bsd-3-clause", "cc-by-4.0", "cc0-1.0", "openmdw")
 MSG_LIMIT = 3800
+RETRY_WAITS = (2, 10, 30, 60)            # 텔레그램 발송 재시도 간격(초)
 
 
 @dataclass
@@ -83,7 +85,11 @@ class Item:
 
 
 class SendError(Exception):
-    pass
+    """outage=True — 연결 실패·429·5xx 가 재시도 뒤에도 이어짐(메시지 내용이 아니라 네트워크·텔레그램 쪽 장애)."""
+
+    def __init__(self, msg: str, outage: bool = False):
+        super().__init__(msg)
+        self.outage = outage
 
 
 # ---------------- HTTP ----------------
@@ -136,8 +142,10 @@ class Http:
                 return e.code, json.loads(e.read().decode() or "{}")
             except (ValueError, OSError):
                 return e.code, {}
-        except (urllib.error.URLError, TimeoutError, OSError) as e:
-            return 0, {"description": type(e).__name__}
+        except urllib.error.URLError as e:                # 연결·전송 단계 실패 — 서버가 받지 못했으니 다시 보내도 겹치지 않음
+            return 0, {"description": f"연결 실패: {e.reason}", "unsent": True}
+        except (TimeoutError, OSError) as e:              # 보낸 뒤 응답을 못 받음 — 전달됐는지 알 수 없음
+            return 0, {"description": f"응답 없음: {type(e).__name__} {e}"}
 
     def post_json(self, url: str, obj: dict, headers: dict | None = None, timeout: int = 90) -> tuple[int, dict, dict]:
         """JSON POST. 응답이 JSON 이 아니면(빈 본문·HTML·스트림 등) 내용 앞부분을 message 에 담아 돌려준다."""
@@ -594,15 +602,26 @@ def first_monday(now: datetime) -> bool:
 
 
 # ---------------- 텔레그램 ----------------
-def send_telegram(http: Http, token: str, chat_id: str, text: str) -> int:
-    code, payload = http.post_form(f"https://api.telegram.org/bot{token}/sendMessage",
-                                   {"chat_id": chat_id, "text": text, "parse_mode": "HTML",
-                                    "disable_web_page_preview": "true"})
-    if code == 200 and payload.get("ok"):
-        return int(payload["result"]["message_id"])
-    desc = str(payload.get("description", ""))[:200].replace(token, "***")
+def send_telegram(http: Http, token: str, chat_id: str, text: str, out=None) -> int:
+    """한 통 보낸다. 연결 실패·429·5xx 는 기다렸다 다시 보낸다(2026-12-23 연결이 한 번 끊겨 뒤의 2건이 빠짐).
+    보낸 뒤 응답만 못 받은 경우는 이미 전달됐을 수 있어 다시 보내지 않는다(같은 메시지 두 번 방지)."""
+    for i in range(len(RETRY_WAITS) + 1):
+        code, payload = http.post_form(f"https://api.telegram.org/bot{token}/sendMessage",
+                                       {"chat_id": chat_id, "text": text, "parse_mode": "HTML",
+                                        "disable_web_page_preview": "true"})
+        if code == 200 and payload.get("ok"):
+            return int(payload["result"]["message_id"])
+        desc = str(payload.get("description", ""))[:200].replace(token, "***")
+        outage = bool(payload.get("unsent")) or code == 429 or code >= 500
+        if not outage or i == len(RETRY_WAITS):
+            break
+        told = (payload.get("parameters") or {}).get("retry_after")
+        wait = min(int(told), 60) if told else RETRY_WAITS[i]
+        if out:
+            out(f"[telegram] HTTP {code} {desc} — {wait}초 뒤 다시 보냄({i + 1}/{len(RETRY_WAITS)})")
+        http.sleep(wait)
     hint = " — 텔레그램에서 봇 대화창의 '시작'을 눌러야 보낼 수 있어요" if code == 403 else ""
-    raise SendError(f"HTTP {code} {desc}{hint}")
+    raise SendError(f"HTTP {code} {desc}{hint}", outage=outage)
 
 
 # ---------------- 실행 ----------------
@@ -791,12 +810,21 @@ def run_send(http: Http, env: dict, now: datetime, cfg: dict, state_path: str, l
         out("::warning::WORK_BOT_TOKEN 또는 TELEGRAM_CHAT_ID 시크릿이 없어 발송을 건너뜀 — 다시 send 하면 보냄")
         return 0
 
+    # 같은 날 앞선 send 가 중간에 끊겼으면 빠진 주제만 이어 보낸다. settled = 그때 상태 파일에 이미 기록한 주제
+    prev = load_json(latest_path, None) or {}
+    again = prev.get("stage") == "send" and prev.get("inbox_date") == day
+    done = {x["topic"]: x for x in prev.get("sent", [])} if again else {}
+    settled = set(done) | {t for t, v in prev.get("brief", {}).items() if again and not v.get("kept")}
+
     code = 0
     sent, sent_topics = [], set()
     sent_log = st.get("sent_log", [])
     for tid, br, text in msgs:
+        if tid in done:
+            out(f"[telegram] 이미 보냄 ({tid}, message_id {done[tid].get('message_id')}) — 건너뜀")
+            continue
         try:
-            mid = send_telegram(http, token, chat, text)
+            mid = send_telegram(http, token, chat, text, out)
             out(f"[telegram] 발송 완료 ({tid}, message_id {mid})")
             sent.append({"topic": tid, "message_id": mid, "at_kst": datetime.now(KST).strftime("%H:%M:%S")})
             sent_topics.add(tid)
@@ -804,13 +832,16 @@ def run_send(http: Http, env: dict, now: datetime, cfg: dict, state_path: str, l
         except SendError as e:
             out(f"::error::[telegram] 발송 실패 ({tid}): {e}")
             code = 1
-            break
+            if e.outage:                                  # 재시도까지 다 실패한 장애 — 나머지도 같으니 멈춘다(다시 send 하면 이어짐)
+                break
     if sent_topics:                                       # 주간 요약 재료 — 실제로 보낸 메시지에 실린 항목만
         archive_sent(results, {tid: text for tid, _, text in msgs if tid in sent_topics}, day, now, cfg, state_path, out)
     keep_after = (now - timedelta(days=cfg["seen_keep_days"])).strftime("%Y-%m-%d")
     seen = {k: v for k, v in st["seen"].items() if v >= keep_after}
     retry = {k: v for k, v in st.get("retry", {}).items() if k not in seen}
     for _, t, br in results:
+        if t["id"] in settled:
+            continue                                      # 앞선 send 에서 이미 기록 — 보류 횟수를 두 번 세지 않는다
         if br.kept and t["id"] not in sent_topics:
             continue                                      # 발송 실패한 주제는 다음에 통째로 다시
         record_seen(seen, br.judged_ids(), today)
@@ -831,7 +862,7 @@ def run_send(http: Http, env: dict, now: datetime, cfg: dict, state_path: str, l
         "brief": {t["id"]: {"kept": [[i.id, s["importance"]] for i, s in br.kept],
                             "dropped": [[i.id, r] for i, r in br.dropped],
                             "pending": [i.id for i in br.failed + br.skipped]} for _, t, br in results},
-        "sent": sent, "messages": [m[2] for m in msgs]})
+        "sent": list(done.values()) + sent, "messages": [m[2] for m in msgs]})
     return code
 
 
@@ -879,10 +910,12 @@ def run_weekly(http: Http, env: dict, now: datetime, cfg: dict, state_path: str,
     if msgs and not (token and chat):
         out("::warning::WORK_BOT_TOKEN 또는 TELEGRAM_CHAT_ID 시크릿이 없어 주간 요약 발송을 건너뜀 — 다시 weekly 하면 보냄")
         return 0
-    code, sent = 0, []
-    for text in msgs:
+    # 같은 주 앞선 발송이 중간에 끊겼고 내용이 그대로면 이미 나간 통은 건너뛰고 이어 보낸다
+    sent = list(prev.get("sent", [])) if prev.get("week_start") == start and prev.get("messages") == msgs else []
+    code = 0
+    for text in msgs[len(sent):]:
         try:
-            mid = send_telegram(http, token, chat, text)
+            mid = send_telegram(http, token, chat, text, out)
             out(f"[telegram] 주간 요약 발송 완료 (message_id {mid})")
             sent.append({"message_id": mid, "at_kst": datetime.now(KST).strftime("%H:%M:%S")})
         except SendError as e:

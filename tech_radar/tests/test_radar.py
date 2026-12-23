@@ -1,10 +1,13 @@
 """tech_radar 테스트 — 가짜 HTTP 로 수집·선별·메시지·상태 규칙을 확인한다 (네트워크 없음)."""
 import json
 import os
+import socket
 import sys
 import tempfile
+import threading
 import unittest
 from datetime import datetime, timedelta
+from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import radar  # noqa: E402
@@ -45,8 +48,10 @@ GRANITE_TAGS = ["ocr", "vllm", "ko", "en", "arxiv:2611.37727", "license:apache-2
 class FakeHttp(radar.Http):
     """URL 일부 문자열 → 응답(bytes·JSON·Exception). 앞에서부터 처음 맞는 규칙을 쓴다."""
 
-    def __init__(self, routes, send_fail=None):
-        super().__init__(gh_token="x", sleep=lambda *_: None)
+    def __init__(self, routes, send_fail=None, send_script=()):
+        self.waits = []                                # 재시도 대기(초) — 실제로 기다리지 않고 기록만
+        super().__init__(gh_token="x", sleep=self.waits.append)
+        self.send_script = list(send_script)           # 발송 응답을 순서대로(None = 성공), 다 쓰면 send_fail·성공
         self.routes = list(routes) + [
             ("huggingface.co/api/models/", {}),
             ("huggingface.co/api/models?", []),
@@ -72,10 +77,15 @@ class FakeHttp(radar.Http):
 
     def post_form(self, url, data, timeout=20):
         self.calls += 1
-        if self.send_fail:
-            return self.send_fail
+        r = self.send_script.pop(0) if self.send_script else self.send_fail
+        if r:
+            return r
         self.sent.append(data["text"])
         return 200, {"ok": True, "result": {"message_id": 100 + len(self.sent)}}
+
+
+DOWN = (0, {"description": "연결 실패: [Errno 104] Connection reset by peer", "unsent": True})   # 서버가 못 받음
+NO_REPLY = (0, {"description": "응답 없음: TimeoutError The read operation timed out"})          # 전달 여부 모름
 
 
 def brief(imp, what, perf="공개 벤치 수치 없음", diff="", for_us=""):
@@ -378,6 +388,59 @@ class UnitTest(unittest.TestCase):
         self.assertIn("시작", str(cm.exception))
 
 
+class SendRetryTest(unittest.TestCase):
+    """2026-12-23 — 7건 중 6번째에서 연결이 한 번 끊겨 뒤의 2건이 빠진 일. 재시도하되 같은 메시지를 두 번 보내지 않는다."""
+
+    def test_retries_until_connected(self):
+        h, log = FakeHttp([], send_script=[DOWN, (502, {}), None]), []
+        self.assertEqual(radar.send_telegram(h, "SECRET123", "1", "hi", log.append), 101)
+        self.assertEqual((h.sent, h.waits), (["hi"], list(radar.RETRY_WAITS[:2])))
+        self.assertIn("Connection reset by peer", log[0])                       # 끊긴 이유가 로그에 남는다
+        self.assertNotIn("SECRET123", "\n".join(log))
+
+    def test_rate_limit_waits_as_told(self):
+        h = FakeHttp([], send_script=[(429, {"description": "Too Many Requests", "parameters": {"retry_after": 7}}), None])
+        self.assertEqual(radar.send_telegram(h, "T", "1", "hi"), 101)
+        self.assertEqual(h.waits, [7])
+
+    def test_gives_up_after_all_retries(self):
+        h = FakeHttp([], send_fail=DOWN)
+        with self.assertRaises(radar.SendError) as cm:
+            radar.send_telegram(h, "T", "1", "hi")
+        self.assertTrue(cm.exception.outage)
+        self.assertEqual((h.calls, h.waits), (len(radar.RETRY_WAITS) + 1, list(radar.RETRY_WAITS)))
+
+    def test_no_retry_when_it_may_have_arrived_or_content_is_wrong(self):
+        for fail in (NO_REPLY, (400, {"description": "Bad Request: can't parse entities"}), (401, {"description": "Unauthorized"})):
+            h = FakeHttp([], send_fail=fail)
+            with self.assertRaises(radar.SendError) as cm:
+                radar.send_telegram(h, "T", "1", "hi")
+            self.assertFalse(cm.exception.outage)
+            self.assertEqual((h.calls, h.waits), (1, []))
+
+    def test_post_form_tells_unsent_from_no_reply(self):
+        """실제 소켓(127.0.0.1)으로 — 연결 거부는 unsent, 받고 나서 끊으면 전달 여부 모름."""
+        srv = socket.create_server(("127.0.0.1", 0))
+        url = f"http://127.0.0.1:{srv.getsockname()[1]}/"
+
+        def take_then_hang_up():
+            c, _ = srv.accept()
+            with c:
+                while b"text=hi" not in c.recv(65536):
+                    pass
+        with mock.patch.dict(os.environ, {"no_proxy": "*"}):
+            t = threading.Thread(target=take_then_hang_up, daemon=True)
+            t.start()
+            code, body = radar.Http().post_form(url, {"text": "hi"}, timeout=5)
+            t.join(5)
+            self.assertEqual((code, body.get("unsent")), (0, None))
+            self.assertTrue(body["description"].startswith("응답 없음"))
+            srv.close()
+            code, body = radar.Http().post_form(url, {"text": "hi"}, timeout=5)
+        self.assertEqual((code, body.get("unsent")), (0, True))
+        self.assertTrue(body["description"].startswith("연결 실패"))
+
+
 class RunTest(unittest.TestCase):
     ENV = {"WORK_BOT_TOKEN": "T", "TELEGRAM_CHAT_ID": "1"}
 
@@ -505,6 +568,49 @@ class RunTest(unittest.TestCase):
         # 발송이 실패한 OCR·L2 항목은 본 것으로 남기지 않는다(다음 send 에서 통째로 다시). 메시지가 없던(전부 제외된)
         # 임베딩 주제의 판정만 남는다.
         self.assertEqual(st["seen"], {"hf:ibm-granite/granite-embedding-748m-vision-r2": "2026-12-01"})
+
+    def test_resend_sends_only_missing_topics(self):
+        """OCR 은 나가고 L2 에서 장애가 이어짐 → 다시 send 하면 L2 만 간다."""
+        d = datetime(2026, 12, 1, 7, 45, tzinfo=KST)
+        self.go("normal", FakeHttp(routes_day1()), d)
+        # OCR 항목 하나와 임베딩 항목은 요약이 빠짐 → '보류' 횟수가 다시 보낼 때 두 번 세이지 않는지 본다
+        self.summarize(skip=("ocr-decision-0.8b", "granite-embedding"))
+        h = FakeHttp([], send_script=[None], send_fail=DOWN)
+        self.assertEqual(self.go("send", h, d + timedelta(minutes=15)), 1)
+        self.assertEqual(len(h.sent), 1)
+        st = radar.load_json(self.state)
+        self.assertNotIn("sent_inbox_date", st)
+        self.assertNotIn("arxiv:2611.40002", st["seen"])
+        once = dict(st["retry"])
+        self.assertEqual(once, {"hf:davanstrien/ocr-decision-0.8b": 1, "hf:ibm-granite/granite-embedding-748m-vision-r2": 1})
+        first = h.sent[0]
+
+        h = FakeHttp([])
+        self.assertEqual(self.go("send", h, d + timedelta(hours=3)), 0)
+        self.assertEqual(len(h.sent), 1)
+        self.assertIn("Semantic Routing", h.sent[0])                            # 빠진 L2 만
+        self.assertNotEqual(h.sent[0], first)
+        st = radar.load_json(self.state)
+        self.assertEqual(st["sent_inbox_date"], "2026-12-01")
+        self.assertEqual(st["retry"], once)
+        self.assertIn("arxiv:2611.40002", st["seen"])
+        self.assertEqual([x["topic"] for x in st["sent_log"]], ["ocr", "l2"])
+        latest = radar.load_json(self.latest)
+        self.assertEqual([x["topic"] for x in latest["sent"]], ["ocr", "l2"])     # 앞선 발송 기록도 남긴다
+        self.assertEqual(latest["messages"], [first, h.sent[0]])
+        arch = radar.load_json(radar.weekly_paths(self.state)[0])["items"]
+        self.assertEqual({e["topic"] for e in arch}, {"ocr", "l2"})
+        h = FakeHttp([])                                                         # 다 나간 뒤에는 다시 안 보냄
+        self.assertEqual(self.go("send", h, d + timedelta(hours=4)), 0)
+        self.assertEqual(h.sent, [])
+
+    def test_one_bad_message_does_not_block_the_rest(self):
+        d = datetime(2026, 12, 1, 7, 45, tzinfo=KST)
+        self.go("normal", FakeHttp(routes_day1()), d)
+        self.summarize()
+        h = FakeHttp([], send_script=[(400, {"description": "Bad Request: can't parse entities"}), None])
+        self.assertEqual(self.go("send", h, d), 1)                               # 실패는 실패로 남기되
+        self.assertEqual([x["topic"] for x in radar.load_json(self.latest)["sent"]], ["l2"])   # 다음 주제는 보낸다
 
     def test_all_sources_fail_alerts_on_second_day(self):
         radar.save_json(self.state, {"version": 1, "seen": {}, "sent_log": [], "consecutive_fail": 0})
@@ -832,6 +938,21 @@ class WeeklyTest(unittest.TestCase):
         h = FakeHttp([])
         self.assertEqual(self.go("weekly", h), 0)                                # 실패한 주는 다시 보낼 수 있다
         self.assertEqual(len(h.sent), 1)
+
+    def test_weekly_resumes_after_first_part(self):
+        long = "가나다라마바사아자차카타파하 " * 6
+        rows = [arc(f"2026-12-{8 + i % 5:02d}", t, f"arxiv:{t}-{i}", 5, what=long, perf=long, diff=long, for_us=long)
+                for i, t in enumerate(["ocr", "l2", "domain", "vlm", "swarm", "tools"] * 2)]
+        self.seed(rows)
+        self.write_weekly(picks=[r["item"]["id"] for r in rows], summary={})
+        h = FakeHttp([], send_script=[None], send_fail=DOWN)
+        self.assertEqual(self.go("weekly", h), 1)
+        self.assertEqual(len(h.sent), 1)
+        h2 = FakeHttp([])
+        self.assertEqual(self.go("weekly", h2), 0)
+        wl = radar.load_json(self.wlatest)
+        self.assertEqual(h.sent + h2.sent, wl["messages"])                       # 첫 통은 다시 가지 않는다
+        self.assertEqual((wl["ok"], len(wl["sent"])), (True, len(wl["messages"])))
 
     def test_archive_skips_items_trimmed_from_message(self):
         """일일 메시지에서 길이 때문에 '생략'된 항목(링크 없음)은 보관하지 않는다."""
