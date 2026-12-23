@@ -1,7 +1,48 @@
 {
- "generated_at": 1798029523,
+ "generated_at": 1798043604,
  "name": "퍼프덱스 레이더",
  "recent_all": [
+  {
+   "detail": "0x073f5644 → 0x91d40e48",
+   "family": "S1",
+   "grade": "WATCH",
+   "id": "c5cf71b5f2a6",
+   "ref": {
+    "amount": 1053099.26,
+    "chain": "eth",
+    "from": "0x073f564419b625a45d8aea3bb0de4d5647113ad7",
+    "to": "0x91d40e4818f4d4c57b4578d9eca6afc92ac8debe",
+    "tx": "0xe592e72613aeedb07719779fcc294341cee989b321b2d77b08c112e19cd489bc"
+   },
+   "refute": "72시간 안에 받은 지갑에서 보낸 지갑으로 되돌아오면 해제",
+   "refuted": false,
+   "signal": "eth_large",
+   "title": "이더리움 LIT 1.05M개 대량 이동",
+   "ts": 1798031867,
+   "venue": "lighter-rh",
+   "venue_name": "Lighter RH"
+  },
+  {
+   "detail": "https://t.me/extended_updates/436",
+   "family": "S2",
+   "grade": "WATCH",
+   "id": "10f0d9350212",
+   "ref": {
+    "label": "공식 텔레그램",
+    "text": "Extended Wrapped 2026 Look back at your year on Extended, in a set of cards you can share. - Your XTEN airdrop - How much you traded - How many days you were active - Your top markets - And more How to see yours Sign in to the app and click on \"Your 2026 Wrapped\" at the top of the page. You can download any card or post it to X. Happy holidays from the Extended team!.",
+    "url": "https://t.me/extended_updates/436",
+    "words": [
+     "airdrop"
+    ]
+   },
+   "refute": "",
+   "refuted": false,
+   "signal": "telegram_post",
+   "title": "Extended 공식 텔레그램: Extended Wrapped 2026 Look back at your year on Extended, in a set of cards you can share. - Your XTEN airdrop - How muc",
+   "ts": 1798030529,
+   "venue": "extended",
+   "venue_name": "Extended"
+  },
   {
    "detail": "",
    "family": "S3",
@@ -5099,53 +5140,6 @@
    "ts": 1796180339,
    "venue": "lighter-rh",
    "venue_name": "Lighter RH"
-  },
-  {
-   "detail": "0x073f5644 → 0x91d40e48",
-   "family": "S1",
-   "grade": "WATCH",
-   "id": "f9e3baf0ae9b",
-   "ref": {
-    "amount": 1164680.31,
-    "chain": "eth",
-    "from": "0x073f564419b625a45d8aea3bb0de4d5647113ad7",
-    "to": "0x91d40e4818f4d4c57b4578d9eca6afc92ac8debe",
-    "tx": "0x9d7dce47fc2b1ba35b92e8d51f6337ff42ee0d4efdf5e85bd07019d2f7879ce3"
-   },
-   "refute": "72시간 안에 받은 지갑에서 보낸 지갑으로 되돌아오면 해제",
-   "refute_kind": "data",
-   "refute_reason": "이동한 LIT가 72시간 안에 원래 지갑으로 돌아왔어요",
-   "refuted": true,
-   "refuted_at": 1796180922,
-   "signal": "eth_large",
-   "title": "이더리움 LIT 1.16M개 대량 이동",
-   "ts": 1796175803,
-   "venue": "lighter-rh",
-   "venue_name": "Lighter RH"
-  },
-  {
-   "detail": "Strategies Server, operatorMarkets, notification_history",
-   "family": "S2",
-   "grade": "WATCH",
-   "id": "131aaf91d759",
-   "ref": {
-    "moved": [],
-    "name": "문서 전체 목록",
-    "new": [
-     "Strategies Server — https://docs.lighter.xyz/trading/strategies-server.md",
-     "operatorMarkets — https://docs.lighter.xyz/api/binary-options/operatormarkets.md",
-     "notification_history — https://docs.lighter.xyz/api/notifications/notification_history.md"
-    ],
-    "removed": [],
-    "url": "https://docs.lighter.xyz/llms.txt"
-   },
-   "refute": "",
-   "refuted": false,
-   "signal": "index_change",
-   "title": "공식 문서 목록 변경: 새 문서 3개",
-   "ts": 1796162912,
-   "venue": "lighter-rh",
-   "venue_name": "Lighter RH"
   }
  ],
  "runs": [
@@ -5272,6 +5266,10 @@
   [
    1798029523,
    "d"
+  ],
+  [
+   1798043604,
+   "s"
   ]
  ],
  "venues": [
@@ -5311,39 +5309,39 @@
    "site": "https://app.arcus.xyz/rewards",
    "sources": {
     "api": {
-     "at": 1798029523,
+     "at": 1798043604,
      "note": "항목 19개",
      "ok": true
     },
     "blog": {
-     "at": 1798029523,
+     "at": 1798043604,
      "note": "32건",
      "ok": true
     },
     "docs": {
-     "at": 1798029523,
+     "at": 1798043604,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798029523,
+     "at": 1798043604,
      "note": "31건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798029523,
+     "at": 1798043604,
      "note": "열린 시장 0개",
      "ok": true
     },
     "telegram": {
-     "at": 1798029523,
+     "at": 1798043604,
      "note": "20건",
      "ok": true
     },
     "x:arcus_xyz": {
-     "at": 1798029523,
-     "note": "13건",
-     "ok": true
+     "at": 1798043604,
+     "err": "X 수집 실패: https://xcancel.com/arcus_xyz/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/arcus_xyz/statuses → HTTP 404",
+     "ok": false
     }
    },
    "sources_all": 4,
@@ -5354,6 +5352,25 @@
   {
    "api_watch": null,
    "events": [
+    {
+     "detail": "0x073f5644 → 0x91d40e48",
+     "family": "S1",
+     "grade": "WATCH",
+     "id": "c5cf71b5f2a6",
+     "ref": {
+      "amount": 1053099.26,
+      "chain": "eth",
+      "from": "0x073f564419b625a45d8aea3bb0de4d5647113ad7",
+      "to": "0x91d40e4818f4d4c57b4578d9eca6afc92ac8debe",
+      "tx": "0xe592e72613aeedb07719779fcc294341cee989b321b2d77b08c112e19cd489bc"
+     },
+     "refute": "72시간 안에 받은 지갑에서 보낸 지갑으로 되돌아오면 해제",
+     "refuted": false,
+     "signal": "eth_large",
+     "title": "이더리움 LIT 1.05M개 대량 이동",
+     "ts": 1798031867,
+     "venue": "lighter-rh"
+    },
     {
      "detail": "",
      "family": "S3",
@@ -5818,11 +5835,6 @@
    ],
    "id": "lighter-rh",
    "lb_hist": [
-    [
-     1796958505,
-     377681.249,
-     103771.15
-    ],
     [
      1796960323,
      377687.883,
@@ -7817,6 +7829,11 @@
      1798029523,
      414995.934,
      119546.15
+    ],
+    [
+     1798043604,
+     415075.111,
+     119578.33
     ]
    ],
    "level": "ALERT",
@@ -9583,62 +9600,66 @@
     [
      1798029523,
      537159.87
+    ],
+    [
+     1798043604,
+     537159.87
     ]
    ],
    "site": "https://robinhoodchain.lighter.xyz",
    "sources": {
     "ann": {
-     "at": 1798029523,
+     "at": 1798043604,
      "note": "22건",
      "ok": true
     },
     "board": {
-     "at": 1798029523,
-     "note": "상위 10명 합계 414,996",
+     "at": 1798043604,
+     "note": "상위 10명 합계 415,075",
      "ok": true
     },
     "docs": {
-     "at": 1798029523,
+     "at": 1798043604,
      "note": "4/4 페이지",
      "ok": true
     },
     "eth_transfers": {
-     "at": 1798029523,
-     "note": "149블록 · 대량 0건",
+     "at": 1798043604,
+     "note": "1164블록 · 대량 1건",
      "ok": true
     },
     "frontend": {
-     "at": 1798029523,
+     "at": 1798043604,
      "note": "모듈 189 · API 166",
      "ok": true
     },
     "news": {
-     "at": 1798029523,
-     "note": "137건",
+     "at": 1798043604,
+     "note": "111건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798029523,
+     "at": 1798043604,
      "note": "열린 시장 0개",
      "ok": true
     },
     "rh_supply": {
-     "at": 1798029523,
+     "at": 1798043604,
      "note": "537,160 LIT",
      "ok": true
     },
     "rh_transfers": {
-     "at": 1798029523,
+     "at": 1798043604,
      "note": "대량 0건",
      "ok": true
     },
     "x:Lighter_xyz": {
-     "at": 1798029523,
+     "at": 1798043604,
      "err": "X 수집 실패: https://xcancel.com/Lighter_xyz/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/Lighter_xyz/statuses → HTTP 404",
      "ok": false
     },
     "x:vnovakovski": {
-     "at": 1798029523,
+     "at": 1798043604,
      "err": "X 수집 실패: https://xcancel.com/vnovakovski/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/vnovakovski/statuses → HTTP 404",
      "ok": false
     }
@@ -9816,27 +9837,27 @@
    "site": "https://www.qfex.com",
    "sources": {
     "docs": {
-     "at": 1798029523,
+     "at": 1798043604,
      "note": "3/3 페이지",
      "ok": true
     },
     "feed": {
-     "at": 1798029523,
+     "at": 1798043604,
      "note": "18건",
      "ok": true
     },
     "news": {
-     "at": 1798029523,
-     "note": "25건",
+     "at": 1798043604,
+     "note": "23건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798029523,
+     "at": 1798043604,
      "note": "열린 시장 11개",
      "ok": true
     },
     "x:QFEX": {
-     "at": 1798029523,
+     "at": 1798043604,
      "err": "X 수집 실패: https://xcancel.com/QFEX/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/QFEX/statuses → HTTP 404",
      "ok": false
     }
@@ -9849,6 +9870,26 @@
   {
    "api_watch": null,
    "events": [
+    {
+     "detail": "https://t.me/extended_updates/436",
+     "family": "S2",
+     "grade": "WATCH",
+     "id": "10f0d9350212",
+     "ref": {
+      "label": "공식 텔레그램",
+      "text": "Extended Wrapped 2026 Look back at your year on Extended, in a set of cards you can share. - Your XTEN airdrop - How much you traded - How many days you were active - Your top markets - And more How to see yours Sign in to the app and click on \"Your 2026 Wrapped\" at the top of the page. You can download any card or post it to X. Happy holidays from the Extended team!.",
+      "url": "https://t.me/extended_updates/436",
+      "words": [
+       "airdrop"
+      ]
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "telegram_post",
+     "title": "Extended 공식 텔레그램: Extended Wrapped 2026 Look back at your year on Extended, in a set of cards you can share. - Your XTEN airdrop - How muc",
+     "ts": 1798030529,
+     "venue": "extended"
+    },
     {
      "detail": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5ZWDFZanROT3o4ZzVZS3hWZzB3akVhQ0Q2VllSaUJMR3RMQTFHMDdqVnd1S252dm5zakpjSjFxYUQ5c0pUUXJSR21uR3hTTTN0cWNwRFo0YlR",
      "family": "S4",
@@ -10138,27 +10179,27 @@
    "site": "https://app.extended.exchange",
    "sources": {
     "docs": {
-     "at": 1798029523,
+     "at": 1798043604,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798029523,
-     "note": "52건",
+     "at": 1798043604,
+     "note": "53건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798029523,
+     "at": 1798043604,
      "note": "열린 시장 6개",
      "ok": true
     },
     "telegram": {
-     "at": 1798029523,
+     "at": 1798043604,
      "note": "20건",
      "ok": true
     },
     "x:extendedapp": {
-     "at": 1798029523,
+     "at": 1798043604,
      "err": "X 수집 실패: https://xcancel.com/extendedapp/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/extendedapp/statuses → HTTP 404",
      "ok": false
     }
@@ -10223,39 +10264,39 @@
    "level": "WATCH",
    "links": {},
    "name": "Variational",
-   "odds": "토큰 출시 확률 12/31까지 30%",
+   "odds": "토큰 출시 확률 12/31까지 27%",
    "rh_supply_hist": null,
    "site": "https://omni.variational.io",
    "sources": {
     "api_watch": {
-     "at": 1798029523,
+     "at": 1798043604,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1798029523,
+     "at": 1798043604,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798029523,
-     "note": "28건",
+     "at": 1798043604,
+     "note": "27건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798029523,
+     "at": 1798043604,
      "note": "열린 시장 12개",
      "ok": true
     },
     "telegram": {
-     "at": 1798029523,
+     "at": 1798043604,
      "note": "20건",
      "ok": true
     },
     "x:variational_io": {
-     "at": 1798029523,
-     "err": "X 수집 실패: https://xcancel.com/variational_io/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/variational_io/statuses → HTTP 404",
-     "ok": false
+     "at": 1798043604,
+     "note": "10건",
+     "ok": true
     }
    },
    "sources_all": 2,
@@ -10298,27 +10339,6 @@
      "title": "공식 문서 목록 변경: 새 문서 1개 · 삭제 2개",
      "ts": 1797522384,
      "venue": "pacifica"
-    },
-    {
-     "detail": "EVM Signing (EIP-712)",
-     "family": "S2",
-     "grade": "WATCH",
-     "id": "81b04b735c1b",
-     "ref": {
-      "moved": [],
-      "name": "문서 전체 목록",
-      "new": [
-       "EVM Signing (EIP-712) — https://docs.pacifica.fi/api-documentation/api/signing/evm.md"
-      ],
-      "removed": [],
-      "url": "https://docs.pacifica.fi/llms.txt"
-     },
-     "refute": "",
-     "refuted": false,
-     "signal": "index_change",
-     "title": "공식 문서 목록 변경: 새 문서 1개",
-     "ts": 1797430498,
-     "venue": "pacifica"
     }
    ],
    "groups": [],
@@ -10327,34 +10347,34 @@
    "level": "WATCH",
    "links": {},
    "name": "Pacifica",
-   "odds": "토큰 출시 확률 12/31까지 2% · 27년 3/31까지 43% · 27년 6/30까지 54%",
+   "odds": "토큰 출시 확률 12/31까지 1% · 27년 3/31까지 47% · 27년 6/30까지 57%",
    "rh_supply_hist": null,
    "site": "https://app.pacifica.fi",
    "sources": {
     "ann": {
-     "at": 1798029523,
+     "at": 1798043604,
      "note": "4건",
      "ok": true
     },
     "docs": {
-     "at": 1798029523,
+     "at": 1798043604,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798029523,
+     "at": 1798043604,
      "note": "24건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798029523,
+     "at": 1798043604,
      "note": "열린 시장 13개",
      "ok": true
     },
     "x:pacifica_fi": {
-     "at": 1798029523,
-     "err": "X 수집 실패: https://xcancel.com/pacifica_fi/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/pacifica_fi/statuses → HTTP 404",
-     "ok": false
+     "at": 1798043604,
+     "note": "15건",
+     "ok": true
     }
    },
    "sources_all": 2,
@@ -10376,29 +10396,29 @@
    "site": "https://app.txflow.com",
    "sources": {
     "api_watch": {
-     "at": 1798029523,
+     "at": 1798043604,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1798029523,
+     "at": 1798043604,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798029523,
+     "at": 1798043604,
      "note": "13건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798029523,
+     "at": 1798043604,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:TxFlow_L1": {
-     "at": 1798029523,
-     "err": "X 수집 실패: https://xcancel.com/TxFlow_L1/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/TxFlow_L1/statuses → HTTP 404",
-     "ok": false
+     "at": 1798043604,
+     "note": "6건",
+     "ok": true
     }
    },
    "sources_all": 1,
@@ -10420,22 +10440,22 @@
    "site": "https://www.hello.trade",
    "sources": {
     "docs": {
-     "at": 1798029523,
+     "at": 1798043604,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798029523,
-     "note": "8건",
+     "at": 1798043604,
+     "note": "9건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798029523,
+     "at": 1798043604,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:hellotradeapp": {
-     "at": 1798029523,
+     "at": 1798043604,
      "err": "X 수집 실패: https://xcancel.com/hellotradeapp/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/hellotradeapp/statuses → HTTP 404",
      "ok": false
     }
@@ -10459,17 +10479,17 @@
    "site": "https://titanx.cc",
    "sources": {
     "docs": {
-     "at": 1798029523,
+     "at": 1798043604,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798029523,
+     "at": 1798043604,
      "note": "5건",
      "ok": true
     },
     "x:TitanExchange_": {
-     "at": 1798029523,
+     "at": 1798043604,
      "err": "X 수집 실패: https://xcancel.com/TitanExchange_/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/TitanExchange_/statuses → HTTP 404",
      "ok": false
     }
@@ -10526,23 +10546,23 @@
    "site": "https://www.rise.trade",
    "sources": {
     "docs": {
-     "at": 1798029523,
+     "at": 1798043604,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798029523,
-     "note": "14건",
+     "at": 1798043604,
+     "note": "12건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798029523,
+     "at": 1798043604,
      "note": "열린 시장 3개",
      "ok": true
     },
     "x:risextrade": {
-     "at": 1798029523,
-     "err": "X 수집 실패: https://xcancel.com/risextrade/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/risextrade/statuses → HTTP 404",
+     "at": 1798043604,
+     "err": "X 수집 실패: https://xcancel.com/risextrade/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/risextrade/statuses → HTTP 500",
      "ok": false
     }
    },
