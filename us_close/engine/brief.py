@@ -115,6 +115,28 @@ def adjust_splits(df, events=None, symbol=""):
     return df
 
 
+def fill_daily_gaps(df, symbol, lookback=15):
+    """Yahoo가 최근 일봉을 null로 줄 때(2026-12-22 사례) 60분봉을 모아 그 날을 채운다."""
+    tail = df.iloc[-lookback:]
+    gaps = tail.index[tail["close"].isna()]
+    if len(gaps) == 0:
+        return df
+    try:
+        h, _ = yahoo(symbol, "60m", "1mo", tries=3)
+    except Exception:  # noqa: BLE001
+        return df
+    hd = pd.DatetimeIndex([t.date() for t in h.index])
+    for ts in gaps:
+        day = h[hd == pd.Timestamp(ts.date())]
+        if len(day) == 0:
+            continue
+        df.loc[ts, ["open", "high", "low", "close", "volume"]] = [
+            day["open"].iloc[0], day["high"].max(), day["low"].min(),
+            day["close"].iloc[-1], day["volume"].sum()]
+        print(f"[fill] {symbol} {ts.date()} 일봉 null → 60분봉으로 채움", file=sys.stderr)
+    return df
+
+
 def yahoo(symbol, interval, rng, prepost=False, tries=5):
     params = {"interval": interval, "range": rng,
               "includePrePost": "true" if prepost else "false",
@@ -134,6 +156,8 @@ def yahoo(symbol, interval, rng, prepost=False, tries=5):
             idx = pd.to_datetime(res["timestamp"], unit="s", utc=True).tz_convert(ET)
             df = pd.DataFrame({k: q[k] for k in
                                ["open", "high", "low", "close", "volume"]}, index=idx)
+            if interval == "1d":
+                df = fill_daily_gaps(df, symbol)
             df = df.dropna(subset=["open", "high", "low", "close"])
             df = df[~df.index.duplicated(keep="last")].sort_index()
             df = adjust_splits(df, res.get("events", {}).get("splits"), symbol)
