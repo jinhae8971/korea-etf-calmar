@@ -1,7 +1,28 @@
 {
- "generated_at": 1798115913,
+ "generated_at": 1798131063,
  "name": "퍼프덱스 레이더",
  "recent_all": [
+  {
+   "detail": "https://t.me/extended_updates/437",
+   "family": "S2",
+   "grade": "WATCH",
+   "id": "dca927900342",
+   "ref": {
+    "label": "공식 텔레그램",
+    "text": "XTEN Burn Update This week’s burn of XTEN bought under Extended’s buyback programme is complete. Results • 3,400,000 XTEN burned on 24 December • 0.34% of the total XTEN supply • 1.2% of circulating supply, based on the 285.5M XTEN claimed to date Burned XTEN are permanently removed from supply. The burn can be verified on Arc . The buyback reports can be found in the Extended documentation . Bewa.",
+    "url": "https://t.me/extended_updates/437",
+    "words": [
+     "claimed"
+    ]
+   },
+   "refute": "",
+   "refuted": false,
+   "signal": "telegram_post",
+   "title": "Extended 공식 텔레그램: XTEN Burn Update This week’s burn of XTEN bought under Extended’s buyback programme is complete. Results • 3,400,000 XTE",
+   "ts": 1798128282,
+   "venue": "extended",
+   "venue_name": "Extended"
+  },
   {
    "detail": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE9GVk5OUHBEZDFHSXNKQ055a294QjRUa2RIcVpMVDNTQk5iclFkWVJEQUtWZmVYYTVXZWtj?oc=5",
    "family": "S4",
@@ -5114,34 +5135,9 @@
    "ts": 1796215109,
    "venue": "variational",
    "venue_name": "Variational"
-  },
-  {
-   "detail": "TxEVM Contracts: Deployed contract and precompile addresses on TxEVM testnet: linked assets, CoreRead, predeploys, and Uniswap v4.",
-   "family": "S2",
-   "grade": "WATCH",
-   "id": "e53279c33e5e",
-   "ref": {
-    "name": "문서 전체 목록",
-    "url": "https://docs.txflow.com/llms.txt"
-   },
-   "refute": "",
-   "refuted": false,
-   "signal": "doc_change",
-   "title": "공식 문서 '문서 전체 목록' 문구 변경",
-   "ts": 1796215109,
-   "venue": "txflow",
-   "venue_name": "TxFlow"
   }
  ],
  "runs": [
-  [
-   1798029523,
-   "d"
-  ],
-  [
-   1798043604,
-   "s"
-  ],
   [
    1798054686,
    "s"
@@ -5265,6 +5261,10 @@
   [
    1798115913,
    "d"
+  ],
+  [
+   1798131063,
+   "s"
   ]
  ],
  "venues": [
@@ -5304,39 +5304,39 @@
    "site": "https://app.arcus.xyz/rewards",
    "sources": {
     "api": {
-     "at": 1798115913,
+     "at": 1798131063,
      "note": "항목 19개",
      "ok": true
     },
     "blog": {
-     "at": 1798115913,
+     "at": 1798131063,
      "note": "33건",
      "ok": true
     },
     "docs": {
-     "at": 1798115913,
+     "at": 1798131063,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798115913,
+     "at": 1798131063,
      "note": "32건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798115913,
+     "at": 1798131063,
      "note": "열린 시장 0개",
      "ok": true
     },
     "telegram": {
-     "at": 1798115913,
+     "at": 1798131063,
      "note": "20건",
      "ok": true
     },
     "x:arcus_xyz": {
-     "at": 1798115913,
-     "note": "11건",
-     "ok": true
+     "at": 1798131063,
+     "err": "X 수집 실패: https://xcancel.com/arcus_xyz/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/arcus_xyz/statuses → HTTP 404",
+     "ok": false
     }
    },
    "sources_all": 4,
@@ -5701,71 +5701,6 @@
      "title": "공식 문서 '문서 전체 목록' 문구 변경",
      "ts": 1797547121,
      "venue": "lighter-rh"
-    },
-    {
-     "detail": "Turkey (TR)",
-     "family": "S2",
-     "grade": "WATCH",
-     "id": "413284c4b483",
-     "ref": {
-      "added": [
-       "* Turkey (TR)"
-      ],
-      "name": "로빈후드 체인 포인트 안내",
-      "removed": 0,
-      "url": "https://docs.lighter.xyz/programs/lighter-on-robinhood-chain-points.md"
-     },
-     "refute": "",
-     "refuted": false,
-     "signal": "doc_change",
-     "title": "공식 문서 '로빈후드 체인 포인트 안내' 문구 변경",
-     "ts": 1797522384,
-     "venue": "lighter-rh"
-    },
-    {
-     "detail": "",
-     "family": "S3",
-     "grade": "WATCH",
-     "id": "12b9a780b969",
-     "ref": {
-      "name": "cardPaint"
-     },
-     "refute": "",
-     "refuted": false,
-     "signal": "fe_chunk",
-     "title": "앱에 새 화면 모듈: cardPaint",
-     "ts": 1797522384,
-     "venue": "lighter-rh"
-    },
-    {
-     "detail": "",
-     "family": "S3",
-     "grade": "WATCH",
-     "id": "755af0cf58c4",
-     "ref": {
-      "name": "styleTokens"
-     },
-     "refute": "",
-     "refuted": false,
-     "signal": "fe_chunk",
-     "title": "앱에 새 화면 모듈: styleTokens",
-     "ts": 1797522384,
-     "venue": "lighter-rh"
-    },
-    {
-     "detail": "",
-     "family": "S3",
-     "grade": "WATCH",
-     "id": "e19e9fccab51",
-     "ref": {
-      "name": "/api/v1/wrapped"
-     },
-     "refute": "",
-     "refuted": false,
-     "signal": "fe_path",
-     "title": "앱에 새 API 경로: /api/v1/wrapped",
-     "ts": 1797522384,
-     "venue": "lighter-rh"
     }
    ],
    "groups": [
@@ -5773,11 +5708,6 @@
    ],
    "id": "lighter-rh",
    "lb_hist": [
-    [
-     1797044904,
-     393138.868,
-     111259.38
-    ],
     [
      1797046729,
      393142.636,
@@ -7772,6 +7702,11 @@
      1798115913,
      415409.991,
      119701.61
+    ],
+    [
+     1798131063,
+     415518.632,
+     119742.016
     ]
    ],
    "level": "ALERT",
@@ -9546,62 +9481,66 @@
     [
      1798115913,
      535159.87
+    ],
+    [
+     1798131063,
+     535159.87
     ]
    ],
    "site": "https://robinhoodchain.lighter.xyz",
    "sources": {
     "ann": {
-     "at": 1798115913,
+     "at": 1798131063,
      "note": "22건",
      "ok": true
     },
     "board": {
-     "at": 1798115913,
-     "note": "상위 10명 합계 415,410",
+     "at": 1798131063,
+     "note": "상위 10명 합계 415,519",
      "ok": true
     },
     "docs": {
-     "at": 1798115913,
+     "at": 1798131063,
      "note": "4/4 페이지",
      "ok": true
     },
     "eth_transfers": {
-     "at": 1798115913,
-     "note": "148블록 · 대량 0건",
+     "at": 1798131063,
+     "note": "1254블록 · 대량 0건",
      "ok": true
     },
     "frontend": {
-     "at": 1798115913,
+     "at": 1798131063,
      "note": "모듈 189 · API 166",
      "ok": true
     },
     "news": {
-     "at": 1798115913,
+     "at": 1798131063,
      "note": "107건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798115913,
+     "at": 1798131063,
      "note": "열린 시장 0개",
      "ok": true
     },
     "rh_supply": {
-     "at": 1798115913,
+     "at": 1798131063,
      "note": "535,160 LIT",
      "ok": true
     },
     "rh_transfers": {
-     "at": 1798115913,
+     "at": 1798131063,
      "note": "대량 0건",
      "ok": true
     },
     "x:Lighter_xyz": {
-     "at": 1798115913,
-     "note": "8건",
-     "ok": true
+     "at": 1798131063,
+     "err": "X 수집 실패: https://xcancel.com/Lighter_xyz/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/Lighter_xyz/statuses → HTTP 404",
+     "ok": false
     },
     "x:vnovakovski": {
-     "at": 1798115913,
+     "at": 1798131063,
      "err": "X 수집 실패: https://xcancel.com/vnovakovski/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/vnovakovski/statuses → HTTP 404",
      "ok": false
     }
@@ -9726,46 +9665,6 @@
      "title": "공식 문서 '변경 기록' 문구 변경",
      "ts": 1797545312,
      "venue": "qfex"
-    },
-    {
-     "detail": "Affiliate-owned challenge leaderboard: Return standings, prize pool, payouts, PnL and raw maker and taker volume. Scores and prize estimates use qualifyingtakervolumeusd, which counts personal taker f",
-     "family": "S2",
-     "grade": "WATCH",
-     "id": "6a8a0ad416d7",
-     "ref": {
-      "name": "문서 전체 목록",
-      "url": "https://docs.qfex.com/llms.txt"
-     },
-     "refute": "",
-     "refuted": false,
-     "signal": "doc_change",
-     "title": "공식 문서 '문서 전체 목록' 문구 변경",
-     "ts": 1797522384,
-     "venue": "qfex"
-    },
-    {
-     "detail": "17th December 2026",
-     "family": "S2",
-     "grade": "WATCH",
-     "id": "980c00787241",
-     "ref": {
-      "added": [
-       "**17th December 2026**",
-       "API Update",
-       "**Both affiliate challenge views now report qualifying\\_taker\\_volume\\_usd per participant.**",
-       "Endpoints: `GET /affiliate-challenges/{challenge_id}/owner-leaderboard`, `GET /affiliate-challenges/{challenge_id}/owner-volume`.",
-       "All affiliate challenge standings and prize estimates now use personal taker volume for quantities held at least 60 seconds. This can change standings for past challenges. Only CIC requires \\$300,000 for payout eligibility. Raw maker and taker volumes and the owner-volume total are unchanged."
-      ],
-      "name": "변경 기록",
-      "removed": 0,
-      "url": "https://docs.qfex.com/websocket/changelog.md"
-     },
-     "refute": "",
-     "refuted": false,
-     "signal": "doc_change",
-     "title": "공식 문서 '변경 기록' 문구 변경",
-     "ts": 1797522384,
-     "venue": "qfex"
     }
    ],
    "groups": [],
@@ -9779,27 +9678,27 @@
    "site": "https://www.qfex.com",
    "sources": {
     "docs": {
-     "at": 1798115913,
+     "at": 1798131063,
      "note": "3/3 페이지",
      "ok": true
     },
     "feed": {
-     "at": 1798115913,
+     "at": 1798131063,
      "note": "18건",
      "ok": true
     },
     "news": {
-     "at": 1798115913,
-     "note": "21건",
+     "at": 1798131063,
+     "note": "20건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798115913,
+     "at": 1798131063,
      "note": "열린 시장 11개",
      "ok": true
     },
     "x:QFEX": {
-     "at": 1798115913,
+     "at": 1798131063,
      "err": "X 수집 실패: https://xcancel.com/QFEX/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/QFEX/statuses → HTTP 404",
      "ok": false
     }
@@ -9812,6 +9711,26 @@
   {
    "api_watch": null,
    "events": [
+    {
+     "detail": "https://t.me/extended_updates/437",
+     "family": "S2",
+     "grade": "WATCH",
+     "id": "dca927900342",
+     "ref": {
+      "label": "공식 텔레그램",
+      "text": "XTEN Burn Update This week’s burn of XTEN bought under Extended’s buyback programme is complete. Results • 3,400,000 XTEN burned on 24 December • 0.34% of the total XTEN supply • 1.2% of circulating supply, based on the 285.5M XTEN claimed to date Burned XTEN are permanently removed from supply. The burn can be verified on Arc . The buyback reports can be found in the Extended documentation . Bewa.",
+      "url": "https://t.me/extended_updates/437",
+      "words": [
+       "claimed"
+      ]
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "telegram_post",
+     "title": "Extended 공식 텔레그램: XTEN Burn Update This week’s burn of XTEN bought under Extended’s buyback programme is complete. Results • 3,400,000 XTE",
+     "ts": 1798128282,
+     "venue": "extended"
+    },
     {
      "detail": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE9GVk5OUHBEZDFHSXNKQ055a294QjRUa2RIcVpMVDNTQk5iclFkWVJEQUtWZmVYYTVXZWtj?oc=5",
      "family": "S4",
@@ -10159,27 +10078,27 @@
    "site": "https://app.extended.exchange",
    "sources": {
     "docs": {
-     "at": 1798115913,
+     "at": 1798131063,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798115913,
-     "note": "53건",
+     "at": 1798131063,
+     "note": "52건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798115913,
+     "at": 1798131063,
      "note": "열린 시장 6개",
      "ok": true
     },
     "telegram": {
-     "at": 1798115913,
+     "at": 1798131063,
      "note": "20건",
      "ok": true
     },
     "x:extendedapp": {
-     "at": 1798115913,
+     "at": 1798131063,
      "err": "X 수집 실패: https://xcancel.com/extendedapp/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/extendedapp/statuses → HTTP 404",
      "ok": false
     }
@@ -10280,37 +10199,37 @@
    "level": "WATCH",
    "links": {},
    "name": "Variational",
-   "odds": "토큰 출시 확률 12/31까지 38%",
+   "odds": "토큰 출시 확률 12/31까지 34%",
    "rh_supply_hist": null,
    "site": "https://omni.variational.io",
    "sources": {
     "api_watch": {
-     "at": 1798115913,
+     "at": 1798131063,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1798115913,
+     "at": 1798131063,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798115913,
+     "at": 1798131063,
      "note": "32건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798115913,
+     "at": 1798131063,
      "note": "열린 시장 12개",
      "ok": true
     },
     "telegram": {
-     "at": 1798115913,
+     "at": 1798131063,
      "note": "20건",
      "ok": true
     },
     "x:variational_io": {
-     "at": 1798115913,
+     "at": 1798131063,
      "err": "X 수집 실패: https://xcancel.com/variational_io/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/variational_io/statuses → HTTP 404",
      "ok": false
     }
@@ -10331,64 +10250,39 @@
   },
   {
    "api_watch": null,
-   "events": [
-    {
-     "detail": "Pacifica Milestones",
-     "family": "S2",
-     "grade": "WATCH",
-     "id": "e20897e0d64c",
-     "ref": {
-      "moved": [],
-      "name": "문서 전체 목록",
-      "new": [
-       "Pacifica Milestones — https://docs.pacifica.fi/pacifica-milestones.md"
-      ],
-      "removed": [
-       "Swim — https://docs.pacifica.fi/swim/swim-2.md",
-       "Educators Program — https://docs.pacifica.fi/programs/educators-program.md"
-      ],
-      "url": "https://docs.pacifica.fi/llms.txt"
-     },
-     "refute": "",
-     "refuted": false,
-     "signal": "index_change",
-     "title": "공식 문서 목록 변경: 새 문서 1개 · 삭제 2개",
-     "ts": 1797522384,
-     "venue": "pacifica"
-    }
-   ],
+   "events": [],
    "groups": [],
    "id": "pacifica",
    "lb_hist": null,
-   "level": "WATCH",
+   "level": "NONE",
    "links": {},
    "name": "Pacifica",
-   "odds": "토큰 출시 확률 12/31까지 2% · 27년 3/31까지 44% · 27년 6/30까지 53%",
+   "odds": "토큰 출시 확률 12/31까지 1% · 27년 3/31까지 45% · 27년 6/30까지 50%",
    "rh_supply_hist": null,
    "site": "https://app.pacifica.fi",
    "sources": {
     "ann": {
-     "at": 1798115913,
+     "at": 1798131063,
      "note": "4건",
      "ok": true
     },
     "docs": {
-     "at": 1798115913,
+     "at": 1798131063,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798115913,
-     "note": "21건",
+     "at": 1798131063,
+     "note": "20건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798115913,
+     "at": 1798131063,
      "note": "열린 시장 13개",
      "ok": true
     },
     "x:pacifica_fi": {
-     "at": 1798115913,
+     "at": 1798131063,
      "err": "X 수집 실패: https://xcancel.com/pacifica_fi/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/pacifica_fi/statuses → HTTP 404",
      "ok": false
     }
@@ -10412,29 +10306,29 @@
    "site": "https://app.txflow.com",
    "sources": {
     "api_watch": {
-     "at": 1798115913,
+     "at": 1798131063,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1798115913,
+     "at": 1798131063,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798115913,
+     "at": 1798131063,
      "note": "13건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798115913,
+     "at": 1798131063,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:TxFlow_L1": {
-     "at": 1798115913,
-     "note": "6건",
-     "ok": true
+     "at": 1798131063,
+     "err": "X 수집 실패: https://xcancel.com/TxFlow_L1/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/TxFlow_L1/statuses → HTTP 404",
+     "ok": false
     }
    },
    "sources_all": 1,
@@ -10456,22 +10350,22 @@
    "site": "https://www.hello.trade",
    "sources": {
     "docs": {
-     "at": 1798115913,
+     "at": 1798131063,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798115913,
+     "at": 1798131063,
      "note": "7건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798115913,
+     "at": 1798131063,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:hellotradeapp": {
-     "at": 1798115913,
+     "at": 1798131063,
      "err": "X 수집 실패: https://xcancel.com/hellotradeapp/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/hellotradeapp/statuses → HTTP 404",
      "ok": false
     }
@@ -10495,17 +10389,17 @@
    "site": "https://titanx.cc",
    "sources": {
     "docs": {
-     "at": 1798115913,
+     "at": 1798131063,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798115913,
-     "note": "4건",
+     "at": 1798131063,
+     "note": "5건",
      "ok": true
     },
     "x:TitanExchange_": {
-     "at": 1798115913,
+     "at": 1798131063,
      "err": "X 수집 실패: https://xcancel.com/TitanExchange_/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/TitanExchange_/statuses → HTTP 404",
      "ok": false
     }
@@ -10572,27 +10466,27 @@
    "level": "WATCH",
    "links": {},
    "name": "RISEx",
-   "odds": "토큰 출시 확률 12/31까지 2% · 27년 6/30까지 41% · 27년 12/31까지 66%",
+   "odds": "토큰 출시 확률 12/31까지 2% · 27년 6/30까지 19% · 27년 12/31까지 66%",
    "rh_supply_hist": null,
    "site": "https://www.rise.trade",
    "sources": {
     "docs": {
-     "at": 1798115913,
+     "at": 1798131063,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798115913,
+     "at": 1798131063,
      "note": "10건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798115913,
+     "at": 1798131063,
      "note": "열린 시장 3개",
      "ok": true
     },
     "x:risextrade": {
-     "at": 1798115913,
+     "at": 1798131063,
      "err": "X 수집 실패: https://xcancel.com/risextrade/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/risextrade/statuses → HTTP 404",
      "ok": false
     }
