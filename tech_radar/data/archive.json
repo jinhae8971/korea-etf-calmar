@@ -6416,6 +6416,510 @@
     "what": "턴마다 추론 난도·예상 툴 사용으로 온디바이스·클라우드 모델을 골라 쓰고 공유 실행 이력에 모델별 맥락을 유지하는 데스크톱 업무 에이전트 WorkX"
    },
    "topic": "tools"
+  },
+  {
+   "date": "2026-12-25",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/23",
+     "cs.AI",
+     "continued pretraining"
+    ],
+    "id": "arxiv:2612.38017",
+    "kind": "paper",
+    "score": 9,
+    "title": "Small Language Models as Autonomous Operational Agents",
+    "topic": "domain",
+    "url": "https://arxiv.org/abs/2612.38017",
+    "when": "2026-12-22T22:48:15+00:00"
+   },
+   "s": {
+    "diff": "모방 추가보다 보상이 결손에 맞는 도구임을 사전 진단으로 정한 뒤 전문가 궤적으로 RLVR, 남은 결손은 가중치에 둘 수 없는 동적 상태 해석에 국한",
+    "for_us": "사내 절차형 업무 sLLM을 CPT+RLVR로 만들고 수시로 바뀌는 상태는 RAG·툴로 넘기는 분업 근거 — 동등성 입증은 아니고 가중치 공개는 초록에 없음",
+    "importance": 5,
+    "perf": "실운영 160건에서 종단 품질 5.72→6.53/10·조치 가능 비율 37%→60%, 561건에선 RAG 쓴 프런티어 플래너와 차이 검출 안 됨 (자체 발표)",
+    "what": "공개 코퍼스에 없는 장애 대응 도메인에서 8B 모델을 사내 문서 약 10만 건 CPT와 GRPO 기반 RLVR로 학습해 운영 파이프라인 플래너로 쓴 연구"
+   },
+   "topic": "domain"
+  },
+  {
+   "date": "2026-12-25",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/23",
+     "cs.IR",
+     "dense retrieval"
+    ],
+    "id": "arxiv:2612.38552",
+    "kind": "paper",
+    "score": 7,
+    "title": "When Does Symbolic Structure Help Retrieval from Meeting Archives? Comparing Evidence Gathering and Precedent…",
+    "topic": "embed",
+    "url": "https://arxiv.org/abs/2612.38552",
+    "when": "2026-12-23T08:20:42+00:00"
+   },
+   "s": {
+    "diff": "열린 개체-관계 그래프의 추출·LLM 비용 없이 고정 유형 경계를 두고, 유형 없는 요약 태그보다 S·T 태그가 크게 앞서며 정렬을 바꾸면 성능 하락",
+    "for_us": "사내 회의록·결정 기록 RAG는 넓은 근거 찾기엔 비구조 요약을, 비슷한 과거 사례 찾기엔 상황·과제 유형 태그를 병행하는 설계가 유리함",
+    "importance": 3,
+    "perf": "ICSI 회의 55개(에피소드 1,145개)에서 넓은 증거 수집은 비구조 요약, 선례 검색은 본문+S·T 태그가 각각 recall 최고 (자체 발표)",
+    "what": "회의 기록을 발화 근거가 있는 상황·과제·행동·결과(STAR) 유형으로 구조화하고 상황·과제 개념 태그를 따로 뽑는 회의 아카이브 검색용 에피소드 메모리"
+   },
+   "topic": "embed"
+  },
+  {
+   "date": "2026-12-25",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/23",
+     "cs.CL",
+     "text embedding",
+     "BGE-M3"
+    ],
+    "id": "arxiv:2612.38621",
+    "kind": "paper",
+    "score": 11,
+    "title": "Multilingual Financial Embeddings via Multi-Stage Ensemble Distillation: A Controlled Study",
+    "topic": "embed",
+    "url": "https://arxiv.org/abs/2612.38621",
+    "when": "2026-12-23T08:58:07+00:00"
+   },
+   "s": {
+    "diff": "공격적 대조 미세조정의 손상을 앙상블 증류가 4과제 평균 약 9점 회복하고, 부드러운 1단계와 기반 모델과의 WiSE-FT 가중치 보간이 나머지 대부분 회복",
+    "for_us": "사내 도메인 임베딩 미세조정 시 범용 기반 대비 회귀를 먼저 재고 WiSE-FT 보간을 기본 안전장치로 두는 근거 — 한국어 평가는 없음",
+    "importance": 4,
+    "perf": "미적응 mE5-base가 대부분 과제에서 더 강하고 다국어 검색은 학생이 크게 낮음, 학생 인코딩은 BGE-M3보다 1.9배 빠름 (자체 발표)",
+    "what": "아랍어·독일어·영어 금융 규제 코퍼스에서 대조 미세조정→LLM 관련성 증류→앙상블 증류로 278M 학생 임베딩을 만드는 3단계 파이프라인 통제 연구"
+   },
+   "topic": "embed"
+  },
+  {
+   "date": "2026-12-25",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/23",
+     "cs.IR",
+     "late interaction",
+     "visual document retrieval"
+    ],
+    "id": "arxiv:2612.39255",
+    "kind": "paper",
+    "score": 7,
+    "title": "From Static Compression to Query-Adaptive Representation for Efficient Visual Document Retrieval",
+    "topic": "embed",
+    "url": "https://arxiv.org/abs/2612.39255",
+    "when": "2026-12-23T14:53:04+00:00"
+   },
+   "s": {
+    "diff": "질의와 무관한 정적 가지치기·병합과 달리 질의 관련 그룹만 활성화해 원본 전체 벡터 없이 재구성하고, 예산 내 MaxSim 커버리지로 보완 벡터를 고름",
+    "for_us": "사내 문서 이미지(ColPali류) 색인 저장 비용을 학습 없이 줄일 후보 — 강한 압축에서 전체 색인 품질 보존을 주장하나 초록에 수치가 없어 자체 검증 필요",
+    "importance": 3,
+    "perf": "공개 벤치 수치 없음",
+    "what": "문서 이미지 다중 벡터 검색에서 색인 때 압축 대표 벡터와 저랭크 잔차 메모리를 두고 검색 때 질의별 페이지 벡터를 재구성하는 무학습 기법 QCR"
+   },
+   "topic": "embed"
+  },
+  {
+   "date": "2026-12-25",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/24",
+     "cs.IR",
+     "reranker"
+    ],
+    "id": "arxiv:2612.39298",
+    "kind": "paper",
+    "score": 7,
+    "title": "Quantize, Repair, Check: How Far LLM Embedders and Rerankers Can Go Below 16 Bits",
+    "topic": "embed",
+    "url": "https://arxiv.org/abs/2612.39298",
+    "when": "2026-12-23T15:11:41+00:00"
+   },
+   "s": {
+    "diff": "정답 판정 없이 top 10이 자기 16비트 결과와 겹치는 정도로 실패 수준 예측(AUC 0.93, 처음 보는 모델·엔진 0.96), 복구는 MS MARCO imatrix+저랭크 어댑터",
+    "for_us": "사내 임베딩·리랭커 양자화 서빙 시 얕은 벤치 대신 판정이 깊은 셋으로 검증하고, 배포 전 top-10 겹침 점검을 무라벨 게이트로 쓸 만함",
+    "importance": 4,
+    "perf": "한계는 모델별 Q8_0~Q3_K_M(중앙값 파일 61% 축소), 흔한 Q4_K_M도 Qwen3 리랭커 2종에 0.013 손실, 복구 시 열두 종이 Q3_K_M 유지 (자체 발표)",
+    "what": "LLM 기반 임베더·리랭커 16종을 16비트 대비 nDCG@10 ±0.01 안에서 얼마나 낮은 비트로 양자화할 수 있는지와 손실 복구·사전 판별법을 본 연구"
+   },
+   "topic": "embed"
+  },
+  {
+   "date": "2026-12-25",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/24",
+     "cs.CL",
+     "cross-encoder"
+    ],
+    "id": "arxiv:2612.39410",
+    "kind": "paper",
+    "score": 8,
+    "title": "E-LongRAG: Adaptive Post-Retrieval Filtering for Efficient Long-Context Retrieval-Augmented Generation",
+    "topic": "embed",
+    "url": "https://arxiv.org/abs/2612.39410",
+    "when": "2026-12-23T16:04:14+00:00"
+   },
+   "s": {
+    "diff": "질의별 점수 평균·표준편차로 임계값을 정해 고정 top-k 없이 문단 수를 조절하고 코사인 중복 제거, 8,000토큰 haystack에서 위치별 정확도 유지",
+    "for_us": "사내 RAG에서 소형 cross-encoder와 적응 임계값으로 긴 청크의 프롬프트·prefill 비용을 줄이는 후처리로 참고 — 영어 단일 데이터셋 소규모 평가",
+    "importance": 3,
+    "perf": "HotpotQA 200문항(Qwen2.5-1.5B) 프롬프트 70% 축소·GPU 지연 1.8배 단축, EM 46.0% 유지·F1 25.0%→34.0% (자체 발표)",
+    "what": "dense·BM25를 RRF로 섞어 긴 청크를 찾고 22M MiniLM cross-encoder로 문단을 채점해 질의 적응 임계값으로 거르는 RAG 후처리 E-LongRAG"
+   },
+   "topic": "embed"
+  },
+  {
+   "date": "2026-12-25",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/23",
+     "cs.CL",
+     "LLM routing",
+     "LLM router",
+     "시맨틱"
+    ],
+    "id": "arxiv:2612.38295",
+    "kind": "paper",
+    "score": 12,
+    "title": "Route by Think, Not Just Semantics: LLM Routing via Cognitive Embeddings",
+    "topic": "l2",
+    "url": "https://arxiv.org/abs/2612.38295",
+    "when": "2026-12-23T04:24:21+00:00"
+   },
+   "s": {
+    "diff": "의미가 비슷해도 필요한 능력이 다른 질의를 가르도록 과거 응답 품질로 모델 표현을 학습하고, 동률 최선 후보를 모두 남기는 쌍별 학습 적용",
+    "for_us": "사내 L2 라우터에 임베딩 유사도만이 아닌 사내 모델별 응답 품질 기록을 학습 신호로 넣는 설계 근거 — 인코더 고정이라 학습이 가볍고 코드 공개",
+    "importance": 4,
+    "perf": "xRouteBench·RouterBench에서 기존 SOTA 라우팅 대비 라우팅 품질 최대 13.81%·20.09% 향상, 절대 점수는 초록에 없음 (자체 발표)",
+    "what": "고정 Qwen3 임베딩 질의 표현을 후보 모델의 능력 설명+과거 성능 기반 Cognitive Embedding과 매칭해 모델을 고르는 라우터 CogRouter"
+   },
+   "topic": "l2"
+  },
+  {
+   "date": "2026-12-25",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/23",
+     "cs.CV",
+     "ParseBench",
+     "markdown"
+    ],
+    "id": "arxiv:2612.37952",
+    "kind": "paper",
+    "score": 9,
+    "title": "A Parsing Benchmark's Scorer Is a Measuring Instrument: OmniParseBench",
+    "topic": "ocr",
+    "url": "https://arxiv.org/abs/2612.37952",
+    "when": "2026-12-22T21:30:44+00:00"
+   },
+   "s": {
+    "diff": "채점기에 모델 없이 테스트마다 매칭 규칙 하나를 선언하고 출처를 기록, 렌더링이 같으면 같게 읽되 숫자는 편집 거리로 봐주지 않음",
+    "for_us": "사내 OCR 선정 때 기준표의 소수점 격차를 그대로 믿기보다 숫자 오류를 엄격히 잡는 테스트형 채점으로 표·KIE를 검증할 근거 — 한국어 포함 여부는 확인 필요",
+    "importance": 4,
+    "perf": "공개 벤치끼리 파서 쌍 순서가 일치하는 비율 평균 58%, OPB 점수가 있는 54개 시스템의 인접 격차 53개 중 13개만 통계적으로 구분 (자체 발표)",
+    "what": "100개 언어 4,532쪽에 합격/불합격 테스트 57,697개를 둬 텍스트·표·레이아웃을 채점하는 문서 파서 벤치 OmniParseBench(OPB v1.1)"
+   },
+   "topic": "ocr"
+  },
+  {
+   "date": "2026-12-25",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/24",
+     "cs.CL",
+     "OmniDocBench"
+    ],
+    "id": "arxiv:2612.39360",
+    "kind": "paper",
+    "score": 10,
+    "title": "Inthanon OCR: Thai Document and Handwriting Recognition with a 0.85B-Parameter Model",
+    "topic": "ocr",
+    "url": "https://arxiv.org/abs/2612.39360",
+    "when": "2026-12-23T15:36:44+00:00"
+   },
+   "s": {
+    "diff": "격차 6.03점의 약 절반이 벤치 형식으로 만든 KIE 학습 질문 덕이고 페이지 파싱 이득은 없음, 없는 표를 쓰게 만든 보상 등 해로운 학습도 공개",
+    "for_us": "한국어 특화 OCR을 오픈 파서 미세조정+소규모 RL로 만들 때 개발 벤치 과적합·보상 부작용 점검 사례로 참고 — 가중치·라이선스는 초록에 없음",
+    "importance": 3,
+    "perf": "ThaiOCRBench 69.02 vs Typhoon OCR 2 2B 63.00, OmniDocBench 95.54 vs 기반 96.04 (자체 발표)·1위 97.52 (공식 리더보드)",
+    "what": "태국어 문서·손글씨·표시 영역용 853M VLM Inthanon OCR — 오픈 파서 OvisOCR3를 공개·합성·학교 데이터로 미세조정 후 소규모 RL 3회"
+   },
+   "topic": "ocr"
+  },
+  {
+   "date": "2026-12-25",
+   "item": {
+    "extra": {
+     "repo": "opendatalab/MinerU"
+    },
+    "facts": [
+     "12/25",
+     "+이전 1개"
+    ],
+    "id": "gh-rel:opendatalab/MinerU@mineru-4.5.1-released",
+    "kind": "release",
+    "score": 0,
+    "title": "opendatalab/MinerU mineru-4.5.1-released",
+    "topic": "ocr",
+    "url": "https://github.com/opendatalab/MinerU/releases/tag/mineru-4.5.1-released",
+    "when": "2026-12-24T20:10:12+00:00"
+   },
+   "s": {
+    "diff": "접지 경계·작은 글씨 인식·원본 대조 WebUI 추가, Basic 등급 모델 약 절반 축소·GPU 속도 약 3배, OCR 모드는 VLM 표 구조 보존",
+    "for_us": "스캔·촬영 문서 강건성은 참고할 만하나 계열사 합산 월매출 USD 20M 초과 시 별도 상업 라이선스가 필요해 사내 도입은 계약 전제",
+    "importance": 4,
+    "perf": "Standard OmniDocBench 1.6 95.71·실촬영 Wild 91.85 vs PaddleOCR-VL-1.8 91.18 (자체 발표), 1위 97.52 (공식 리더보드)",
+    "what": "OpenDataLab 문서 파서 MinerU 4.5.1(4.5.0 묶음) — 4.5.0 기울기·원근 자동 보정, 4.5.1 Advanced 등급 제목·각주·표 인식 개선"
+   },
+   "topic": "ocr"
+  },
+  {
+   "date": "2026-12-25",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/23",
+     "cs.AI",
+     "multi-agent system",
+     "multi-agent architecture"
+    ],
+    "id": "arxiv:2612.38051",
+    "kind": "paper",
+    "score": 9,
+    "title": "Are Multiple AI Agents Smarter than One? Benchmarking Multi-Agent Systems in Theoretical Physics and Mathemat…",
+    "topic": "swarm",
+    "url": "https://arxiv.org/abs/2612.38051",
+    "when": "2026-12-22T23:25:11+00:00"
+   },
+   "s": {
+    "diff": "구조별 성능과 비용을 같은 라이브러리에서 나란히 재고, MAS가 언제·어떻게 틀리는지 메타 분석을 함께 제공",
+    "for_us": "사내 스웜 도입 전 단일 추론 모델 대비 성능과 비용을 함께 재고 cascade형 구조부터 검토할 근거 — 라이브러리 공개, 과학·수학 과제 위주",
+    "importance": 4,
+    "perf": "MAS는 단일 모델을 자주 앞서나 비용이 크고, agreement cascade는 최고 단일 모델급 성능을 그 비용의 33-61%로 달성 (자체 발표)",
+    "what": "solver·critic 등 흔한 멀티에이전트 구조를 모은 오픈소스 라이브러리 MAS-Babel로 이론물리·경시 수학에서 MAS와 단일 추론 모델을 비교한 연구"
+   },
+   "topic": "swarm"
+  },
+  {
+   "date": "2026-12-25",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/23",
+     "cs.CR",
+     "multi-agent architecture"
+    ],
+    "id": "arxiv:2612.38059",
+    "kind": "paper",
+    "score": 8,
+    "title": "AgentBridged Sandbox: Multi-Agent Isolation for Secure AI Workflows",
+    "topic": "swarm",
+    "url": "https://arxiv.org/abs/2612.38059",
+    "when": "2026-12-22T23:39:17+00:00"
+   },
+   "s": {
+    "diff": "에이전트 간 정보는 검사된 구조화 템플릿·통제 경로로만 오가고, 단일 에이전트만 가두는 NVIDIA OpenShell과 달리 에이전트 간 흐름까지 통제",
+    "for_us": "사내 기밀 처리 에이전트와 외부 API·MCP 서버·타 에이전트 연결 에이전트를 분리하는 플랫폼 보안 설계 참고 — 정량 결과·코드 공개는 초록에 없음",
+    "importance": 3,
+    "perf": "공개 벤치 수치 없음",
+    "what": "기밀 데이터는 보지만 외부 연결이 없는 private 에이전트와 외부 통신만 하는 public 에이전트로 나눠 커널 수준 격리로 묶은 멀티에이전트 샌드박스"
+   },
+   "topic": "swarm"
+  },
+  {
+   "date": "2026-12-25",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/23",
+     "cs.AI",
+     "orchestrator"
+    ],
+    "id": "arxiv:2612.38804",
+    "kind": "paper",
+    "score": 7,
+    "title": "Agentic Sentinel: A Digital Immunity Framework for Detecting and Correcting Intent Drift in LLM Agents",
+    "topic": "swarm",
+    "url": "https://arxiv.org/abs/2612.38804",
+    "when": "2026-12-23T10:42:58+00:00"
+   },
+   "s": {
+    "diff": "툴 엔트로피·의도 발산·실행 길이·사용자 피드백을 감시해 환경·현재 실행·과거 개입 근거로 점수화, A2A로 성찰·재지시·재시작·사람 이관 중 개입",
+    "for_us": "사내 스웜에 감시 에이전트를 붙여 권한 규칙만으로 못 잡는 목표 이탈을 산출물 반영 전에 교정하는 구조 참고 — 대상 에이전트의 모델·툴은 그대로 둠",
+    "importance": 3,
+    "perf": "공개 벤치 수치 없음",
+    "what": "권한 안에서도 사용자 목표를 벗어나는 의도 이탈을 실행 중 탐지·교정하는 감시 프레임워크 Agentic Sentinel — 오케스트레이터가 목표·제약을 제공"
+   },
+   "topic": "swarm"
+  },
+  {
+   "date": "2026-12-25",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/24",
+     "cs.CL",
+     "agent communication"
+    ],
+    "id": "arxiv:2612.39676",
+    "kind": "paper",
+    "score": 8,
+    "title": "Learning Efficient Linguistic Protocols for Agent Communication",
+    "topic": "swarm",
+    "url": "https://arxiv.org/abs/2612.39676",
+    "when": "2026-12-23T18:26:43+00:00"
+   },
+   "s": {
+    "diff": "파라미터 갱신 없이 커리큘럼 기반 반성 최적화로 학습, DiffusionGemma 디노이징 단계당 토큰 74%·추측 디코딩 수락 토큰 8-22% 증가",
+    "for_us": "사내 스웜의 에이전트 간 메시지 토큰 비용을 모델 재학습 없이 줄이면서 사람이 감사할 수 있는 형태로 유지하는 방법으로 참고할 만함",
+    "importance": 4,
+    "perf": "통신 집약 과제 5종·모델 구성 5종에서 출력 토큰 평균 64% 절감, 전체 과제 성능은 비슷하게 유지 (자체 발표)",
+    "what": "에이전트 간 메시지를 송신 길이·수신 측 처리 부담·아키텍처별 디코딩 효율까지 고려한 사람이 읽을 수 있는 통신 프로토콜로 학습하는 ELPAC"
+   },
+   "topic": "swarm"
+  },
+  {
+   "date": "2026-12-25",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/23",
+     "cs.AI",
+     "tool call",
+     "tool-call"
+    ],
+    "id": "arxiv:2612.38062",
+    "kind": "paper",
+    "score": 5,
+    "title": "SMASH: Structured Memory from Agent Session Hypergraphs",
+    "topic": "tools",
+    "url": "https://arxiv.org/abs/2612.38062",
+    "when": "2026-12-22T23:44:50+00:00"
+   },
+   "s": {
+    "diff": "맥락 압축 체크포인트를 넘어 호출 하이퍼엣지를 역추적하고, 읽기 공개와 과제 범위 쓰기 권한을 분리해 무효 절차 연계 쓰기를 차단(Lean 4로 보증)",
+    "for_us": "장기 실행 사내 업무 에이전트에서 맥락 압축 뒤 근거 유실과 바뀐 절차에 따른 잘못된 쓰기를 막는 설계 참고 — 평가 대부분이 시뮬레이션",
+    "importance": 3,
+    "perf": "압축된 코드 위치 찾기 F1 47.39% vs 체크포인트 데이터흐름 그래프 34.83%, MEME v1.1 정확도 50.73%→88.45% (자체 발표)",
+    "what": "세션 로그 위에 세션 내 실행 하이퍼엣지와 세션 간 의존 링크를 얹어, 외부 임베딩 없이 과거 관찰을 찾고 무효화된 절차의 쓰기를 막는 에이전트 메모리 SMASH"
+   },
+   "topic": "tools"
+  },
+  {
+   "date": "2026-12-25",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/23",
+     "cs.LG",
+     "self-driving lab",
+     "self-driving laboratories"
+    ],
+    "id": "arxiv:2612.38313",
+    "kind": "paper",
+    "score": 5,
+    "title": "Discovering Hidden Nanoscale Features with Agent-Reviewed Active Learning Across Heterogeneous Parameter Spac…",
+    "topic": "tools",
+    "url": "https://arxiv.org/abs/2612.38313",
+    "when": "2026-12-23T04:45:13+00:00"
+   },
+   "s": {
+    "diff": "고정된 파라미터 공간·모델에 묶인 기존 능동 학습과 달리 구조 이미지에 안 보이는 숨은 특성까지 표집하고, 결정마다 가설을 기록해 사후 검토 가능",
+    "for_us": "사내 소재·소자 측정(conductive AFM 등) 자율 실험에 LLM을 전략 검토자로 넣고 결정 근거를 남기는 설계 참고 — 정량 결과·코드는 초록에 없음",
+    "importance": 3,
+    "perf": "공개 벤치 수치 없음",
+    "what": "자율 실험에서 서로 다른 파라미터 공간의 모델(구조 기반 deep kernel learning·좌표 기반 GP)을 LLM 리뷰어가 전환하는 능동 학습"
+   },
+   "topic": "tools"
+  },
+  {
+   "date": "2026-12-25",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/23",
+     "cs.SE",
+     "Model Context Protocol"
+    ],
+    "id": "arxiv:2612.38522",
+    "kind": "paper",
+    "score": 6,
+    "title": "Beyond the Protocol: Understanding and Addressing Issues in Model Context Protocol Application Development",
+    "topic": "tools",
+    "url": "https://arxiv.org/abs/2612.38522",
+    "when": "2026-12-23T08:00:34+00:00"
+   },
+   "s": {
+    "diff": "원인은 프레임워크 사용 이탈·설정 오류·서버 구현 오류가 57%로 증상과 다대다 관계, MCPFix는 원인 후보를 따로 분석해 공식 문서로 수정안 합성",
+    "for_us": "사내 MCP 서버 구축 때 연결·설정 오류 점검 항목과 공식 문서를 근거로 한 자동 수정 제안 도구를 설계하는 데 참고할 만함",
+    "importance": 3,
+    "perf": "기능·연결·빌드 실패가 87%, MCPFix는 LLM 3종의 수정 제안 정확도를 직접 생성 대비 상대 52.38%-67.74% 높임 (자체 발표)",
+    "what": "MCP SDK·프레임워크 저장소 4곳의 개발자 이슈 485건을 증상 7종·근본 원인 10종으로 분류하고 문서 기반 수정 제안 기법 MCPFix를 낸 실증 연구"
+   },
+   "topic": "tools"
+  },
+  {
+   "date": "2026-12-25",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/23",
+     "cs.CL",
+     "tool-call",
+     "tool-augmented"
+    ],
+    "id": "arxiv:2612.38889",
+    "kind": "paper",
+    "score": 7,
+    "title": "Acting Less, Solving Well: Benchmarking Resource Allocation in Tool-Augmented Reasoning",
+    "topic": "tools",
+    "url": "https://arxiv.org/abs/2612.38889",
+    "when": "2026-12-23T11:37:12+00:00"
+   },
+   "s": {
+    "diff": "필요·불필요 호출을 구분해 기존 호출 효율 지표 2종이 하위로 본 모델을 유의한 1위로 식별, 기본 감점에선 어느 모델도 툴 사용이 무툴보다 유의하게 낫지 않음",
+    "for_us": "사내 에이전트의 툴 호출을 정확도만이 아니라 토큰·호출 예산 대비로 평가하고, 쉬운 질의의 불필요한 툴 호출을 줄이는 판단 학습이 필요함",
+    "importance": 3,
+    "perf": "모델 7종에서 툴이 정확도 격차를 8.20→2.25점으로 줄였으나, 저수준 질문의 툴 호출 감점 답 96.5%는 같은 모델이 툴 없이 맞힌 문제 (자체 발표)",
+    "what": "질문 2,000개를 5개 범주·4단계 자원 수준으로 나누고, 출력 토큰·툴 호출 예산을 넘긴 정답을 감점하는 QScore로 툴 사용 효율을 재는 벤치 ALSW"
+   },
+   "topic": "tools"
+  },
+  {
+   "date": "2026-12-25",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/23",
+     "cs.LG",
+     "tool call"
+    ],
+    "id": "arxiv:2612.39241",
+    "kind": "paper",
+    "score": 5,
+    "title": "Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies",
+    "topic": "tools",
+    "url": "https://arxiv.org/abs/2612.39241",
+    "when": "2026-12-23T14:50:35+00:00"
+   },
+   "s": {
+    "diff": "인증된 사용자·주문 가격처럼 거래 중 고정되는 값에 착안해 정책 준수 완료 가능성을 판정하고, 사전 계산으로 온라인 감시 비용을 낮춤",
+    "for_us": "결재·메일 같은 사내 업무 툴 에이전트에 권한·순서 규칙을 선언형으로 두고 거부 시 다음 행동을 안내해 포기·반복 오류를 줄이는 데 참고",
+    "importance": 4,
+    "perf": "τ^2-bench·MANTRA에서 최강 기준선 대비 과제 완료 정확도 최대 18.4%p 향상, GPT 계열과 오픈웨이트 모델로 평가 (자체 발표)",
+    "what": "툴 호출 순서·데이터 값 관계 정책을 선언형 논리 WO-TDL로 쓰고, 위반 행동 차단 시 대안 인자·선행 행동 등 교정 피드백을 주는 SteerGen"
+   },
+   "topic": "tools"
   }
  ],
  "version": 1
