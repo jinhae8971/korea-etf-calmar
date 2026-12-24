@@ -1,17 +1,23 @@
 {
  "fail_streak": 0,
  "heartbeat": "2026-12",
- "outbox": null,
- "outbox_log": [],
+ "outbox": {
+  "created": 1798151934,
+  "id": "a32327cc43a3",
+  "kind": "alert",
+  "level": "IMMINENT",
+  "text": "🔴 <b>퍼프덱스 레이더 · Variational 임박</b>\n12/25(금) 07:38 감지 · 공식 문서\n알려진 상태: <b>$VAR TGE 2026년 4분기 예정</b>(날짜 미정) · 제네시스 에어드랍 32%(TGE 때 전량 언락) · 포인트는 TGE 전까지 매주 금 15만 pt · 거래 API 미출시(읽기 전용만) — 공개 감시 중\n\n<b>무슨 일</b>\n· 공식 문서 '$VAR 토큰'에 전환·TGE 관련 문구 추가\n  <i>“VAR will be distributed on Arc on January 20th, 2027.”</i>\n  잡힌 단어: distributed · Airdrop · TGE · Distribution · unlocked\n· 공식 문서 '포인트'에 전환·TGE 관련 문구 추가\n  <i>“The final distribution of Variational points will occur on January 15th, 2027 at 0:00 UTC.”</i>\n  잡힌 단어: final distribution · distribution · allocations\n\n<b>의미</b>\n공식 문서·발표에 TGE·청구 일정(날짜)이 함께 나왔어요. 일정이 잡혔다는 뜻이에요.\n전환·TGE 일정이 공식 문서에 들어가기 시작했다는 뜻일 수 있어요.\n\n<b>해제 조건</b>\n일정·비율이 아닌 일반 설명·약관 정정으로 확인되면 해제\n\n<a href=\"https://docs.variational.io/token/usdvar\">원문</a> · <a href=\"https://jinhae8971.github.io/korea-etf-calmar/perp-dex-radar/\">대시보드</a>"
+ },
+ "outbox_log": [
+  {
+   "created": 1798151934,
+   "id": "a32327cc43a3",
+   "kind": "alert",
+   "level": "IMMINENT",
+   "text": "🔴 <b>퍼프덱스 레이더 · Variational 임박</b>\n12/25(금) 07:38 감지 · 공식 문서\n알려진 상태: <b>$VAR TGE 2026년 4분기 예정</b>(날짜 미정) · 제네시스 에어드랍 32%(TGE 때 전량 언락) · 포인트는 TGE 전까지 매주 금 15만 pt · 거래 API 미출시(읽기 전용만) — 공개 감시 중\n\n<b>무슨 일</b>\n· 공식 문서 '$VAR 토큰'에 전환·TGE 관련 문구 추가\n  <i>“VAR will be distributed on Arc on January 20th, 2027.”</i>\n  잡힌 단어: distributed · Airdrop · TGE · Distribution · unlocked\n· 공식 문서 '포인트'에 전환·TGE 관련 문구 추가\n  <i>“The final distribution of Variational points will occur on January 15th, 2027 at 0:00 UTC.”</i>\n  잡힌 단어: final distribution · distribution · allocations\n\n<b>의미</b>\n공식 문서·발표에 TGE·청구 일정(날짜)이 함께 나왔어요. 일정이 잡혔다는 뜻이에요.\n전환·TGE 일정이 공식 문서에 들어가기 시작했다는 뜻일 수 있어요.\n\n<b>해제 조건</b>\n일정·비율이 아닌 일반 설명·약관 정정으로 확인되면 해제\n\n<a href=\"https://docs.variational.io/token/usdvar\">원문</a> · <a href=\"https://jinhae8971.github.io/korea-etf-calmar/perp-dex-radar/\">대시보드</a>"
+  }
+ ],
  "runs": [
-  [
-   1797977332,
-   "d"
-  ],
-  [
-   1797979112,
-   "d"
-  ],
   [
    1797980941,
    "d"
@@ -258,6 +264,10 @@
   ],
   [
    1798150126,
+   "d"
+  ],
+  [
+   1798151934,
    "d"
   ]
  ],
@@ -904,38 +914,38 @@
    },
    "status": {
     "api": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "항목 19개",
      "ok": true
     },
     "blog": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "33건",
      "ok": true
     },
     "docs": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "31건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "열린 시장 0개",
      "ok": true
     },
     "telegram": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "20건",
      "ok": true
     },
     "x:arcus_xyz": {
-     "at": 1798150126,
-     "err": "X 수집 실패: https://xcancel.com/arcus_xyz/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/arcus_xyz/statuses → HTTP 500",
+     "at": 1798151934,
+     "err": "X 수집 실패: https://xcancel.com/arcus_xyz/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/arcus_xyz/statuses → HTTP 404",
      "ok": false
     }
    }
@@ -2904,10 +2914,6 @@
    "odds": {
     "extended-listed-on-binance-within-30-days-of-tge": [
      [
-      1796940529,
-      3.0
-     ],
-     [
       1796963911,
       3.0
      ],
@@ -3217,10 +3223,6 @@
      ]
     ],
     "extended-listed-on-bybit-within-30-days-of-tge": [
-     [
-      1796940529,
-      14.0
-     ],
      [
       1796944111,
       13.0
@@ -3756,10 +3758,6 @@
     ],
     "extended-listed-on-coinbase-within-30-days-of-tge": [
      [
-      1796940529,
-      12.0
-     ],
-     [
       1796963911,
       12.0
      ],
@@ -4065,10 +4063,6 @@
      ]
     ],
     "extended-listed-on-okx-within-30-days-of-tge": [
-     [
-      1796940529,
-      9.0
-     ],
      [
       1796963911,
       9.0
@@ -4592,10 +4586,6 @@
     ],
     "extended-listed-on-revolut-within-30-days-of-tge": [
      [
-      1796940529,
-      9.8
-     ],
-     [
       1796963911,
       9.8
      ],
@@ -4905,10 +4895,6 @@
      ]
     ],
     "extended-listed-on-upbit-within-30-days-of-tge": [
-     [
-      1796940529,
-      5.3
-     ],
      [
       1796963911,
       5.3
@@ -5509,27 +5495,27 @@
    },
    "status": {
     "docs": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "52건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "열린 시장 6개",
      "ok": true
     },
     "telegram": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "20건",
      "ok": true
     },
     "x:extendedapp": {
-     "at": 1798150126,
+     "at": 1798151934,
      "err": "X 수집 실패: https://xcancel.com/extendedapp/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/extendedapp/statuses → HTTP 404",
      "ok": false
     }
@@ -5728,22 +5714,22 @@
    },
    "status": {
     "docs": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798150126,
-     "note": "6건",
+     "at": 1798151934,
+     "note": "7건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:hellotradeapp": {
-     "at": 1798150126,
+     "at": 1798151934,
      "err": "X 수집 실패: https://xcancel.com/hellotradeapp/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/hellotradeapp/statuses → HTTP 404",
      "ok": false
     }
@@ -6222,8 +6208,8 @@
    "api_flat": null,
    "calm_since": null,
    "cursors": {
-    "eth": 26703114,
-    "rh": 145952092
+    "eth": 26703264,
+    "rh": 145967766
    },
    "doc_moves": {
     "https://docs.lighter.xyz/points-program.md": {
@@ -9862,11 +9848,6 @@
     }
    ],
    "lb_hist": [
-    [
-     1795945103,
-     357231.853,
-     93454.04
-    ],
     [
      1795946908,
      357243.032,
@@ -13861,6 +13842,11 @@
      1798150126,
      415624.746,
      119785.78
+    ],
+    [
+     1798151934,
+     415636.396,
+     119791.62
     ]
    ],
    "level": "ALERT",
@@ -14217,14 +14203,6 @@
    "odds_titles": {},
    "pm_seen": [],
    "rh_supply_hist": [
-    [
-     1796940529,
-     546359.87
-    ],
-    [
-     1796942312,
-     546359.87
-    ],
     [
      1796944111,
      546359.87
@@ -15996,6 +15974,10 @@
     [
      1798150126,
      535159.87
+    ],
+    [
+     1798151934,
+     535159.87
     ]
    ],
    "seeded": true,
@@ -16195,58 +16177,58 @@
    },
    "status": {
     "ann": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "22건",
      "ok": true
     },
     "board": {
-     "at": 1798150126,
-     "note": "상위 10명 합계 415,625",
+     "at": 1798151934,
+     "note": "상위 10명 합계 415,636",
      "ok": true
     },
     "docs": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "4/4 페이지",
      "ok": true
     },
     "eth_transfers": {
-     "at": 1798150126,
-     "note": "770블록 · 대량 0건",
+     "at": 1798151934,
+     "note": "150블록 · 대량 0건",
      "ok": true
     },
     "frontend": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "모듈 189 · API 166",
      "ok": true
     },
     "news": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "135건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "열린 시장 0개",
      "ok": true
     },
     "rh_supply": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "535,160 LIT",
      "ok": true
     },
     "rh_transfers": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "대량 0건",
      "ok": true
     },
     "x:Lighter_xyz": {
-     "at": 1798150126,
-     "note": "13건",
-     "ok": true
+     "at": 1798151934,
+     "err": "X 수집 실패: https://xcancel.com/Lighter_xyz/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/Lighter_xyz/statuses → HTTP 404",
+     "ok": false
     },
     "x:vnovakovski": {
-     "at": 1798150126,
-     "err": "X 수집 실패: https://xcancel.com/vnovakovski/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/vnovakovski/statuses → HTTP 500",
+     "at": 1798151934,
+     "err": "X 수집 실패: https://xcancel.com/vnovakovski/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/vnovakovski/statuses → HTTP 404",
      "ok": false
     }
    }
@@ -16735,14 +16717,6 @@
    "odds": {
     "pacifica-fdv-above-100m-one-day-after-launch": [
      [
-      1796940529,
-      2.2
-     ],
-     [
-      1796942312,
-      2.1
-     ],
-     [
       1796945904,
       2.2
      ],
@@ -17053,10 +17027,6 @@
     ],
     "pacifica-fdv-above-1b-one-day-after-launch-995-562": [
      [
-      1796940529,
-      1.1
-     ],
-     [
       1796963911,
       1.1
      ],
@@ -17330,10 +17300,6 @@
      ]
     ],
     "pacifica-fdv-above-200m-one-day-after-launch": [
-     [
-      1796940529,
-      1.6
-     ],
      [
       1796944111,
       1.7
@@ -17632,10 +17598,6 @@
      ]
     ],
     "pacifica-fdv-above-2b-one-day-after-launch-382-482": [
-     [
-      1796940529,
-      2.0
-     ],
      [
       1796945904,
       2.1
@@ -17963,10 +17925,6 @@
     ],
     "pacifica-fdv-above-300m-one-day-after-launch-488": [
      [
-      1796940529,
-      2.0
-     ],
-     [
       1796963911,
       2.0
      ],
@@ -18292,14 +18250,6 @@
      ]
     ],
     "pacifica-fdv-above-3b-one-day-after-launch-755-395": [
-     [
-      1796940529,
-      1.1
-     ],
-     [
-      1796942312,
-      1.2
-     ],
      [
       1796944111,
       1.1
@@ -18835,10 +18785,6 @@
     ],
     "pacifica-fdv-above-500m-one-day-after-launch-171-173": [
      [
-      1796940529,
-      1.4
-     ],
-     [
       1796963911,
       1.4
      ],
@@ -19084,10 +19030,6 @@
      ]
     ],
     "pacifica-fdv-above-50m-one-day-after-launch": [
-     [
-      1796940529,
-      1.5
-     ],
      [
       1796945904,
       1.6
@@ -19679,13 +19621,13 @@
      [
       1798150126,
       1.6
+     ],
+     [
+      1798151934,
+      1.5
      ]
     ],
     "pacifica-fdv-above-800m-one-day-after-launch-685-634": [
-     [
-      1796940529,
-      1.7
-     ],
      [
       1796963911,
       1.7
@@ -19988,10 +19930,6 @@
      ]
     ],
     "will-pacifica-launch-a-token-by-december-31-2026": [
-     [
-      1796940529,
-      3.6
-     ],
      [
       1796945904,
       3.5
@@ -20462,10 +20400,6 @@
      ]
     ],
     "will-pacifica-launch-a-token-by-december-31-2027": [
-     [
-      1796940529,
-      69.5
-     ],
      [
       1796945904,
       70.5
@@ -21068,10 +21002,6 @@
      ]
     ],
     "will-pacifica-launch-a-token-by-june-30-2027": [
-     [
-      1796940529,
-      45.5
-     ],
      [
       1796958505,
       45.0
@@ -22746,27 +22676,27 @@
    },
    "status": {
     "ann": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "4건",
      "ok": true
     },
     "docs": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "19건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "열린 시장 13개",
      "ok": true
     },
     "x:pacifica_fi": {
-     "at": 1798150126,
+     "at": 1798151934,
      "err": "X 수집 실패: https://xcancel.com/pacifica_fi/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/pacifica_fi/statuses → HTTP 404",
      "ok": false
     }
@@ -23757,10 +23687,6 @@
    "odds": {
     "qfex-fdv-above-100m-one-day-after-launch": [
      [
-      1796940529,
-      55.0
-     ],
-     [
       1796944111,
       55.5
      ],
@@ -24323,14 +24249,6 @@
     ],
     "qfex-fdv-above-200m-one-day-after-launch": [
      [
-      1796940529,
-      43.5
-     ],
-     [
-      1796942312,
-      44.0
-     ],
-     [
       1796953114,
       43.0
      ],
@@ -24861,10 +24779,6 @@
     ],
     "qfex-fdv-above-300m-one-day-after-launch": [
      [
-      1796940529,
-      43.0
-     ],
-     [
       1796953114,
       44.0
      ],
@@ -25310,14 +25224,6 @@
      ]
     ],
     "qfex-fdv-above-500m-one-day-after-launch": [
-     [
-      1796940529,
-      28.0
-     ],
-     [
-      1796942312,
-      27.5
-     ],
      [
       1796944111,
       28.0
@@ -26423,10 +26329,6 @@
     ],
     "qfex-fdv-above-80m-one-day-after-launch": [
      [
-      1796940529,
-      63.5
-     ],
-     [
       1796944111,
       64.0
      ],
@@ -27185,13 +27087,13 @@
      [
       1798150126,
       65.0
+     ],
+     [
+      1798151934,
+      66.5
      ]
     ],
     "will-qfex-launch-a-token-by-december-31-2026": [
-     [
-      1796940529,
-      0.7
-     ],
      [
       1796963911,
       0.7
@@ -29047,14 +28949,6 @@
     ],
     "will-qfex-launch-a-token-by-march-31-2027": [
      [
-      1796940529,
-      5.6
-     ],
-     [
-      1796942312,
-      5.5
-     ],
-     [
       1796945904,
       5.6
      ],
@@ -29332,10 +29226,6 @@
      ]
     ],
     "will-qfex-launch-a-token-by-september-30-2027": [
-     [
-      1796945904,
-      32.5
-     ],
      [
       1796947709,
       31.0
@@ -30131,6 +30021,10 @@
      [
       1798150126,
       28.5
+     ],
+     [
+      1798151934,
+      28.0
      ]
     ]
    },
@@ -30330,29 +30224,29 @@
    },
    "status": {
     "docs": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "3/3 페이지",
      "ok": true
     },
     "feed": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "18건",
      "ok": true
     },
     "news": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "19건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "열린 시장 11개",
      "ok": true
     },
     "x:QFEX": {
-     "at": 1798150126,
-     "note": "20건",
-     "ok": true
+     "at": 1798151934,
+     "err": "X 수집 실패: https://xcancel.com/QFEX/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/QFEX/statuses → HTTP 404",
+     "ok": false
     }
    }
   },
@@ -30875,10 +30769,6 @@
    "odds": {
     "will-risex-launch-a-token-by-december-31-2026-20260708174012704": [
      [
-      1796940529,
-      1.9
-     ],
-     [
       1796963911,
       1.9
      ],
@@ -31097,10 +30987,6 @@
     ],
     "will-risex-launch-a-token-by-december-31-2027-20260708174012706": [
      [
-      1796940529,
-      59.5
-     ],
-     [
       1796963911,
       59.5
      ],
@@ -31318,14 +31204,6 @@
      ]
     ],
     "will-risex-launch-a-token-by-june-30-2027-20260708174012705": [
-     [
-      1796940529,
-      41.5
-     ],
-     [
-      1796942312,
-      43.5
-     ],
      [
       1796945904,
       42.5
@@ -32105,6 +31983,10 @@
      [
       1798150126,
       40.5
+     ],
+     [
+      1798151934,
+      19.5
      ]
     ]
    },
@@ -32337,22 +32219,22 @@
    },
    "status": {
     "docs": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "11건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "열린 시장 3개",
      "ok": true
     },
     "x:risextrade": {
-     "at": 1798150126,
+     "at": 1798151934,
      "err": "X 수집 실패: https://xcancel.com/risextrade/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/risextrade/statuses → HTTP 404",
      "ok": false
     }
@@ -33855,17 +33737,17 @@
    },
    "status": {
     "docs": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "4건",
      "ok": true
     },
     "x:TitanExchange_": {
-     "at": 1798150126,
+     "at": 1798151934,
      "err": "X 수집 실패: https://xcancel.com/TitanExchange_/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/TitanExchange_/statuses → HTTP 404",
      "ok": false
     }
@@ -33878,7 +33760,7 @@
    "api_watch": {
     "pages": {
      "https://docs.txflow.com/api/exchange.md": {
-      "at": 1798150126,
+      "at": 1798151934,
       "state": "closed"
      }
     },
@@ -34297,29 +34179,29 @@
    },
    "status": {
     "api_watch": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "13건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:TxFlow_L1": {
-     "at": 1798150126,
-     "note": "6건",
-     "ok": true
+     "at": 1798151934,
+     "err": "X 수집 실패: https://xcancel.com/TxFlow_L1/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/TxFlow_L1/statuses → HTTP 500",
+     "ok": false
     }
    }
   },
@@ -34330,11 +34212,11 @@
    "api_watch": {
     "pages": {
      "https://docs.variational.io/technical-documentation/api.md": {
-      "at": 1798150126,
+      "at": 1798151934,
       "state": "closed"
      },
      "https://help.variational.io/en/articles/14766804-variational-api-access": {
-      "at": 1798150126,
+      "at": 1798151934,
       "state": "closed"
      }
     },
@@ -34359,15 +34241,15 @@
      "url": "https://docs.variational.io/llms.txt"
     },
     "https://docs.variational.io/omni/rewards/points.md": {
-     "changed": 1794910103,
-     "hash": "422271285c67b62e",
-     "text": "# Points\n\nThe Variational Omni points program is designed to reward users of the Protocol. The program was officially launched on December 17, 2025. Point totals can be tracked by visiting the [Omni points page](https://omni.variational.io/points).\n\nUpon the launch of the program, 3,000,000 points were retroactively distributed to existing traders based on a variety of activity metrics through December 11. Users also received an additional 1 point for every 10 points their referrals earned.\n\nGoing forward, points will be distributed every Friday at 0:00 UTC for the previous week’s platform activity through 0:00 UTC on Thursday. Weekly point distributions will conclude no later than the end of Q4 2026 (see [X article](https://x.com/variational_io/status/2102929439063765192) for details).\n\nUsers will receive 1 point for every 10 points their referrals earn. Accounts that traded before the launch of the points program will receive a 10% boost to points earned. Users can also receive a boost by maintaining a [reward tier](https://docs.variational.io/omni/rewards) on Omni.\n\n| Tier         | Points Boost |\n| ------------ | ------------ |\n| **Iron**     | +0%          |\n| **Bronze**   | +0.5%        |\n| **Silver**   | +1%          |\n| **Gold**     | +2%          |\n| **Platinum** | +3%          |\n| **Diamond**  | +4%          |\n| **Infinity** | +5%          |\n\nVariational reserves all rights to modify the points program or point totals at its sole discretion (e.g. for inorganic behavior or any violation of the [Terms of Use](https://docs.variational.io/legal/terms-of-use.md)).",
+     "changed": 1798151934,
+     "hash": "c988dfbcb0563ee9",
+     "text": "# Points\n\n{% hint style=\"info\" %}\nThe final distribution of Variational points will occur on January 15th, 2027 at 0:00 UTC.\n\nAfter the final distribution, points may be slashed from accounts for self-referring, sybil activity, other inorganic behavior, or other violations of the Omni platform terms. VAR allocations associated with slashed points will be returned to the Ecosystem.\n{% endhint %}\n\nThe Variational Omni points program is designed to reward users of the Protocol. The program was officially launched on December 17, 2025. Point totals can be tracked by visiting the [Omni points page](https://omni.variational.io/points).\n\nUpon the launch of the program, 3,000,000 points were retroactively distributed to existing traders based on a variety of activity metrics through December 11. Users also received an additional 1 point for every 10 points their referrals earned.\n\nGoing forward, points will be distributed every Friday at 0:00 UTC for the previous week’s platform activity through 0:00 UTC on Thursday.\n\nUsers will receive 1 point for every 10 points their referrals earn. Accounts that traded before the launch of the points program will receive a 10% boost to points earned. Users can also receive a boost by maintaining a [reward tier](https://docs.variational.io/omni/rewards) on Omni.\n\n| Tier         | Points Boost |\n| ------------ | ------------ |\n| **Iron**     | +0%          |\n| **Bronze**   | +0.5%        |\n| **Silver**   | +1%          |\n| **Gold**     | +2%          |\n| **Platinum** | +3%          |\n| **Diamond**  | +4%          |\n| **Infinity** | +5%          |\n\nVariational reserves all rights to modify the points program or point totals at its sole discretion (e.g. for inorganic behavior or any violation of the [Terms of Use](https://docs.variational.io/legal/terms-of-use.md)).",
      "url": "https://docs.variational.io/omni/rewards/points.md"
     },
     "https://docs.variational.io/token/usdvar.md": {
-     "changed": 1796076507,
-     "hash": "b1ae39c5701ca727",
-     "text": "# $VAR\n\n{% hint style=\"info\" %}\nThe information on this page about the VAR token is provided by and published on behalf of the Variational Foundation or Variational Token Holding Limited, as applicable. The applicable entity is responsible for that information, and MCMC Research Corporation, S.A. is not responsible for the VAR token information on this page.\n{% endhint %}\n\n**The Variational token ($VAR) will be launched in Q4 2026.**\n\nAt TGE, $VAR tokens will be split across the following buckets:\n\n* Genesis Distribution \\[32%]: Tokens airdropped proportionally to points holdings. 100% of these tokens will be unlocked at TGE.\n* Ecosystem Reserve \\[18%]: Tokens reserved by the Variational Foundation for ecosystem growth, allocated at the Foundation's discretion.\n* Team and Investors \\[50%]: Tokens reserved for investors and for the current and future team members building Variational. Tokens are locked for 12 months after TGE, unlocking over a minimum of three years. Team members are also subject to individual vesting. The specific breakdown of supply between team and investors will be shared prior to TGE.\n\nWe intend to use 100% of revenue directed to the treasury to buy and burn the $VAR token.",
+     "changed": 1798151934,
+     "hash": "fe44bcaa302d1cb9",
+     "text": "# $VAR\n\n{% hint style=\"info\" %}\nThe information on this page about the VAR token is provided by and published on behalf of the Variational Foundation or Variational Token Holding Limited, as applicable. The applicable entity is responsible for that information, and MCMC Research Corporation, S.A. is not responsible for the VAR token information on this page.\n{% endhint %}\n\n**VAR will be distributed on Arc on January 20th, 2027.**\n\n**VAR will be the ecosystem token for all applications built on the Variational Protocol.**\n\nVAR will have a total supply of 1,000,000,000 tokens split into the following buckets:\n\n* Genesis Distribution \\[32%]: Tokens airdropped proportionally to points holdings. Users with one or more points will be eligible to receive a portion of the Genesis Distribution. Points holders are required to complete the registration process and sign the VAR Airdrop Program Terms and Conditions (the “Airdrop Terms”) to receive tokens. 100% of these tokens will be unlocked at TGE, and any undistributed tokens (due to users failing to register and sign the Airdrop Terms by the deadline or otherwise violating the Airdrop Terms) will be burned.\n* Ecosystem \\[18%]: Tokens reserved by the Variational Foundation or allocated to partners for ecosystem growth and other developmental initiatives. Other than tokens loaned for initial token liquidity, any grant made in the first year will not unlock until at least 12 months after TGE.\n* Team \\[20%]: Tokens reserved for current and future team members building Variational. Locked for 12 months after TGE. Unlocks begin at month 13 and complete at month 36, with tokens unlocking in equal tranches (1/24th) each month.\n* Investors \\[30%]: Tokens reserved for investors who backed Variational. Locked for 12 months after TGE. Unlocks begin at month 13 and complete at month 36, with two-thirds unlocking daily over year 2, and one-third daily over year 3.\n\nThe initial circulating float of the VAR token is expected to consist of the Genesis Distribution tokens delivered to eligible users at TGE, together with a small portion of Ecosystem tokens used for initial token liquidity.\n\nRead more on X.<br>",
      "url": "https://docs.variational.io/token/usdvar.md"
     }
    },
@@ -35018,14 +34900,90 @@
      "title": "Polymarket: Will Variational launch a token by December 31, 2026? 27% → 58%",
      "ts": 1798150126,
      "venue": "variational"
+    },
+    {
+     "detail": "VAR will be distributed on Arc on January 20th, 2027.",
+     "family": "S2",
+     "grade": "IMMINENT",
+     "id": "43b182d64a59",
+     "ref": {
+      "added": [
+       "**VAR will be distributed on Arc on January 20th, 2027.**",
+       "* Genesis Distribution \\[32%]: Tokens airdropped proportionally to points holdings. Users with one or more points will be eligible to receive a portion of the Genesis Distribution. Points holders are required to complete the registration process and sign the VAR Airdrop Program Terms and Conditions (the “Airdrop Terms”) to receive tokens. 100% of these tokens will be unlocked at TGE, and any undistributed tokens (due to users failing to register and sign the Airdrop Terms by the deadline or otherwise violating the Airdrop Terms) will be burned.",
+       "* Ecosystem \\[18%]: Tokens reserved by the Variational Foundation or allocated to partners for ecosystem growth and other developmental initiatives. Other than tokens loaned for initial token liquidity, any grant made in the first year will not unlock until at least 12 months after TGE."
+      ],
+      "name": "$VAR 토큰",
+      "url": "https://docs.variational.io/token/usdvar.md",
+      "words": [
+       "distributed",
+       "Airdrop",
+       "TGE",
+       "Distribution",
+       "unlocked",
+       "allocated"
+      ]
+     },
+     "refute": "일정·비율이 아닌 일반 설명·약관 정정으로 확인되면 해제",
+     "refuted": false,
+     "signal": "doc_keyword",
+     "title": "공식 문서 '$VAR 토큰'에 전환·TGE 관련 문구 추가",
+     "ts": 1798151934,
+     "venue": "variational"
+    },
+    {
+     "detail": "The final distribution of Variational points will occur on January 15th, 2027 at 0:00 UTC.",
+     "family": "S2",
+     "grade": "ALERT",
+     "id": "119099151231",
+     "ref": {
+      "added": [
+       "The final distribution of Variational points will occur on January 15th, 2027 at 0:00 UTC.",
+       "After the final distribution, points may be slashed from accounts for self-referring, sybil activity, other inorganic behavior, or other violations of the Omni platform terms. VAR allocations associated with slashed points will be returned to the Ecosystem."
+      ],
+      "name": "포인트",
+      "url": "https://docs.variational.io/omni/rewards/points.md",
+      "words": [
+       "final distribution",
+       "distribution",
+       "allocations"
+      ]
+     },
+     "refute": "일정·비율이 아닌 일반 설명·약관 정정으로 확인되면 해제",
+     "refuted": false,
+     "signal": "doc_keyword",
+     "title": "공식 문서 '포인트'에 전환·TGE 관련 문구 추가",
+     "ts": 1798151934,
+     "venue": "variational"
+    },
+    {
+     "detail": "https://t.me/variational_io/493",
+     "family": "S2",
+     "grade": "WATCH",
+     "id": "fb7e7adba36e",
+     "ref": {
+      "label": "공식 텔레그램",
+      "text": "New announcement from 0xmgb in Discord: VAR will be distributed on Arc on January 20th, 2027. VAR will be the ecosystem token for all applications built on the Variational Protocol. Read more on X @ everyone.",
+      "url": "https://t.me/variational_io/493",
+      "words": [
+       "distributed"
+      ]
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "telegram_post",
+     "title": "Variational 공식 텔레그램: New announcement from 0xmgb in Discord: VAR will be distributed on Arc on January 20th, 2027. VAR will be the ecosystem ",
+     "ts": 1798151393,
+     "venue": "variational"
     }
    ],
    "frontend": null,
-   "groups": [],
+   "groups": [
+    "docs"
+   ],
    "js": null,
    "large_hist": [],
    "lb_hist": [],
-   "level": "WATCH",
+   "level": "IMMINENT",
    "news_seen": [
     "081af4e46f5f",
     "0867f6a0188f",
@@ -35100,19 +35058,14 @@
     "f0974d8215ce",
     "fbc51c315056"
    ],
-   "notified": "WATCH",
-   "notified_at": 1796162912,
-   "notified_ids": [],
+   "notified": "IMMINENT",
+   "notified_at": 1798151934,
+   "notified_ids": [
+    "43b182d64a59",
+    "119099151231"
+   ],
    "odds": {
     "variational-fdv-above-100m-one-day-after-launch-519": [
-     [
-      1796940529,
-      98.7
-     ],
-     [
-      1796942312,
-      98.5
-     ],
      [
       1796944111,
       98.8
@@ -35584,13 +35537,13 @@
      [
       1798140863,
       99.4
+     ],
+     [
+      1798151934,
+      89.3
      ]
     ],
     "variational-fdv-above-1b-one-day-after-launch-636-229-681": [
-     [
-      1796940529,
-      37.5
-     ],
      [
       1796960323,
       36.5
@@ -35898,13 +35851,13 @@
      [
       1798150126,
       43.5
+     ],
+     [
+      1798151934,
+      38.5
      ]
     ],
     "variational-fdv-above-1pt5b-one-day-after-launch": [
-     [
-      1796940529,
-      15.5
-     ],
      [
       1796949511,
       16.0
@@ -36276,13 +36229,13 @@
      [
       1798150126,
       14.5
+     ],
+     [
+      1798151934,
+      15.0
      ]
     ],
     "variational-fdv-above-200m-one-day-after-launch-918": [
-     [
-      1796940529,
-      96.5
-     ],
      [
       1796963911,
       96.5
@@ -36806,13 +36759,13 @@
      [
       1798150126,
       98.4
+     ],
+     [
+      1798151934,
+      87.5
      ]
     ],
     "variational-fdv-above-2b-one-day-after-launch-713-376-681": [
-     [
-      1796940529,
-      9.0
-     ],
      [
       1796963911,
       9.0
@@ -37408,10 +37361,6 @@
     ],
     "variational-fdv-above-300m-one-day-after-launch-777-637": [
      [
-      1796940529,
-      95.8
-     ],
-     [
       1796963911,
       95.8
      ],
@@ -37950,17 +37899,13 @@
      [
       1798140863,
       97.7
+     ],
+     [
+      1798151934,
+      86.7
      ]
     ],
     "variational-fdv-above-3b-one-day-after-launch-846-887-175": [
-     [
-      1796940529,
-      3.1
-     ],
-     [
-      1796942312,
-      3.2
-     ],
      [
       1796951314,
       3.1
@@ -38252,13 +38197,13 @@
      [
       1798131063,
       4.0
+     ],
+     [
+      1798151934,
+      3.9
      ]
     ],
     "variational-fdv-above-4b-one-day-after-launch-174-657-695": [
-     [
-      1796940529,
-      3.2
-     ],
      [
       1796947709,
       3.1
@@ -38481,10 +38426,6 @@
      ]
     ],
     "variational-fdv-above-500m-one-day-after-launch-547-272": [
-     [
-      1796940529,
-      86.5
-     ],
      [
       1796963911,
       86.5
@@ -38744,13 +38685,13 @@
      [
       1798131063,
       88.5
+     ],
+     [
+      1798151934,
+      86.0
      ]
     ],
     "variational-fdv-above-5b-one-day-after-launch-995-724-585": [
-     [
-      1796940529,
-      0.9
-     ],
      [
       1796963911,
       0.9
@@ -38941,10 +38882,6 @@
      ]
     ],
     "variational-fdv-above-800m-one-day-after-launch-842-835-884": [
-     [
-      1796940529,
-      62.0
-     ],
      [
       1796963911,
       62.0
@@ -39292,13 +39229,13 @@
      [
       1798131063,
       64.0
+     ],
+     [
+      1798151934,
+      60.5
      ]
     ],
     "will-variational-launch-a-token-by-december-31-2026-577-621": [
-     [
-      1797511114,
-      44.6
-     ],
      [
       1797522384,
       44.0
@@ -40094,6 +40031,10 @@
      [
       1798150126,
       57.7
+     ],
+     [
+      1798151934,
+      1.4
      ]
     ]
    },
@@ -40209,7 +40150,8 @@
      "5f9b83db5356",
      "360950675306",
      "3f32e419ae5f",
-     "d3b22dd0f3eb"
+     "d3b22dd0f3eb",
+     "961c78cef968"
     ],
     "x:variational_io": [
      "21f25f747f75",
@@ -40429,34 +40371,34 @@
    },
    "status": {
     "api_watch": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "34건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "열린 시장 12개",
      "ok": true
     },
     "telegram": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "20건",
      "ok": true
     },
     "x:variational_io": {
-     "at": 1798150126,
-     "note": "10건",
-     "ok": true
+     "at": 1798151934,
+     "err": "X 수집 실패: https://xcancel.com/variational_io/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/variational_io/statuses → HTTP 404",
+     "ok": false
     }
    }
   }

@@ -1,7 +1,84 @@
 {
- "generated_at": 1798150126,
+ "generated_at": 1798151934,
  "name": "퍼프덱스 레이더",
  "recent_all": [
+  {
+   "detail": "VAR will be distributed on Arc on January 20th, 2027.",
+   "family": "S2",
+   "grade": "IMMINENT",
+   "id": "43b182d64a59",
+   "ref": {
+    "added": [
+     "**VAR will be distributed on Arc on January 20th, 2027.**",
+     "* Genesis Distribution \\[32%]: Tokens airdropped proportionally to points holdings. Users with one or more points will be eligible to receive a portion of the Genesis Distribution. Points holders are required to complete the registration process and sign the VAR Airdrop Program Terms and Conditions (the “Airdrop Terms”) to receive tokens. 100% of these tokens will be unlocked at TGE, and any undistributed tokens (due to users failing to register and sign the Airdrop Terms by the deadline or otherwise violating the Airdrop Terms) will be burned.",
+     "* Ecosystem \\[18%]: Tokens reserved by the Variational Foundation or allocated to partners for ecosystem growth and other developmental initiatives. Other than tokens loaned for initial token liquidity, any grant made in the first year will not unlock until at least 12 months after TGE."
+    ],
+    "name": "$VAR 토큰",
+    "url": "https://docs.variational.io/token/usdvar.md",
+    "words": [
+     "distributed",
+     "Airdrop",
+     "TGE",
+     "Distribution",
+     "unlocked",
+     "allocated"
+    ]
+   },
+   "refute": "일정·비율이 아닌 일반 설명·약관 정정으로 확인되면 해제",
+   "refuted": false,
+   "signal": "doc_keyword",
+   "title": "공식 문서 '$VAR 토큰'에 전환·TGE 관련 문구 추가",
+   "ts": 1798151934,
+   "venue": "variational",
+   "venue_name": "Variational"
+  },
+  {
+   "detail": "The final distribution of Variational points will occur on January 15th, 2027 at 0:00 UTC.",
+   "family": "S2",
+   "grade": "ALERT",
+   "id": "119099151231",
+   "ref": {
+    "added": [
+     "The final distribution of Variational points will occur on January 15th, 2027 at 0:00 UTC.",
+     "After the final distribution, points may be slashed from accounts for self-referring, sybil activity, other inorganic behavior, or other violations of the Omni platform terms. VAR allocations associated with slashed points will be returned to the Ecosystem."
+    ],
+    "name": "포인트",
+    "url": "https://docs.variational.io/omni/rewards/points.md",
+    "words": [
+     "final distribution",
+     "distribution",
+     "allocations"
+    ]
+   },
+   "refute": "일정·비율이 아닌 일반 설명·약관 정정으로 확인되면 해제",
+   "refuted": false,
+   "signal": "doc_keyword",
+   "title": "공식 문서 '포인트'에 전환·TGE 관련 문구 추가",
+   "ts": 1798151934,
+   "venue": "variational",
+   "venue_name": "Variational"
+  },
+  {
+   "detail": "https://t.me/variational_io/493",
+   "family": "S2",
+   "grade": "WATCH",
+   "id": "fb7e7adba36e",
+   "ref": {
+    "label": "공식 텔레그램",
+    "text": "New announcement from 0xmgb in Discord: VAR will be distributed on Arc on January 20th, 2027. VAR will be the ecosystem token for all applications built on the Variational Protocol. Read more on X @ everyone.",
+    "url": "https://t.me/variational_io/493",
+    "words": [
+     "distributed"
+    ]
+   },
+   "refute": "",
+   "refuted": false,
+   "signal": "telegram_post",
+   "title": "Variational 공식 텔레그램: New announcement from 0xmgb in Discord: VAR will be distributed on Arc on January 20th, 2027. VAR will be the ecosystem ",
+   "ts": 1798151393,
+   "venue": "variational",
+   "venue_name": "Variational"
+  },
   {
    "detail": "will-variational-launch-a-token-by-december-31-2026-577-621",
    "family": "S4",
@@ -5070,73 +5147,9 @@
    "ts": 1796249329,
    "venue": "lighter-rh",
    "venue_name": "Lighter RH"
-  },
-  {
-   "detail": "",
-   "family": "S3",
-   "grade": "WATCH",
-   "id": "1ddc4034f5b7",
-   "ref": {
-    "name": "useResetPlaceOrder"
-   },
-   "refute": "",
-   "refuted": false,
-   "signal": "fe_chunk",
-   "title": "앱에 새 화면 모듈: useResetPlaceOrder",
-   "ts": 1796249329,
-   "venue": "lighter-rh",
-   "venue_name": "Lighter RH"
-  },
-  {
-   "detail": "Market and limit order speed bump",
-   "family": "S2",
-   "grade": "WATCH",
-   "id": "f991ce341348",
-   "ref": {
-    "added": [
-     "Market and limit order speed bump",
-     "Market orders now pass through the same 500 ms speed bump as non-ALO limit orders. The delay applies to new submissions and modifications. Among `MARKET`, `LIMIT` and `ALO` orders, only new and modified `ALO` (Add Liquidity Only / post-only) orders bypass it. Cancel and cancel-all requests continue to bypass the delay.",
-     "Non-ALO limit orders remain subject to the delay even if they would rest without immediately trading. For `IOC` and `FOK` market/limit orders, execution is evaluated at the matching engine after the delay. These rules apply equally to displayed and private orders.",
-     "See [Speed bump implementation](https://docs.qfex.com/qfex/architecture.md#speed-bump-implementation), [Order types](https://docs.qfex.com/qfex/order-types.md), [Add order](https://docs.qfex.com/websocket/channels/trade/add_order.md#speed-bump) and [Modify order](https://docs.qfex.com/websocket/channels/trade/modify_order.md#speed-bump).",
-     "**2nd December 2026**"
-    ],
-    "name": "변경 기록",
-    "removed": 0,
-    "url": "https://docs.qfex.com/websocket/changelog.md"
-   },
-   "refute": "",
-   "refuted": false,
-   "signal": "doc_change",
-   "title": "공식 문서 '변경 기록' 문구 변경",
-   "ts": 1796249329,
-   "venue": "qfex",
-   "venue_name": "QFEX"
-  },
-  {
-   "detail": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1OVU95Zm5uMjViX1ZBZjNiSzM4cTBFQS1IM19DMlhGODdlcVF4QlZNWGlyNFJHczJUNGx2NTlScHpGOThDcnF5V1NtLXFDUFpBVVZVY0hPejZ",
-   "family": "S4",
-   "grade": "WATCH",
-   "id": "3d78afcd896e",
-   "ref": {
-    "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1OVU95Zm5uMjViX1ZBZjNiSzM4cTBFQS1IM19DMlhGODdlcVF4QlZNWGlyNFJHczJUNGx2NTlScHpGOThDcnF5V1NtLXFDUFpBVVZVY0hPejZmYWNhZlRJY29zamFtVjJBU0k4SGtWZURqdWNQQlE?oc=5",
-    "words": [
-     "Airdrop"
-    ]
-   },
-   "refute": "",
-   "refuted": false,
-   "signal": "news",
-   "title": "뉴스: Variational Opens VAR Airdrop Sign-Up, Locking In 32% of Supply for Traders - BigGo Finance",
-   "ts": 1796249329,
-   "venue": "variational",
-   "venue_name": "Variational"
   }
  ],
  "runs": [
-  [
-   1798065525,
-   "d"
-  ],
   [
    1798067313,
    "d"
@@ -5260,6 +5273,10 @@
   [
    1798150126,
    "d"
+  ],
+  [
+   1798151934,
+   "d"
   ]
  ],
  "venues": [
@@ -5299,38 +5316,38 @@
    "site": "https://app.arcus.xyz/rewards",
    "sources": {
     "api": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "항목 19개",
      "ok": true
     },
     "blog": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "33건",
      "ok": true
     },
     "docs": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "31건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "열린 시장 0개",
      "ok": true
     },
     "telegram": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "20건",
      "ok": true
     },
     "x:arcus_xyz": {
-     "at": 1798150126,
-     "err": "X 수집 실패: https://xcancel.com/arcus_xyz/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/arcus_xyz/statuses → HTTP 500",
+     "at": 1798151934,
+     "err": "X 수집 실패: https://xcancel.com/arcus_xyz/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/arcus_xyz/statuses → HTTP 404",
      "ok": false
     }
    },
@@ -5680,22 +5697,6 @@
      "title": "이더리움 LIT 1.20M개 대량 이동",
      "ts": 1797551711,
      "venue": "lighter-rh"
-    },
-    {
-     "detail": "Guilds Competition: Create your own guild, invite your friends, and compete for $100K LIT.",
-     "family": "S2",
-     "grade": "WATCH",
-     "id": "7e7496771b78",
-     "ref": {
-      "name": "문서 전체 목록",
-      "url": "https://docs.lighter.xyz/llms.txt"
-     },
-     "refute": "",
-     "refuted": false,
-     "signal": "doc_change",
-     "title": "공식 문서 '문서 전체 목록' 문구 변경",
-     "ts": 1797547121,
-     "venue": "lighter-rh"
     }
    ],
    "groups": [
@@ -5703,11 +5704,6 @@
    ],
    "id": "lighter-rh",
    "lb_hist": [
-    [
-     1797050313,
-     393151.98,
-     111266.34
-    ],
     [
      1797052107,
      393155.843,
@@ -7702,6 +7698,11 @@
      1798150126,
      415624.746,
      119785.78
+    ],
+    [
+     1798151934,
+     415636.396,
+     119791.62
     ]
    ],
    "level": "ALERT",
@@ -7709,14 +7710,6 @@
    "name": "Lighter RH",
    "odds": "",
    "rh_supply_hist": [
-    [
-     1796940529,
-     546359.87
-    ],
-    [
-     1796942312,
-     546359.87
-    ],
     [
      1796944111,
      546359.87
@@ -9488,63 +9481,67 @@
     [
      1798150126,
      535159.87
+    ],
+    [
+     1798151934,
+     535159.87
     ]
    ],
    "site": "https://robinhoodchain.lighter.xyz",
    "sources": {
     "ann": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "22건",
      "ok": true
     },
     "board": {
-     "at": 1798150126,
-     "note": "상위 10명 합계 415,625",
+     "at": 1798151934,
+     "note": "상위 10명 합계 415,636",
      "ok": true
     },
     "docs": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "4/4 페이지",
      "ok": true
     },
     "eth_transfers": {
-     "at": 1798150126,
-     "note": "770블록 · 대량 0건",
+     "at": 1798151934,
+     "note": "150블록 · 대량 0건",
      "ok": true
     },
     "frontend": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "모듈 189 · API 166",
      "ok": true
     },
     "news": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "135건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "열린 시장 0개",
      "ok": true
     },
     "rh_supply": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "535,160 LIT",
      "ok": true
     },
     "rh_transfers": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "대량 0건",
      "ok": true
     },
     "x:Lighter_xyz": {
-     "at": 1798150126,
-     "note": "13건",
-     "ok": true
+     "at": 1798151934,
+     "err": "X 수집 실패: https://xcancel.com/Lighter_xyz/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/Lighter_xyz/statuses → HTTP 404",
+     "ok": false
     },
     "x:vnovakovski": {
-     "at": 1798150126,
-     "err": "X 수집 실패: https://xcancel.com/vnovakovski/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/vnovakovski/statuses → HTTP 500",
+     "at": 1798151934,
+     "err": "X 수집 실패: https://xcancel.com/vnovakovski/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/vnovakovski/statuses → HTTP 404",
      "ok": false
     }
    },
@@ -9636,29 +9633,29 @@
    "site": "https://www.qfex.com",
    "sources": {
     "docs": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "3/3 페이지",
      "ok": true
     },
     "feed": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "18건",
      "ok": true
     },
     "news": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "19건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "열린 시장 11개",
      "ok": true
     },
     "x:QFEX": {
-     "at": 1798150126,
-     "note": "20건",
-     "ok": true
+     "at": 1798151934,
+     "err": "X 수집 실패: https://xcancel.com/QFEX/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/QFEX/statuses → HTTP 404",
+     "ok": false
     }
    },
    "sources_all": 2,
@@ -10056,27 +10053,27 @@
    "site": "https://app.extended.exchange",
    "sources": {
     "docs": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "52건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "열린 시장 6개",
      "ok": true
     },
     "telegram": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "20건",
      "ok": true
     },
     "x:extendedapp": {
-     "at": 1798150126,
+     "at": 1798151934,
      "err": "X 수집 실패: https://xcancel.com/extendedapp/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/extendedapp/statuses → HTTP 404",
      "ok": false
     }
@@ -10089,6 +10086,80 @@
   {
    "api_watch": "closed",
    "events": [
+    {
+     "detail": "VAR will be distributed on Arc on January 20th, 2027.",
+     "family": "S2",
+     "grade": "IMMINENT",
+     "id": "43b182d64a59",
+     "ref": {
+      "added": [
+       "**VAR will be distributed on Arc on January 20th, 2027.**",
+       "* Genesis Distribution \\[32%]: Tokens airdropped proportionally to points holdings. Users with one or more points will be eligible to receive a portion of the Genesis Distribution. Points holders are required to complete the registration process and sign the VAR Airdrop Program Terms and Conditions (the “Airdrop Terms”) to receive tokens. 100% of these tokens will be unlocked at TGE, and any undistributed tokens (due to users failing to register and sign the Airdrop Terms by the deadline or otherwise violating the Airdrop Terms) will be burned.",
+       "* Ecosystem \\[18%]: Tokens reserved by the Variational Foundation or allocated to partners for ecosystem growth and other developmental initiatives. Other than tokens loaned for initial token liquidity, any grant made in the first year will not unlock until at least 12 months after TGE."
+      ],
+      "name": "$VAR 토큰",
+      "url": "https://docs.variational.io/token/usdvar.md",
+      "words": [
+       "distributed",
+       "Airdrop",
+       "TGE",
+       "Distribution",
+       "unlocked",
+       "allocated"
+      ]
+     },
+     "refute": "일정·비율이 아닌 일반 설명·약관 정정으로 확인되면 해제",
+     "refuted": false,
+     "signal": "doc_keyword",
+     "title": "공식 문서 '$VAR 토큰'에 전환·TGE 관련 문구 추가",
+     "ts": 1798151934,
+     "venue": "variational"
+    },
+    {
+     "detail": "The final distribution of Variational points will occur on January 15th, 2027 at 0:00 UTC.",
+     "family": "S2",
+     "grade": "ALERT",
+     "id": "119099151231",
+     "ref": {
+      "added": [
+       "The final distribution of Variational points will occur on January 15th, 2027 at 0:00 UTC.",
+       "After the final distribution, points may be slashed from accounts for self-referring, sybil activity, other inorganic behavior, or other violations of the Omni platform terms. VAR allocations associated with slashed points will be returned to the Ecosystem."
+      ],
+      "name": "포인트",
+      "url": "https://docs.variational.io/omni/rewards/points.md",
+      "words": [
+       "final distribution",
+       "distribution",
+       "allocations"
+      ]
+     },
+     "refute": "일정·비율이 아닌 일반 설명·약관 정정으로 확인되면 해제",
+     "refuted": false,
+     "signal": "doc_keyword",
+     "title": "공식 문서 '포인트'에 전환·TGE 관련 문구 추가",
+     "ts": 1798151934,
+     "venue": "variational"
+    },
+    {
+     "detail": "https://t.me/variational_io/493",
+     "family": "S2",
+     "grade": "WATCH",
+     "id": "fb7e7adba36e",
+     "ref": {
+      "label": "공식 텔레그램",
+      "text": "New announcement from 0xmgb in Discord: VAR will be distributed on Arc on January 20th, 2027. VAR will be the ecosystem token for all applications built on the Variational Protocol. Read more on X @ everyone.",
+      "url": "https://t.me/variational_io/493",
+      "words": [
+       "distributed"
+      ]
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "telegram_post",
+     "title": "Variational 공식 텔레그램: New announcement from 0xmgb in Discord: VAR will be distributed on Arc on January 20th, 2027. VAR will be the ecosystem ",
+     "ts": 1798151393,
+     "venue": "variational"
+    },
     {
      "detail": "will-variational-launch-a-token-by-december-31-2026-577-621",
      "family": "S4",
@@ -10171,45 +10242,47 @@
      "venue": "variational"
     }
    ],
-   "groups": [],
+   "groups": [
+    "docs"
+   ],
    "id": "variational",
    "lb_hist": null,
-   "level": "WATCH",
+   "level": "IMMINENT",
    "links": {},
    "name": "Variational",
-   "odds": "토큰 출시 확률 12/31까지 58%",
+   "odds": "토큰 출시 확률 12/31까지 1%",
    "rh_supply_hist": null,
    "site": "https://omni.variational.io",
    "sources": {
     "api_watch": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "34건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "열린 시장 12개",
      "ok": true
     },
     "telegram": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "20건",
      "ok": true
     },
     "x:variational_io": {
-     "at": 1798150126,
-     "note": "10건",
-     "ok": true
+     "at": 1798151934,
+     "err": "X 수집 실패: https://xcancel.com/variational_io/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/variational_io/statuses → HTTP 404",
+     "ok": false
     }
    },
    "sources_all": 2,
@@ -10240,27 +10313,27 @@
    "site": "https://app.pacifica.fi",
    "sources": {
     "ann": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "4건",
      "ok": true
     },
     "docs": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "19건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "열린 시장 13개",
      "ok": true
     },
     "x:pacifica_fi": {
-     "at": 1798150126,
+     "at": 1798151934,
      "err": "X 수집 실패: https://xcancel.com/pacifica_fi/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/pacifica_fi/statuses → HTTP 404",
      "ok": false
     }
@@ -10284,29 +10357,29 @@
    "site": "https://app.txflow.com",
    "sources": {
     "api_watch": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "13건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:TxFlow_L1": {
-     "at": 1798150126,
-     "note": "6건",
-     "ok": true
+     "at": 1798151934,
+     "err": "X 수집 실패: https://xcancel.com/TxFlow_L1/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/TxFlow_L1/statuses → HTTP 500",
+     "ok": false
     }
    },
    "sources_all": 1,
@@ -10328,22 +10401,22 @@
    "site": "https://www.hello.trade",
    "sources": {
     "docs": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798150126,
-     "note": "6건",
+     "at": 1798151934,
+     "note": "7건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:hellotradeapp": {
-     "at": 1798150126,
+     "at": 1798151934,
      "err": "X 수집 실패: https://xcancel.com/hellotradeapp/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/hellotradeapp/statuses → HTTP 404",
      "ok": false
     }
@@ -10367,17 +10440,17 @@
    "site": "https://titanx.cc",
    "sources": {
     "docs": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "4건",
      "ok": true
     },
     "x:TitanExchange_": {
-     "at": 1798150126,
+     "at": 1798151934,
      "err": "X 수집 실패: https://xcancel.com/TitanExchange_/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/TitanExchange_/statuses → HTTP 404",
      "ok": false
     }
@@ -10459,27 +10532,27 @@
    "level": "WATCH",
    "links": {},
    "name": "RISEx",
-   "odds": "토큰 출시 확률 12/31까지 2% · 27년 6/30까지 40% · 27년 12/31까지 66%",
+   "odds": "토큰 출시 확률 12/31까지 2% · 27년 6/30까지 20% · 27년 12/31까지 66%",
    "rh_supply_hist": null,
    "site": "https://www.rise.trade",
    "sources": {
     "docs": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "11건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798150126,
+     "at": 1798151934,
      "note": "열린 시장 3개",
      "ok": true
     },
     "x:risextrade": {
-     "at": 1798150126,
+     "at": 1798151934,
      "err": "X 수집 실패: https://xcancel.com/risextrade/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/risextrade/statuses → HTTP 404",
      "ok": false
     }

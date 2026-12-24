@@ -1,5 +1,5 @@
 {
- "generated_at": 1798150126,
+ "generated_at": 1798151934,
  "levels": {
   "arcus": "WATCH",
   "extended": "WATCH",
@@ -10,15 +10,25 @@
   "risex": "WATCH",
   "titanx": "NONE",
   "txflow": "NONE",
-  "variational": "WATCH"
+  "variational": "IMMINENT"
  },
- "outbox": null,
- "outboxes": [],
+ "outbox": {
+  "created": 1798151934,
+  "id": "a32327cc43a3",
+  "kind": "alert",
+  "level": "IMMINENT",
+  "text": "🔴 <b>퍼프덱스 레이더 · Variational 임박</b>\n12/25(금) 07:38 감지 · 공식 문서\n알려진 상태: <b>$VAR TGE 2026년 4분기 예정</b>(날짜 미정) · 제네시스 에어드랍 32%(TGE 때 전량 언락) · 포인트는 TGE 전까지 매주 금 15만 pt · 거래 API 미출시(읽기 전용만) — 공개 감시 중\n\n<b>무슨 일</b>\n· 공식 문서 '$VAR 토큰'에 전환·TGE 관련 문구 추가\n  <i>“VAR will be distributed on Arc on January 20th, 2027.”</i>\n  잡힌 단어: distributed · Airdrop · TGE · Distribution · unlocked\n· 공식 문서 '포인트'에 전환·TGE 관련 문구 추가\n  <i>“The final distribution of Variational points will occur on January 15th, 2027 at 0:00 UTC.”</i>\n  잡힌 단어: final distribution · distribution · allocations\n\n<b>의미</b>\n공식 문서·발표에 TGE·청구 일정(날짜)이 함께 나왔어요. 일정이 잡혔다는 뜻이에요.\n전환·TGE 일정이 공식 문서에 들어가기 시작했다는 뜻일 수 있어요.\n\n<b>해제 조건</b>\n일정·비율이 아닌 일반 설명·약관 정정으로 확인되면 해제\n\n<a href=\"https://docs.variational.io/token/usdvar\">원문</a> · <a href=\"https://jinhae8971.github.io/korea-etf-calmar/perp-dex-radar/\">대시보드</a>"
+ },
+ "outboxes": [
+  {
+   "created": 1798151934,
+   "id": "a32327cc43a3",
+   "kind": "alert",
+   "level": "IMMINENT",
+   "text": "🔴 <b>퍼프덱스 레이더 · Variational 임박</b>\n12/25(금) 07:38 감지 · 공식 문서\n알려진 상태: <b>$VAR TGE 2026년 4분기 예정</b>(날짜 미정) · 제네시스 에어드랍 32%(TGE 때 전량 언락) · 포인트는 TGE 전까지 매주 금 15만 pt · 거래 API 미출시(읽기 전용만) — 공개 감시 중\n\n<b>무슨 일</b>\n· 공식 문서 '$VAR 토큰'에 전환·TGE 관련 문구 추가\n  <i>“VAR will be distributed on Arc on January 20th, 2027.”</i>\n  잡힌 단어: distributed · Airdrop · TGE · Distribution · unlocked\n· 공식 문서 '포인트'에 전환·TGE 관련 문구 추가\n  <i>“The final distribution of Variational points will occur on January 15th, 2027 at 0:00 UTC.”</i>\n  잡힌 단어: final distribution · distribution · allocations\n\n<b>의미</b>\n공식 문서·발표에 TGE·청구 일정(날짜)이 함께 나왔어요. 일정이 잡혔다는 뜻이에요.\n전환·TGE 일정이 공식 문서에 들어가기 시작했다는 뜻일 수 있어요.\n\n<b>해제 조건</b>\n일정·비율이 아닌 일반 설명·약관 정정으로 확인되면 해제\n\n<a href=\"https://docs.variational.io/token/usdvar\">원문</a> · <a href=\"https://jinhae8971.github.io/korea-etf-calmar/perp-dex-radar/\">대시보드</a>"
+  }
+ ],
  "runs": [
-  [
-   1798065525,
-   "d"
-  ],
   [
    1798067313,
    "d"
@@ -142,6 +152,10 @@
   [
    1798150126,
    "d"
+  ],
+  [
+   1798151934,
+   "d"
   ]
  ],
  "status": {
@@ -177,7 +191,7 @@
    "polymarket": true,
    "rh_supply": true,
    "rh_transfers": true,
-   "x:Lighter_xyz": true,
+   "x:Lighter_xyz": false,
    "x:vnovakovski": false
   },
   "pacifica": {
@@ -192,7 +206,7 @@
    "feed": true,
    "news": true,
    "polymarket": true,
-   "x:QFEX": true
+   "x:QFEX": false
   },
   "risex": {
    "docs": true,
@@ -210,7 +224,7 @@
    "docs": true,
    "news": true,
    "polymarket": true,
-   "x:TxFlow_L1": true
+   "x:TxFlow_L1": false
   },
   "variational": {
    "api_watch": true,
@@ -218,7 +232,7 @@
    "news": true,
    "polymarket": true,
    "telegram": true,
-   "x:variational_io": true
+   "x:variational_io": false
   }
  },
  "undecidable": false
