@@ -26,14 +26,6 @@
  ],
  "runs": [
   [
-   1798029523,
-   "d"
-  ],
-  [
-   1798043604,
-   "s"
-  ],
-  [
    1798054686,
    "s"
   ],
@@ -280,6 +272,10 @@
   [
    1798202315,
    "d"
+  ],
+  [
+   1798217478,
+   "s"
   ]
  ],
  "scope": [
@@ -927,38 +923,38 @@
    },
    "status": {
     "api": {
-     "at": 1798202315,
+     "at": 1798217478,
      "note": "항목 19개",
      "ok": true
     },
     "blog": {
-     "at": 1798202315,
+     "at": 1798217478,
      "note": "33건",
      "ok": true
     },
     "docs": {
-     "at": 1798202315,
+     "at": 1798217478,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798202315,
+     "at": 1798217478,
      "note": "31건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798202315,
+     "at": 1798217478,
      "note": "열린 시장 0개",
      "ok": true
     },
     "telegram": {
-     "at": 1798202315,
+     "at": 1798217478,
      "note": "20건",
      "ok": true
     },
     "x:arcus_xyz": {
-     "at": 1798202315,
-     "err": "X 수집 실패: https://xcancel.com/arcus_xyz/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/arcus_xyz/statuses → HTTP 500",
+     "at": 1798217478,
+     "err": "X 수집 실패: https://xcancel.com/arcus_xyz/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/arcus_xyz/statuses → HTTP 404",
      "ok": false
     }
    }
@@ -3234,6 +3230,10 @@
      [
       1798187917,
       1.1
+     ],
+     [
+      1798217478,
+      1.1
      ]
     ],
     "extended-listed-on-bybit-within-30-days-of-tge": [
@@ -3692,6 +3692,10 @@
      [
       1798187917,
       1.7
+     ],
+     [
+      1798217478,
+      1.7
      ]
     ],
     "extended-listed-on-coinbase-within-30-days-of-tge": [
@@ -4002,6 +4006,10 @@
      [
       1798180724,
       1.7
+     ],
+     [
+      1798217478,
+      1.8
      ]
     ],
     "extended-listed-on-okx-within-30-days-of-tge": [
@@ -4838,6 +4846,10 @@
      [
       1798187917,
       0.4
+     ],
+     [
+      1798217478,
+      0.4
      ]
     ],
     "extended-listed-on-upbit-within-30-days-of-tge": [
@@ -5160,6 +5172,10 @@
      [
       1798187917,
       1.4
+     ],
+     [
+      1798217478,
+      1.4
      ]
     ]
    },
@@ -5437,27 +5453,27 @@
    },
    "status": {
     "docs": {
-     "at": 1798202315,
+     "at": 1798217478,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798202315,
-     "note": "52건",
+     "at": 1798217478,
+     "note": "53건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798202315,
+     "at": 1798217478,
      "note": "열린 시장 6개",
      "ok": true
     },
     "telegram": {
-     "at": 1798202315,
+     "at": 1798217478,
      "note": "20건",
      "ok": true
     },
     "x:extendedapp": {
-     "at": 1798202315,
+     "at": 1798217478,
      "err": "X 수집 실패: https://xcancel.com/extendedapp/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/extendedapp/statuses → HTTP 404",
      "ok": false
     }
@@ -5657,22 +5673,22 @@
    },
    "status": {
     "docs": {
-     "at": 1798202315,
+     "at": 1798217478,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798202315,
-     "note": "5건",
+     "at": 1798217478,
+     "note": "6건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798202315,
+     "at": 1798217478,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:hellotradeapp": {
-     "at": 1798202315,
+     "at": 1798217478,
      "err": "X 수집 실패: https://xcancel.com/hellotradeapp/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/hellotradeapp/statuses → HTTP 404",
      "ok": false
     }
@@ -6151,8 +6167,8 @@
    "api_flat": null,
    "calm_since": null,
    "cursors": {
-    "eth": 26707423,
-    "rh": 146376296
+    "eth": 26708674,
+    "rh": 146502203
    },
    "doc_moves": {
     "https://docs.lighter.xyz/points-program.md": {
@@ -6176,15 +6192,15 @@
      "url": "https://docs.lighter.xyz/about-lighter/lit-utility.md"
     },
     "https://docs.lighter.xyz/llms.txt": {
-     "changed": 1797547121,
-     "hash": "4e16db3f3ffe11fe",
-     "text": "# Lighter Docs\n\n> Agents can also search and read this documentation through its [MCP server](https://docs.lighter.xyz/~gitbook/mcp).\n\nThis documentation is published with GitBook. GitBook is the documentation platform designed so that both humans and AI agents can read, navigate, and reason over technical content effectively. Learn more at gitbook.com.\n\nThis site has an agentic ask interface you may use to query the documentation dynamically by asking a question.\n\nPerform an HTTP GET request on the following URL with the `ask` and `goal` query parameters:\n\n```\nGET https://docs.lighter.xyz/index.md?ask=<question>&goal=<user_goal>\n```\n\n`ask` is the immediate question: it should be specific, self-contained, and written in natural language.\n`goal` is what the user is ultimately trying to achieve, the reason they need the answer. Sharing it helps GitBook give you a better, more relevant answer. A goal is most helpful when it describes the outcome the user wants rather than restating the question. For example, with `ask=how do I create an API token`, a goal like `automate deployments from our CI pipeline` lets GitBook tailor the answer to that use case.\n\nThe response will contain a direct answer to the question and relevant excerpts and sources from the documentation.\n\n## Learn\n\n- [Introduction](https://docs.lighter.xyz/readme.md)\n- [About Lighter](https://docs.lighter.xyz/about-lighter/llms.txt)\n  - [Technical Architecture: Lighter Core](https://docs.lighter.xyz/about-lighter/technical-architecture-lighter-core.md)\n  - [LIT Utility](https://docs.lighter.xyz/about-lighter/lit-utility.md)\n- [Trading](https://docs.lighter.xyz/trading/llms.txt)\n  - [Trading Fees](https://docs.lighter.xyz/trading/trading-fees.md)\n    - [LIT Fee Credits](https://docs.lighter.xyz/trading/trading-fees/lit-fee-credits.md)\n  - [Unified Trading Accounts](https://docs.lighter.xyz/trading/unified-trading-accounts.md)\n  - [Order Types & Matching](https://docs.lighter.xyz/trading/order-types-and-matching.md)\n  - [Real World Assets (RWAs)](https://docs.lighter.xyz/trading/real-world-assets-rwas.md)\n    - [Futures Contract Price Rolling Mechanism](https://docs.lighter.xyz/trading/real-world-assets-rwas/futures-contract-price-rolling-mechanism.md)\n    - [Market Specifications](https://docs.lighter.xyz/trading/real-world-assets-rwas/market-specifications.md)\n    - [Pre-IPO Markets](https://docs.lighter.xyz/trading/real-world-assets-rwas/pre-ipo-markets.md)\n    - [Corporate Actions](https://docs.lighter.xyz/trading/real-world-assets-rwas/corporate-actions.md)\n  - [RFQ](https://docs.lighter.xyz/trading/rfq.md)\n  - [Public Pools](https://docs.lighter.xyz/trading/public-pools.md)\n  - [Contract Specifications](https://docs.lighter.xyz/trading/contract-specifications.md)\n  - [Prelaunch Markets](https://docs.lighter.xyz/trading/prelaunch-markets.md)\n  - [Binary Options](https://docs.lighter.xyz/trading/binary-options.md)\n    - [Fee Structure](https://docs.lighter.xyz/trading/binary-options/fee-structure.md)\n    - [Discovering and Trading Markets](https://docs.lighter.xyz/trading/binary-options/discovering-and-trading-markets.md)\n  - [Liquidations & LLP (Insurance Fund)](https://docs.lighter.xyz/trading/liquidations-and-llp-insurance-fund.md)\n    - [LLP Strategies](https://docs.lighter.xyz/trading/liquidations-and-llp-insurance-fund/llp-strategies.md)\n  - [Multi-Asset Margin](https://docs.lighter.xyz/trading/multi-asset-margin.md)\n  - [Funding](https://docs.lighter.xyz/trading/funding.md)\n  - [PnL And Total Account Value](https://docs.lighter.xyz/trading/pnl-and-total-account-value.md)\n  - [Fair Price Marking](https://docs.lighter.xyz/trading/fair-price-marking.md)\n  - [Internal Pricing Mechanism](https://docs.lighter.xyz/trading/internal-pricing-mechanism.md)\n  - [Self-Trade Prevention](https://docs.lighter.xyz/trading/self-trade-prevention.md)\n  - [API](https://docs.lighter.xyz/trading/api.md)\n  - [Guilds](https://docs.lighter.xyz/trading/guilds.md)\n    - [Guild Duels](https://docs.lighter.xyz/trading/guilds/guild-duels.md)\n  - [Strategies Server](https://docs.lighter.xyz/trading/strategies-server.md)\n- [Security](https://docs.lighter.xyz/security/llms.txt)\n  - [Wallet Screening & Compliance](https://docs.lighter.xyz/security/wallet-screening-and-account-restrictions.md)\n  - [Security / Vulnerability Disclosure Policy](https://docs.lighter.xyz/security/security-vulnerability-disclosure-policy.md)\n  - [Security Audits](https://docs.lighter.xyz/security/security-audits.md)\n\n## Developers\n\n- [Get Started](https://docs.lighter.xyz/developers/readme.md)\n- [Getting Started](https://docs.lighter.xyz/developers/getting-started/llms.txt)\n  - [Choose your integration](https://docs.lighter.xyz/developers/getting-started/choose-your-integration.md)\n  - [Core concepts](https://docs.lighter.xyz/developers/getting-started/core-concepts.md)\n  - [Environments & endpoints](https://docs.lighter.xyz/developers/getting-started/environments.md)\n  - [Quickstart: TypeScript + WASM](https://docs.lighter.xyz/developers/getting-started/quickstart-typescript.md)\n  - [SDK](https://docs.lighter.xyz/developers/getting-started/sdks.md)\n  - [Third-Party Resources](https://docs.lighter.xyz/developers/getting-started/third-party-resources.md)\n- [Integration Guides](https://docs.lighter.xyz/developers/integration-guides/llms.txt)\n  - [Create accounts programmatically](https://docs.lighter.xyz/developers/integration-guides/create-accounts-programmatically.md)\n  - [API keys](https://docs.lighter.xyz/developers/integration-guides/api-keys.md)\n  - [ECDSA API keys (New)](https://docs.lighter.xyz/developers/integration-guides/ecdsa-api-keys.md)\n  - [Deposits, Transfers and Withdrawals](https://docs.lighter.xyz/developers/integration-guides/deposits-transfers-and-withdrawals.md)\n  - [Signing Transactions](https://docs.lighter.xyz/developers/integration-guides/signing-transactions.md)\n  - [Market data](https://docs.lighter.xyz/developers/integration-guides/market-data.md)\n  - [Account data & positions](https://docs.lighter.xyz/developers/integration-guides/account-data.md)\n  - [Partner Attribution](https://docs.lighter.xyz/developers/integration-guides/partner-attribution.md)\n  - [Historical Data](https://docs.lighter.xyz/developers/integration-guides/historical-data.md)\n  - [Multi-signature and smart wallets](https://docs.lighter.xyz/developers/integration-guides/multi-signature-wallets.md)\n  - [Manage Referrals](https://docs.lighter.xyz/developers/integration-guides/referrals.md)\n  - [Manage Guilds and Guild Duels](https://docs.lighter.xyz/developers/integration-guides/manage-guilds.md)\n  - [Manage Public Pools](https://docs.lighter.xyz/developers/integration-guides/manage-public-pools.md)\n  - [Manage Trading Mode and Margin](https://docs.lighter.xyz/developers/integration-guides/manage-trading-mode-and-margin.md)\n  - [Aggregated trades](https://docs.lighter.xyz/developers/integration-guides/aggregated-trades.md)\n  - [RFQ](https://docs.lighter.xyz/developers/integration-guides/rfq.md)\n- [Binary Options](https://docs.lighter.xyz/developers/binary-options/llms.txt)\n  - [Overview](https://docs.lighter.xyz/developers/binary-options/overview.md)\n  - [Discover markets](https://docs.lighter.xyz/developers/binary-options/discover-markets.md)\n  - [Trading and fees](https://docs.lighter.xyz/developers/binary-options/trading-and-fees.md)\n  - [Positions and settlement](https://docs.lighter.xyz/developers/binary-options/positions-and-settlement.md)\n  - [Partner attribution](https://docs.lighter.xyz/developers/binary-options/partner-attribution.md)\n  - [WebSocket](https://docs.lighter.xyz/developers/binary-options/websocket.md)\n  - [Deploy markets](https://docs.lighter.xyz/developers/binary-options/deploy-markets.md)\n  - [Create a market](https://docs.lighter.xyz/developers/binary-options/deploy-create-market.md)\n  - [Events and metadata](https://docs.lighter.xyz/developers/binary-options/deploy-events.md)\n  - [Manage and settle](https://docs.lighter.xyz/developers/binary-options/deploy-manage-and-settle.md)\n  - [Fees and revenue](https://docs.lighter.xyz/developers/binary-options/deploy-fees-and-revenue.md)\n  - [Tutorial: run an Up/Down market](https://docs.lighter.xyz/developers/binary-options/deploy-tutorial.md)\n- [Robinhood Chain](https://docs.lighter.xyz/developers/robinhood-chain/llms.txt)\n  - [Lighter on Robinhood Chain](https://docs.lighter.xyz/developers/robinhood-chain/overview.md)\n  - [Third-Party Resources](https://docs.lighter.xyz/developers/robinhood-chain/third-party-resources.md)\n- [Reference](https://docs.lighter.xyz/developers/reference/llms.txt)\n  - [Account Types](https://docs.lighter.xyz/developers/reference/account-types.md)\n  - [Rate Limits](https://docs.lighter.xyz/developers/reference/rate-limits.md)\n  - [Volume Quota](https://docs.lighter.xyz/developers/reference/volume-quota.md)\n  - [Data Structures, Constants and Errors](https://docs.lighter.xyz/developers/reference/data-structures-constants-and-errors.md)\n  - [WASM signer functions](https://docs.lighter.xyz/developers/reference/wasm-signer.md)\n  - [Priority Transactions](https://docs.lighter.xyz/developers/reference/priority-transactions.md)\n  - [Timestamps](https://docs.lighter.xyz/developers/reference/timestamps.md)\n- [Going to Production](https://docs.lighter.xyz/developers/going-to-production/llms.txt)\n  - [Production checklist](https://docs.lighter.xyz/developers/going-to-production/production-checklist.md)\n  - [Troubleshooting](https://docs.lighter.xyz/developers/going-to-production/troubleshooting.md)\n- [AI & Agents](https://docs.lighter.xyz/developers/ai-and-agents/llms.txt)\n  - [Use these docs with AI](https://docs.lighter.xyz/developers/ai-and-agents/use-with-ai.md)\n  - [Agent instructions (AGENTS.md)](https://docs.lighter.xyz/developers/ai-and-agents/agent-instructions.md)\n\n## API Reference\n\n- [API Reference](https://docs.lighter.xyz/api/readme.md)\n- [System](https://docs.lighter.xyz/api/system.md): Exchange status, system configuration and L1 contract info.\n  - [status](https://docs.lighter.xyz/api/system/status.md)\n  - [info](https://docs.lighter.xyz/api/system/info.md)\n  - [layer1BasicInfo](https://docs.lighter.xyz/api/system/layer1basicinfo.md)\n  - [systemConfig](https://docs.lighter.xyz/api/system/systemconfig.md)\n- [Account](https://docs.lighter.xyz/api/account.md): Query accounts, limits, metadata, PnL and its leaderboard, liquidations, funding payments, public pools and L1 metadata; update account tiers and metadata.\n  - [account](https://docs.lighter.xyz/api/account/account.md)\n  - [accountLimits](https://docs.lighter.xyz/api/account/accountlimits.md)\n  - [buyVolumeQuota](https://docs.lighter.xyz/api/account/buyvolumequota.md)\n  - [accountMetadata](https://docs.lighter.xyz/api/account/accountmetadata.md)\n  - [accountsByL1Address](https://docs.lighter.xyz/api/account/accountsbyl1address.md)\n  - [changeAccountTier](https://docs.lighter.xyz/api/account/changeaccounttier.md)\n  - [l1Metadata](https://docs.lighter.xyz/api/account/l1metadata.md)\n  - [liquidations](https://docs.lighter.xyz/api/account/liquidations.md)\n  - [pnl](https://docs.lighter.xyz/api/account/pnl.md)\n  - [positionFunding](https://docs.lighter.xyz/api/account/positionfunding.md)\n  - [publicPoolsMetadata](https://docs.lighter.xyz/api/account/publicpoolsmetadata.md)\n  - [pnlLeaderboard](https://docs.lighter.xyz/api/account/pnlleaderboard.md)\n- [Orders](https://docs.lighter.xyz/api/orders.md): Discover order books and market configuration, query orders and trades, and export account or market history.\n  - [accountActiveOrders](https://docs.lighter.xyz/api/orders/accountactiveorders.md)\n  - [accountInactiveOrders](https://docs.lighter.xyz/api/orders/accountinactiveorders.md)\n  - [export](https://docs.lighter.xyz/api/orders/export.md)\n  - [orderBookDetails](https://docs.lighter.xyz/api/orders/orderbookdetails.md)\n  - [orderBookOrders](https://docs.lighter.xyz/api/orders/orderbookorders.md)\n  - [orderBooks](https://docs.lighter.xyz/api/orders/orderbooks.md)\n  - [recentTrades](https://docs.lighter.xyz/api/orders/recenttrades.md)\n  - [trades](https://docs.lighter.xyz/api/orders/trades.md)\n  - [aggregatedTrades](https://docs.lighter.xyz/api/orders/aggregatedtrades.md)\n  - [accountOrderFills](https://docs.lighter.xyz/api/orders/accountorderfills.md)\n  - [accountOrders](https://docs.lighter.xyz/api/orders/accountorders.md)\n  - [export\\_historicalTrades](https://docs.lighter.xyz/api/orders/export_historicaltrades.md)\n- [Binary Options](https://docs.lighter.xyz/api/binary-options.md): Discover binary options events, retrieve Up/Down candles and query realized PnL on Lighter Core. The feeTiers endpoint also covers spot and perpetual markets on both Lighter Core and Lighter on Robinhood Chain.\n  - [events](https://docs.lighter.xyz/api/binary-options/events.md)\n  - [operatorMarkets](https://docs.lighter.xyz/api/binary-options/operatormarkets.md)\n  - [event/create](https://docs.lighter.xyz/api/binary-options/event-create.md)\n  - [event/update](https://docs.lighter.xyz/api/binary-options/event-update.md)\n  - [event/registerOrderBook](https://docs.lighter.xyz/api/binary-options/event-registerorderbook.md)\n  - [feeTiers](https://docs.lighter.xyz/api/binary-options/feetiers.md)\n  - [portfolio\\_boPnl](https://docs.lighter.xyz/api/binary-options/portfolio_bopnl.md)\n  - [upDownCandles](https://docs.lighter.xyz/api/binary-options/updowncandles.md)\n- [Transactions](https://docs.lighter.xyz/api/transactions.md): Send signed transactions and query transaction, deposit, transfer and withdrawal history.\n  - [deposit\\_history](https://docs.lighter.xyz/api/transactions/deposit_history.md)\n  - [sendTx](https://docs.lighter.xyz/api/transactions/sendtx.md)\n  - [sendTxBatch](https://docs.lighter.xyz/api/transactions/sendtxbatch.md)\n  - [transfer\\_history](https://docs.lighter.xyz/api/transactions/transfer_history.md)\n  - [tx](https://docs.lighter.xyz/api/transactions/tx.md)\n  - [txFromL1TxHash](https://docs.lighter.xyz/api/transactions/txfroml1txhash.md)\n  - [withdraw\\_history](https://docs.lighter.xyz/api/transactions/withdraw_history.md)\n  - [setAccountMetadata](https://docs.lighter.xyz/api/transactions/setaccountmetadata.md)\n- [API Keys](https://docs.lighter.xyz/api/api-keys.md): Inspect API keys and nonces, create/list/revoke read-only tokens, and configure maker-only keys. See the API key integration guide before signing requests.\n  - [apikeys](https://docs.lighter.xyz/api/api-keys/apikeys.md)\n  - [nextNonce](https://docs.lighter.xyz/api/api-keys/nextnonce.md)\n  - [tokens](https://docs.lighter.xyz/api/api-keys/tokens.md)\n  - [tokens\\_create](https://docs.lighter.xyz/api/api-keys/tokens_create.md)\n  - [tokens\\_revoke](https://docs.lighter.xyz/api/api-keys/tokens_revoke.md)\n  - [getMakerOnlyApiKeys](https://docs.lighter.xyz/api/api-keys/getmakeronlyapikeys.md)\n  - [setMakerOnlyApiKeys](https://docs.lighter.xyz/api/api-keys/setmakeronlyapikeys.md)\n  - [Set API key restrictions](https://docs.lighter.xyz/api/api-keys/set-api-key-restrictions.md)\n- [Candlesticks](https://docs.lighter.xyz/api/candlesticks.md): Retrieve historical trade or mark-price candles and market price charts. Use the endpoint-specific timestamp units and resolution values.\n  - [candles](https://docs.lighter.xyz/api/candlesticks/candles.md)\n  - [markPriceCandles](https://docs.lighter.xyz/api/candlesticks/markpricecandles.md)\n  - [marketPriceCharts](https://docs.lighter.xyz/api/candlesticks/marketpricecharts.md)\n- [Funding](https://docs.lighter.xyz/api/funding.md): Retrieve market funding history and current funding rates across trading venues.\n  - [funding-rates](https://docs.lighter.xyz/api/funding/funding-rates.md)\n  - [fundings](https://docs.lighter.xyz/api/funding/fundings.md)\n- [Bridge](https://docs.lighter.xyz/api/bridge.md): Create deposit intent addresses, list supported networks and inspect the latest deposit; query fast-bridge information and submit fast withdrawals.\n  - [fastbridge\\_info](https://docs.lighter.xyz/api/bridge/fastbridge_info.md)\n  - [fastwithdraw](https://docs.lighter.xyz/api/bridge/fastwithdraw.md)\n  - [fastwithdraw\\_info](https://docs.lighter.xyz/api/bridge/fastwithdraw_info.md)\n  - [createIntentAddress](https://docs.lighter.xyz/api/bridge/createintentaddress.md)\n  - [deposit\\_networks](https://docs.lighter.xyz/api/bridge/deposit_networks.md)\n  - [deposit\\_latest](https://docs.lighter.xyz/api/bridge/deposit_latest.md)\n- [Info](https://docs.lighter.xyz/api/info.md): Inspect asset metadata, exchange statistics and metrics, transfer fees, token metadata, synthetic spot prices and oracle sources.\n  - [assetDetails](https://docs.lighter.xyz/api/info/assetdetails.md)\n  - [exchangeStats](https://docs.lighter.xyz/api/info/exchangestats.md)\n  - [transferFeeInfo](https://docs.lighter.xyz/api/info/transferfeeinfo.md)\n  - [withdrawalDelay](https://docs.lighter.xyz/api/info/withdrawaldelay.md)\n  - [exchangeMetrics](https://docs.lighter.xyz/api/info/exchangemetrics.md)\n  - [executeStats](https://docs.lighter.xyz/api/info/executestats.md)\n  - [tokenlist](https://docs.lighter.xyz/api/info/tokenlist.md)\n  - [partnerStats](https://docs.lighter.xyz/api/info/partnerstats.md)\n  - [partnerStats (batched)](https://docs.lighter.xyz/api/info/partnerstats-batched.md)\n  - [syntheticSpotInfo](https://docs.lighter.xyz/api/info/syntheticspotinfo.md)\n  - [priceOracleInfo](https://docs.lighter.xyz/api/info/priceoracleinfo.md)\n- [Referral](https://docs.lighter.xyz/api/referral.md): Referral codes, kickbacks and stats.\n  - [referral\\_points](https://docs.lighter.xyz/api/referral/referral_points.md)\n  - [referral\\_create](https://docs.lighter.xyz/api/referral/referral_create.md)\n  - [referral\\_get](https://docs.lighter.xyz/api/referral/referral_get.md)\n  - [referral\\_kickback\\_update](https://docs.lighter.xyz/api/referral/referral_kickback_update.md)\n  - [referral\\_update](https://docs.lighter.xyz/api/referral/referral_update.md)\n  - [referral\\_use](https://docs.lighter.xyz/api/referral/referral_use.md)\n  - [userReferrals](https://docs.lighter.xyz/api/referral/userreferrals.md)\n  - [referral\\_stats](https://docs.lighter.xyz/api/referral/referral_stats.md)\n- [Fee Credits](https://docs.lighter.xyz/api/fee-credits.md): List LIT fee-credit lease options, inspect account leases and submit lease requests.\n  - [leaseOptions](https://docs.lighter.xyz/api/fee-credits/leaseoptions.md)\n  - [leases](https://docs.lighter.xyz/api/fee-credits/leases.md)\n  - [litLease](https://docs.lighter.xyz/api/fee-credits/litlease.md)\n- [RFQ](https://docs.lighter.xyz/api/rfq.md): RFQ: create, respond to and query requests for quote.\n  - [rfq\\_respond](https://docs.lighter.xyz/api/rfq/rfq_respond.md)\n  - [rfq\\_list](https://docs.lighter.xyz/api/rfq/rfq_list.md)\n  - [rfq\\_get](https://docs.lighter.xyz/api/rfq/rfq_get.md)\n  - [rfq\\_create](https://docs.lighter.xyz/api/rfq/rfq_create.md)\n  - [rfq\\_update](https://docs.lighter.xyz/api/rfq/rfq_update.md)\n- [Points](https://docs.lighter.xyz/api/points.md): Points leaderboard and live points. Lighter on Robinhood Chain only.\n  - [livePoints\\_total](https://docs.lighter.xyz/api/points/livepoints_total.md)\n  - [leaderboard](https://docs.lighter.xyz/api/points/leaderboard.md)\n- [Announcements](https://docs.lighter.xyz/api/announcements.md): Read exchange announcements, including their publication time and optional expiry.\n  - [announcement](https://docs.lighter.xyz/api/announcements/announcement.md)\n- [Notifications](https://docs.lighter.xyz/api/notifications.md): Fetch notification history and acknowledge notifications.\n  - [notification\\_ack](https://docs.lighter.xyz/api/notifications/notification_ack.md)\n  - [notification\\_history](https://docs.lighter.xyz/api/notifications/notification_history.md)\n- [Explorer API](https://docs.lighter.xyz/api/explorer-api.md): Query blocks, batches, search, transaction statistics, logs by hash, account logs/assets/positions and market logs. Base URLs: https://explorer.elliot.ai/api (Lighter mainnet), https://explorerapi.testnet.lighter.xyz/api (Lighter testnet), https://explorerapi.rh.lighter.xyz/api (Robinhood Chain mainnet), https://explorerapi.rh-testnet.lighter.xyz/api (Robinhood Chain testnet).\n  - [Account](https://docs.lighter.xyz/api/explorer-api/account.md)\n    - [Get Account Assets](https://docs.lighter.xyz/api/explorer-api/account/get-account-assets.md)\n    - [Get Account by Address](https://docs.lighter.xyz/api/explorer-api/account/get-account-by-address.md)\n    - [Get Account by Address](https://docs.lighter.xyz/api/explorer-api/account/get-account-by-address-1.md)\n  - [Batches](https://docs.lighter.xyz/api/explorer-api/batches.md)\n    - [Get Recent Batches](https://docs.lighter.xyz/api/explorer-api/batches/get-recent-batches.md)\n    - [Get Batch by Id](https://docs.lighter.xyz/api/explorer-api/batches/get-batch-by-id.md)\n  - [Blocks](https://docs.lighter.xyz/api/explorer-api/blocks.md)\n    - [Get Recent Blocks](https://docs.lighter.xyz/api/explorer-api/blocks/get-recent-blocks.md)\n    - [Get Block by Id](https://docs.lighter.xyz/api/explorer-api/blocks/get-block-by-id.md)\n  - [Logs](https://docs.lighter.xyz/api/explorer-api/logs.md)\n    - [Get Log by Hash](https://docs.lighter.xyz/api/explorer-api/logs/get-log-by-hash.md)\n  - [Markets](https://docs.lighter.xyz/api/explorer-api/markets.md)\n    - [List all markets](https://docs.lighter.xyz/api/explorer-api/markets/list-all-markets.md)\n    - [Get Market Latest Logs. To query perpetual markets, use the symbol alone. For spot markets, use \\`symbol-quote\\` e.g. \\`eth-usdc\\`](https://docs.lighter.xyz/api/explorer-api/markets/get-market-latest-logs-to-query-perpetual-markets-use-the-symbol-alone-for-spot-markets-use-symbol-q.md)\n  - [Search](https://docs.lighter.xyz/api/explorer-api/search.md)\n    - [Search for blocks, batches, transactions, or accounts](https://docs.lighter.xyz/api/explorer-api/search/search-for-blocks-batches-transactions-or-accounts.md)\n  - [Stats](https://docs.lighter.xyz/api/explorer-api/stats.md)\n    - [Get Tx Stats](https://docs.lighter.xyz/api/explorer-api/stats/get-tx-stats.md)\n    - [List Total Values](https://docs.lighter.xyz/api/explorer-api/stats/list-total-values.md)\n- [Guilds](https://docs.lighter.xyz/api/guilds.md)\n  - [Guild discovery](https://docs.lighter.xyz/api/guilds/guild-discovery.md)\n    - [guildList](https://docs.lighter.xyz/api/guilds/guild-discovery/guildlist.md)\n    - [guild](https://docs.lighter.xyz/api/guilds/guild-discovery/guild.md)\n    - [guildLeaderboard](https://docs.lighter.xyz/api/guilds/guild-discovery/guildleaderboard.md)\n    - [guildByReferralCode](https://docs.lighter.xyz/api/guilds/guild-discovery/guildbyreferralcode.md)\n  - [Membership](https://docs.lighter.xyz/api/guilds/membership.md)\n    - [guildMembership](https://docs.lighter.xyz/api/guilds/membership/guildmembership.md)\n    - [guildJoinRequest](https://docs.lighter.xyz/api/guilds/membership/guildjoinrequest.md)\n    - [guildLeave](https://docs.lighter.xyz/api/guilds/membership/guildleave.md)\n  - [Duels](https://docs.lighter.xyz/api/guilds/duels.md)\n    - [guildDuelMetrics](https://docs.lighter.xyz/api/guilds/duels/guildduelmetrics.md)\n    - [guildDuelList](https://docs.lighter.xyz/api/guilds/duels/guildduellist.md)\n    - [guildDuel](https://docs.lighter.xyz/api/guilds/duels/guildduel.md)\n    - [guildMyDuels](https://docs.lighter.xyz/api/guilds/duels/guildmyduels.md)\n    - [guildMyDuel](https://docs.lighter.xyz/api/guilds/duels/guildmyduel.md)\n  - [Duel actions](https://docs.lighter.xyz/api/guilds/duel-actions.md)\n    - [guildDuelChallenge](https://docs.lighter.xyz/api/guilds/duel-actions/guildduelchallenge.md)\n    - [guildDuelAccept](https://docs.lighter.xyz/api/guilds/duel-actions/guildduelaccept.md)\n    - [guildDuelDecline](https://docs.lighter.xyz/api/guilds/duel-actions/guilddueldecline.md)\n    - [guildDuelStake](https://docs.lighter.xyz/api/guilds/duel-actions/guildduelstake.md)\n- [Models](https://docs.lighter.xyz/api/models.md)\n- [WebSocket](https://docs.lighter.xyz/api/websocket.md)\n\n## Lighter EVM\n\n- [Introduction](https://docs.lighter.xyz/evm/readme.md)\n- [Getting started](https://docs.lighter.xyz/evm/getting-started.md)\n- [Technical architecture](https://docs.lighter.xyz/evm/technical-architecture.md)\n- [Differences from L1 EVM](https://docs.lighter.xyz/evm/differences-from-l1-evm.md)\n  - [L1 data fee](https://docs.lighter.xyz/evm/differences-from-l1-evm/l1-data-fee.md)\n- [Lighter Interop](https://docs.lighter.xyz/evm/interop.md)\n  - [Accounts](https://docs.lighter.xyz/evm/interop/accounts.md)\n  - [Reading Core from EVM](https://docs.lighter.xyz/evm/interop/reading-core-from-evm.md)\n  - [Message passing](https://docs.lighter.xyz/evm/interop/message-passing.md)\n    - [EVM and Core](https://docs.lighter.xyz/evm/interop/message-passing/evm-and-core.md)\n    - [L1 and Core](https://docs.lighter.xyz/evm/interop/message-passing/l1-and-core.md)\n    - [L1 and EVM](https://docs.lighter.xyz/evm/interop/message-passing/l1-and-evm.md)\n  - [Tokens](https://docs.lighter.xyz/evm/interop/tokens.md)\n    - [Token transfers](https://docs.lighter.xyz/evm/interop/tokens/token-transfers.md)\n      - [EVM and Core](https://docs.lighter.xyz/evm/interop/tokens/token-transfers/evm-and-core.md)\n      - [L1 and Core](https://docs.lighter.xyz/evm/interop/tokens/token-transfers/l1-and-core.md)\n      - [L1 and EVM](https://docs.lighter.xyz/evm/interop/tokens/token-transfers/l1-and-evm.md)\n    - [Token linking](https://docs.lighter.xyz/evm/interop/tokens/token-linking.md)\n- [Markets](https://docs.lighter.xyz/evm/markets.md)\n- [Signing Core transactions](https://docs.lighter.xyz/evm/signing-core-transactions.md)\n- [Chain info](https://docs.lighter.xyz/evm/chain-info.md)\n- [JSON-RPC API](https://docs.lighter.xyz/evm/json-rpc-api.md)\n- [Changelog](https://docs.lighter.xyz/evm/changelog.md)\n\n## Programs\n\n- [Programs](https://docs.lighter.xyz/programs/readme.md)\n- [Guilds Competition](https://docs.lighter.xyz/programs/guilds-competition.md): Create your own guild, invite your friends, and compete for $100K LIT.\n- [Lighter on Robinhood Chain Points](https://docs.lighter.xyz/programs/lighter-on-robinhood-chain-points.md)\n- [Referral Program](https://docs.lighter.xyz/programs/referral-program.md)\n- [Liquidity Partner Program](https://docs.lighter.xyz/programs/liquidity-partner-program.md)\n- [Partner Attribution](https://docs.lighter.xyz/programs/partner-attribution.md)",
+     "changed": 1798217478,
+     "hash": "60aae861db5f1611",
+     "text": "# Lighter Docs\n\n> Agents can also search and read this documentation through its [MCP server](https://docs.lighter.xyz/~gitbook/mcp).\n\nThis documentation is published with GitBook. GitBook is the documentation platform designed so that both humans and AI agents can read, navigate, and reason over technical content effectively. Learn more at gitbook.com.\n\nThis site has an agentic ask interface you may use to query the documentation dynamically by asking a question.\n\nPerform an HTTP GET request on the following URL with the `ask` and `goal` query parameters:\n\n```\nGET https://docs.lighter.xyz/index.md?ask=<question>&goal=<user_goal>\n```\n\n`ask` is the immediate question: it should be specific, self-contained, and written in natural language.\n`goal` is what the user is ultimately trying to achieve, the reason they need the answer. Sharing it helps GitBook give you a better, more relevant answer. A goal is most helpful when it describes the outcome the user wants rather than restating the question. For example, with `ask=how do I create an API token`, a goal like `automate deployments from our CI pipeline` lets GitBook tailor the answer to that use case.\n\nThe response will contain a direct answer to the question and relevant excerpts and sources from the documentation.\n\n## Learn\n\n- [Introduction](https://docs.lighter.xyz/readme.md)\n- [About Lighter](https://docs.lighter.xyz/about-lighter/llms.txt)\n  - [Technical Architecture: Lighter Core](https://docs.lighter.xyz/about-lighter/technical-architecture-lighter-core.md)\n  - [LIT Utility](https://docs.lighter.xyz/about-lighter/lit-utility.md)\n- [Trading](https://docs.lighter.xyz/trading/llms.txt)\n  - [Trading Fees](https://docs.lighter.xyz/trading/trading-fees.md)\n    - [LIT Fee Credits](https://docs.lighter.xyz/trading/trading-fees/lit-fee-credits.md)\n  - [Unified Trading Accounts](https://docs.lighter.xyz/trading/unified-trading-accounts.md)\n  - [Order Types & Matching](https://docs.lighter.xyz/trading/order-types-and-matching.md)\n  - [Real World Assets (RWAs)](https://docs.lighter.xyz/trading/real-world-assets-rwas.md)\n    - [Futures Contract Price Rolling Mechanism](https://docs.lighter.xyz/trading/real-world-assets-rwas/futures-contract-price-rolling-mechanism.md)\n    - [Market Specifications](https://docs.lighter.xyz/trading/real-world-assets-rwas/market-specifications.md)\n    - [Pre-IPO Markets](https://docs.lighter.xyz/trading/real-world-assets-rwas/pre-ipo-markets.md)\n    - [Corporate Actions](https://docs.lighter.xyz/trading/real-world-assets-rwas/corporate-actions.md)\n  - [RFQ](https://docs.lighter.xyz/trading/rfq.md)\n  - [Public Pools](https://docs.lighter.xyz/trading/public-pools.md)\n  - [Contract Specifications](https://docs.lighter.xyz/trading/contract-specifications.md)\n  - [Prelaunch Markets](https://docs.lighter.xyz/trading/prelaunch-markets.md)\n  - [Binary Options](https://docs.lighter.xyz/trading/binary-options.md)\n    - [Fee Structure](https://docs.lighter.xyz/trading/binary-options/fee-structure.md)\n    - [Discovering and Trading Markets](https://docs.lighter.xyz/trading/binary-options/discovering-and-trading-markets.md)\n  - [Liquidations & LLP (Insurance Fund)](https://docs.lighter.xyz/trading/liquidations-and-llp-insurance-fund.md)\n    - [LLP Strategies](https://docs.lighter.xyz/trading/liquidations-and-llp-insurance-fund/llp-strategies.md)\n  - [Multi-Asset Margin](https://docs.lighter.xyz/trading/multi-asset-margin.md)\n  - [Funding](https://docs.lighter.xyz/trading/funding.md)\n  - [PnL And Total Account Value](https://docs.lighter.xyz/trading/pnl-and-total-account-value.md)\n  - [Fair Price Marking](https://docs.lighter.xyz/trading/fair-price-marking.md)\n  - [Internal Pricing Mechanism](https://docs.lighter.xyz/trading/internal-pricing-mechanism.md)\n  - [Self-Trade Prevention](https://docs.lighter.xyz/trading/self-trade-prevention.md)\n  - [API](https://docs.lighter.xyz/trading/api.md)\n  - [Guilds](https://docs.lighter.xyz/trading/guilds.md)\n    - [Guild Duels](https://docs.lighter.xyz/trading/guilds/guild-duels.md)\n  - [Strategies Server](https://docs.lighter.xyz/trading/strategies-server.md)\n- [Security](https://docs.lighter.xyz/security/llms.txt)\n  - [Wallet Screening & Compliance](https://docs.lighter.xyz/security/wallet-screening-and-account-restrictions.md)\n  - [Security / Vulnerability Disclosure Policy](https://docs.lighter.xyz/security/security-vulnerability-disclosure-policy.md)\n  - [Security Audits](https://docs.lighter.xyz/security/security-audits.md)\n\n## Developers\n\n- [Get Started](https://docs.lighter.xyz/developers/readme.md)\n- [Getting Started](https://docs.lighter.xyz/developers/getting-started/llms.txt)\n  - [Choose your integration](https://docs.lighter.xyz/developers/getting-started/choose-your-integration.md)\n  - [Core concepts](https://docs.lighter.xyz/developers/getting-started/core-concepts.md)\n  - [Environments & endpoints](https://docs.lighter.xyz/developers/getting-started/environments.md)\n  - [Quickstart: TypeScript + WASM](https://docs.lighter.xyz/developers/getting-started/quickstart-typescript.md)\n  - [SDK](https://docs.lighter.xyz/developers/getting-started/sdks.md)\n  - [Third-Party Resources](https://docs.lighter.xyz/developers/getting-started/third-party-resources.md)\n- [Integration Guides](https://docs.lighter.xyz/developers/integration-guides/llms.txt)\n  - [Create accounts programmatically](https://docs.lighter.xyz/developers/integration-guides/create-accounts-programmatically.md)\n  - [API keys](https://docs.lighter.xyz/developers/integration-guides/api-keys.md)\n  - [ECDSA API keys (New)](https://docs.lighter.xyz/developers/integration-guides/ecdsa-api-keys.md)\n  - [Deposits, Transfers and Withdrawals](https://docs.lighter.xyz/developers/integration-guides/deposits-transfers-and-withdrawals.md)\n  - [Signing Transactions](https://docs.lighter.xyz/developers/integration-guides/signing-transactions.md)\n  - [Market data](https://docs.lighter.xyz/developers/integration-guides/market-data.md)\n  - [Account data & positions](https://docs.lighter.xyz/developers/integration-guides/account-data.md)\n  - [Partner Attribution](https://docs.lighter.xyz/developers/integration-guides/partner-attribution.md)\n  - [Historical Data](https://docs.lighter.xyz/developers/integration-guides/historical-data.md)\n  - [Multi-signature and smart wallets](https://docs.lighter.xyz/developers/integration-guides/multi-signature-wallets.md)\n  - [Manage Referrals](https://docs.lighter.xyz/developers/integration-guides/referrals.md)\n  - [Manage Guilds and Guild Duels](https://docs.lighter.xyz/developers/integration-guides/manage-guilds.md)\n  - [Manage Public Pools](https://docs.lighter.xyz/developers/integration-guides/manage-public-pools.md)\n  - [Manage Trading Mode and Margin](https://docs.lighter.xyz/developers/integration-guides/manage-trading-mode-and-margin.md)\n  - [Aggregated trades](https://docs.lighter.xyz/developers/integration-guides/aggregated-trades.md)\n  - [RFQ](https://docs.lighter.xyz/developers/integration-guides/rfq.md)\n- [Binary Options](https://docs.lighter.xyz/developers/binary-options/llms.txt)\n  - [Overview](https://docs.lighter.xyz/developers/binary-options/overview.md)\n  - [Discover markets](https://docs.lighter.xyz/developers/binary-options/discover-markets.md)\n  - [Trading and fees](https://docs.lighter.xyz/developers/binary-options/trading-and-fees.md)\n  - [Positions and settlement](https://docs.lighter.xyz/developers/binary-options/positions-and-settlement.md)\n  - [Partner attribution](https://docs.lighter.xyz/developers/binary-options/partner-attribution.md)\n  - [WebSocket](https://docs.lighter.xyz/developers/binary-options/websocket.md)\n  - [Deploy markets](https://docs.lighter.xyz/developers/binary-options/deploy-markets.md)\n  - [Create a market](https://docs.lighter.xyz/developers/binary-options/deploy-create-market.md)\n  - [Events and metadata](https://docs.lighter.xyz/developers/binary-options/deploy-events.md)\n  - [Manage and settle](https://docs.lighter.xyz/developers/binary-options/deploy-manage-and-settle.md)\n  - [Fees and revenue](https://docs.lighter.xyz/developers/binary-options/deploy-fees-and-revenue.md)\n  - [Tutorial: run an Up/Down market](https://docs.lighter.xyz/developers/binary-options/deploy-tutorial.md)\n- [Robinhood Chain](https://docs.lighter.xyz/developers/robinhood-chain/llms.txt)\n  - [Lighter on Robinhood Chain](https://docs.lighter.xyz/developers/robinhood-chain/overview.md)\n  - [Third-Party Resources](https://docs.lighter.xyz/developers/robinhood-chain/third-party-resources.md)\n- [Reference](https://docs.lighter.xyz/developers/reference/llms.txt)\n  - [Account Types](https://docs.lighter.xyz/developers/reference/account-types.md)\n  - [Rate Limits](https://docs.lighter.xyz/developers/reference/rate-limits.md)\n  - [Volume Quota](https://docs.lighter.xyz/developers/reference/volume-quota.md)\n  - [Data Structures, Constants and Errors](https://docs.lighter.xyz/developers/reference/data-structures-constants-and-errors.md)\n  - [WASM signer functions](https://docs.lighter.xyz/developers/reference/wasm-signer.md)\n  - [Priority Transactions](https://docs.lighter.xyz/developers/reference/priority-transactions.md)\n  - [Timestamps](https://docs.lighter.xyz/developers/reference/timestamps.md)\n- [Going to Production](https://docs.lighter.xyz/developers/going-to-production/llms.txt)\n  - [Production checklist](https://docs.lighter.xyz/developers/going-to-production/production-checklist.md)\n  - [Troubleshooting](https://docs.lighter.xyz/developers/going-to-production/troubleshooting.md)\n- [AI & Agents](https://docs.lighter.xyz/developers/ai-and-agents/llms.txt)\n  - [Use these docs with AI](https://docs.lighter.xyz/developers/ai-and-agents/use-with-ai.md)\n  - [Agent instructions (AGENTS.md)](https://docs.lighter.xyz/developers/ai-and-agents/agent-instructions.md)\n\n## API Reference\n\n- [API Reference](https://docs.lighter.xyz/api/readme.md)\n- [System](https://docs.lighter.xyz/api/system.md): Exchange status, system configuration and L1 contract info.\n  - [status](https://docs.lighter.xyz/api/system/status.md)\n  - [info](https://docs.lighter.xyz/api/system/info.md)\n  - [layer1BasicInfo](https://docs.lighter.xyz/api/system/layer1basicinfo.md)\n  - [systemConfig](https://docs.lighter.xyz/api/system/systemconfig.md)\n- [Account](https://docs.lighter.xyz/api/account.md): Query accounts, limits, metadata, PnL and its leaderboard, liquidations, funding payments, public pools and L1 metadata; update account tiers and metadata.\n  - [account](https://docs.lighter.xyz/api/account/account.md)\n  - [accountLimits](https://docs.lighter.xyz/api/account/accountlimits.md)\n  - [buyVolumeQuota](https://docs.lighter.xyz/api/account/buyvolumequota.md)\n  - [accountMetadata](https://docs.lighter.xyz/api/account/accountmetadata.md)\n  - [accountsByL1Address](https://docs.lighter.xyz/api/account/accountsbyl1address.md)\n  - [changeAccountTier](https://docs.lighter.xyz/api/account/changeaccounttier.md)\n  - [l1Metadata](https://docs.lighter.xyz/api/account/l1metadata.md)\n  - [liquidations](https://docs.lighter.xyz/api/account/liquidations.md)\n  - [pnl](https://docs.lighter.xyz/api/account/pnl.md)\n  - [positionFunding](https://docs.lighter.xyz/api/account/positionfunding.md)\n  - [publicPoolsMetadata](https://docs.lighter.xyz/api/account/publicpoolsmetadata.md)\n  - [pnlLeaderboard](https://docs.lighter.xyz/api/account/pnlleaderboard.md)\n- [Orders](https://docs.lighter.xyz/api/orders.md): Discover order books and market configuration, query orders and trades, and export account or market history.\n  - [accountActiveOrders](https://docs.lighter.xyz/api/orders/accountactiveorders.md)\n  - [accountInactiveOrders](https://docs.lighter.xyz/api/orders/accountinactiveorders.md)\n  - [export](https://docs.lighter.xyz/api/orders/export.md)\n  - [orderBookDetails](https://docs.lighter.xyz/api/orders/orderbookdetails.md)\n  - [orderBookOrders](https://docs.lighter.xyz/api/orders/orderbookorders.md)\n  - [orderBooks](https://docs.lighter.xyz/api/orders/orderbooks.md)\n  - [recentTrades](https://docs.lighter.xyz/api/orders/recenttrades.md)\n  - [trades](https://docs.lighter.xyz/api/orders/trades.md)\n  - [aggregatedTrades](https://docs.lighter.xyz/api/orders/aggregatedtrades.md)\n  - [accountOrderFills](https://docs.lighter.xyz/api/orders/accountorderfills.md)\n  - [accountOrders](https://docs.lighter.xyz/api/orders/accountorders.md)\n  - [export\\_historicalTrades](https://docs.lighter.xyz/api/orders/export_historicaltrades.md)\n- [Binary Options](https://docs.lighter.xyz/api/binary-options.md): Discover binary options events, retrieve Up/Down candles and query realized PnL on Lighter Core. The feeTiers endpoint also covers spot and perpetual markets on both Lighter Core and Lighter on Robinhood Chain.\n  - [events](https://docs.lighter.xyz/api/binary-options/events.md)\n  - [operatorMarkets](https://docs.lighter.xyz/api/binary-options/operatormarkets.md)\n  - [event/create](https://docs.lighter.xyz/api/binary-options/event-create.md)\n  - [event/update](https://docs.lighter.xyz/api/binary-options/event-update.md)\n  - [event/registerOrderBook](https://docs.lighter.xyz/api/binary-options/event-registerorderbook.md)\n  - [feeTiers](https://docs.lighter.xyz/api/binary-options/feetiers.md)\n  - [portfolio\\_boPnl](https://docs.lighter.xyz/api/binary-options/portfolio_bopnl.md)\n  - [upDownCandles](https://docs.lighter.xyz/api/binary-options/updowncandles.md)\n- [Transactions](https://docs.lighter.xyz/api/transactions.md): Send signed transactions and query transaction, deposit, transfer and withdrawal history.\n  - [deposit\\_history](https://docs.lighter.xyz/api/transactions/deposit_history.md)\n  - [sendTx](https://docs.lighter.xyz/api/transactions/sendtx.md)\n  - [sendTxBatch](https://docs.lighter.xyz/api/transactions/sendtxbatch.md)\n  - [transfer\\_history](https://docs.lighter.xyz/api/transactions/transfer_history.md)\n  - [tx](https://docs.lighter.xyz/api/transactions/tx.md)\n  - [txFromL1TxHash](https://docs.lighter.xyz/api/transactions/txfroml1txhash.md)\n  - [withdraw\\_history](https://docs.lighter.xyz/api/transactions/withdraw_history.md)\n  - [setAccountMetadata](https://docs.lighter.xyz/api/transactions/setaccountmetadata.md)\n- [API Keys](https://docs.lighter.xyz/api/api-keys.md): Inspect API keys and nonces, create/list/revoke read-only tokens, and configure maker-only keys. See the API key integration guide before signing requests.\n  - [apikeys](https://docs.lighter.xyz/api/api-keys/apikeys.md)\n  - [nextNonce](https://docs.lighter.xyz/api/api-keys/nextnonce.md)\n  - [tokens](https://docs.lighter.xyz/api/api-keys/tokens.md)\n  - [tokens\\_create](https://docs.lighter.xyz/api/api-keys/tokens_create.md)\n  - [tokens\\_revoke](https://docs.lighter.xyz/api/api-keys/tokens_revoke.md)\n  - [getMakerOnlyApiKeys](https://docs.lighter.xyz/api/api-keys/getmakeronlyapikeys.md)\n  - [setMakerOnlyApiKeys](https://docs.lighter.xyz/api/api-keys/setmakeronlyapikeys.md)\n  - [Set API key restrictions](https://docs.lighter.xyz/api/api-keys/set-api-key-restrictions.md)\n- [Candlesticks](https://docs.lighter.xyz/api/candlesticks.md): Retrieve historical trade or mark-price candles and market price charts. Use the endpoint-specific timestamp units and resolution values.\n  - [candles](https://docs.lighter.xyz/api/candlesticks/candles.md)\n  - [markPriceCandles](https://docs.lighter.xyz/api/candlesticks/markpricecandles.md)\n  - [marketPriceCharts](https://docs.lighter.xyz/api/candlesticks/marketpricecharts.md)\n- [Funding](https://docs.lighter.xyz/api/funding.md): Retrieve market funding history and current funding rates across trading venues.\n  - [funding-rates](https://docs.lighter.xyz/api/funding/funding-rates.md)\n  - [fundings](https://docs.lighter.xyz/api/funding/fundings.md)\n- [Bridge](https://docs.lighter.xyz/api/bridge.md): Create deposit intent addresses, list supported networks and inspect the latest deposit; query fast-bridge information and submit fast withdrawals.\n  - [fastbridge\\_info](https://docs.lighter.xyz/api/bridge/fastbridge_info.md)\n  - [fastwithdraw](https://docs.lighter.xyz/api/bridge/fastwithdraw.md)\n  - [fastwithdraw\\_info](https://docs.lighter.xyz/api/bridge/fastwithdraw_info.md)\n  - [createIntentAddress](https://docs.lighter.xyz/api/bridge/createintentaddress.md)\n  - [deposit\\_networks](https://docs.lighter.xyz/api/bridge/deposit_networks.md)\n  - [deposit\\_latest](https://docs.lighter.xyz/api/bridge/deposit_latest.md)\n- [Info](https://docs.lighter.xyz/api/info.md): Inspect asset metadata, exchange statistics and metrics, transfer fees, token metadata, synthetic spot prices and oracle sources.\n  - [assetDetails](https://docs.lighter.xyz/api/info/assetdetails.md)\n  - [exchangeStats](https://docs.lighter.xyz/api/info/exchangestats.md)\n  - [transferFeeInfo](https://docs.lighter.xyz/api/info/transferfeeinfo.md)\n  - [withdrawalDelay](https://docs.lighter.xyz/api/info/withdrawaldelay.md)\n  - [exchangeMetrics](https://docs.lighter.xyz/api/info/exchangemetrics.md)\n  - [executeStats](https://docs.lighter.xyz/api/info/executestats.md)\n  - [tokenlist](https://docs.lighter.xyz/api/info/tokenlist.md)\n  - [partnerStats](https://docs.lighter.xyz/api/info/partnerstats.md)\n  - [partnerStats (batched)](https://docs.lighter.xyz/api/info/partnerstats-batched.md)\n  - [syntheticSpotInfo](https://docs.lighter.xyz/api/info/syntheticspotinfo.md)\n  - [priceOracleInfo](https://docs.lighter.xyz/api/info/priceoracleinfo.md)\n- [Referral](https://docs.lighter.xyz/api/referral.md): Referral codes, kickbacks and stats.\n  - [referral\\_points](https://docs.lighter.xyz/api/referral/referral_points.md)\n  - [referral\\_create](https://docs.lighter.xyz/api/referral/referral_create.md)\n  - [referral\\_get](https://docs.lighter.xyz/api/referral/referral_get.md)\n  - [referral\\_kickback\\_update](https://docs.lighter.xyz/api/referral/referral_kickback_update.md)\n  - [referral\\_update](https://docs.lighter.xyz/api/referral/referral_update.md)\n  - [referral\\_use](https://docs.lighter.xyz/api/referral/referral_use.md)\n  - [userReferrals](https://docs.lighter.xyz/api/referral/userreferrals.md)\n  - [referral\\_stats](https://docs.lighter.xyz/api/referral/referral_stats.md)\n- [Fee Credits](https://docs.lighter.xyz/api/fee-credits.md): List LIT fee-credit lease options, inspect account leases and submit lease requests.\n  - [leaseOptions](https://docs.lighter.xyz/api/fee-credits/leaseoptions.md)\n  - [leases](https://docs.lighter.xyz/api/fee-credits/leases.md)\n  - [litLease](https://docs.lighter.xyz/api/fee-credits/litlease.md)\n- [RFQ](https://docs.lighter.xyz/api/rfq.md): RFQ: create, respond to and query requests for quote.\n  - [rfq\\_respond](https://docs.lighter.xyz/api/rfq/rfq_respond.md)\n  - [rfq\\_list](https://docs.lighter.xyz/api/rfq/rfq_list.md)\n  - [rfq\\_get](https://docs.lighter.xyz/api/rfq/rfq_get.md)\n  - [rfq\\_create](https://docs.lighter.xyz/api/rfq/rfq_create.md)\n  - [rfq\\_update](https://docs.lighter.xyz/api/rfq/rfq_update.md)\n- [Points](https://docs.lighter.xyz/api/points.md): Points leaderboard, live points, and trading streaks. Lighter on Robinhood Chain only.\n  - [livePoints\\_total](https://docs.lighter.xyz/api/points/livepoints_total.md)\n  - [rhStreak](https://docs.lighter.xyz/api/points/rhstreak.md)\n  - [leaderboard](https://docs.lighter.xyz/api/points/leaderboard.md)\n- [Announcements](https://docs.lighter.xyz/api/announcements.md): Read exchange announcements, including their publication time and optional expiry.\n  - [announcement](https://docs.lighter.xyz/api/announcements/announcement.md)\n- [Notifications](https://docs.lighter.xyz/api/notifications.md): Fetch notification history and acknowledge notifications.\n  - [notification\\_ack](https://docs.lighter.xyz/api/notifications/notification_ack.md)\n  - [notification\\_history](https://docs.lighter.xyz/api/notifications/notification_history.md)\n- [Explorer API](https://docs.lighter.xyz/api/explorer-api.md): Query blocks, batches, search, transaction statistics, logs by hash, account logs/assets/positions and market logs. Base URLs: https://explorer.elliot.ai/api (Lighter mainnet), https://explorerapi.testnet.lighter.xyz/api (Lighter testnet), https://explorerapi.rh.lighter.xyz/api (Robinhood Chain mainnet), https://explorerapi.rh-testnet.lighter.xyz/api (Robinhood Chain testnet).\n  - [Account](https://docs.lighter.xyz/api/explorer-api/account.md)\n    - [Get Account Assets](https://docs.lighter.xyz/api/explorer-api/account/get-account-assets.md)\n    - [Get Account by Address](https://docs.lighter.xyz/api/explorer-api/account/get-account-by-address.md)\n    - [Get Account by Address](https://docs.lighter.xyz/api/explorer-api/account/get-account-by-address-1.md)\n  - [Batches](https://docs.lighter.xyz/api/explorer-api/batches.md)\n    - [Get Recent Batches](https://docs.lighter.xyz/api/explorer-api/batches/get-recent-batches.md)\n    - [Get Batch by Id](https://docs.lighter.xyz/api/explorer-api/batches/get-batch-by-id.md)\n  - [Blocks](https://docs.lighter.xyz/api/explorer-api/blocks.md)\n    - [Get Recent Blocks](https://docs.lighter.xyz/api/explorer-api/blocks/get-recent-blocks.md)\n    - [Get Block by Id](https://docs.lighter.xyz/api/explorer-api/blocks/get-block-by-id.md)\n  - [Logs](https://docs.lighter.xyz/api/explorer-api/logs.md)\n    - [Get Log by Hash](https://docs.lighter.xyz/api/explorer-api/logs/get-log-by-hash.md)\n  - [Markets](https://docs.lighter.xyz/api/explorer-api/markets.md)\n    - [List all markets](https://docs.lighter.xyz/api/explorer-api/markets/list-all-markets.md)\n    - [Get Market Latest Logs. To query perpetual markets, use the symbol alone. For spot markets, use \\`symbol-quote\\` e.g. \\`eth-usdc\\`](https://docs.lighter.xyz/api/explorer-api/markets/get-market-latest-logs-to-query-perpetual-markets-use-the-symbol-alone-for-spot-markets-use-symbol-q.md)\n  - [Search](https://docs.lighter.xyz/api/explorer-api/search.md)\n    - [Search for blocks, batches, transactions, or accounts](https://docs.lighter.xyz/api/explorer-api/search/search-for-blocks-batches-transactions-or-accounts.md)\n  - [Stats](https://docs.lighter.xyz/api/explorer-api/stats.md)\n    - [Get Tx Stats](https://docs.lighter.xyz/api/explorer-api/stats/get-tx-stats.md)\n    - [List Total Values](https://docs.lighter.xyz/api/explorer-api/stats/list-total-values.md)\n- [Guilds](https://docs.lighter.xyz/api/guilds.md)\n  - [Guild discovery](https://docs.lighter.xyz/api/guilds/guild-discovery.md)\n    - [guildList](https://docs.lighter.xyz/api/guilds/guild-discovery/guildlist.md)\n    - [guild](https://docs.lighter.xyz/api/guilds/guild-discovery/guild.md)\n    - [guildLeaderboard](https://docs.lighter.xyz/api/guilds/guild-discovery/guildleaderboard.md)\n    - [guildByReferralCode](https://docs.lighter.xyz/api/guilds/guild-discovery/guildbyreferralcode.md)\n  - [Membership](https://docs.lighter.xyz/api/guilds/membership.md)\n    - [guildMembership](https://docs.lighter.xyz/api/guilds/membership/guildmembership.md)\n    - [guildJoinRequest](https://docs.lighter.xyz/api/guilds/membership/guildjoinrequest.md)\n    - [guildLeave](https://docs.lighter.xyz/api/guilds/membership/guildleave.md)\n  - [Duels](https://docs.lighter.xyz/api/guilds/duels.md)\n    - [guildDuelMetrics](https://docs.lighter.xyz/api/guilds/duels/guildduelmetrics.md)\n    - [guildDuelList](https://docs.lighter.xyz/api/guilds/duels/guildduellist.md)\n    - [guildDuel](https://docs.lighter.xyz/api/guilds/duels/guildduel.md)\n    - [guildMyDuels](https://docs.lighter.xyz/api/guilds/duels/guildmyduels.md)\n    - [guildMyDuel](https://docs.lighter.xyz/api/guilds/duels/guildmyduel.md)\n  - [Duel actions](https://docs.lighter.xyz/api/guilds/duel-actions.md)\n    - [guildDuelChallenge](https://docs.lighter.xyz/api/guilds/duel-actions/guildduelchallenge.md)\n    - [guildDuelAccept](https://docs.lighter.xyz/api/guilds/duel-actions/guildduelaccept.md)\n    - [guildDuelDecline](https://docs.lighter.xyz/api/guilds/duel-actions/guilddueldecline.md)\n    - [guildDuelStake](https://docs.lighter.xyz/api/guilds/duel-actions/guildduelstake.md)\n- [Models](https://docs.lighter.xyz/api/models.md)\n- [WebSocket](https://docs.lighter.xyz/api/websocket.md)\n\n## Lighter EVM\n\n- [Introduction](https://docs.lighter.xyz/evm/readme.md)\n- [Getting started](https://docs.lighter.xyz/evm/getting-started.md)\n- [Technical architecture](https://docs.lighter.xyz/evm/technical-architecture.md)\n- [Differences from L1 EVM](https://docs.lighter.xyz/evm/differences-from-l1-evm.md)\n  - [L1 data fee](https://docs.lighter.xyz/evm/differences-from-l1-evm/l1-data-fee.md)\n- [Lighter Interop](https://docs.lighter.xyz/evm/interop.md)\n  - [Accounts](https://docs.lighter.xyz/evm/interop/accounts.md)\n  - [Reading Core from EVM](https://docs.lighter.xyz/evm/interop/reading-core-from-evm.md)\n  - [Message passing](https://docs.lighter.xyz/evm/interop/message-passing.md)\n    - [EVM and Core](https://docs.lighter.xyz/evm/interop/message-passing/evm-and-core.md)\n    - [L1 and Core](https://docs.lighter.xyz/evm/interop/message-passing/l1-and-core.md)\n    - [L1 and EVM](https://docs.lighter.xyz/evm/interop/message-passing/l1-and-evm.md)\n  - [Tokens](https://docs.lighter.xyz/evm/interop/tokens.md)\n    - [Token transfers](https://docs.lighter.xyz/evm/interop/tokens/token-transfers.md)\n      - [EVM and Core](https://docs.lighter.xyz/evm/interop/tokens/token-transfers/evm-and-core.md)\n      - [L1 and Core](https://docs.lighter.xyz/evm/interop/tokens/token-transfers/l1-and-core.md)\n      - [L1 and EVM](https://docs.lighter.xyz/evm/interop/tokens/token-transfers/l1-and-evm.md)\n    - [Token linking](https://docs.lighter.xyz/evm/interop/tokens/token-linking.md)\n- [Markets](https://docs.lighter.xyz/evm/markets.md)\n- [Signing Core transactions](https://docs.lighter.xyz/evm/signing-core-transactions.md)\n- [Chain info](https://docs.lighter.xyz/evm/chain-info.md)\n- [JSON-RPC API](https://docs.lighter.xyz/evm/json-rpc-api.md)\n- [Changelog](https://docs.lighter.xyz/evm/changelog.md)\n\n## Programs\n\n- [Programs](https://docs.lighter.xyz/programs/readme.md)\n- [Guilds Competition](https://docs.lighter.xyz/programs/guilds-competition.md): Create your own guild, invite your friends, and compete for $100K LIT.\n- [Lighter on Robinhood Chain Points](https://docs.lighter.xyz/programs/lighter-on-robinhood-chain-points.md)\n- [Referral Program](https://docs.lighter.xyz/programs/referral-program.md)\n- [Liquidity Partner Program](https://docs.lighter.xyz/programs/liquidity-partner-program.md)\n- [Partner Attribution](https://docs.lighter.xyz/programs/partner-attribution.md)",
      "url": "https://docs.lighter.xyz/llms.txt"
     },
     "https://docs.lighter.xyz/programs/lighter-on-robinhood-chain-points.md": {
-     "changed": 1797522384,
-     "hash": "b38ad86f4da581ca",
-     "text": "# Lighter on Robinhood Chain Points\n\nThe Lighter Points Program on the Robinhood Chain is a way to recognize eligible users for participating in the trading platform and reward them for the value they bring.\n\nPoints are calculated and awarded in real time based on eligible activity, with an additional weekly points drop every Friday (first weekly drop on Fri Aug 21). The way points are calculated may change over time as we continue improving the program and rewarding meaningful participation while keeping things fair for everyone.\n\n### Live & Weekly Points\n\nThe live points are distributed in real time based on factors like volume, positions held, fees paid, using assets other than USDG as collateral and margin, and others. Most markets have the same weight.\n\nWeekly points are based on the activity from the previous Friday (incl.) to Thursday (incl.), are distributed every Friday, and are fine-tuned depending on the week’s activity.\n\nFor both point types, standard-to-standard activity is not rewarded.\n\n### Boosts\n\nThere are several ways for a user to boost their points. Some apply to both live and weekly points; others apply only to weekly points. The boosts are stacked multiplicatively.\n\n#### Robinhood Wallet Mobile boost\n\nThe mobile boost is linear and ranges from 1x for a user with only non-RH wallet mobile app volume to 2x for a user with only RH wallet volume. The volume is considered coming from the plaftorm that the order was placed from.\n\nThe boost influences both live and weekly points.\n\n#### Referral boost\n\nIf you refer a trader, you get 10% of their points (live + weekly).\n\nReferred traders get a 10% boost for their weekly points.\n\n#### Market boosts\n\nSome markets generate more points than others. Some do so for live points, some for the weekly, some for both.\n\nA notable current boost is the earnings boost for weekly points: if an RWA market is tied to a company that does its earnings call in the interval the weekly points are calculated for, that market is boosted.\n\nPre IPO markets and new listings may also get boosts.\n\n#### Hedge boost\n\nThe hedge boost allows traders to hedge all or some of their Lighter RH positions on Lighter Core and get more points for it. For each market present on both venues, the 2.5x boost only applies to at most one pair of directions (e.g. long Core, short RH) out of the two.\n\nStarting Friday, December 11th 00:00 UTC, the direction is determined for each hour separately based on the direction which closes the funding gap between the two venues at the end of the hour (when funding is paid). If the funding rate is the exact same, no boost is applied for the activity in the hour.\n\nA partial hedge also counts: if your position on Lighter RH is $100, but you're only hedged for $50 on Lighter Core, you will get a 1.75x boost. Otherwise, if the (opposing) position on Core is the same or larger, you get the complete boost.\n\nThe hedge boost only applies to weekly points.\n\n#### Collateral boost\n\nThe collateral boost rewards traders who use margin-enabled non-USDG assets (Stock Tokens) as collateral in unified trading mode with up to a 1.5x (+50%) boost.\n\nYour collateral share is measured continuously while holding an open cross-margin position, based on LTV-weighted margin value. Reaching a 40% LTV-weighted share earns the full 1.5x boost, with linear scaling below that.\n\nThe collateral boost only applies to weekly points.\n\n### Support\n\nIf you have any questions about this program, please open a ticket in the Lighter Discord server.\n\nLighter Discord server: <https://discord.gg/lighterxyz>\n\n### Terms and Conditions\n\n<details>\n\n<summary>You can read the Terms and Conditions of this points program here.</summary>\n\nEffective Date: Monday, Aug 10th 2026\n\nThese Terms govern eligibility for the Lighter on the Robinhood Chain Points Program (the \"Program\"). By participating in the Program, you agree to these Terms.\n\nThe purpose of the Program is to reward genuine participation on Lighter on the Robinhood Chain. Points are intended to recognize authentic trading activity and meaningful participation in the ecosystem—not activity designed to manipulate or exploit the Program.\n\n### 1. General Eligibility\n\nLighter on the Robinhood Chain determines, in its sole discretion, whether activity is eligible to earn points.\n\n### 2. Ineligible Activity\n\nThe following activities are not eligible to receive points and may result in point adjustments, disqualification, or removal from the Program.\n\n#### A. Market Manipulation\n\nThis includes, but is not limited to:\n\n* Wash trading.\n* Self-trading or trading between commonly controlled accounts.\n* Artificially inflating trading volume or liquidity.\n* Coordinated trading intended to manipulate markets or Program metrics.\n* Spoofing, layering, quote stuffing, or other deceptive trading practices.\n* Any activity intended to create artificial or misleading market activity.\n\n#### B. Sybil Activity\n\nThis includes, but is not limited to:\n\n* Operating or controlling multiple accounts to earn additional points.\n* Splitting activity across multiple accounts to increase rewards.\n* Creating, purchasing, renting, borrowing, or otherwise controlling accounts for the purpose of farming points.\n* Any attempt to disguise common ownership or coordinated control of accounts.\n\n#### C. Referral Abuse\n\nThis includes, but is not limited to:\n\n* Self-referrals.\n* Circular or reciprocal referral schemes.\n* Creating accounts solely to generate referral rewards.\n* Artificially inflating referral activity or referral-based rewards.\n\n#### D. Automated or Artificial Participation\n\nThis includes, but is not limited to:\n\n* Activity primarily intended to farm points rather than participate in markets.\n* Using bots, scripts, or automated systems to manipulate Program metrics.\n* Coordinated behavior designed to exploit the Program or its scoring methodology.\n\n#### E. Abuse of Program Mechanics\n\nThis includes, but is not limited to:\n\n* Exploiting bugs, vulnerabilities, or unintended behavior.\n* Circumventing Program rules or safeguards.\n* Manipulating snapshots, scoring methodologies, or eligibility calculations.\n* Any activity intended to obtain points in a manner inconsistent with the purpose of the Program.\n\n#### F. Fraudulent or Unlawful Conduct\n\nThis includes, but is not limited to:\n\n* Fraud, deception, impersonation, or identity abuse.\n* Providing false, misleading, or inaccurate information.\n* Using stolen, compromised, or unauthorized accounts.\n* Activity that violates applicable law or the Terms of Service of Lighter on the Robinhood Chain.\n\n### 3. Ongoing Integrity Reviews\n\nTo protect the integrity of the Program, \\*\\*Lighter \\*\\* continuously performs automated and manual reviews, including Sybil detection, fraud detection, behavioral analysis, and other integrity checks.\n\nThese reviews may occur at any time during the Program or after it has concluded.\n\nThe fact that points have been awarded or remain visible in an account does not mean they have been permanently approved or are no longer subject to review.\n\n### 4. Point Adjustments and Enforcement\n\nIf Lighter determines that an account has engaged in fraudulent, abusive, manipulative, or otherwise ineligible activity, Lighter may, at any time and in its sole discretion:\n\n* Remove or reduce points.\n* Reverse previously awarded points.\n* Disqualify specific transactions or activity from earning points.\n* Suspend or permanently remove an account from the Program.\n* Exclude an account from future rewards, distributions, or Program benefits.\n\nThese actions may be taken before, during, or after points have been awarded, including after the conclusion of the Program if subsequent reviews identify activity that is determined to be fraudulent, abusive, manipulative, or otherwise ineligible.\n\n### 5. Final Determination\n\nLighter on the Robinhood Chain reserves the right to interpret these Terms and determine Program eligibility in its sole discretion.\n\nThe examples listed in these Terms are illustrative and not exhaustive. Any activity that Lighter on the Robinhood Chain reasonably believes undermines the fairness, integrity, or intended purpose of the Program may be deemed ineligible, even if not specifically described above.\n\nParticipation in the Program constitutes acceptance of these Terms and any updates or modifications published by Lighter on the Robinhood Chain.\n\n### 6. Restricted Regions\n\nFor both the Points Program and perpetual futures trading on Lighter on Robinhood Chain, the following countries and regions are restricted:\n\n* Belarus (BY)\n* Canada (CA)\n* China (CN)\n* Cuba (CU)\n* Iran (IR)\n* Myanmar (MM)\n* North Korea (KP)\n* Russia (RU)\n* Singapore (SG)\n* South Sudan (SS)\n* Sudan (SD)\n* Switzerland (CH)\n* Syria (SY)\n* Turkey (TR)\n* Ukraine (UA)\n* United Arab Emirates (AE)\n* United Kingdom (GB)\n* United States (US)\n* Venezuela (VE)\n\n</details>",
+     "changed": 1798217478,
+     "hash": "ddf285d4791dda05",
+     "text": "# Lighter on Robinhood Chain Points\n\nThe Lighter Points Program on the Robinhood Chain is a way to recognize eligible users for participating in the trading platform and reward them for the value they bring.\n\nPoints are calculated and awarded in real time based on eligible activity, with an additional weekly points drop every Friday (first weekly drop on Fri Aug 21). The way points are calculated may change over time as we continue improving the program and rewarding meaningful participation while keeping things fair for everyone.\n\n### Weekly & Live Points\n\nThe live points were distributed in real time based on factors like volume, positions held, fees paid, using assets other than USDG as collateral and margin, and others. Most markets have the same weight. The live points cannot be acumulated anymore starting Dec 25, 2026.\n\nWeekly points are based on the activity from the previous Friday (incl.) to Thursday (incl.), are distributed every Friday, and are fine-tuned depending on the week’s activity.\n\nStandard-to-standard activity is not rewarded.\n\n### Boosts\n\nThere are several ways for a user to boost their points. Some apply to both live and weekly points; others apply only to weekly points. The boosts are stacked multiplicatively.\n\n#### Robinhood Wallet Mobile boost\n\nThe mobile boost is linear and ranges from 1x for a user with only non-RH wallet mobile app volume to 2x for a user with only RH wallet volume. The volume is considered coming from the plaftorm that the order was placed from.\n\nThe boost influences both live and weekly points.\n\n#### Referral boost\n\nIf you refer a trader, you get 10% of their points (live + weekly).\n\nReferred traders get a 10% boost for their weekly points.\n\n#### Market boosts\n\nSome markets generate more points than others. Some do so for live points, some for the weekly, some for both.\n\nA notable current boost is the earnings boost for weekly points: if an RWA market is tied to a company that does its earnings call in the interval the weekly points are calculated for, that market is boosted.\n\nPre IPO markets and new listings may also get boosts.\n\n#### Hedge boost\n\nThe hedge boost allows traders to hedge all or some of their Lighter RH positions on Lighter Core and get more points for it. For each market present on both venues, the 2.5x boost only applies to at most one pair of directions (e.g. long Core, short RH) out of the two.\n\nStarting Friday, December 11th 00:00 UTC, the direction is determined for each hour separately based on the direction which closes the funding gap between the two venues at the end of the hour (when funding is paid). If the funding rate is the exact same, no boost is applied for the activity in the hour.\n\nA partial hedge also counts: if your position on Lighter RH is $100, but you're only hedged for $50 on Lighter Core, you will get a 1.75x boost. Otherwise, if the (opposing) position on Core is the same or larger, you get the complete boost.\n\nThe hedge boost only applies to weekly points.\n\n#### Collateral boost\n\nThe collateral boost rewards traders who use margin-enabled non-USDG assets (Stock Tokens) as collateral in unified trading mode with up to a 1.5x (+50%) boost.\n\nYour collateral share is measured continuously while holding an open cross-margin position, based on LTV-weighted margin value. Reaching a 40% LTV-weighted share earns the full 1.5x boost, with linear scaling below that.\n\nThe collateral boost only applies to weekly points.\n\n#### Streak boost\n\nThe streak boost rewards trading consistently. Your weekly points get multiplied by a factor that grows the longer your streak runs and the bigger your volume grows.\n\nWe base ourselves on weekly streaks, where a counter (`n`) tells you how far you are. Depending on the week, you may be considered one tier one week but another tier in the next one, so the system accounts for that. The boost you earn is applied to your own trading points.\n\nThe lower bound for a week to qualify in your streak is the T1 bound ($2k volume). Each qualifying week moves you up one step (`n`).\n\n**Qualifying.** The streak is based on weekly intervals starting Friday 00:00 UTC. All streaks start at `n = 0` at launch. A week counts if your weekly volume ≥ a tier threshold. Any qualifying week increments `n` by 1. Standard-to-standard volume does not count.\n\n|                   | T1 (Marlin) | T2 (Dolphin) | T3 (Shark) | T4 (Whale)            |\n| ----------------- | ----------- | ------------ | ---------- | --------------------- |\n| Qualifying Volume | $2k         | $10k         | $50k       | $500k (fee gated\\*\\*) |\n\n**Tier movement.** If qualified, your effective tier (the column you read) can climb or drop at most **1 per week**:\n\n`effective_tier = max(last_effective_tier - 1, min(qualified_tier, last_effective_tier + 1))`\n\n**Boost.** Your boost is `table[effective tier][n]`. If after a week you qualified for a certain boost, that boost will be applied for the points next week. For example, if you start W18 with 1.05x, and qualify for the next tier during this week, you will get a 1.15x boost for W19.\n\n<table data-search=\"false\"><thead><tr><th>n</th><th>T1</th><th>T2</th><th>T3</th><th>T4</th></tr></thead><tbody><tr><td>1</td><td>1.05x</td><td>-</td><td>-</td><td>-</td></tr><tr><td>2</td><td>1.10x</td><td>1.15x</td><td>-</td><td>-</td></tr><tr><td>3</td><td>1.15x</td><td>1.25x</td><td>1.40x</td><td>-</td></tr><tr><td>4</td><td>1.20x</td><td>1.35x</td><td>1.60x</td><td>2.00x</td></tr><tr><td>5</td><td>1.22x</td><td>1.38x</td><td>1.64x</td><td>2.10x</td></tr><tr><td>6</td><td>1.24x</td><td>1.41x</td><td>1.68x</td><td>2.20x</td></tr><tr><td>7</td><td>1.26x</td><td>1.44x</td><td>1.72x</td><td>2.30x</td></tr><tr><td>8+</td><td>1.30x</td><td>1.50x</td><td>1.80x</td><td>2.50x</td></tr></tbody></table>\n\nThe \"-\" cells are unreachable given the climbing tier rules above.\n\n**Missing weeks.** A missed week makes your effective tier reset to T1 and `n` drop by 1. This means you can receive a (T1) boost even after a missed week (if you continue trading the next one). Miss 2 in a row → `n = 0` (streak lost).\n\nAny qualifying week (even a T1 week) beats skipping: you keep climbing `n`, get paid something, and don't have to re-climb the tier ladder.\n\n**T4 fee gating.** You need to be fully on a fee-paying tier during a week to climb to T4. If at T4, and any trades on standard are done (or your account is changed to standard), you drop from T4 (switching to a non-fee-paying account drops you to T3, not 0).\n\n**rh-wallet.** rh-wallet flow (5 bps) counts as a fee-paying tier and stacks multiplicatively with the 2x Wallet boost (consistent with how the other boosts work).\n\n**Worked example.** A paid tier user shows up at launch and trades $600k in week 1. They can't jump straight to the Whale column, as the +1 climb cap walks them up:\n\n<table data-search=\"false\"><thead><tr><th width=\"72.65625\">Week</th><th width=\"95.98046875\">Volume</th><th width=\"114.92578125\">Qualified Tier</th><th>Effective Tier</th><th width=\"63.99609375\">n</th><th width=\"123.16796875\">boost applied next week</th></tr></thead><tbody><tr><td>1</td><td>$600k</td><td>Whale</td><td><strong>T1 / Marlin</strong> (capped +1)</td><td>1</td><td>1.05x</td></tr><tr><td>2</td><td>$600k</td><td>Whale</td><td><strong>T2 / Dolphin</strong> (+1)</td><td>2</td><td>1.15x</td></tr><tr><td>3</td><td>$600k</td><td>Whale</td><td><strong>T3 / Shark</strong> (+1)</td><td>3</td><td>1.40x</td></tr><tr><td>4</td><td>$600k</td><td>Whale</td><td><strong>T4 / Whale</strong></td><td>4</td><td>2.00x</td></tr><tr><td>5</td><td>$3k</td><td>Marlin</td><td>Shark (-1)</td><td>5</td><td>1.64x</td></tr><tr><td>6</td><td>-</td><td>-</td><td>Marlin (to T1)</td><td>4</td><td>1.20x</td></tr><tr><td>7</td><td>$600k</td><td>Whale</td><td>Dolphin (+1)</td><td>5</td><td>1.38x</td></tr><tr><td>8</td><td>$600k</td><td>Whale</td><td>Shark (+1)</td><td>6</td><td>1.68x</td></tr><tr><td>9</td><td>$600k</td><td>Whale</td><td>Whale (+1)</td><td>7</td><td>2.30x</td></tr></tbody></table>\n\n### Support\n\nIf you have any questions about this program, please open a ticket in the Lighter Discord server.\n\nLighter Discord server: <https://discord.gg/lighterxyz>\n\n### Terms and Conditions\n\n<details>\n\n<summary>You can read the Terms and Conditions of this points program here.</summary>\n\nEffective Date: Monday, Aug 10th 2026\n\nThese Terms govern eligibility for the Lighter on the Robinhood Chain Points Program (the \"Program\"). By participating in the Program, you agree to these Terms.\n\nThe purpose of the Program is to reward genuine participation on Lighter on the Robinhood Chain. Points are intended to recognize authentic trading activity and meaningful participation in the ecosystem—not activity designed to manipulate or exploit the Program.\n\n### 1. General Eligibility\n\nLighter on the Robinhood Chain determines, in its sole discretion, whether activity is eligible to earn points.\n\n### 2. Ineligible Activity\n\nThe following activities are not eligible to receive points and may result in point adjustments, disqualification, or removal from the Program.\n\n#### A. Market Manipulation\n\nThis includes, but is not limited to:\n\n* Wash trading.\n* Self-trading or trading between commonly controlled accounts.\n* Artificially inflating trading volume or liquidity.\n* Coordinated trading intended to manipulate markets or Program metrics.\n* Spoofing, layering, quote stuffing, or other deceptive trading practices.\n* Any activity intended to create artificial or misleading market activity.\n\n#### B. Sybil Activity\n\nThis includes, but is not limited to:\n\n* Operating or controlling multiple accounts to earn additional points.\n* Splitting activity across multiple accounts to increase rewards.\n* Creating, purchasing, renting, borrowing, or otherwise controlling accounts for the purpose of farming points.\n* Any attempt to disguise common ownership or coordinated control of accounts.\n\n#### C. Referral Abuse\n\nThis includes, but is not limited to:\n\n* Self-referrals.\n* Circular or reciprocal referral schemes.\n* Creating accounts solely to generate referral rewards.\n* Artificially inflating referral activity or referral-based rewards.\n\n#### D. Automated or Artificial Participation\n\nThis includes, but is not limited to:\n\n* Activity primarily intended to farm points rather than participate in markets.\n* Using bots, scripts, or automated systems to manipulate Program metrics.\n* Coordinated behavior designed to exploit the Program or its scoring methodology.\n\n#### E. Abuse of Program Mechanics\n\nThis includes, but is not limited to:\n\n* Exploiting bugs, vulnerabilities, or unintended behavior.\n* Circumventing Program rules or safeguards.\n* Manipulating snapshots, scoring methodologies, or eligibility calculations.\n* Any activity intended to obtain points in a manner inconsistent with the purpose of the Program.\n\n#### F. Fraudulent or Unlawful Conduct\n\nThis includes, but is not limited to:\n\n* Fraud, deception, impersonation, or identity abuse.\n* Providing false, misleading, or inaccurate information.\n* Using stolen, compromised, or unauthorized accounts.\n* Activity that violates applicable law or the Terms of Service of Lighter on the Robinhood Chain.\n\n### 3. Ongoing Integrity Reviews\n\nTo protect the integrity of the Program, \\*\\*Lighter \\*\\* continuously performs automated and manual reviews, including Sybil detection, fraud detection, behavioral analysis, and other integrity checks.\n\nThese reviews may occur at any time during the Program or after it has concluded.\n\nThe fact that points have been awarded or remain visible in an account does not mean they have been permanently approved or are no longer subject to review.\n\n### 4. Point Adjustments and Enforcement\n\nIf Lighter determines that an account has engaged in fraudulent, abusive, manipulative, or otherwise ineligible activity, Lighter may, at any time and in its sole discretion:\n\n* Remove or reduce points.\n* Reverse previously awarded points.\n* Disqualify specific transactions or activity from earning points.\n* Suspend or permanently remove an account from the Program.\n* Exclude an account from future rewards, distributions, or Program benefits.\n\nThese actions may be taken before, during, or after points have been awarded, including after the conclusion of the Program if subsequent reviews identify activity that is determined to be fraudulent, abusive, manipulative, or otherwise ineligible.\n\n### 5. Final Determination\n\nLighter on the Robinhood Chain reserves the right to interpret these Terms and determine Program eligibility in its sole discretion.\n\nThe examples listed in these Terms are illustrative and not exhaustive. Any activity that Lighter on the Robinhood Chain reasonably believes undermines the fairness, integrity, or intended purpose of the Program may be deemed ineligible, even if not specifically described above.\n\nParticipation in the Program constitutes acceptance of these Terms and any updates or modifications published by Lighter on the Robinhood Chain.\n\n### 6. Restricted Regions\n\nFor both the Points Program and perpetual futures trading on Lighter on Robinhood Chain, the following countries and regions are restricted:\n\n* Belarus (BY)\n* Canada (CA)\n* China (CN)\n* Cuba (CU)\n* Iran (IR)\n* Myanmar (MM)\n* North Korea (KP)\n* Russia (RU)\n* Singapore (SG)\n* South Sudan (SS)\n* Sudan (SD)\n* Switzerland (CH)\n* Syria (SY)\n* Turkey (TR)\n* Ukraine (UA)\n* United Arab Emirates (AE)\n* United Kingdom (GB)\n* United States (US)\n* Venezuela (VE)\n\n</details>",
      "url": "https://docs.lighter.xyz/programs/lighter-on-robinhood-chain-points.md"
     },
     "https://docs.lighter.xyz/programs/readme.md": {
@@ -6195,28 +6211,6 @@
     }
    },
    "events": [
-    {
-     "detail": "0x073f5644 → 0x91d40e48",
-     "family": "S1",
-     "grade": "WATCH",
-     "id": "15256848e6bf",
-     "ref": {
-      "amount": 1969273.83,
-      "chain": "eth",
-      "from": "0x073f564419b625a45d8aea3bb0de4d5647113ad7",
-      "to": "0x91d40e4818f4d4c57b4578d9eca6afc92ac8debe",
-      "tx": "0x15b67121d2e2991d0f50a6a5a23f093aba8da82e830936fc42468ec3d8c1ab64"
-     },
-     "refute": "72시간 안에 받은 지갑에서 보낸 지갑으로 되돌아오면 해제",
-     "refute_kind": "data",
-     "refute_reason": "이동한 LIT가 72시간 안에 원래 지갑으로 돌아왔어요",
-     "refuted": true,
-     "refuted_at": 1795662518,
-     "signal": "eth_large",
-     "title": "이더리움 LIT 1.97M개 대량 이동",
-     "ts": 1795613315,
-     "venue": "lighter-rh"
-    },
     {
      "detail": "Changelog",
      "family": "S2",
@@ -8981,6 +8975,70 @@
      "title": "이더리움 LIT 1.17M개 대량 이동",
      "ts": 1798166663,
      "venue": "lighter-rh"
+    },
+    {
+     "detail": "0x073f5644 → 0x91d40e48",
+     "family": "S1",
+     "grade": "WATCH",
+     "id": "2beb7bdf25bf",
+     "ref": {
+      "amount": 1034500.04,
+      "chain": "eth",
+      "from": "0x073f564419b625a45d8aea3bb0de4d5647113ad7",
+      "to": "0x91d40e4818f4d4c57b4578d9eca6afc92ac8debe",
+      "tx": "0x25450c9ac41e530b0f999f16e541c2b9131ff69c3acdcb3ed873ce7f988a5353"
+     },
+     "refute": "72시간 안에 받은 지갑에서 보낸 지갑으로 되돌아오면 해제",
+     "refuted": false,
+     "signal": "eth_large",
+     "title": "이더리움 LIT 1.03M개 대량 이동",
+     "ts": 1798204799,
+     "venue": "lighter-rh"
+    },
+    {
+     "detail": "rhStreak",
+     "family": "S2",
+     "grade": "WATCH",
+     "id": "69d2449517b7",
+     "ref": {
+      "moved": [],
+      "name": "문서 전체 목록",
+      "new": [
+       "rhStreak — https://docs.lighter.xyz/api/points/rhstreak.md"
+      ],
+      "removed": [],
+      "url": "https://docs.lighter.xyz/llms.txt"
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "index_change",
+     "title": "공식 문서 목록 변경: 새 문서 1개",
+     "ts": 1798217478,
+     "venue": "lighter-rh"
+    },
+    {
+     "detail": "Weekly & Live Points",
+     "family": "S2",
+     "grade": "WATCH",
+     "id": "0bac0c97f953",
+     "ref": {
+      "added": [
+       "### Weekly & Live Points",
+       "The live points were distributed in real time based on factors like volume, positions held, fees paid, using assets other than USDG as collateral and margin, and others. Most markets have the same weight. The live points cannot be acumulated anymore starting Dec 25, 2026.",
+       "Standard-to-standard activity is not rewarded.",
+       "#### Streak boost",
+       "The streak boost rewards trading consistently. Your weekly points get multiplied by a factor that grows the longer your streak runs and the bigger your volume grows."
+      ],
+      "name": "로빈후드 체인 포인트 안내",
+      "removed": 3,
+      "url": "https://docs.lighter.xyz/programs/lighter-on-robinhood-chain-points.md"
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "doc_change",
+     "title": "공식 문서 '로빈후드 체인 포인트 안내' 문구 변경",
+     "ts": 1798217478,
+     "venue": "lighter-rh"
     }
    ],
    "frontend": {
@@ -9378,14 +9436,6 @@
    "js": null,
    "large_hist": [
     {
-     "amount": 1026711.82,
-     "block": 26657784,
-     "from": "0x073f564419b625a45d8aea3bb0de4d5647113ad7",
-     "to": "0x91d40e4818f4d4c57b4578d9eca6afc92ac8debe",
-     "ts": 1797603539,
-     "tx": "0x23a50f4d807ccd48290d40ebb9154b9afb7808c88382ec02ef9fc071935c9424"
-    },
-    {
      "amount": 1090626.04,
      "block": 26661502,
      "from": "0x91d40e4818f4d4c57b4578d9eca6afc92ac8debe",
@@ -9480,14 +9530,17 @@
      "to": "0x073f564419b625a45d8aea3bb0de4d5647113ad7",
      "ts": 1798166663,
      "tx": "0x1da46878e4a263867d1253d681d56c54b12600dea2ee13b5bdf922a994ec11a2"
+    },
+    {
+     "amount": 1034500.04,
+     "block": 26707631,
+     "from": "0x073f564419b625a45d8aea3bb0de4d5647113ad7",
+     "to": "0x91d40e4818f4d4c57b4578d9eca6afc92ac8debe",
+     "ts": 1798204799,
+     "tx": "0x25450c9ac41e530b0f999f16e541c2b9131ff69c3acdcb3ed873ce7f988a5353"
     }
    ],
    "lb_hist": [
-    [
-     1796024314,
-     357723.759,
-     93756.07
-    ],
     [
      1796026111,
      357732.298,
@@ -13482,6 +13535,11 @@
      1798202315,
      415789.845,
      119856.38
+    ],
+    [
+     1798217478,
+     431348.61,
+     125268.984
     ]
    ],
    "level": "ALERT",
@@ -15606,6 +15664,10 @@
     [
      1798202315,
      535159.87
+    ],
+    [
+     1798217478,
+     535159.87
     ]
    ],
    "seeded": true,
@@ -15806,57 +15868,57 @@
    },
    "status": {
     "ann": {
-     "at": 1798202315,
+     "at": 1798217478,
      "note": "22건",
      "ok": true
     },
     "board": {
-     "at": 1798202315,
-     "note": "상위 10명 합계 415,790",
+     "at": 1798217478,
+     "note": "상위 10명 합계 431,349",
      "ok": true
     },
     "docs": {
-     "at": 1798202315,
+     "at": 1798217478,
      "note": "4/4 페이지",
      "ok": true
     },
     "eth_transfers": {
-     "at": 1798202315,
-     "note": "143블록 · 대량 0건",
+     "at": 1798217478,
+     "note": "1251블록 · 대량 1건",
      "ok": true
     },
     "frontend": {
-     "at": 1798202315,
+     "at": 1798217478,
      "note": "모듈 189 · API 166",
      "ok": true
     },
     "news": {
-     "at": 1798202315,
-     "note": "114건",
+     "at": 1798217478,
+     "note": "115건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798202315,
+     "at": 1798217478,
      "note": "열린 시장 0개",
      "ok": true
     },
     "rh_supply": {
-     "at": 1798202315,
+     "at": 1798217478,
      "note": "535,160 LIT",
      "ok": true
     },
     "rh_transfers": {
-     "at": 1798202315,
+     "at": 1798217478,
      "note": "대량 0건",
      "ok": true
     },
     "x:Lighter_xyz": {
-     "at": 1798202315,
+     "at": 1798217478,
      "err": "X 수집 실패: https://xcancel.com/Lighter_xyz/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/Lighter_xyz/statuses → HTTP 404",
      "ok": false
     },
     "x:vnovakovski": {
-     "at": 1798202315,
+     "at": 1798217478,
      "err": "X 수집 실패: https://xcancel.com/vnovakovski/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/vnovakovski/statuses → HTTP 404",
      "ok": false
     }
@@ -16604,6 +16666,10 @@
      [
       1798187917,
       1.1
+     ],
+     [
+      1798217478,
+      1.1
      ]
     ],
     "pacifica-fdv-above-1b-one-day-after-launch-995-562": [
@@ -17208,6 +17274,10 @@
      [
       1798202315,
       1.5
+     ],
+     [
+      1798217478,
+      1.4
      ]
     ],
     "pacifica-fdv-above-2b-one-day-after-launch-382-482": [
@@ -17860,6 +17930,10 @@
      [
       1798202315,
       1.9
+     ],
+     [
+      1798217478,
+      2.1
      ]
     ],
     "pacifica-fdv-above-3b-one-day-after-launch-755-395": [
@@ -19548,6 +19622,10 @@
      [
       1798187917,
       1.6
+     ],
+     [
+      1798217478,
+      1.6
      ]
     ],
     "will-pacifica-launch-a-token-by-december-31-2026": [
@@ -20094,6 +20172,10 @@
      [
       1798202315,
       0.8
+     ],
+     [
+      1798217478,
+      1.2
      ]
     ],
     "will-pacifica-launch-a-token-by-december-31-2027": [
@@ -21254,10 +21336,6 @@
     ],
     "will-pacifica-launch-a-token-by-march-31-2027": [
      [
-      1797304120,
-      45.5
-     ],
-     [
       1797305910,
       44.5
      ],
@@ -22052,6 +22130,10 @@
      [
       1798202315,
       43.5
+     ],
+     [
+      1798217478,
+      45.5
      ]
     ]
    },
@@ -22341,27 +22423,27 @@
    },
    "status": {
     "ann": {
-     "at": 1798202315,
+     "at": 1798217478,
      "note": "4건",
      "ok": true
     },
     "docs": {
-     "at": 1798202315,
+     "at": 1798217478,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798202315,
+     "at": 1798217478,
      "note": "17건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798202315,
+     "at": 1798217478,
      "note": "열린 시장 13개",
      "ok": true
     },
     "x:pacifica_fi": {
-     "at": 1798202315,
+     "at": 1798217478,
      "err": "X 수집 실패: https://xcancel.com/pacifica_fi/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/pacifica_fi/statuses → HTTP 404",
      "ok": false
     }
@@ -24384,6 +24466,10 @@
      [
       1798198706,
       47.0
+     ],
+     [
+      1798217478,
+      49.0
      ]
     ],
     "qfex-fdv-above-300m-one-day-after-launch": [
@@ -24806,6 +24892,10 @@
      [
       1798202315,
       39.5
+     ],
+     [
+      1798217478,
+      39.0
      ]
     ],
     "qfex-fdv-above-500m-one-day-after-launch": [
@@ -25063,10 +25153,6 @@
      ]
     ],
     "qfex-fdv-above-50m-one-day-after-launch": [
-     [
-      1797246514,
-      71.0
-     ],
      [
       1797248312,
       73.0
@@ -25862,6 +25948,10 @@
      [
       1798202315,
       69.5
+     ],
+     [
+      1798217478,
+      69.0
      ]
     ],
     "qfex-fdv-above-80m-one-day-after-launch": [
@@ -26608,6 +26698,10 @@
      [
       1798202315,
       70.0
+     ],
+     [
+      1798217478,
+      65.0
      ]
     ],
     "will-qfex-launch-a-token-by-december-31-2026": [
@@ -26858,13 +26952,13 @@
      [
       1798187917,
       0.6
+     ],
+     [
+      1798217478,
+      0.6
      ]
     ],
     "will-qfex-launch-a-token-by-december-31-2027": [
-     [
-      1797113308,
-      66.0
-     ],
      [
       1797120518,
       65.5
@@ -27660,6 +27754,10 @@
      [
       1798202315,
       63.0
+     ],
+     [
+      1798217478,
+      64.0
      ]
     ],
     "will-qfex-launch-a-token-by-june-30-2027": [
@@ -28434,6 +28532,10 @@
      [
       1798200533,
       19.0
+     ],
+     [
+      1798217478,
+      14.0
      ]
     ],
     "will-qfex-launch-a-token-by-march-31-2027": [
@@ -28692,6 +28794,10 @@
      [
       1798202315,
       1.8
+     ],
+     [
+      1798217478,
+      1.7
      ]
     ],
     "will-qfex-launch-a-token-by-september-30-2027": [
@@ -29661,27 +29767,27 @@
    },
    "status": {
     "docs": {
-     "at": 1798202315,
+     "at": 1798217478,
      "note": "3/3 페이지",
      "ok": true
     },
     "feed": {
-     "at": 1798202315,
+     "at": 1798217478,
      "note": "18건",
      "ok": true
     },
     "news": {
-     "at": 1798202315,
+     "at": 1798217478,
      "note": "17건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798202315,
+     "at": 1798217478,
      "note": "열린 시장 11개",
      "ok": true
     },
     "x:QFEX": {
-     "at": 1798202315,
+     "at": 1798217478,
      "err": "X 수집 실패: https://xcancel.com/QFEX/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/QFEX/statuses → HTTP 404",
      "ok": false
     }
@@ -30420,6 +30526,10 @@
      [
       1798187917,
       1.8
+     ],
+     [
+      1798217478,
+      1.8
      ]
     ],
     "will-risex-launch-a-token-by-december-31-2027-20260708174012706": [
@@ -30645,10 +30755,6 @@
      ]
     ],
     "will-risex-launch-a-token-by-june-30-2027-20260708174012705": [
-     [
-      1797071904,
-      42.5
-     ],
      [
       1797113308,
       42.0
@@ -31444,6 +31550,10 @@
      [
       1798202315,
       21.0
+     ],
+     [
+      1798217478,
+      22.0
      ]
     ]
    },
@@ -31680,22 +31790,22 @@
    },
    "status": {
     "docs": {
-     "at": 1798202315,
+     "at": 1798217478,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798202315,
+     "at": 1798217478,
      "note": "11건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798202315,
+     "at": 1798217478,
      "note": "열린 시장 3개",
      "ok": true
     },
     "x:risextrade": {
-     "at": 1798202315,
+     "at": 1798217478,
      "err": "X 수집 실패: https://xcancel.com/risextrade/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/risextrade/statuses → HTTP 404",
      "ok": false
     }
@@ -33198,17 +33308,17 @@
    },
    "status": {
     "docs": {
-     "at": 1798202315,
+     "at": 1798217478,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798202315,
+     "at": 1798217478,
      "note": "4건",
      "ok": true
     },
     "x:TitanExchange_": {
-     "at": 1798202315,
+     "at": 1798217478,
      "err": "X 수집 실패: https://xcancel.com/TitanExchange_/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/TitanExchange_/statuses → HTTP 404",
      "ok": false
     }
@@ -33221,7 +33331,7 @@
    "api_watch": {
     "pages": {
      "https://docs.txflow.com/api/exchange.md": {
-      "at": 1798202315,
+      "at": 1798217478,
       "state": "closed"
      }
     },
@@ -33592,27 +33702,27 @@
    },
    "status": {
     "api_watch": {
-     "at": 1798202315,
+     "at": 1798217478,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1798202315,
+     "at": 1798217478,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798202315,
+     "at": 1798217478,
      "note": "13건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798202315,
+     "at": 1798217478,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:TxFlow_L1": {
-     "at": 1798202315,
+     "at": 1798217478,
      "err": "X 수집 실패: https://xcancel.com/TxFlow_L1/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/TxFlow_L1/statuses → HTTP 404",
      "ok": false
     }
@@ -33625,11 +33735,11 @@
    "api_watch": {
     "pages": {
      "https://docs.variational.io/technical-documentation/api.md": {
-      "at": 1798202315,
+      "at": 1798217478,
       "state": "closed"
      },
      "https://help.variational.io/en/articles/14766804-variational-api-access": {
-      "at": 1798202315,
+      "at": 1798217478,
       "state": "closed"
      }
     },
@@ -34970,6 +35080,10 @@
      [
       1798189737,
       99.0
+     ],
+     [
+      1798217478,
+      99.1
      ]
     ],
     "variational-fdv-above-1b-one-day-after-launch-636-229-681": [
@@ -35283,6 +35397,10 @@
      ],
      [
       1798182521,
+      39.5
+     ],
+     [
+      1798217478,
       39.5
      ]
     ],
@@ -36212,6 +36330,10 @@
      [
       1798195121,
       97.8
+     ],
+     [
+      1798217478,
+      97.8
      ]
     ],
     "variational-fdv-above-2b-one-day-after-launch-713-376-681": [
@@ -36858,6 +36980,10 @@
      [
       1798195121,
       5.9
+     ],
+     [
+      1798217478,
+      5.9
      ]
     ],
     "variational-fdv-above-300m-one-day-after-launch-777-637": [
@@ -37400,6 +37526,10 @@
      [
       1798195121,
       96.2
+     ],
+     [
+      1798217478,
+      96.2
      ]
     ],
     "variational-fdv-above-3b-one-day-after-launch-846-887-175": [
@@ -37928,6 +38058,10 @@
      [
       1798187917,
       1.4
+     ],
+     [
+      1798217478,
+      1.4
      ]
     ],
     "variational-fdv-above-500m-one-day-after-launch-547-272": [
@@ -38206,6 +38340,10 @@
      [
       1798200533,
       88.0
+     ],
+     [
+      1798217478,
+      85.5
      ]
     ],
     "variational-fdv-above-5b-one-day-after-launch-995-724-585": [
@@ -38399,6 +38537,10 @@
      ],
      [
       1798195121,
+      0.9
+     ],
+     [
+      1798217478,
       0.9
      ]
     ],
@@ -38777,10 +38919,6 @@
      ]
     ],
     "will-variational-launch-a-token-by-december-31-2026-577-621": [
-     [
-      1797568711,
-      51.5
-     ],
      [
       1797570524,
       50.9
@@ -39576,6 +39714,10 @@
      [
       1798182521,
       0.2
+     ],
+     [
+      1798217478,
+      0.4
      ]
     ]
    },
@@ -39915,32 +40057,32 @@
    },
    "status": {
     "api_watch": {
-     "at": 1798202315,
+     "at": 1798217478,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1798202315,
+     "at": 1798217478,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798202315,
-     "note": "34건",
+     "at": 1798217478,
+     "note": "33건",
      "ok": true
     },
     "polymarket": {
-     "at": 1798202315,
+     "at": 1798217478,
      "note": "열린 시장 12개",
      "ok": true
     },
     "telegram": {
-     "at": 1798202315,
+     "at": 1798217478,
      "note": "20건",
      "ok": true
     },
     "x:variational_io": {
-     "at": 1798202315,
+     "at": 1798217478,
      "err": "X 수집 실패: https://xcancel.com/variational_io/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/variational_io/statuses → HTTP 404",
      "ok": false
     }
