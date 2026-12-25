@@ -256,7 +256,7 @@ def render(report: dict, dashboard: str = "") -> str:
             shown = "–"
         elif m["id"] in RATIO_IDS:
             shown = f"{cur:.2f}배"
-        elif isinstance(cur, float) and abs(cur) < 5:
+        elif isinstance(cur, float):
             shown = f"{cur:+.0%}"
         else:
             shown = str(cur)

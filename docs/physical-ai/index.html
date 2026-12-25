@@ -35,7 +35,7 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const CLS={PASS:'pass',FAIL:'fail',UNKNOWN:'unk'},ICON={PASS:'✅',FAIL:'❌',UNKNOWN:'⚪'};
 const RATIO=new Set(['narrative','diffusion']);
-const fmt=(v,id)=>v==null?'–':(RATIO.has(id)?v.toFixed(2)+'배':(typeof v==='number'&&Math.abs(v)<5?(v*100).toFixed(0)+'%':v));
+const fmt=(v,id)=>v==null?'–':(RATIO.has(id)?v.toFixed(2)+'배':(typeof v==='number'?(v*100).toFixed(0)+'%':v));
 fetch('./data/latest.json?t='+Date.now()).then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{
  document.getElementById('meta').textContent=`${d.date} · 갱신 ${(d.generated_at||'').slice(0,16)}`;
  const s=d.summary;
@@ -70,6 +70,12 @@ fetch('./data/latest.json?t='+Date.now()).then(r=>r.ok?r.json():Promise.reject(r
         · 독립 ${(x.independence??0).toFixed(2)} · 생존 ${(x.resilience??0).toFixed(2)}
         · 유동 ${(x.liquidity??0).toFixed(2)}</div></div>
         <div class="v"><b>${r.score}</b><br><span class="n">점</span></div></div>`;
+     }).join('')+
+     (wl.pending||[]).map(r=>{
+       const NM={purity:'순도',realization:'실현',independence:'독립',resilience:'생존',liquidity:'유동'};
+       return `<div class="ms"><div><div class="l unk">보류 <b>${esc(r.ticker)}</b></div>
+        <div class="n">${Object.entries(r.detail||{}).map(([k,v])=>NM[k]+' '+v.toFixed(2)).join(' · ')}
+        ${(r.missing||[]).length?' · 근거 부족: '+r.missing.map(k=>NM[k]).join(', '):''}</div></div></div>`;
      }).join('')+
      `<div class="n" style="margin-top:10px">가중치 ${Object.entries(wl.weights||{})
        .map(([k,v])=>k+' '+v).join(' · ')}</div>

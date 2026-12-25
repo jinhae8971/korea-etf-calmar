@@ -58,8 +58,11 @@ def purity(ciks: dict[str, str], terms: list[str], start: str, end: str,
     fetched = failed = 0
 
     for ticker, cik in ciks.items():
-        if ticker in bucket:
+        # 캐시는 CIK 까지 같을 때만 쓴다. CIK 를 바로잡아도 옛 회사 값이 남는 것을 막는다.
+        hit = bucket.get(ticker)
+        if hit and hit.get("cik", cik) == cik:
             continue
+        bucket.pop(ticker, None)
         theme = 0
         ok = False
         for term in terms:
@@ -71,7 +74,7 @@ def purity(ciks: dict[str, str], terms: list[str], start: str, end: str,
         total = _edgar("the", cik, start, end)  # 사실상 전체 공시 건수 대용
         time.sleep(0.3)
         if ok and total:
-            bucket[ticker] = {"theme": theme, "total": total,
+            bucket[ticker] = {"theme": theme, "total": total, "cik": cik,
                               "density": round(theme / total, 4)}
             fetched += 1
         else:
@@ -90,7 +93,7 @@ def purity(ciks: dict[str, str], terms: list[str], start: str, end: str,
         mode = "DEGRADED"
     else:
         mode = "FAILED"
-    return ({t: v["density"] for t, v in bucket.items()},
+    return ({t: v["density"] for t, v in bucket.items() if t in ciks},
             {"mode": mode, "covered": covered, "universe": len(ciks),
              "fetched": fetched, "failed": failed})
 
@@ -106,6 +109,15 @@ def to_quarterly(daily: dict[str, float]) -> dict[str, float]:
     return out
 
 
+MIN_SAMPLES = 8  # 상관을 계산하는 데 필요한 최소 분기 수익률 개수
+
+
+def enough_history(quarterly: dict[str, float]) -> bool:
+    """returns() 는 빈 분기를 0 으로 채운다. 상장 이력이 짧은 종목은 그 0 때문에
+    상관이 낮게, 즉 독립성이 높게 나오므로 실제 이력이 충분할 때만 상관을 쓴다."""
+    return len(quarterly) - 1 >= MIN_SAMPLES
+
+
 def returns(series: dict[str, float], keys: list[str]) -> list[float]:
     out = []
     for a, b in zip(keys, keys[1:]):
@@ -116,7 +128,7 @@ def returns(series: dict[str, float], keys: list[str]) -> list[float]:
 
 def correlation(xs: list[float], ys: list[float]) -> float | None:
     n = min(len(xs), len(ys))
-    if n < 8:
+    if n < MIN_SAMPLES:
         return None
     xs, ys = xs[-n:], ys[-n:]
     mx, my = statistics.mean(xs), statistics.mean(ys)

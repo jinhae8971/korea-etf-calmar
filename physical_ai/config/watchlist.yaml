@@ -15,8 +15,9 @@ meta:
 # 종목 후보 — CIK 는 EDGAR 순도 산출에 필요 (미국 상장만)
 stocks:
   SYM:  "0001837240"   # Symbotic — 물류 자동화
-  SERV: "0001842356"   # Serve Robotics — 배송 로봇
-  RR:   "0001891856"   # Richtech Robotics — 서비스 로봇
+  SERV: "0001832483"   # Serve Robotics — 배송 로봇
+  RR:   "0001963685"   # Richtech Robotics — 서비스 로봇
+  AGLT: "0002074973"   # Agility Robotics — 휴머노이드 Digit (2026-11-05 상장)
   ISRG: "0001035267"   # Intuitive Surgical — 수술 로봇
   TER:  "0000097210"   # Teradyne — 로봇(UR/MiR) + 반도체 테스트
   ROK:  "0001024478"   # Rockwell Automation
@@ -27,15 +28,15 @@ stocks:
   KTOS: "0001069258"   # Kratos — 무인기
   PATH: "0001734722"   # UiPath — 소프트웨어 로봇
   AMBA: "0001280263"   # Ambarella — 엣지 비전 SoC
-  NVTS: "0001841925"   # Navitas — 전력 반도체
+  NVTS: "0001821769"   # Navitas — 전력 반도체
   AVAV: "0001368622"   # AeroVironment — 무인 시스템
-  TDY:  "0000094990"   # Teledyne
-  EMR:  "0000066570"   # Emerson Electric
+  TDY:  "0001094285"   # Teledyne
+  EMR:  "0000032604"   # Emerson Electric
   HON:  "0000773840"   # Honeywell — 창고 자동화
   TSLA: "0001318605"   # Tesla — Optimus
   NVDA: "0001045810"   # NVIDIA — Isaac/GR00T
   AMD:  "0000002488"
-  MASS: "0001812727"   # 908 Devices (참고용 소형)
+  MASS: "0001555279"   # 908 Devices (참고용 소형)
   OUST: "0001816581"   # Ouster — 라이다
   INVZ: "0001835654"   # Innoviz — 라이다
   LAZR: "0001758057"   # Luminar — 라이다
@@ -63,3 +64,5 @@ etf_weights:
 changelog:
   - "2026-08-16 최초 등록"
   - "2026-08-16 IRBT 제거 — 시세·공시 모두 취득 불가(상장폐지로 추정)"
+  - "2026-12-25 CIK 교정 6건(데이터 오류, 가중치는 그대로): SERV·RR·NVTS·TDY·EMR·MASS 가 다른 회사 번호였음. 25종목 전부 SEC 등록 티커와 대조"
+  - "2026-12-25 AGLT 추가 — 2026-11-05 나스닥 상장으로 최초 등록 때 없던 종목. 매출 공시와 상장 이력이 쌓일 때까지 채점 보류"

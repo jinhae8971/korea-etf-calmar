@@ -150,3 +150,79 @@ class TestWatchlist(unittest.TestCase):
 
     def test_correlation_needs_samples(self):
         self.assertIsNone(self.W.correlation([0.1] * 3, [0.2] * 3))
+
+    def test_short_history_has_no_correlation_basis(self):
+        """returns() 의 0 채움 때문에 신규 상장주가 '독립적'으로 보이면 안 된다."""
+        q = lambda n: {f"{2020 + i // 4}Q{i % 4 + 1}": 1.0 + i for i in range(n)}
+        self.assertFalse(self.W.enough_history(q(4)))   # AGLT: 4분기뿐
+        self.assertFalse(self.W.enough_history(q(8)))   # 수익률 7개
+        self.assertTrue(self.W.enough_history(q(9)))    # 수익률 8개
+
+
+class TestPurityCache(unittest.TestCase):
+    """2026-12-25: CIK 를 바로잡아도 캐시에 남은 다른 회사 값이 계속 쓰일 수 있었다."""
+    def setUp(self):
+        import tempfile
+        from core import watchlist as W
+        self.W, self.calls = W, []
+        self.path = os.path.join(tempfile.mkdtemp(), "purity.json")
+        self._orig, self._sleep = W._edgar, W.time.sleep
+        W._edgar = lambda term, cik, s, e: self.calls.append(cik) or (10 if term == "the" else 5)
+        W.time.sleep = lambda s: None
+
+    def tearDown(self):
+        self.W._edgar, self.W.time.sleep = self._orig, self._sleep
+
+    def _run(self, ciks):
+        self.calls.clear()
+        return self.W.purity(ciks, ["robot"], "2024-01-01", "2026-08-31", self.path)[0]
+
+    def test_same_cik_uses_cache(self):
+        self._run({"SERV": "1"})
+        self._run({"SERV": "1"})
+        self.assertEqual(self.calls, [])
+
+    def test_changed_cik_refetches(self):
+        self._run({"SERV": "1"})
+        self._run({"SERV": "2"})
+        self.assertEqual(set(self.calls), {"2"})
+
+    def test_removed_ticker_not_returned(self):
+        self._run({"SERV": "1", "IRBT": "9"})
+        self.assertEqual(set(self._run({"SERV": "1"})), {"SERV"})
+
+
+class TestCikConsistency(unittest.TestCase):
+    def test_both_configs_agree(self):
+        """같은 종목의 CIK 가 두 설정 파일에서 어긋나면 안 된다."""
+        import yaml
+        base = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        load = lambda n: yaml.safe_load(open(os.path.join(base, "config", n), encoding="utf-8"))
+        pure, stocks = load("cycle.yaml")["baskets"]["pure"]["ciks"], load("watchlist.yaml")["stocks"]
+        for ticker, cik in pure.items():
+            self.assertEqual(stocks[ticker], cik, ticker)
+        self.assertEqual(len(set(stocks.values())), len(stocks))
+
+
+class TestRevenueTag(unittest.TestCase):
+    """2026-12-25: 태그를 바꾼 회사(NVDA·TER)는 옛 태그의 2020년 매출로 채점되고 있었다."""
+    def test_prefers_tag_with_latest_quarter(self):
+        from core import realization as R
+        def rows(year, n):
+            ends = [("01-01", "03-31"), ("04-01", "06-30"), ("07-01", "09-30"), ("10-01", "12-31")]
+            return {"units": {"USD": [
+                {"start": f"{year + i // 4}-{ends[i % 4][0]}", "end": f"{year + i // 4}-{ends[i % 4][1]}",
+                 "val": 100 + i, "filed": f"{year + i // 4}-12-31"} for i in range(n)]}}
+        old, new = R.CONCEPTS["revenue"][0], R.CONCEPTS["revenue"][1]
+        orig = R.fetch_json
+        def fake(url, headers=None):
+            if f"/{old}.json" in url:
+                return rows(2018, 12)
+            if f"/{new}.json" in url:
+                return rows(2024, 8)
+            raise RuntimeError("404")
+        R.fetch_json = fake
+        try:
+            self.assertEqual(max(R.concept_series("1", "revenue")), "2025Q4")
+        finally:
+            R.fetch_json = orig

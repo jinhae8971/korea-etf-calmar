@@ -2,7 +2,7 @@
 
 `frame` 필드는 희소하므로 쓰지 않는다. start/end 기간 80~100일로 분기 항목을
 직접 골라내고, 같은 분기가 여러 번 보고되면 가장 늦게 제출된 값을 쓴다.
-태그는 기업마다 다르므로 폴백 체인을 돈다.
+태그는 기업마다 다르고 같은 기업도 도중에 바꾼다. 가장 최근 분기까지 있는 태그를 쓴다.
 """
 
 from __future__ import annotations
@@ -33,6 +33,7 @@ def _quarter(end: str) -> str:
 
 def concept_series(cik: str, concept: str) -> dict[str, float]:
     instant = concept in INSTANT
+    best: dict[str, float] = {}
     for tag in CONCEPTS[concept]:
         try:
             payload = fetch_json(
@@ -58,9 +59,10 @@ def concept_series(cik: str, concept: str) -> dict[str, float]:
             if q not in picked or filed > picked[q][0]:
                 picked[q] = (filed, float(val))
         series = {q: v for q, (_, v) in picked.items()}
-        if len(series) >= 6:
-            return series
-    return {}
+        # 옛 태그에는 과거 분기만 남는다 (NVDA 는 2020Q1, TER 는 2020Q4 에서 멈춘 값을 쓰고 있었다)
+        if len(series) >= 6 and (not best or max(series) > max(best)):
+            best = series
+    return best
 
 
 def collect(ciks: dict[str, str], cache_path: str) -> tuple[dict, dict]:

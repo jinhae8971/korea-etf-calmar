@@ -54,7 +54,8 @@ def build(cfg_cycle: dict, series: dict) -> dict:
         s = series.get(tk)
         if not s:
             continue
-        r = W.returns(W.to_quarterly(s), keys)
+        q = W.to_quarterly(s)
+        r = W.returns(q, keys) if W.enough_history(q) else []
         c_leg = W.correlation(r, legacy_r)
         c_pure = W.correlation(r, pure_r)
         if c_leg is not None:
@@ -73,6 +74,12 @@ def build(cfg_cycle: dict, series: dict) -> dict:
         "liquidity": W.rank_pct(liq),
     }
     stock_scores = W.score(comp, cfg["weights"], universe=list(stocks))
+    # 근거가 부족해 순위에서 빠진 후보도 무엇이 부족한지 함께 남긴다
+    partial = W.score(comp, cfg["weights"], universe=list(stocks), min_coverage=0.0)
+    pending = [{"ticker": t, "coverage": partial.get(t, {}).get("coverage", 0.0),
+                "detail": partial.get(t, {}).get("detail", {}),
+                "missing": [a for a in cfg["weights"] if a not in partial.get(t, {}).get("detail", {})]}
+               for t in stocks if t not in stock_scores]
     ranked = sorted(stock_scores.items(), key=lambda kv: -kv[1]["score"])[:cfg["meta"]["top_n"]]
 
     ecomp = {
@@ -96,6 +103,7 @@ def build(cfg_cycle: dict, series: dict) -> dict:
     return {
         "stocks": pack(ranked, {"density": dens, "persistence": persist,
                                 "margin": {k: round(v, 3) for k, v in resil.items()}}),
+        "pending": pending,
         "etfs": pack(etf_ranked, {"exposure": {k: round(v, 3) for k, v in exposure.items()}}),
         "weights": cfg["weights"], "etf_weights": cfg["etf_weights"],
         "note": cfg["meta"]["note"],
