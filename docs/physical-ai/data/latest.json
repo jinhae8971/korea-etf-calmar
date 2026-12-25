@@ -1,6 +1,6 @@
 {
  "date": "2026-12-25",
- "generated_at": "2026-12-25T14:31:21+09:00",
+ "generated_at": "2026-12-25T14:51:18+09:00",
  "summary": {
   "narrative": {
    "label": "서사",
@@ -10,9 +10,9 @@
   },
   "realization": {
    "label": "실현",
-   "passed": 0,
+   "passed": 2,
    "total": 3,
-   "unknown": 1
+   "unknown": 0
   },
   "price": {
    "label": "가격",
@@ -20,10 +20,27 @@
    "total": 1,
    "unknown": 0
   },
-  "gap": 1.0,
-  "regime": "NARRATIVE_LED"
+  "gap": 0.333,
+  "regime": "BALANCED"
  },
- "regime_text": "서사가 실현보다 크게 앞섬 — 메타버스형(말만 확산) 패턴과 형태가 같은 구간",
+ "last": {
+  "date": "2026-12-21",
+  "regime": "NARRATIVE_LED",
+  "gap": 1.0,
+  "narrative": 2,
+  "realization": 0,
+  "corr": 0.183,
+  "status": {
+   "narrative": "PASS",
+   "diffusion": "PASS",
+   "revenue": "FAIL",
+   "bottleneck": "UNKNOWN",
+   "margin": "FAIL",
+   "rerating": "FAIL"
+  }
+ },
+ "notice": "시장 변화가 아니라 빠져 있던 4분기 실적을 계산에 넣은 결과",
+ "regime_text": "서사와 실현이 나란히 진행 중",
  "milestones": [
   {
    "id": "narrative",
@@ -52,21 +69,24 @@
    "axis": "realization",
    "label": "③ 매출 가속 정착",
    "rule": "최근 4분기 중 3분기 이상 매출 YoY 중앙값 ≥ 25%",
-   "status": "FAIL",
-   "current": 0.217,
+   "status": "PASS",
+   "current": 1.692,
    "target": 0.25,
-   "note": "최근 4분기 중 2회 통과 (기준 3회) · 2026Q2 +22%",
-   "reference": "2023Q4"
+   "note": "최근 4분기 중 3회 통과 (기준 3회) · 2026Q3 +169%",
+   "reference": "2023Q4",
+   "hits": 3,
+   "window": 4,
+   "need": 3
   },
   {
    "id": "bottleneck",
    "axis": "realization",
    "label": "④ 공급 병목 출현",
    "rule": "재고 YoY 가 매출 YoY 를 10%p 이상 초과 (③ 통과 후에만 판정)",
-   "status": "UNKNOWN",
+   "status": "PASS",
    "current": 0.685,
    "target": 0.1,
-   "note": "2026Q2 재고YoY-매출YoY (매출 가속 미정착 — 병목·적체 구분 불가)",
+   "note": "2026Q2 재고YoY-매출YoY",
    "reference": "2024Q1"
   },
   {
@@ -75,7 +95,7 @@
    "label": "⑤ 이익률 확장",
    "rule": "순수 바스켓 영업이익률이 4분기 전 대비 +3%p 이상",
    "status": "FAIL",
-   "current": -8.134,
+   "current": -6.332,
    "target": 0.03,
    "note": "YoY 마진 변화",
    "reference": "2024Q2"
@@ -92,12 +112,7 @@
    "reference": "2023Q2"
   }
  ],
- "alert": {
-  "level": "WARN",
-  "streak": 10,
-  "limit": 6,
-  "text": "서사 선행 10회 연속 관측 (경고 기준 6회). 메타버스는 이 상태를 12분기 유지한 뒤 실현으로 넘어가지 못했습니다."
- },
+ "alert": null,
  "decoupling": {
   "corr": 0.212,
   "decoupled": true,
@@ -314,7 +329,7 @@
    "mode": "OK",
    "covered": 26,
    "universe": 26,
-   "fetched": 7,
+   "fetched": 0,
    "failed": 0
   }
  },
@@ -322,12 +337,28 @@
   "stocks": [
    {
     "rank": 1,
+    "ticker": "TER",
+    "score": 79.0,
+    "coverage": 1.0,
+    "detail": {
+     "purity": 0.84,
+     "realization": 1.0,
+     "independence": 0.303,
+     "resilience": 0.909,
+     "liquidity": 0.912
+    },
+    "density": 0.2073,
+    "persistence": 1.0,
+    "margin": 0.308
+   },
+   {
+    "rank": 2,
     "ticker": "NVDA",
-    "score": 79.2,
+    "score": 78.1,
     "coverage": 1.0,
     "detail": {
      "purity": 0.56,
-     "realization": 0.913,
+     "realization": 0.87,
      "independence": 0.727,
      "resilience": 1.0,
      "liquidity": 1.0
@@ -337,29 +368,13 @@
     "margin": 0.669
    },
    {
-    "rank": 2,
-    "ticker": "TER",
-    "score": 74.7,
-    "coverage": 1.0,
-    "detail": {
-     "purity": 0.84,
-     "realization": 0.826,
-     "independence": 0.303,
-     "resilience": 0.909,
-     "liquidity": 0.912
-    },
-    "density": 0.2073,
-    "persistence": 0.75,
-    "margin": 0.308
-   },
-   {
     "rank": 3,
     "ticker": "SERV",
-    "score": 73.7,
+    "score": 72.6,
     "coverage": 1.0,
     "detail": {
      "purity": 1.0,
-     "realization": 1.0,
+     "realization": 0.957,
      "independence": 0.818,
      "resilience": 0.0,
      "liquidity": 0.235
@@ -370,28 +385,12 @@
    },
    {
     "rank": 4,
-    "ticker": "AVAV",
-    "score": 68.5,
-    "coverage": 1.0,
-    "detail": {
-     "purity": 0.76,
-     "realization": 0.696,
-     "independence": 0.788,
-     "resilience": 0.364,
-     "liquidity": 0.706
-    },
-    "density": 0.1569,
-    "persistence": 0.5,
-    "margin": 0.013
-   },
-   {
-    "rank": 5,
     "ticker": "TSLA",
-    "score": 65.9,
+    "score": 68.1,
     "coverage": 1.0,
     "detail": {
      "purity": 0.88,
-     "realization": 0.522,
+     "realization": 0.609,
      "independence": 0.545,
      "resilience": 0.409,
      "liquidity": 0.941
@@ -401,29 +400,61 @@
     "margin": 0.026
    },
    {
+    "rank": 5,
+    "ticker": "AVAV",
+    "score": 67.4,
+    "coverage": 1.0,
+    "detail": {
+     "purity": 0.76,
+     "realization": 0.652,
+     "independence": 0.788,
+     "resilience": 0.364,
+     "liquidity": 0.706
+    },
+    "density": 0.1569,
+    "persistence": 0.5,
+    "margin": 0.013
+   },
+   {
     "rank": 6,
     "ticker": "RR",
-    "score": 62.1,
+    "score": 66.4,
     "coverage": 1.0,
     "detail": {
      "purity": 0.96,
-     "realization": 0.565,
+     "realization": 0.739,
      "independence": 0.848,
      "resilience": 0.045,
      "liquidity": 0.147
     },
     "density": 1.2491,
-    "persistence": 0.25,
+    "persistence": 0.5,
     "margin": -9.663
    },
    {
     "rank": 7,
+    "ticker": "SYM",
+    "score": 63.1,
+    "coverage": 1.0,
+    "detail": {
+     "purity": 0.6,
+     "realization": 0.783,
+     "independence": 0.667,
+     "resilience": 0.5,
+     "liquidity": 0.471
+    },
+    "density": 0.1277,
+    "persistence": 0.5,
+    "margin": 0.07
+   },
+   {
+    "rank": 8,
     "ticker": "OUST",
-    "score": 61.4,
+    "score": 60.3,
     "coverage": 1.0,
     "detail": {
      "purity": 0.8,
-     "realization": 0.957,
+     "realization": 0.913,
      "independence": 0.273,
      "resilience": 0.182,
      "liquidity": 0.529
@@ -433,45 +464,13 @@
     "margin": -0.325
    },
    {
-    "rank": 8,
-    "ticker": "SYM",
-    "score": 61.3,
-    "coverage": 1.0,
-    "detail": {
-     "purity": 0.6,
-     "realization": 0.739,
-     "independence": 0.667,
-     "resilience": 0.455,
-     "liquidity": 0.471
-    },
-    "density": 0.1277,
-    "persistence": 0.5,
-    "margin": 0.046
-   },
-   {
     "rank": 9,
-    "ticker": "KTOS",
-    "score": 57.4,
-    "coverage": 1.0,
-    "detail": {
-     "purity": 0.24,
-     "realization": 0.783,
-     "independence": 0.97,
-     "resilience": 0.318,
-     "liquidity": 0.647
-    },
-    "density": 0.0093,
-    "persistence": 0.75,
-    "margin": -0.01
-   },
-   {
-    "rank": 10,
     "ticker": "ZBRA",
-    "score": 56.8,
+    "score": 60.0,
     "coverage": 1.0,
     "detail": {
      "purity": 0.68,
-     "realization": 0.348,
+     "realization": 0.478,
      "independence": 0.636,
      "resilience": 0.545,
      "liquidity": 0.676
@@ -479,6 +478,22 @@
     "density": 0.1413,
     "persistence": 0.0,
     "margin": 0.147
+   },
+   {
+    "rank": 10,
+    "ticker": "KTOS",
+    "score": 55.2,
+    "coverage": 1.0,
+    "detail": {
+     "purity": 0.24,
+     "realization": 0.696,
+     "independence": 0.97,
+     "resilience": 0.318,
+     "liquidity": 0.647
+    },
+    "density": 0.0093,
+    "persistence": 0.5,
+    "margin": -0.01
    }
   ],
   "pending": [
@@ -570,8 +585,8 @@
    "independence": 0.25,
    "liquidity": 0.15
   },
-  "note": "이 목록은 추천이 아니라 스크리닝 결과다. 흐름 적합도 점수가 높다는 것은 '이 테마의 순수 노출이 크다'는 뜻이지 '오를 것'이라는 뜻이 아니다. 현재 국면이 NARRATIVE_LED(서사 선행)이므로, 상위 종목일수록 실현이 오지 않을 때의 하방도 크다.\n"
+  "note": "이 목록은 추천이 아니라 스크리닝 결과다. 흐름 적합도 점수가 높다는 것은 '이 테마의 순수 노출이 크다'는 뜻이지 '오를 것'이라는 뜻이 아니다. 국면이 '서사 선행'일 때는 상위 종목일수록 실현이 오지 않을 때의 하방도 크다.\n"
  },
- "message_full": "<b>🤖 피지컬 AI·로봇 사이클 — 2026-12-25</b>\n\n<b>서사</b> ●● 2/2   <b>실현</b> ○○○ 0/3   <b>가격</b> ○ 0/1\n축 간 격차 +1.00 — 서사가 실현보다 크게 앞섬 — 메타버스형(말만 확산) 패턴과 형태가 같은 구간\n\n✅ ① 서사 점화  11.09배 / 기준 3.00배 · AI반도체 2023Q1\n     <i>2년 전 대비 언급 배수</i>\n✅ ② 산업 전반 확산  2.31배 / 기준 2.00배 · AI반도체 2024Q1\n     <i>SIC 다양성 배수 (버킷 상한 30)</i>\n❌ ③ 매출 가속 정착  +22% / 기준 +25% · AI반도체 2023Q4\n     <i>최근 4분기 중 2회 통과 (기준 3회) · 2026Q2 +22%</i>\n⚪ ④ 공급 병목 출현  +68% / 기준 +10% · AI반도체 2024Q1\n     <i>2026Q2 재고YoY-매출YoY (매출 가속 미정착 — 병목·적체 구분 불가)</i>\n❌ ⑤ 이익률 확장  -813% / 기준 +3% · AI반도체 2024Q2\n     <i>YoY 마진 변화</i>\n❌ ⑥ 가격 재평가  -45% / 기준 +20% · AI반도체 2023Q2\n     <i>2026Q4 12개월 초과수익</i>\n\n⚠️ 서사 선행 10회 연속 관측 (경고 기준 6회). 메타버스는 이 상태를 12분기 유지한 뒤 실현으로 넘어가지 못했습니다.\n\n<b>디커플링</b> 상관 +0.21 — 독립 사이클 조짐\n\n⚠️ 데이터 상태: prices\n\n<b>📋 흐름 적합도 상위 10 (미국 상장)</b>\n   1. NVDA  79점 · 순수형\n   2. TER   75점 · 반도체 동행형\n   3. SERV  74점 · 순수형\n   4. AVAV  68점 · 순수형\n   5. TSLA  66점\n   6. RR    62점 · 순수형\n   7. OUST  61점 · 반도체 동행형\n   8. SYM   61점 · 순수형\n   9. KTOS  57점 · 순수형\n  10. ZBRA  57점 · 순수형\n\n<b>ETF</b> — 후보 전부 순수 노출이 음수입니다. 로봇 ETF 들이 순수 피지컬AI보다 기성 자동화·반도체에 더 붙어 있습니다.\n  (최상위 ARKQ 순수노출 -0.05)\n\n<i>이 지표는 예측이 아니라 관측입니다. 단계 통과 여부만 보고합니다.</i>\n<i>투자 판단의 참고 정보이며, 매매 권유가 아닙니다.</i>",
- "message": "🤖 <b>피지컬 AI·로봇 사이클</b> · 12-25\n서사 ●● · 실현 ○○○ · 가격 ○\n<i>서사가 실현보다 크게 앞섬 —</i>\n<i>메타버스형(말만 확산) 패턴과 형태가 같은</i>\n<i>구간</i>\n\n<b>마일스톤</b>\n✅ 서사 점화 <i>11.09 / 기준 3</i>\n✅ 산업 전반 확산 <i>2.31 / 기준 2</i>\n❌ 매출 가속 정착 <i>0.217 / 기준 0.25</i>\n⚪ 공급 병목 출현 <i>0.685 / 기준 0.1</i>\n❌ 이익률 확장 <i>-8.134 / 기준 0.03</i>\n❌ 가격 재평가 <i>-0.449 / 기준 0.2</i>\n\n디커플링 상관 🟩+0.21 <i>· 독립 사이클</i>\nℹ️ <i>서사 선행 10회 연속 관측 (경고 기…</i>\n\n<b>흐름 적합도</b>\n🟩 NVDA <i>79점</i>\n🟩 TER <i>75점</i>\n🟩 SERV <i>74점</i>\n🟢 AVAV <i>68점</i>\n🟢 TSLA <i>66점</i>\n\n<i>관측 서술 · 매매 신호 아님</i>"
+ "message_full": "<b>🤖 피지컬 AI·로봇 사이클 — 2026-12-25</b>\n\n<b>서사</b> ●● 2/2   <b>실현</b> ●●○ 2/3   <b>가격</b> ○ 0/1\n축 간 격차 +0.33 — 서사와 실현이 나란히 진행 중\n\n✅ ① 서사 점화  11.09배 / 기준 3.00배 · AI반도체 2023Q1\n     <i>2년 전 대비 언급 배수</i>\n✅ ② 산업 전반 확산  2.31배 / 기준 2.00배 · AI반도체 2024Q1\n     <i>SIC 다양성 배수 (버킷 상한 30)</i>\n✅ ③ 매출 가속 정착  +169% / 기준 +25% · AI반도체 2023Q4\n     <i>최근 4분기 중 3회 통과 (기준 3회) · 2026Q3 +169%</i>\n✅ ④ 공급 병목 출현  +68% / 기준 +10% · AI반도체 2024Q1\n     <i>2026Q2 재고YoY-매출YoY</i>\n❌ ⑤ 이익률 확장  -633% / 기준 +3% · AI반도체 2024Q2\n     <i>YoY 마진 변화</i>\n❌ ⑥ 가격 재평가  -45% / 기준 +20% · AI반도체 2023Q2\n     <i>2026Q4 12개월 초과수익</i>\n\n<b>디커플링</b> 상관 +0.21 — 독립 사이클 조짐\n\n⚠️ 데이터 상태: prices\n\n<b>📋 흐름 적합도 상위 10 (미국 상장)</b>\n   1. TER   79점 · 반도체 동행형\n   2. NVDA  78점 · 순수형\n   3. SERV  73점 · 순수형\n   4. TSLA  68점\n   5. AVAV  67점 · 순수형\n   6. RR    66점 · 순수형\n   7. SYM   63점 · 순수형\n   8. OUST  60점 · 반도체 동행형\n   9. ZBRA  60점 · 순수형\n  10. KTOS  55점 · 순수형\n\n<b>ETF</b> — 후보 전부 순수 노출이 음수입니다. 로봇 ETF 들이 순수 피지컬AI보다 기성 자동화·반도체에 더 붙어 있습니다.\n  (최상위 ARKQ 순수노출 -0.05)\n\n<i>이 지표는 예측이 아니라 관측입니다. 단계 통과 여부만 보고합니다.</i>\n<i>투자 판단의 참고 정보이며, 매매 권유가 아닙니다.</i>\n📎 https://jinhae8971.github.io/korea-etf-calmar/physical-ai/",
+ "message": "<b>로봇 사이클</b> · 12/25(금)\n\n<b>국면: 균형</b> (12/21 서사 선행에서 바뀜)\n서사와 실현이 나란히 진행 중\n시장 변화가 아니라 빠져 있던 4분기\n실적을 계산에 넣은 결과\n\n<b>통과한 단계 4/6</b>\n· 서사 점화 공시 언급 11.1배 (기준 3배)\n· 산업 확산 언급 업종 2.3배 (기준 2배)\n· 매출 가속 4개 분기 중 3회 (기준 3회) *\n· 공급 병목 +69%p (기준 +10%p) *\n  재고 증가율에서 매출 증가율을 뺀 값.\n  판매 부진으로도 커질 수 있음\n\n<b>남은 단계</b>\n· 이익률 확장 (기준 +3%p)\n· 주가 S&amp;P500 대비 -45%p (기준 +20%p)\n<i>* 직전과 달라진 단계</i>\n\n기성 자동화주와 상관 0.21, 독립 조짐\n\n<b>흐름 적합도 상위</b>\nTER 79 · NVDA 78 · SERV 73\nTSLA 68 · AVAV 67 · RR 66\n보류 AGLT (공시·이력 부족)\n\n<a href=\"https://jinhae8971.github.io/korea-etf-calmar/physical-ai/\">대시보드</a> · 관측 자료이며 매매 신호 아님"
 }

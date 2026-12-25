@@ -226,3 +226,49 @@ class TestRevenueTag(unittest.TestCase):
             self.assertEqual(max(R.concept_series("1", "revenue")), "2025Q4")
         finally:
             R.fetch_json = orig
+
+
+class TestFourthQuarter(unittest.TestCase):
+    """2026-12-25: 10-K 에는 4분기가 따로 없어 '최근 4분기'가 실제로는 한 분기씩 건너뛰고 있었다."""
+    Q = [("2025-01-01", "2025-03-31"), ("2025-04-01", "2025-06-30"), ("2025-07-01", "2025-09-30")]
+    YEAR = {"2025-12-31": ("2026-02-20", 100.0, "2025-01-01")}
+
+    def setUp(self):
+        from core import realization as R
+        self.R = R
+        self.facts = [("2025-11-01", v, s, e) for v, (s, e) in zip((20.0, 24.0, 26.0), self.Q)]
+
+    def test_annual_minus_three_quarters(self):
+        self.assertEqual(self.R.fourth_quarters(self.facts, self.YEAR, False), {"2025Q4": 30.0})
+
+    def test_needs_all_three_quarters(self):
+        self.assertEqual(self.R.fourth_quarters(self.facts[:2], self.YEAR, False), {})
+
+    def test_ignores_quarters_restated_after_the_annual_report(self):
+        restated = self.facts + [("2026-05-01", 5.0, *self.Q[0])]
+        self.assertEqual(self.R.fourth_quarters(restated, self.YEAR, False), {"2025Q4": 30.0})
+
+    def test_negative_only_for_income(self):
+        year = {"2025-12-31": ("2026-02-20", 60.0, "2025-01-01")}
+        self.assertEqual(self.R.fourth_quarters(self.facts, year, False), {})
+        self.assertEqual(self.R.fourth_quarters(self.facts, year, True), {"2025Q4": -10.0})
+
+    def test_same_fiscal_quarter_same_label(self):
+        """분기 말이 며칠 넘어가도 같은 분기로 봐야 전년 비교가 맞는다."""
+        for a, b in (("2025-09-27", "2026-10-03"), ("2025-06-28", "2026-07-04"), ("2025-12-31", "2027-01-02")):
+            self.assertEqual(self.R._quarter(a)[4:], self.R._quarter(b)[4:])
+        self.assertEqual(self.R._quarter("2026-06-30"), "2026Q2")
+        self.assertEqual(self.R._quarter("2026-09-26"), "2026Q3")
+
+    def test_reported_fourth_quarter_wins(self):
+        rows = [{"start": s, "end": e, "val": v, "filed": f} for f, v, s, e in self.facts]
+        rows += [{"start": "2025-10-01", "end": "2025-12-31", "val": 31.0, "filed": "2026-02-20"},
+                 {"start": "2025-01-01", "end": "2025-12-31", "val": 100.0, "filed": "2026-02-20"},
+                 {"start": "2024-07-01", "end": "2024-09-30", "val": 1.0, "filed": "2024-11-01"},
+                 {"start": "2024-10-01", "end": "2024-12-31", "val": 1.0, "filed": "2025-02-01"}]
+        orig = self.R.fetch_json
+        self.R.fetch_json = lambda url, headers=None: {"units": {"USD": rows}}
+        try:
+            self.assertEqual(self.R.concept_series("1", "revenue")["2025Q4"], 31.0)
+        finally:
+            self.R.fetch_json = orig

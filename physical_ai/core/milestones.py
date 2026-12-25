@@ -115,6 +115,7 @@ def evaluate(cfg, narrative, realization, price_excess) -> list[dict]:
                       spec["abs_threshold"],
                       f"최근 {window}분기 중 {hits}회 통과 (기준 {need}회) · "
                       f"{lq} {rev[lq]:+.0%}", ref.get("revenue")))
+        out[-1].update(hits=hits, window=window, need=need)
 
     spec = specs["bottleneck"]
     inv = median_yoy(realization, "inventory")
@@ -197,6 +198,7 @@ def axis_summary(milestones: list[dict], cfg: dict) -> dict:
     return out
 
 
+REGIME_NAME = {"NARRATIVE_LED": "서사 선행", "REALIZATION_LED": "실현 선행", "BALANCED": "균형"}
 REGIME_TEXT = {
     "NARRATIVE_LED": "서사가 실현보다 크게 앞섬 — 메타버스형(말만 확산) 패턴과 형태가 같은 구간",
     "REALIZATION_LED": "실현이 서사보다 앞섬 — 실적이 나오는데 아직 덜 알려진 구간",

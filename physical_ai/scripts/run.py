@@ -2,13 +2,14 @@
 """피지컬 AI·로봇 사이클 트래커 파이프라인.
 
 주간 실행. 마일스톤은 분기 단위로 바뀌므로 주간이면 충분하다.
-텔레그램 발송은 하지 않는다 — latest.json 의 message 를 릴레이가 읽어 보낸다.
+텔레그램 발송은 하지 않는다 — latest.json 의 message 를 Brief Hub 가 읽어 전략채널로 보낸다(월요일 08:20).
 """
 
 from __future__ import annotations
 
 import html
 import json
+import math
 import os
 import re
 import statistics
@@ -77,7 +78,6 @@ def rolling_corr(a: dict[str, float], b: dict[str, float], window: int = 12) -> 
 # 글자 수보다 "한눈에 읽히는가"가 기준. 상한은 안전장치이지 목표가 아니다.
 #   · 한 줄 폭 LINE_COLS(반각) 이하 — 넘치면 모바일에서 접히고 들여쓰기가
 #     사라져 항목 경계가 무너진다. 접느니 줄을 나눈다.
-#   · 모든 증감에 색 점을 붙인다(전 트랙 동일 임계).
 DIGEST_CAP = 900
 LINE_COLS = 40
 VIS_FROZEN_AT = "2026-09-07"
@@ -85,53 +85,8 @@ _TAGRE = re.compile(r"<[^>]+>")
 
 
 def vis_width(s):
-    """한글·이모지는 2칸으로 세는 표시 폭."""
-    return sum(2 if ord(c) > 0x2000 else 1 for c in _TAGRE.sub("", s or ""))
-
-
-def dot(v, unit="%"):
-    """증감 색 점. pp 는 %와 겨루도록 3배 가중(압축 규격과 동일 기준)."""
-    if v is None:
-        return "\u26aa"
-    x = v * 3.0 if unit == "pp" else v
-    if x >= 20:
-        return "\U0001F7E9"
-    if x >= 3:
-        return "\U0001F7E2"
-    if x > -3:
-        return "\u26aa"
-    if x > -20:
-        return "\U0001F534"
-    return "\U0001F7E5"
-
-
-def sig(v, unit="%", digits=0):
-    """색 점 + 부호 있는 값. 예: 🟢+8% / 🔴-12%"""
-    if v is None:
-        return "\u26aa–"
-    return "%s%+.*f%s" % (dot(v, unit), digits, v, "pp" if unit == "pp" else "%")
-
-
-def rank_arrow(d):
-    if not d:
-        return ""
-    return " \u25b2%d" % d if d > 0 else " \u25bc%d" % abs(d)
-
-
-def wrap_items(label, items, cols=LINE_COLS, sep=" \u00b7 "):
-    """라벨 + 항목들을 폭 상한에 맞춰 여러 줄로. 이어지는 줄은 공백 들여쓰기."""
-    out, cur = [], "<b>%s</b> " % label
-    pad = " " * (len(label) + 1)
-    for it in items:
-        cand = cur + (sep if cur.strip() != ("<b>%s</b>" % label) and not cur.endswith(" ") else "") + it
-        if vis_width(cand) > cols and vis_width(cur) > vis_width("<b>%s</b> " % label):
-            out.append(cur.rstrip())
-            cur = pad + it
-        else:
-            cur = cand if cur.endswith(" ") else cur + sep + it
-    if cur.strip():
-        out.append(cur.rstrip())
-    return out
+    """한글·이모지는 2칸으로 세는 표시 폭. &amp; 같은 이스케이프는 화면에 보이는 글자로 센다."""
+    return sum(2 if ord(c) > 0x2000 else 1 for c in html.unescape(_TAGRE.sub("", s or "")))
 
 
 def clip(s, budget=LINE_COLS):
@@ -165,59 +120,84 @@ def plain_len(s):
     return len(_TAGRE.sub("", s or ""))
 
 
-def render_digest(report: dict, dashboard: str = "") -> str:
-    """가시성 규격 v2 — 마일스톤은 통과/미통과로 묶고, 증감은 색 점으로."""
-    su = report["summary"]
-    bar = lambda a: "●" * a["passed"] + "○" * (a["total"] - a["passed"])
-    L = [f"🤖 <b>피지컬 AI·로봇 사이클</b> · {report['date'][5:]}",
-         "서사 %s · 실현 %s · 가격 %s" % (bar(su["narrative"]), bar(su["realization"]),
-                                          bar(su["price"]))]
-    if report.get("regime_text"):
-        for chunk in _wrap_text(str(report["regime_text"]), LINE_COLS):
-            L.append("<i>%s</i>" % html.escape(chunk))
+def _pp(v: float) -> str:
+    """대시보드(toFixed)와 같은 반올림. 파이썬 기본은 68.5 → 68 이라 한 자리가 어긋난다."""
+    x = v * 100
+    return "%+d%%p" % (math.floor(abs(x) + 0.5) * (1 if x >= 0 else -1))
 
-    ms_ = report.get("milestones") or []
-    if ms_:
-        L.append("")
-        L.append("<b>마일스톤</b>")
-        icon = {"PASS": "✅", "FAIL": "❌"}
-        for m in ms_:
-            mark = icon.get(m["status"], "⚪")
-            name = m["label"].split(" ", 1)[-1]
-            cur, tgt = m.get("current"), m.get("target")
-            val = ""
-            if cur is not None and tgt is not None:
-                # 지표마다 단위가 달라(배수·%p) 임의로 붙이면 틀린다 — 원값 그대로.
-                val = " <i>%g / 기준 %g</i>" % (float(cur), float(tgt))
-            L.append("%s %s%s" % (mark, html.escape(clip(name, 18)), val))
+
+def _milestone(m: dict) -> tuple[str, str]:
+    """(단계와 값, 기준). 지표마다 단위가 달라 id 별로 쓴다."""
+    cur, tgt, mid = m.get("current"), m.get("target"), m["id"]
+    name = m["label"].split(" ", 1)[-1]
+    if m["status"] == "UNKNOWN" or cur is None:
+        return "%s 판정 보류" % name, ""
+    if mid == "narrative":
+        return "서사 점화 공시 언급 %.1f배" % cur, "%g배" % tgt
+    if mid == "diffusion":
+        return "산업 확산 언급 업종 %.1f배" % cur, "%g배" % tgt
+    if mid == "revenue" and m.get("hits") is not None:
+        return "매출 가속 %d개 분기 중 %d회" % (m["window"], m["hits"]), "%d회" % m["need"]
+    goal = _pp(tgt)
+    if mid == "margin" and abs(cur) >= 1:
+        return "이익률 확장", goal      # 매출이 거의 없는 회사 때문에 수백 %p 로 튄다. 수치는 대시보드에
+    what = {"bottleneck": "공급 병목", "margin": "이익률 1년 전보다", "rerating": "주가 S&P500 대비"}.get(mid, name)
+    return "%s %s" % (what, _pp(cur)), goal
+
+
+def _milestone_rows(m: dict, mark: str) -> list[str]:
+    head, goal = _milestone(m)
+    one = "· " + head + (" (기준 %s)" % goal if goal else "") + mark
+    rows = [one] if vis_width(one) <= LINE_COLS else ["· " + head + mark, "  기준 " + goal]
+    if m["id"] == "bottleneck" and m["status"] == "PASS":
+        rows += ["  " + x for x in _wrap_text("재고 증가율에서 매출 증가율을 뺀 값. 판매 부진으로도 커질 수 있음", LINE_COLS - 2)]
+    return rows
+
+
+def render_digest(report: dict, dashboard: str = "") -> str:
+    """전략채널 주간 브리프 (2026-12-25). 장식 이모지와 색 점 없이, 바뀐 것과 단계 통과 여부만 쓴다."""
+    su, last = report["summary"], report.get("last") or {}
+    day = datetime.strptime(report["date"], "%Y-%m-%d")
+    name = ms.REGIME_NAME.get(su.get("regime"), "판정 불가")
+    changed = last.get("regime") and last["regime"] != su.get("regime")
+    L = ["<b>로봇 사이클</b> · %d/%d(%s)" % (day.month, day.day, "월화수목금토일"[day.weekday()]), ""]
+    tail_ = ""
+    if changed:
+        tail_ = " (%d/%d %s에서 바뀜)" % (int(last["date"][5:7]), int(last["date"][8:10]),
+                                       ms.REGIME_NAME.get(last["regime"], "?"))
+    L.append("<b>국면: %s</b>%s" % (name, tail_))
+    L += [html.escape(c) for c in _wrap_text(str(report.get("regime_text") or ""), LINE_COLS) if c]
+    if report.get("notice"):
+        L += [html.escape(c) for c in _wrap_text(str(report["notice"]), LINE_COLS)]
+
+    before = last.get("status") or {}
+    group = {True: [], False: []}
+    for m in report.get("milestones") or []:
+        mark = " *" if before.get(m["id"]) and before[m["id"]] != m["status"] else ""
+        group[m["status"] == "PASS"] += _milestone_rows(m, mark)
+    n = len(report.get("milestones") or [])
+    passed = sum(1 for m in report.get("milestones") or [] if m["status"] == "PASS")
+    for title, rows in (("통과한 단계 %d/%d" % (passed, n), group[True]), ("남은 단계", group[False])):
+        if rows:
+            L += ["", "<b>%s</b>" % title] + [html.escape(r) for r in rows]
+    if any(r.endswith(" *") for rows in group.values() for r in rows):
+        L.append("<i>* 직전과 달라진 단계</i>")
 
     dc = report.get("decoupling") or {}
     if dc.get("corr") is not None:
-        L.append("")
-        L.append("디커플링 상관 %s%+.2f%s" % (
-            dot(dc["corr"] * 100), dc["corr"],
-            " <i>· 독립 사이클</i>" if dc.get("decoupled") else ""))
+        L += ["", "기성 자동화주와 상관 %.2f, %s" % (dc["corr"], "독립 조짐" if dc.get("decoupled") else "동행 중")]
 
-    al = report.get("alert") or {}
-    if al.get("text"):
-        head = "ℹ️ "
-        L.append(head + "<i>%s</i>" % html.escape(
-            clip(al["text"], LINE_COLS - vis_width(head))))
+    wl = report.get("watchlist") or {}
+    top = ["%s %.0f" % (r.get("ticker", "?"), r.get("score") or 0) for r in (wl.get("stocks") or [])[:6]]
+    if top:
+        L += ["", "<b>흐름 적합도 상위</b>"]
+        L += [html.escape(" · ".join(top[i:i + 3])) for i in range(0, len(top), 3)]
+        hold = [r.get("ticker", "?") for r in wl.get("pending") or []]
+        if hold:
+            L += [html.escape(c) for c in _wrap_text("보류 %s (공시·이력 부족)" % ", ".join(hold), LINE_COLS)]
 
-    wl = (report.get("watchlist") or {}).get("stocks") or []
-    if wl:
-        L.append("")
-        L.append("<b>흐름 적합도</b>")
-        for r in wl[:5]:
-            L.append("%s %s <i>%.0f점</i>" % (
-                dot((r.get("score") or 0) - 50), html.escape(r.get("ticker", "?")),
-                r.get("score") or 0))
-
-    tail = [""]
-    if dashboard:
-        tail.append(f'📊 <a href="{dashboard}">전체 대시보드</a>')
-    tail.append("<i>관측 서술 · 매매 신호 아님</i>")
-    return "\n".join(cap_lines(L, tail))
+    link = '<a href="%s">대시보드</a> · ' % dashboard if dashboard else ""
+    return "\n".join(cap_lines(L, ["", link + "관측 자료이며 매매 신호 아님"]))
 
 
 def _wrap_text(text, cols):
@@ -363,10 +343,13 @@ def main() -> int:
 
     corr = rolling_corr(ex_pure, ex_legacy)
     limit = cfg["alerts"]["decoupling_corr"]
+    earlier = [h for h in history if h.get("date", "") < today]
     report = {
         "date": today,
         "generated_at": datetime.now(KST).isoformat(timespec="seconds"),
         "summary": summary,
+        "last": earlier[-1] if earlier else None,
+        "notice": (cfg.get("notices") or {}).get(today),
         "regime_text": ms.REGIME_TEXT.get(summary.get("regime"), ""),
         "milestones": result,
         "alert": ms.gap_alert(summary, history, cfg),
