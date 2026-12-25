@@ -2,7 +2,14 @@ name: Physical AI Cycle
 
 on:
   schedule:
-    - cron: "0 23 * * 0"      # KST 월 08:00
+    - cron: "0 23 * * 0"      # KST 월 08:00 (예비 — 평소에는 Brief Conductor 가 월 07:41 에 깨운다)
+  push:                        # 코드나 기준을 고치면 러너에서 바로 다시 계산해 그림까지 확인한다
+    branches: [main]
+    paths:
+      - "physical_ai/**/*.py"
+      - "physical_ai/config/*.yaml"
+      - "physical_ai/requirements.txt"
+      - ".github/workflows/physical-ai-cycle.yml"
   workflow_dispatch:
     inputs:
       date:
@@ -34,6 +41,10 @@ jobs:
           cache: "pip"
           cache-dependency-path: physical_ai/requirements.txt
       - run: pip install -r requirements.txt
+      # 브리프 그림에만 필요하다. 설치에 실패하면 그림 없이 글로 보낸다.
+      - name: Korean font
+        continue-on-error: true
+        run: sudo apt-get update -q >/dev/null && sudo apt-get install -y -q fonts-noto-cjk >/dev/null
       - run: python -m unittest discover -s tests
 
       - name: Run tracker

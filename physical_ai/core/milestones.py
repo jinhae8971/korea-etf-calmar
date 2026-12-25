@@ -8,7 +8,8 @@
 
 [실증 근거]
   메타버스 실현 축 통과 이력: 1,1,1,0,0,0,1,1,0,0,0,0  (한 번도 정착 못함)
-  AI 반도체:                 …,0,1,1,0,1,1,1,1,1,1     (2023Q4부터 정착)
+  AI 반도체:                 …,0,1,1,0,1,1,1,1,1,1     (2023Q4부터 정착,
+                                                      2026-12-25 회계연도 4분기를 넣어 다시 재면 2024Q3부터)
   둘 다 개별 분기로는 +90%, +39% 를 찍었다. 가른 것은 크기가 아니라 지속성이다.
 """
 
@@ -52,6 +53,25 @@ def median_yoy(per_ticker: dict, concept: str, min_names: int = 2) -> dict[str, 
         for q, g in yoy((data or {}).get(concept) or {}).items():
             buckets.setdefault(q, []).append(g)
     return {q: statistics.median(v) for q, v in buckets.items() if len(v) >= min_names}
+
+
+def margin_changes(per_ticker: dict, min_names: int = 2) -> dict[str, list[float]]:
+    """분기별로 회사마다 영업이익률이 1년 전보다 얼마나 변했는지 모은다.
+
+    바스켓 중앙값끼리 빼면 실적이 나온 회사가 분기마다 달라 구성 변화가 마진 변화로 잡힌다.
+    2026Q3 은 두 회사 모두 개선됐는데 -633%p 로 나왔다. 판정에는 median_low 를 쓴다 — 회사가
+    둘뿐일 때 매출이 거의 없는 쪽의 수천 %p 가 평균에 섞이지 않도록 낮은 쪽을 택한다.
+    """
+    out: dict[str, list[float]] = {}
+    for data in per_ticker.values():
+        rv = (data or {}).get("revenue") or {}
+        oi = (data or {}).get("operating_income") or {}
+        margin = {q: oi[q] / rv[q] for q in set(rv) & set(oi) if rv[q]}
+        for q, v in margin.items():
+            prev = margin.get(qshift(q, -4))
+            if prev is not None:
+                out.setdefault(q, []).append(v - prev)
+    return {q: v for q, v in out.items() if len(v) >= min_names}
 
 
 def _r(spec, status, current, target, note=None, ref=None):
@@ -138,25 +158,15 @@ def evaluate(cfg, narrative, realization, price_excess) -> list[dict]:
                           f"{q} 재고YoY-매출YoY", ref.get("bottleneck")))
 
     spec = specs["margin"]
-    margins: dict[str, list[float]] = {}
-    for data in realization.values():
-        rv = (data or {}).get("revenue") or {}
-        oi = (data or {}).get("operating_income") or {}
-        for q in set(rv) & set(oi):
-            if rv[q]:
-                margins.setdefault(q, []).append(oi[q] / rv[q])
-    med = {q: statistics.median(v) for q, v in margins.items() if len(v) >= 2}
-    delta = None
-    if med:
-        lq = sorted(med)[-1]
-        prev = med.get(qshift(lq, -4))
-        if prev is not None:
-            delta = med[lq] - prev
-    out.append(_r(spec, UNKNOWN if delta is None else
-                  (PASS if delta >= spec["threshold"] else FAIL),
-                  None if delta is None else round(delta, 3), spec["threshold"],
-                  "YoY 마진 변화" if delta is not None else "4분기 비교 불가",
-                  ref.get("margin")))
+    changes = margin_changes(realization)
+    if not changes:
+        out.append(_r(spec, UNKNOWN, None, spec["threshold"], "4분기 비교 불가", ref.get("margin")))
+    else:
+        lq = max(changes)
+        delta = statistics.median_low(changes[lq])
+        out.append(_r(spec, PASS if delta >= spec["threshold"] else FAIL,
+                      round(delta, 3), spec["threshold"],
+                      f"{lq} 같은 회사 1년 전 대비 ({len(changes[lq])}개사)", ref.get("margin")))
 
     # 가격 축 ---------------------------------------------------------------
     spec = specs["rerating"]
@@ -199,6 +209,8 @@ def axis_summary(milestones: list[dict], cfg: dict) -> dict:
 
 
 REGIME_NAME = {"NARRATIVE_LED": "서사 선행", "REALIZATION_LED": "실현 선행", "BALANCED": "균형"}
+REGIME_SHORT = {"NARRATIVE_LED": "기대가 실적보다 크게 앞선 상태", "REALIZATION_LED": "실적이 기대보다 앞선 상태",
+                "BALANCED": "기대와 실적이 나란히 가는 중"}
 REGIME_TEXT = {
     "NARRATIVE_LED": "서사가 실현보다 크게 앞섬 — 메타버스형(말만 확산) 패턴과 형태가 같은 구간",
     "REALIZATION_LED": "실현이 서사보다 앞섬 — 실적이 나오는데 아직 덜 알려진 구간",

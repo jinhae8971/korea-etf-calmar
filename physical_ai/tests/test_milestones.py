@@ -272,3 +272,27 @@ class TestFourthQuarter(unittest.TestCase):
             self.assertEqual(self.R.concept_series("1", "revenue")["2025Q4"], 31.0)
         finally:
             self.R.fetch_json = orig
+
+
+class TestMargin(unittest.TestCase):
+    """2026-12-25: 바스켓 중앙값끼리 빼면 실적이 나온 회사 구성이 바뀐 것까지 마진 변화로 잡혔다."""
+    @staticmethod
+    def _co(margins, start="2025Q1"):
+        return {"revenue": series([100.0] * len(margins), start), "operating_income": series([m * 100 for m in margins], start)}
+
+    def _step(self, data):
+        return [m for m in ms.evaluate(CFG, narr(10, 100), data, {}) if m["id"] == "margin"][0]
+
+    def test_compares_each_company_with_itself(self):
+        data = {"SYM": self._co([-.02, -.02, -.02, -.02, .07]), "SERV": self._co([-50.0, -50.0, -50.0, -50.0, -21.0]),
+                "RR": self._co([-4.0, -4.0, -4.0, -4.0])}            # 최근 분기 실적이 아직 없는 회사
+        m = self._step(data)
+        self.assertEqual((m["status"], m["current"]), (ms.PASS, 0.09))
+        self.assertIn("2개사", m["note"])
+
+    def test_two_companies_use_the_lower_one(self):
+        data = {"A": self._co([0, 0, 0, 0, -.10]), "B": self._co([-50.0, 0, 0, 0, -20.0])}
+        self.assertEqual((self._step(data)["status"], self._step(data)["current"]), (ms.FAIL, -0.1))
+
+    def test_needs_two_companies(self):
+        self.assertEqual(self._step({"A": self._co([0, 0, 0, 0, .5])})["status"], ms.UNKNOWN)

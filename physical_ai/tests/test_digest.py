@@ -49,43 +49,75 @@ class TestVisibility(unittest.TestCase):
 
 class TestBrief(unittest.TestCase):
     def _report(self, **kw):
-        ms_ = lambda i, s, c, t, **x: dict({"id": i, "label": "① " + i, "status": s, "current": c, "target": t}, **x)
-        r = {"date": "2026-12-28", "regime_text": "서사와 실현이 나란히 진행 중", "summary": {"regime": "BALANCED"},
-             "last": {"date": "2026-12-21", "regime": "NARRATIVE_LED",
-                      "status": {"revenue": "FAIL", "margin": "FAIL", "bottleneck": "UNKNOWN"}},
-             "milestones": [ms_("revenue", "PASS", 1.7, .25, hits=3, window=4, need=3), ms_("bottleneck", "PASS", .685, .1),
-                            ms_("margin", "FAIL", -63.31, .03), ms_("rerating", "FAIL", -.449, .2)],
+        ms_ = lambda i, axis, s, c, t, **x: dict({"id": i, "axis": axis, "label": "① " + i, "status": s, "current": c, "target": t}, **x)
+        r = {"date": "2026-12-28", "regime_name": "균형", "regime_short": "기대와 실적이 나란히 가는 중",
+             "summary": {"regime": "BALANCED", "gap": 0.0},
+             "last": {"date": "2026-12-21", "regime": "NARRATIVE_LED", "gap": 1.0,
+                      "status": {"revenue": "FAIL", "margin": "PASS", "bottleneck": "UNKNOWN"}},
+             "milestones": [ms_("revenue", "realization", "PASS", 1.7, .25, hits=3, window=4, need=3),
+                            ms_("bottleneck", "realization", "PASS", .685, .1),
+                            ms_("margin", "realization", "PASS", .089, .03), ms_("rerating", "price", "FAIL", -.449, .2)],
              "watchlist": {"stocks": [{"ticker": "NVDA", "score": 79.2}], "pending": [{"ticker": "AGLT"}]}}
         r.update(kw)
         return r
 
-    def _text(self, **kw):
-        return re.sub(r"<[^>]+>", "", run.render_digest(self._report(**kw), "https://x/"))
+    def _short(self, **kw):
+        return re.sub(r"<[^>]+>", "", run.render_short(self._report(**kw), "https://x/")).split("\n")
 
-    def test_regime_change_is_stated(self):
-        self.assertIn("국면: 균형 (12/21 서사 선행에서 바뀜)", self._text())
-        same = self._text(last={"date": "2026-12-21", "regime": "BALANCED", "status": {"revenue": "PASS"}})
-        self.assertNotIn("바뀜", same)
-        self.assertNotIn("*", same)
+    def _digest(self, **kw):
+        return re.sub(r"<[^>]+>", "", run.render_digest(self._report(**kw), "https://x/")).split("\n")
 
-    def test_only_changed_milestones_are_marked(self):
-        lines = self._text().split("\n")
-        self.assertIn("· 매출 가속 4개 분기 중 3회 (기준 3회) *", lines)
-        self.assertIn("· 공급 병목 +69%p (기준 +10%p) *", lines)
-        self.assertIn("· 이익률 확장 (기준 +3%p)", lines)            # 수백 %p 로 튄 값은 쓰지 않는다
-        self.assertIn("· 주가 S&amp;P500 대비 -45%p (기준 +20%p)", lines)
+    def test_short_text_states_only_what_the_picture_cannot(self):
+        self.assertEqual(self._short(notice="계산을 고친 결과"), [
+            "로봇 사이클 균형 국면 · 12/28(월)", "12/21 서사 선행에서 바뀜", "계산을 고친 결과",
+            "공급 병목은 재고가 매출보다 빨리 늘면 켜짐. 판매 부진일 수도 있음", "대시보드 · 관측 자료이며 매매 신호 아님"])
 
-    def test_too_wide_milestone_moves_goal_to_next_line(self):
-        rows = run._milestone_rows({"id": "narrative", "label": "① 서사 점화", "status": "PASS",
-                                    "current": 111.1, "target": 3.0}, " *")
-        self.assertEqual(rows, ["· 서사 점화 공시 언급 111.1배 *", "  기준 3배"])
+    def test_quiet_week_is_short(self):
+        same = {"date": "2026-12-21", "regime": "BALANCED", "gap": 0.0, "status": {"revenue": "PASS"}}
+        out = self._short(last=same, milestones=self._report()["milestones"][2:])
+        self.assertEqual(out, ["로봇 사이클 균형 국면 · 12/28(월)", "대시보드 · 관측 자료이며 매매 신호 아님"])
 
-    def test_first_run_and_extreme_values_fit(self):
-        for kw in ({"last": None}, {"notice": "시장 변화가 아니라 빠져 있던 4분기 실적을 계산에 넣은 결과"}):
-            for ln in self._text(**kw).split("\n"):
-                self.assertLessEqual(run.vis_width(ln), run.LINE_COLS, ln)
+    def test_steps_values_and_changes(self):
+        rows = {r["id"]: r for r in run.steps(self._report())}
+        self.assertEqual((rows["revenue"]["value"], rows["revenue"]["goal"], rows["revenue"]["ratio"]), ("3회", "3회", 1.0))
+        self.assertEqual((rows["bottleneck"]["value"], rows["rerating"]["value"]), ("+69%p", "−45%p"))
+        self.assertEqual([k for k, r in rows.items() if r["changed"]], ["revenue", "bottleneck"])
 
-    def test_pending_and_decoupling_are_shown(self):
-        out = self._text(decoupling={"corr": .212, "decoupled": True, "threshold": .35})
-        self.assertIn("보류 AGLT", out)
-        self.assertIn("기성 자동화주와 상관 0.21, 독립 조짐", out)
+    def test_unknown_step_is_on_hold(self):
+        m = dict(self._report()["milestones"][1], status="UNKNOWN", current=None)
+        r = run.steps(self._report(milestones=[m]))[0]
+        self.assertEqual((r["value"], r["goal"], r["ratio"], r["passed"]), ("보류", "", None, False))
+
+    def test_digest_without_picture_keeps_the_numbers(self):
+        out = self._digest(decoupling={"corr": .212, "decoupled": True, "threshold": .35})
+        for line in ("통과한 단계 3/4", "· 매출 가속 3회 (기준 3회) *", "· 공급 병목 +69%p (기준 +10%p) *", "· 이익률 확장 +9%p (기준 +3%p)",
+                     "· 가격 재평가 −45%p (기준 +20%p)", "기성 자동화주와 상관 0.21, 독립 조짐", "보류 AGLT (공시·이력 부족)"):
+            self.assertIn(line, out)
+        for ln in out:
+            self.assertLessEqual(run.vis_width(ln), run.LINE_COLS, ln)
+
+    def test_falls_back_to_text_when_picture_fails(self):
+        import card
+        import contextlib
+        orig, r = card.render, self._report()
+        card.render = lambda *a: (_ for _ in ()).throw(RuntimeError("한글 글꼴 없음"))
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                run.compose(r, run.ROOT / "none.png", "")
+        finally:
+            card.render = orig
+        self.assertEqual(r["photos"], [])
+        self.assertIn("통과한 단계 3/4", r["message"])
+
+    def test_picture_for_every_regime(self):
+        import card
+        import tempfile
+        if not card.korean_font():
+            self.skipTest("한글 글꼴 없음")
+        long = dict(self._report()["milestones"][2], status="FAIL", current=-25.96)
+        for regime, gap in (("BALANCED", 0.0), ("NARRATIVE_LED", 1.0), ("REALIZATION_LED", -1.0)):
+            r = self._report(summary={"regime": regime, "gap": gap}, milestones=self._report()["milestones"][:2] + [long])
+            with tempfile.TemporaryDirectory() as d:
+                run.compose(r, run.Path(d) / "brief.png", "")
+                self.assertGreater(os.path.getsize(os.path.join(d, "brief.png")), 20000)
+            self.assertTrue(r["photos"])

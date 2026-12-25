@@ -2,7 +2,7 @@
 """피지컬 AI·로봇 사이클 트래커 파이프라인.
 
 주간 실행. 마일스톤은 분기 단위로 바뀌므로 주간이면 충분하다.
-텔레그램 발송은 하지 않는다 — latest.json 의 message 를 Brief Hub 가 읽어 전략채널로 보낸다(월요일 08:20).
+텔레그램 발송은 하지 않는다 — latest.json 의 photos(그림)와 message 를 Brief Hub 가 읽어 전략채널로 보낸다(월요일 08:20).
 """
 
 from __future__ import annotations
@@ -123,71 +123,77 @@ def plain_len(s):
 def _pp(v: float) -> str:
     """대시보드(toFixed)와 같은 반올림. 파이썬 기본은 68.5 → 68 이라 한 자리가 어긋난다."""
     x = v * 100
-    return "%+d%%p" % (math.floor(abs(x) + 0.5) * (1 if x >= 0 else -1))
+    n = math.floor(abs(x) + 0.5)
+    return "%s%d%%p" % ("+" if x >= 0 or not n else "−", n)
 
 
-def _milestone(m: dict) -> tuple[str, str]:
-    """(단계와 값, 기준). 지표마다 단위가 달라 id 별로 쓴다."""
-    cur, tgt, mid = m.get("current"), m.get("target"), m["id"]
-    name = m["label"].split(" ", 1)[-1]
-    if m["status"] == "UNKNOWN" or cur is None:
-        return "%s 판정 보류" % name, ""
-    if mid == "narrative":
-        return "서사 점화 공시 언급 %.1f배" % cur, "%g배" % tgt
-    if mid == "diffusion":
-        return "산업 확산 언급 업종 %.1f배" % cur, "%g배" % tgt
-    if mid == "revenue" and m.get("hits") is not None:
-        return "매출 가속 %d개 분기 중 %d회" % (m["window"], m["hits"]), "%d회" % m["need"]
-    goal = _pp(tgt)
-    if mid == "margin" and abs(cur) >= 1:
-        return "이익률 확장", goal      # 매출이 거의 없는 회사 때문에 수백 %p 로 튄다. 수치는 대시보드에
-    what = {"bottleneck": "공급 병목", "margin": "이익률 1년 전보다", "rerating": "주가 S&P500 대비"}.get(mid, name)
-    return "%s %s" % (what, _pp(cur)), goal
+STEP_NAMES = {"narrative": "서사 점화", "diffusion": "산업 확산", "revenue": "매출 가속",
+              "bottleneck": "공급 병목", "margin": "이익률 확장", "rerating": "가격 재평가"}
 
 
-def _milestone_rows(m: dict, mark: str) -> list[str]:
-    head, goal = _milestone(m)
-    one = "· " + head + (" (기준 %s)" % goal if goal else "") + mark
-    rows = [one] if vis_width(one) <= LINE_COLS else ["· " + head + mark, "  기준 " + goal]
-    if m["id"] == "bottleneck" and m["status"] == "PASS":
-        rows += ["  " + x for x in _wrap_text("재고 증가율에서 매출 증가율을 뺀 값. 판매 부진으로도 커질 수 있음", LINE_COLS - 2)]
-    return rows
+def steps(report: dict) -> list[dict]:
+    """단계별 표시값. 지표마다 단위가 달라 id 별로 쓴다. ratio 는 기준 대비 달성도(1.0 = 기준)."""
+    before = (report.get("last") or {}).get("status") or {}
+    out = []
+    for m in report.get("milestones") or []:
+        cur, tgt, mid = m.get("current"), m.get("target"), m["id"]
+        if m["status"] == "UNKNOWN" or cur is None:
+            value, goal, ratio = "보류", "", None
+        elif mid in ("narrative", "diffusion"):
+            value, goal, ratio = "%.1f배" % cur, "%g배" % tgt, cur / tgt
+        elif mid == "revenue" and m.get("hits") is not None:
+            value, goal, ratio = "%d회" % m["hits"], "%d회" % m["need"], m["hits"] / m["need"]
+        else:
+            value, goal, ratio = _pp(cur), _pp(tgt), cur / tgt
+        out.append({"id": mid, "axis": m.get("axis"), "name": STEP_NAMES.get(mid) or m["label"].split(" ", 1)[-1],
+                    "value": value, "goal": goal, "ratio": ratio, "passed": m["status"] == "PASS",
+                    "changed": bool(before.get(mid)) and before[mid] != m["status"]})
+    return out
+
+
+def _head(report: dict) -> list[str]:
+    day, last = datetime.strptime(report["date"], "%Y-%m-%d"), report.get("last") or {}
+    regime = report["summary"].get("regime")
+    out = ["<b>로봇 사이클 %s 국면</b> · %d/%d(%s)" % (ms.REGIME_NAME.get(regime, "판정 불가"), day.month, day.day,
+                                            "월화수목금토일"[day.weekday()])]
+    if last.get("regime") and last["regime"] != regime:
+        out.append("%d/%d %s에서 바뀜" % (int(last["date"][5:7]), int(last["date"][8:10]),
+                                     ms.REGIME_NAME.get(last["regime"], "?")))
+    if report.get("notice"):
+        out.append(html.escape(str(report["notice"])))
+    return out
+
+
+def _foot(dashboard: str) -> str:
+    return ('<a href="%s">대시보드</a> · ' % dashboard if dashboard else "") + "관측 자료이며 매매 신호 아님"
+
+
+def render_short(report: dict, dashboard: str = "") -> str:
+    """그림 아래에 붙는 짧은 글. 수치는 그림이 보여 주므로 그림에 없는 말만 쓴다."""
+    L = _head(report)
+    if any(r["id"] == "bottleneck" and r["passed"] for r in steps(report)):
+        L.append("공급 병목은 재고가 매출보다 빨리 늘면 켜짐. 판매 부진일 수도 있음")
+    return "\n".join(L + [_foot(dashboard)])
 
 
 def render_digest(report: dict, dashboard: str = "") -> str:
-    """전략채널 주간 브리프 (2026-12-25). 장식 이모지와 색 점 없이, 바뀐 것과 단계 통과 여부만 쓴다."""
-    su, last = report["summary"], report.get("last") or {}
-    day = datetime.strptime(report["date"], "%Y-%m-%d")
-    name = ms.REGIME_NAME.get(su.get("regime"), "판정 불가")
-    changed = last.get("regime") and last["regime"] != su.get("regime")
-    L = ["<b>로봇 사이클</b> · %d/%d(%s)" % (day.month, day.day, "월화수목금토일"[day.weekday()]), ""]
-    tail_ = ""
-    if changed:
-        tail_ = " (%d/%d %s에서 바뀜)" % (int(last["date"][5:7]), int(last["date"][8:10]),
-                                       ms.REGIME_NAME.get(last["regime"], "?"))
-    L.append("<b>국면: %s</b>%s" % (name, tail_))
-    L += [html.escape(c) for c in _wrap_text(str(report.get("regime_text") or ""), LINE_COLS) if c]
-    if report.get("notice"):
-        L += [html.escape(c) for c in _wrap_text(str(report["notice"]), LINE_COLS)]
+    """그림을 못 그린 주에 대신 보내는 글. 장식 이모지와 색 점 없이 단계 통과 여부만 쓴다."""
+    L = []
+    for i, line in enumerate(_head(report)):
+        L += [line] if i == 0 else _wrap_text(line, LINE_COLS)
+    rows = steps(report)
+    for title, group in (("통과한 단계 %d/%d" % (sum(r["passed"] for r in rows), len(rows)), [r for r in rows if r["passed"]]),
+                         ("남은 단계", [r for r in rows if not r["passed"]])):
+        if group:
+            L += ["", "<b>%s</b>" % title]
+            L += ["· %s %s%s%s" % (r["name"], r["value"], " (기준 %s)" % r["goal"] if r["goal"] else "",
+                                   " *" if r["changed"] else "") for r in group]
+    if any(r["changed"] for r in rows):
+        L.append("<i>* 지난번과 달라진 단계</i>")
 
-    before = last.get("status") or {}
-    group = {True: [], False: []}
-    for m in report.get("milestones") or []:
-        mark = " *" if before.get(m["id"]) and before[m["id"]] != m["status"] else ""
-        group[m["status"] == "PASS"] += _milestone_rows(m, mark)
-    n = len(report.get("milestones") or [])
-    passed = sum(1 for m in report.get("milestones") or [] if m["status"] == "PASS")
-    for title, rows in (("통과한 단계 %d/%d" % (passed, n), group[True]), ("남은 단계", group[False])):
-        if rows:
-            L += ["", "<b>%s</b>" % title] + [html.escape(r) for r in rows]
-    if any(r.endswith(" *") for rows in group.values() for r in rows):
-        L.append("<i>* 직전과 달라진 단계</i>")
-
-    dc = report.get("decoupling") or {}
+    dc, wl = report.get("decoupling") or {}, report.get("watchlist") or {}
     if dc.get("corr") is not None:
         L += ["", "기성 자동화주와 상관 %.2f, %s" % (dc["corr"], "독립 조짐" if dc.get("decoupled") else "동행 중")]
-
-    wl = report.get("watchlist") or {}
     top = ["%s %.0f" % (r.get("ticker", "?"), r.get("score") or 0) for r in (wl.get("stocks") or [])[:6]]
     if top:
         L += ["", "<b>흐름 적합도 상위</b>"]
@@ -195,9 +201,20 @@ def render_digest(report: dict, dashboard: str = "") -> str:
         hold = [r.get("ticker", "?") for r in wl.get("pending") or []]
         if hold:
             L += [html.escape(c) for c in _wrap_text("보류 %s (공시·이력 부족)" % ", ".join(hold), LINE_COLS)]
+    return "\n".join(cap_lines(L, ["", _foot(dashboard)]))
 
-    link = '<a href="%s">대시보드</a> · ' % dashboard if dashboard else ""
-    return "\n".join(cap_lines(L, ["", link + "관측 자료이며 매매 신호 아님"]))
+
+def compose(report: dict, image: Path, dashboard: str) -> None:
+    """채널로 보낼 것: 그림과 짧은 글. 그림을 못 그리면 수치를 풀어 쓴 글로 대신한다."""
+    try:
+        import card
+        card.render(image, report, steps(report))
+        report["photos"] = [os.path.relpath(image, ROOT.parent).replace(os.sep, "/")]
+        report["message"] = render_short(report, dashboard)
+    except Exception as exc:  # noqa: BLE001
+        print(f"::warning::그림 생성 실패, 글로만 보냄: {type(exc).__name__}: {exc}")
+        report["photos"] = []
+        report["message"] = render_digest(report, dashboard)
 
 
 def _wrap_text(text, cols):
@@ -351,6 +368,8 @@ def main() -> int:
         "last": earlier[-1] if earlier else None,
         "notice": (cfg.get("notices") or {}).get(today),
         "regime_text": ms.REGIME_TEXT.get(summary.get("regime"), ""),
+        "regime_name": ms.REGIME_NAME.get(summary.get("regime"), "판정 불가"),
+        "regime_short": ms.REGIME_SHORT.get(summary.get("regime"), ""),
         "milestones": result,
         "alert": ms.gap_alert(summary, history, cfg),
         "decoupling": {"corr": None if corr is None else round(corr, 3),
@@ -368,7 +387,7 @@ def main() -> int:
         report["watchlist"] = None
     _dash = os.environ.get("DASHBOARD_URL", "")
     report["message_full"] = render(report, _dash)
-    report["message"] = render_digest(report, _dash)
+    compose(report, data_dir / "brief.png", _dash)
 
     record = {"date": today, "regime": summary.get("regime"), "gap": summary.get("gap"),
               "narrative": summary["narrative"]["passed"],
