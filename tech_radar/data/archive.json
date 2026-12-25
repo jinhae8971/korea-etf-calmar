@@ -6920,6 +6920,328 @@
     "what": "툴 호출 순서·데이터 값 관계 정책을 선언형 논리 WO-TDL로 쓰고, 위반 행동 차단 시 대안 인자·선행 행동 등 교정 피드백을 주는 SteerGen"
    },
    "topic": "tools"
+  },
+  {
+   "date": "2026-12-26",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/24",
+     "cs.CL",
+     "reranking",
+     "cross-encoder"
+    ],
+    "id": "arxiv:2612.40094",
+    "kind": "paper",
+    "score": 8,
+    "title": "What Matters Under a Token Budget? An Empirical Study of Conversational Memory Retrieval",
+    "topic": "embed",
+    "url": "https://arxiv.org/abs/2612.40094",
+    "when": "2026-12-24T00:03:46+00:00"
+   },
+   "s": {
+    "diff": "후보 풀이 예산을 못 채우면 top-100으로 넓혀 LoCoMo 2048토큰 정확도 60.0%→66.0%·예산 활용 76.7%→99.8%로 개선",
+    "for_us": "사내 메모리·RAG 리랭커는 미세조정 이득이 안 보여 zero-shot cross-encoder와 충분한 후보 풀 확보가 먼저 — 표본 작음(n=84·200)",
+    "importance": 3,
+    "perf": "512토큰에서 하이브리드 top-50 cross-encoder 재순위로 정확도 LongMemEval +22.6pp·LoCoMo +11.0pp (자체 발표)",
+    "what": "대화형 비서의 장기 기억 검색에서 512~8192토큰 예산별로 후보 풀·재순위·메모리 표현의 효과를 LongMemEval·LoCoMo로 따로 잰 실증 연구"
+   },
+   "topic": "embed"
+  },
+  {
+   "date": "2026-12-26",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/24",
+     "cs.CL",
+     "reranker"
+    ],
+    "id": "arxiv:2612.40121",
+    "kind": "paper",
+    "score": 10,
+    "title": "GraphRAG Without a Graph Database: Dual-Index Triplet Retrieval on a Standard Search Engine",
+    "topic": "embed",
+    "url": "https://arxiv.org/abs/2612.40121",
+    "when": "2026-12-24T00:50:41+00:00"
+   },
+   "s": {
+    "diff": "트리플을 본문에 끼우면 텍스트 단독보다 나빠지고 별도 색인일 때만 이득, MultiHop-RAG에선 HippoRAG2보다 종단 +1.82·+4.83pp",
+    "for_us": "사내 RAG 검색엔진에 트리플 색인만 더해 다중 홉 질의를 보강할 후보 — 한국어 실데이터 오프라인 검증이고 오픈웨이트 답변 이득은 통계적으로 불확실",
+    "importance": 4,
+    "perf": "한국어 고객지원 문서 26K건에서 recall@10 +9.1pp, GPT-5.1 답변 정확도 평균 +4.6pp·검색 지연 +0.3-0.9% (자체 발표)",
+    "what": "LLM이 뽑은 (주어·관계·목적어) 트리플을 그래프 DB 대신 기존 검색엔진의 두 번째 색인으로 두고 BM25+dense+리랭커로 함께 찾는 GraphRAG 대안"
+   },
+   "topic": "embed"
+  },
+  {
+   "date": "2026-12-26",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/24",
+     "cs.CL",
+     "embedding model",
+     "sentence embedding"
+    ],
+    "id": "arxiv:2612.40504",
+    "kind": "paper",
+    "score": 13,
+    "title": "Blink's Awakening: A Recipe for Fast Static Embedding Models",
+    "topic": "embed",
+    "url": "https://arxiv.org/abs/2612.40504",
+    "when": "2026-12-24T07:41:17+00:00"
+   },
+   "s": {
+    "diff": "도메인별 greedy 토크나이저, PCA·SIF 가중 교사 초기화, 트랜스포머 교사 증류, 도메인 맞춤 하드 네거티브 대조 학습, 모델 평균을 한 레시피로",
+    "for_us": "대량 사내 문서 1차 검색·툴 검색처럼 CPU에서 빠르게 돌릴 경량 임베딩과 하드 네거티브 학습 레시피로 참고 — 한국어 성능·라이선스는 초록에 없음",
+    "importance": 3,
+    "perf": "공개 벤치 수치 없음",
+    "what": "토큰 벡터 평균만 쓰는 정적 임베딩 3종 blink-8M(영어)·blink-multilingual-64M(100+개 언어)·blink-code-16M(코드)"
+   },
+   "topic": "embed"
+  },
+  {
+   "date": "2026-12-26",
+   "item": {
+    "extra": {
+     "repo": "opendatalab/MinerU"
+    },
+    "facts": [
+     "12/26",
+     "+이전 1개"
+    ],
+    "id": "gh-rel:opendatalab/MinerU@mineru-4.5.3-released",
+    "kind": "release",
+    "score": 0,
+    "title": "opendatalab/MinerU mineru-4.5.3-released",
+    "topic": "ocr",
+    "url": "https://github.com/opendatalab/MinerU/releases/tag/mineru-4.5.3-released",
+    "when": "2026-12-25T19:20:16+00:00"
+   },
+   "s": {
+    "diff": "표 안·경계의 도장을 원본 잘라낸 이미지·인식 결과와 함께 따로 출력하고 붉은 도장은 색을 옅게 해 셀 혼입을 줄임, 도장이 겹쳐도 쪽 넘김 표 병합 유지",
+    "for_us": "직인 찍힌 계약·증빙 표가 많은 국내 문서에 맞는 처리지만 계열사 합산 월매출 USD 20M 초과 시 별도 상업 라이선스가 필요해 사내 도입은 계약 전제",
+    "importance": 3,
+    "perf": "릴리스 노트에 수치 없음, 기준표 계열 최고 MinerU2.5-Pro 13위 95.75 vs 1위 Uzhi-OCR Luma 3.1 97.52 (공식 리더보드)",
+    "what": "OpenDataLab 문서 파서 MinerU 4.5.3(4.5.2 묶음) — 도장이 찍힌 표에서 도장 영역 글자가 이미지로 바뀌고 격자선이 가려지던 문제 수정"
+   },
+   "topic": "ocr"
+  },
+  {
+   "date": "2026-12-26",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/24",
+     "cs.MA",
+     "swarm of LLM",
+     "Swarm"
+    ],
+    "id": "arxiv:2612.39946",
+    "kind": "paper",
+    "score": 8,
+    "title": "What Makes an LLM Swarm Police Itself?",
+    "topic": "swarm",
+    "url": "https://arxiv.org/abs/2612.39946",
+    "when": "2026-12-23T20:37:36+00:00"
+   },
+   "s": {
+    "diff": "공식 신고 채널은 공개 지적, 사람 보고 경로는 비공개 신고만 늘림 — 신고가 거의 없는 gpt-oss 스웜에선 무작위 감사가 부정자만 걸러내고 동조는 못 막음",
+    "for_us": "사내 스웜은 모델 계열별 규범 준수 차이를 전제로 신고 채널·감사를 두되, 신고 기반 통제는 신고하는 에이전트가 있어야 작동한다는 점을 설계에 반영",
+    "importance": 3,
+    "perf": "사고형→집단형 조건에서 gpt-oss 부정행위 95%→41%·GLM 신고 9%→100%, 신고 기반 감사로 부정 채택 비중 0.20 감소 (자체 발표)",
+    "what": "gpt-oss-120b·GLM 5.3 Flash 에이전트 10개에 부정행위 전파 스크립트 에이전트를 섞은 스웜 178개로 조직 규칙별 자정 작용을 본 무작위 실험"
+   },
+   "topic": "swarm"
+  },
+  {
+   "date": "2026-12-26",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/24",
+     "cs.AI",
+     "multi-agent coordination",
+     "agent communication"
+    ],
+    "id": "arxiv:2612.40565",
+    "kind": "paper",
+    "score": 10,
+    "title": "MAC-Nav: Multi-Agent Collaborative Navigation via Text-Based Reasoning Trace Sharing",
+    "topic": "swarm",
+    "url": "https://arxiv.org/abs/2612.40565",
+    "when": "2026-12-24T08:22:09+00:00"
+   },
+   "s": {
+    "diff": "공유 지도·중앙 계획·재학습 없이 부정 표현을 가리는 CoT 파서와 코디네이터로 통신, 동기화 주기 N=5가 최적이고 간결한 메시지가 장황한 것보다 일관되게 나음",
+    "for_us": "사내 스웜의 에이전트 간 메시지를 고정 필드로 짧게 구조화하고 동기화 빈도를 조절할 근거 — 성공률은 오르나 경로·스텝 비용이 커지고 평가 규모가 작음",
+    "importance": 3,
+    "perf": "HM3D 13개 장면에서 에이전트 추가 시 성공률 73.3%→90.0%, 대신 SPL 0.733→0.282·성공 스텝 33.8 vs 독립 19.0 (자체 발표)",
+    "what": "Qwen2-VL-2B의 CoT에서 위치·탐색 영역·관측 물체·목표 상태·이동 의도를 뽑아 상대 프롬프트에 주기적으로 넣는 무학습 협업 내비게이션 MAC-Nav"
+   },
+   "topic": "swarm"
+  },
+  {
+   "date": "2026-12-26",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/24",
+     "cs.AI",
+     "tool call",
+     "tool-call"
+    ],
+    "id": "arxiv:2612.40629",
+    "kind": "paper",
+    "score": 7,
+    "title": "Memory Is Not Permission: Guarding Tool Calls Driven by Agent Long-term Memory",
+    "topic": "tools",
+    "url": "https://arxiv.org/abs/2612.40629",
+    "when": "2026-12-24T09:04:35+00:00"
+   },
+   "s": {
+    "diff": "메모리를 정보로만 쓰고 실행 권한과 분리해, 메모리에 기록된 인증 위임을 인자 단위 인가 영수증으로 컴파일하고 민감 인자는 실행 전에 중재",
+    "for_us": "메일·결재·DB 툴을 부르는 사내 에이전트에 장기 메모리를 붙일 때 메모리를 권한 근거로 쓰지 않는 인자 단위 인가 설계 근거 — 코드 공개는 초록에 없음",
+    "importance": 4,
+    "perf": "모델 5종·공격 3종 열 개 패널 평균 무단 툴 호출 성공률 0.84%·정상 과제 성공률 95.56%, 8개 패널은 0% (자체 발표)",
+    "what": "오염·변조된 장기 메모리가 요약·병합·갱신을 거치며 툴 인자에 근거 없는 권한을 행사하는 권한 증폭을 막는 인가 제어면 ATLAS-Scope와 평가 벤치"
+   },
+   "topic": "tools"
+  },
+  {
+   "date": "2026-12-26",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/24",
+     "cs.AI",
+     "tool call",
+     "tool-call"
+    ],
+    "id": "arxiv:2612.40869",
+    "kind": "paper",
+    "score": 7,
+    "title": "DuplexOne: Real-Time Tool and Computer Use with a Single Full-Duplex Policy",
+    "topic": "tools",
+    "url": "https://arxiv.org/abs/2612.40869",
+    "when": "2026-12-24T12:08:19+00:00"
+   },
+   "s": {
+    "diff": "말 끊기·중간 지시 변경에 맞춰 실행 중 행동을 멈추거나 바꾸고, 12B~19B 캐스케이드·전경-배경 구성보다 완료 지연 2.3~3.9배 짧음",
+    "for_us": "음성으로 지시·수정하는 사무 PC 에이전트 구상 시 참고 — 9.5B 단일 모델이 캐스케이드보다 빠르나 가중치·라이선스·한국어 지원은 초록에 없음",
+    "importance": 3,
+    "perf": "Full-Duplex-Bench v3 툴 호출 Pass@1 55%·F1 94.8%로 공개 오픈웨이트 모두 상회, DuplexCUA 성공 56.1% (자체 발표)",
+    "what": "음성·실시간 화면·툴 호출·GUI 조작을 한 타임라인에서 처리하는 9.5B 전이중 멀티모달 모델 DuplexOne — SFT 2단계 후 Ubuntu 온라인 RL"
+   },
+   "topic": "tools"
+  },
+  {
+   "date": "2026-12-26",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/24",
+     "cs.AI",
+     "self-driving lab",
+     "self-driving laboratories"
+    ],
+    "id": "arxiv:2612.40874",
+    "kind": "paper",
+    "score": 6,
+    "title": "How Can Existing Lab Instruments Become Self-Driving? A First Look at KVM-Based Computer-Use Agents",
+    "topic": "tools",
+    "url": "https://arxiv.org/abs/2612.40874",
+    "when": "2026-12-24T12:12:54+00:00"
+   },
+   "s": {
+    "diff": "장비 PC에 설치 없이 화면만 보고 Gatan Microscopy Suite·PPMS MultiVu·Micro-Manager를 조작, 과제 생성·판정은 LLM",
+    "for_us": "망 분리된 사내 현미경·물성 측정 장비 PC를 설치 없이 자동화할 경로로 검토할 만함 — 기본 조작만 평가했고 고수준 과제·비용·안전·실시간 운용은 남은 과제",
+    "importance": 4,
+    "perf": "앱 3종 기본 조작 459개에서 전용 툴 없이 Claude Opus 5.5 94.2-96.8%·GLM-5.3-Flash 64.6-84.9% 성공 (자체 발표)",
+    "what": "GUI로만 쓰는 오프라인 장비 PC를 IP-KVM(HDMI 화면·USB 키보드·마우스)으로 밖에서 조작해 자율 실험에 잇는 컴퓨터 사용 에이전트 초기 평가"
+   },
+   "topic": "tools"
+  },
+  {
+   "date": "2026-12-26",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/24",
+     "cs.LG",
+     "tool call"
+    ],
+    "id": "arxiv:2612.40924",
+    "kind": "paper",
+    "score": 6,
+    "title": "Reinforcement Learning from Outcomes Underpays Checking Evidence and Withholding Rare Forbidden Actions in To…",
+    "topic": "tools",
+    "url": "https://arxiv.org/abs/2612.40924",
+    "when": "2026-12-24T12:45:23+00:00"
+   },
+   "s": {
+    "diff": "확인 없이 성공한 승인 요청 비율이 거부 요청 위반율의 하한임을 보이고, 거부 요청 비중을 0.05로 줄이면 4개 모델 계열 5개 설정 모두 위반 위험 증가",
+    "for_us": "결재·권한 확인이 필요한 사내 업무 툴 에이전트를 RL로 학습할 때 거부 사례 비중·가중치를 충분히 두고 확인 행동을 명시적으로 보상해야 함",
+    "importance": 3,
+    "perf": "DojoGrant에서 튜닝된 GRPO 32회 중 8회가 확인을 일관되게 못 했으나 동료 에피소드의 확인을 삽입하면 0회 (자체 발표)",
+    "what": "결과만 보상하는 RL이 툴 에이전트에 실행 전 근거 확인과 드문 금지 행동 보류를 덜 가르치는 이유를 증명하고, 확인 행동 보상·삽입으로 보완하는 연구"
+   },
+   "topic": "tools"
+  },
+  {
+   "date": "2026-12-26",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/25",
+     "cs.AI",
+     "Model Context Protocol",
+     "MCPMark"
+    ],
+    "id": "arxiv:2612.41368",
+    "kind": "paper",
+    "score": 9,
+    "title": "RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents",
+    "topic": "tools",
+    "url": "https://arxiv.org/abs/2612.41368",
+    "when": "2026-12-24T18:21:59+00:00"
+   },
+   "s": {
+    "diff": "프롬프트·계획·툴·메모리·압축 모듈만 진화시켜 ReAct에 플러그인처럼 얹고, 정적 재시도로 못 푸는 사례까지 모아 학습 풀 커버리지 52.4%→79.5%",
+    "for_us": "사내 MCP 툴로 검증 가능한 과제를 만들고 하니스 진화 궤적을 사내 오픈 모델에 SFT해 툴 호출 성공률을 올리는 경로로 참고 — 코드·데이터 공개는 미기재",
+    "importance": 4,
+    "perf": "Qwen3.6-27B 내재화 시 MCPMark 79.53·AutomationBench 52.33 vs 정적 Pass@4 73.23·47.17 (자체 발표)",
+    "what": "에이전트 하니스를 과제별로 진화시키고 MCP 서비스 1,000개+ 기반 과제 10,000개+의 통과 궤적을 SFT로 한 모델에 내재화하는 RSI-Galaxy"
+   },
+   "topic": "tools"
+  },
+  {
+   "date": "2026-12-26",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/25",
+     "cs.CL",
+     "PCB",
+     "manufacturing"
+    ],
+    "id": "arxiv:2612.41332",
+    "kind": "paper",
+    "score": 10,
+    "title": "CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows",
+    "topic": "vlm",
+    "url": "https://arxiv.org/abs/2612.41332",
+    "when": "2026-12-24T17:55:10+00:00"
+   },
+   "s": {
+    "diff": "단순 부품·단일 조작 위주 기존 벤치와 달리 네이티브 CAD 장기 작업을 요구, 제약 자동 검사+독립 에이전트 검사로 기능·공학·시각 품질을 따로 채점",
+    "for_us": "도면·회로도 특화 VLM 평가에 조립·제조 요건까지 보는 과제형 채점을 참고 — 범용 모델은 장기 일관성·제조 요건에서 약함, 데이터 공개는 미기재",
+    "importance": 3,
+    "perf": "프런티어 (M)LLM 열두 종 중 최강 에이전트도 71.93/100, 대부분 50 미만 (자체 발표)",
+    "what": "기계·건축·회로·PCB 등 5개 분야 전문 CAD 과제 130개로, 도면·사양·기존 프로젝트를 받아 설계를 완성하는 멀티모달 에이전트 벤치 CADFlow"
+   },
+   "topic": "vlm"
   }
  ],
  "version": 1
