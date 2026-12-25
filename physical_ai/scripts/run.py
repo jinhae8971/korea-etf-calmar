@@ -170,10 +170,7 @@ def _foot(dashboard: str) -> str:
 
 def render_short(report: dict, dashboard: str = "") -> str:
     """그림 아래에 붙는 짧은 글. 수치는 그림이 보여 주므로 그림에 없는 말만 쓴다."""
-    L = _head(report)
-    if any(r["id"] == "bottleneck" and r["passed"] for r in steps(report)):
-        L.append("공급 병목은 재고가 매출보다 빨리 늘면 켜짐. 판매 부진일 수도 있음")
-    return "\n".join(L + [_foot(dashboard)])
+    return "\n".join(_head(report) + [_foot(dashboard)])
 
 
 def render_digest(report: dict, dashboard: str = "") -> str:
@@ -394,9 +391,10 @@ def main() -> int:
               "realization": summary["realization"]["passed"],
               "corr": report["decoupling"]["corr"],
               "status": {m["id"]: m["status"] for m in result}}
-    history = [h for h in history if h.get("date") != today] + [record]
-    history = sorted(history, key=lambda h: h["date"])[-260:]
-    hist_path.write_text(json.dumps(history, ensure_ascii=False), encoding="utf-8")
+    if not os.environ.get("KEEP_HISTORY"):       # 코드를 고쳐 다시 돌 때는 채널로 보낸 주간 기록을 덮어쓰지 않는다
+        history = [h for h in history if h.get("date") != today] + [record]
+        history = sorted(history, key=lambda h: h["date"])[-260:]
+        hist_path.write_text(json.dumps(history, ensure_ascii=False), encoding="utf-8")
     (data_dir / "latest.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
 

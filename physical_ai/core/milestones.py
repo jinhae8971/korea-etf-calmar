@@ -145,17 +145,16 @@ def evaluate(cfg, narrative, realization, price_excess) -> list[dict]:
                       "재고·매출 공통 분기 없음", ref.get("bottleneck")))
     else:
         q = common[-1]
-        gap = inv[q] - rev[q]
-        # 재고가 매출보다 빨리 느는 것은 병목일 수도 적체(수요 부진)일 수도 있다.
-        # 실제로 RR 은 재고 +135% / 매출 +1% 였다 — 안 팔린 것이다.
-        if not rev_pass:
-            out.append(_r(spec, UNKNOWN, round(gap, 3), spec["gap_threshold"],
-                          f"{q} 재고YoY-매출YoY (매출 가속 미정착 — 병목·적체 구분 불가)",
-                          ref.get("bottleneck")))
+        # 병목이면 만드는 대로 팔려 매출이 재고를 앞지른다. 2026-12-25 이전에는 거꾸로(재고 > 매출) 판정했는데,
+        # AI 반도체 10종목에 대 보면 그 조건은 2022~2023년 상반기 재고 과잉기에만 켜지고 호황기에는 켜지지 않았다.
+        # 매출이 가속하지 않을 때는 재고를 줄이는 중일 수도 있어 판정하지 않는다.
+        gap = rev[q] - inv[q]
+        note = f"{q} 매출YoY-재고YoY"
+        if rev_pass:
+            status = PASS if gap >= spec["gap_threshold"] else FAIL
         else:
-            out.append(_r(spec, PASS if gap >= spec["gap_threshold"] else FAIL,
-                          round(gap, 3), spec["gap_threshold"],
-                          f"{q} 재고YoY-매출YoY", ref.get("bottleneck")))
+            status, note = UNKNOWN, note + " (매출 가속 미정착 — 병목·재고 축소 구분 불가)"
+        out.append(_r(spec, status, round(gap, 3), spec["gap_threshold"], note, ref.get("bottleneck")))
 
     spec = specs["margin"]
     changes = margin_changes(realization)

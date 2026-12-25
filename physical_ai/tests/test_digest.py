@@ -55,7 +55,7 @@ class TestBrief(unittest.TestCase):
              "last": {"date": "2026-12-21", "regime": "NARRATIVE_LED", "gap": 1.0,
                       "status": {"revenue": "FAIL", "margin": "PASS", "bottleneck": "UNKNOWN"}},
              "milestones": [ms_("revenue", "realization", "PASS", 1.7, .25, hits=3, window=4, need=3),
-                            ms_("bottleneck", "realization", "PASS", .685, .1),
+                            ms_("bottleneck", "realization", "FAIL", -.685, .1),
                             ms_("margin", "realization", "PASS", .089, .03), ms_("rerating", "price", "FAIL", -.449, .2)],
              "watchlist": {"stocks": [{"ticker": "NVDA", "score": 79.2}], "pending": [{"ticker": "AGLT"}]}}
         r.update(kw)
@@ -70,17 +70,17 @@ class TestBrief(unittest.TestCase):
     def test_short_text_states_only_what_the_picture_cannot(self):
         self.assertEqual(self._short(notice="계산을 고친 결과"), [
             "로봇 사이클 균형 국면 · 12/28(월)", "12/21 서사 선행에서 바뀜", "계산을 고친 결과",
-            "공급 병목은 재고가 매출보다 빨리 늘면 켜짐. 판매 부진일 수도 있음", "대시보드 · 관측 자료이며 매매 신호 아님"])
+            "대시보드 · 관측 자료이며 매매 신호 아님"])
 
     def test_quiet_week_is_short(self):
         same = {"date": "2026-12-21", "regime": "BALANCED", "gap": 0.0, "status": {"revenue": "PASS"}}
-        out = self._short(last=same, milestones=self._report()["milestones"][2:])
+        out = self._short(last=same)
         self.assertEqual(out, ["로봇 사이클 균형 국면 · 12/28(월)", "대시보드 · 관측 자료이며 매매 신호 아님"])
 
     def test_steps_values_and_changes(self):
         rows = {r["id"]: r for r in run.steps(self._report())}
         self.assertEqual((rows["revenue"]["value"], rows["revenue"]["goal"], rows["revenue"]["ratio"]), ("3회", "3회", 1.0))
-        self.assertEqual((rows["bottleneck"]["value"], rows["rerating"]["value"]), ("+69%p", "−45%p"))
+        self.assertEqual((rows["bottleneck"]["value"], rows["rerating"]["value"]), ("−69%p", "−45%p"))
         self.assertEqual([k for k, r in rows.items() if r["changed"]], ["revenue", "bottleneck"])
 
     def test_unknown_step_is_on_hold(self):
@@ -90,7 +90,7 @@ class TestBrief(unittest.TestCase):
 
     def test_digest_without_picture_keeps_the_numbers(self):
         out = self._digest(decoupling={"corr": .212, "decoupled": True, "threshold": .35})
-        for line in ("통과한 단계 3/4", "· 매출 가속 3회 (기준 3회) *", "· 공급 병목 +69%p (기준 +10%p) *", "· 이익률 확장 +9%p (기준 +3%p)",
+        for line in ("통과한 단계 2/4", "· 매출 가속 3회 (기준 3회) *", "· 공급 병목 −69%p (기준 +10%p) *", "· 이익률 확장 +9%p (기준 +3%p)",
                      "· 가격 재평가 −45%p (기준 +20%p)", "기성 자동화주와 상관 0.21, 독립 조짐", "보류 AGLT (공시·이력 부족)"):
             self.assertIn(line, out)
         for ln in out:
@@ -107,7 +107,7 @@ class TestBrief(unittest.TestCase):
         finally:
             card.render = orig
         self.assertEqual(r["photos"], [])
-        self.assertIn("통과한 단계 3/4", r["message"])
+        self.assertIn("통과한 단계 2/4", r["message"])
 
     def test_picture_for_every_regime(self):
         import card

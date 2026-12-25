@@ -69,6 +69,15 @@ class TestPersistence(unittest.TestCase):
         self.assertEqual(b["status"], ms.UNKNOWN)
         self.assertIn("구분 불가", b["note"])
 
+    def test_bottleneck_means_sales_outrun_inventory(self):
+        """2026-12-25 방향 교정: 재고가 매출보다 빨리 늘면 병목이 아니라 적체다."""
+        def step(inv):
+            r=ms.evaluate(CFG, narr(10,100), real([100]*4+[140]*4, inv), {})
+            return [(m["status"],m["current"]) for m in r if m["id"]=="bottleneck"][0]
+        self.assertEqual(step([100]*4+[120]*4), (ms.PASS, 0.2))
+        self.assertEqual(step([100]*4+[135]*4), (ms.FAIL, 0.05))
+        self.assertEqual(step([100]*4+[300]*4), (ms.FAIL, -1.6))
+
 
 class TestAxes(unittest.TestCase):
     def test_narrative_led_regime(self):

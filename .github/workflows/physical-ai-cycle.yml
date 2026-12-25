@@ -52,6 +52,7 @@ jobs:
           DATA_DIR: ${{ github.workspace }}/docs/physical-ai/data
           DASHBOARD_URL: https://jinhae8971.github.io/korea-etf-calmar/physical-ai/
           TARGET_DATE: ${{ inputs.date }}
+          KEEP_HISTORY: ${{ github.event_name == 'push' && '1' || '' }}
           TZ: "Asia/Seoul"
         run: |
           set -euo pipefail
