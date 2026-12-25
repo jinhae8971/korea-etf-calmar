@@ -116,6 +116,7 @@ class ScheduleTest(unittest.TestCase):
         self.assertEqual([c.strftime("%H:%M:%S") for c in p.checkpoints],
                          ["08:00:30", "08:10:30", "08:20:30", "08:30:30", "08:40:30", "08:50:30", "09:05:30"])
         self.assertIn("hood-chainrev.yml", [j.workflow for j in p.jobs])        # 수집은 매일
+        self.assertNotIn("physical-ai-cycle.yml", [j.workflow for j in p.jobs])  # 로봇 사이클은 월요일만
         bear = next(j for j in p.jobs if j.workflow == "bear-rally.yml")
         self.assertEqual(bear.at.strftime("%H:%M"), "09:01")
 
@@ -124,6 +125,8 @@ class ScheduleTest(unittest.TestCase):
         self.assertEqual(set(sun.must_send), {"topsignal", "bear_rally"})
         mon = bc.build_plan(CFG, datetime(2026, 11, 30, 7, 41, tzinfo=KST))
         self.assertEqual(mon.checkpoints[-1].strftime("%H:%M:%S"), "10:00:30")   # 체인 수익 순위 월요일 정기
+        self.assertIn("physical_ai", mon.must_send)
+        self.assertIn("physical-ai-cycle.yml", [j.workflow for j in mon.jobs])
 
 
 class DayTest(unittest.TestCase):
@@ -143,6 +146,8 @@ class DayTest(unittest.TestCase):
         w, _ = run_day(datetime(2026, 11, 30, 7, 41, tzinfo=KST), fresh={"ai_credit"})
         self.assertEqual(hub_times(w)[-1], "10:00:30")
         self.assertIn("hood_chainrev", w.sent)
+        self.assertIn("physical_ai", w.sent)
+        self.assertEqual([wf for _, wf in w.dispatches].count("physical-ai-cycle.yml"), 1)
 
     def test_late_start_everything_done(self):
         everything = {s["id"] for s in CFG["sources"]}
