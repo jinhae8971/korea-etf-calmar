@@ -1,7 +1,26 @@
 {
- "generated_at": 1798200533,
+ "generated_at": 1798202315,
  "name": "퍼프덱스 레이더",
  "recent_all": [
+  {
+   "detail": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPR2V5bW8xejVDVTlIbU1VSW1CUS1CWDZkckU3c3FQZWZkdUI3QWVsRU52V2ktT0VVMHE0aUYxZGNPZHV2cDJWZ281OVdoa05WcnBFLXQ4R3E",
+   "family": "S4",
+   "grade": "WATCH",
+   "id": "048303859d7d",
+   "ref": {
+    "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPR2V5bW8xejVDVTlIbU1VSW1CUS1CWDZkckU3c3FQZWZkdUI3QWVsRU52V2ktT0VVMHE0aUYxZGNPZHV2cDJWZ281OVdoa05WcnBFLXQ4R3ExZW00NF9TQm1nbVNYX0JJc0FWLV9PZktqeDFLYkNpT3pYNTNDU09SWWlfcjYyRm51TkFWNlBDTW51U1hZTzBGcmNMNkFUeDRXNFNYczdLVXJhemJBWGhTZFVQXzl4eFlUTTI3dDdJelBRUFgxWklmZWl6VmlHUTMwWXFNUzNB?oc=5",
+    "words": [
+     "TGE"
+    ]
+   },
+   "refute": "",
+   "refuted": false,
+   "signal": "news",
+   "title": "뉴스: Variational Sets VAR Token TGE for January 20, Ends Points Program January 15 - TradingView",
+   "ts": 1798202315,
+   "venue": "variational",
+   "venue_name": "Variational"
+  },
   {
    "detail": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1uNEFQSmZvRE9HdkZldTZIcU5fbHRPelBVd3BNa2RJeldwanB1bUZ5Ym55MWktS0xwWndfMEdsU2pGLUR6c3F4dVhZOU15N1lQMWZrOTVBaWc",
    "family": "S4",
@@ -5136,35 +5155,9 @@
    "ts": 1796304011,
    "venue": "lighter-rh",
    "venue_name": "Lighter RH"
-  },
-  {
-   "detail": "Funding Schedules",
-   "family": "S2",
-   "grade": "WATCH",
-   "id": "3acf6283ac49",
-   "ref": {
-    "moved": [],
-    "name": "문서 전체 목록",
-    "new": [
-     "Funding Schedules — https://docs.qfex.com/api-reference/rest/2026-10-29/market-data/funding-schedules.md"
-    ],
-    "removed": [],
-    "url": "https://docs.qfex.com/llms.txt"
-   },
-   "refute": "",
-   "refuted": false,
-   "signal": "index_change",
-   "title": "공식 문서 목록 변경: 새 문서 1개",
-   "ts": 1796301505,
-   "venue": "qfex",
-   "venue_name": "QFEX"
   }
  ],
  "runs": [
-  [
-   1798115913,
-   "d"
-  ],
   [
    1798131063,
    "s"
@@ -5284,6 +5277,10 @@
   [
    1798200533,
    "d"
+  ],
+  [
+   1798202315,
+   "d"
   ]
  ],
  "venues": [
@@ -5323,38 +5320,38 @@
    "site": "https://app.arcus.xyz/rewards",
    "sources": {
     "api": {
-     "at": 1798200533,
+     "at": 1798202315,
      "note": "항목 19개",
      "ok": true
     },
     "blog": {
-     "at": 1798200533,
+     "at": 1798202315,
      "note": "33건",
      "ok": true
     },
     "docs": {
-     "at": 1798200533,
+     "at": 1798202315,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798200533,
-     "err": "수집 0건",
-     "ok": false
+     "at": 1798202315,
+     "note": "31건",
+     "ok": true
     },
     "polymarket": {
-     "at": 1798200533,
+     "at": 1798202315,
      "note": "열린 시장 0개",
      "ok": true
     },
     "telegram": {
-     "at": 1798200533,
+     "at": 1798202315,
      "note": "20건",
      "ok": true
     },
     "x:arcus_xyz": {
-     "at": 1798200533,
-     "err": "X 수집 실패: https://xcancel.com/arcus_xyz/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/arcus_xyz/statuses → HTTP 404",
+     "at": 1798202315,
+     "err": "X 수집 실패: https://xcancel.com/arcus_xyz/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/arcus_xyz/statuses → HTTP 500",
      "ok": false
     }
    },
@@ -5695,11 +5692,6 @@
    ],
    "id": "lighter-rh",
    "lb_hist": [
-    [
-     1797131317,
-     393311.304,
-     111350.76
-    ],
     [
      1797133115,
      393314.376,
@@ -7694,6 +7686,11 @@
      1798200533,
      415785.065,
      119854.67
+    ],
+    [
+     1798202315,
+     415789.845,
+     119856.38
     ]
    ],
    "level": "ALERT",
@@ -7701,10 +7698,6 @@
    "name": "Lighter RH",
    "odds": "",
    "rh_supply_hist": [
-    [
-     1796992709,
-     546359.87
-    ],
     [
      1797022055,
      546359.87
@@ -9468,62 +9461,66 @@
     [
      1798200533,
      535159.87
+    ],
+    [
+     1798202315,
+     535159.87
     ]
    ],
    "site": "https://robinhoodchain.lighter.xyz",
    "sources": {
     "ann": {
-     "at": 1798200533,
+     "at": 1798202315,
      "note": "22건",
      "ok": true
     },
     "board": {
-     "at": 1798200533,
-     "note": "상위 10명 합계 415,785",
+     "at": 1798202315,
+     "note": "상위 10명 합계 415,790",
      "ok": true
     },
     "docs": {
-     "at": 1798200533,
+     "at": 1798202315,
      "note": "4/4 페이지",
      "ok": true
     },
     "eth_transfers": {
-     "at": 1798200533,
-     "note": "153블록 · 대량 0건",
+     "at": 1798202315,
+     "note": "143블록 · 대량 0건",
      "ok": true
     },
     "frontend": {
-     "at": 1798200533,
+     "at": 1798202315,
      "note": "모듈 189 · API 166",
      "ok": true
     },
     "news": {
-     "at": 1798200533,
-     "err": "수집 0건",
-     "ok": false
+     "at": 1798202315,
+     "note": "114건",
+     "ok": true
     },
     "polymarket": {
-     "at": 1798200533,
+     "at": 1798202315,
      "note": "열린 시장 0개",
      "ok": true
     },
     "rh_supply": {
-     "at": 1798200533,
+     "at": 1798202315,
      "note": "535,160 LIT",
      "ok": true
     },
     "rh_transfers": {
-     "at": 1798200533,
+     "at": 1798202315,
      "note": "대량 0건",
      "ok": true
     },
     "x:Lighter_xyz": {
-     "at": 1798200533,
+     "at": 1798202315,
      "err": "X 수집 실패: https://xcancel.com/Lighter_xyz/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/Lighter_xyz/statuses → HTTP 404",
      "ok": false
     },
     "x:vnovakovski": {
-     "at": 1798200533,
+     "at": 1798202315,
      "err": "X 수집 실패: https://xcancel.com/vnovakovski/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/vnovakovski/statuses → HTTP 404",
      "ok": false
     }
@@ -9616,27 +9613,27 @@
    "site": "https://www.qfex.com",
    "sources": {
     "docs": {
-     "at": 1798200533,
+     "at": 1798202315,
      "note": "3/3 페이지",
      "ok": true
     },
     "feed": {
-     "at": 1798200533,
+     "at": 1798202315,
      "note": "18건",
      "ok": true
     },
     "news": {
-     "at": 1798200533,
-     "err": "수집 0건",
-     "ok": false
+     "at": 1798202315,
+     "note": "17건",
+     "ok": true
     },
     "polymarket": {
-     "at": 1798200533,
+     "at": 1798202315,
      "note": "열린 시장 11개",
      "ok": true
     },
     "x:QFEX": {
-     "at": 1798200533,
+     "at": 1798202315,
      "err": "X 수집 실패: https://xcancel.com/QFEX/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/QFEX/statuses → HTTP 404",
      "ok": false
     }
@@ -10036,27 +10033,27 @@
    "site": "https://app.extended.exchange",
    "sources": {
     "docs": {
-     "at": 1798200533,
+     "at": 1798202315,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798200533,
-     "err": "수집 0건",
-     "ok": false
+     "at": 1798202315,
+     "note": "52건",
+     "ok": true
     },
     "polymarket": {
-     "at": 1798200533,
+     "at": 1798202315,
      "note": "열린 시장 6개",
      "ok": true
     },
     "telegram": {
-     "at": 1798200533,
+     "at": 1798202315,
      "note": "20건",
      "ok": true
     },
     "x:extendedapp": {
-     "at": 1798200533,
+     "at": 1798202315,
      "err": "X 수집 실패: https://xcancel.com/extendedapp/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/extendedapp/statuses → HTTP 404",
      "ok": false
     }
@@ -10069,6 +10066,24 @@
   {
    "api_watch": "closed",
    "events": [
+    {
+     "detail": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPR2V5bW8xejVDVTlIbU1VSW1CUS1CWDZkckU3c3FQZWZkdUI3QWVsRU52V2ktT0VVMHE0aUYxZGNPZHV2cDJWZ281OVdoa05WcnBFLXQ4R3E",
+     "family": "S4",
+     "grade": "WATCH",
+     "id": "048303859d7d",
+     "ref": {
+      "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPR2V5bW8xejVDVTlIbU1VSW1CUS1CWDZkckU3c3FQZWZkdUI3QWVsRU52V2ktT0VVMHE0aUYxZGNPZHV2cDJWZ281OVdoa05WcnBFLXQ4R3ExZW00NF9TQm1nbVNYX0JJc0FWLV9PZktqeDFLYkNpT3pYNTNDU09SWWlfcjYyRm51TkFWNlBDTW51U1hZTzBGcmNMNkFUeDRXNFNYczdLVXJhemJBWGhTZFVQXzl4eFlUTTI3dDdJelBRUFgxWklmZWl6VmlHUTMwWXFNUzNB?oc=5",
+      "words": [
+       "TGE"
+      ]
+     },
+     "refute": "",
+     "refuted": false,
+     "signal": "news",
+     "title": "뉴스: Variational Sets VAR Token TGE for January 20, Ends Points Program January 15 - TradingView",
+     "ts": 1798202315,
+     "venue": "variational"
+    },
     {
      "detail": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1uNEFQSmZvRE9HdkZldTZIcU5fbHRPelBVd3BNa2RJeldwanB1bUZ5Ym55MWktS0xwWndfMEdsU2pGLUR6c3F4dVhZOU15N1lQMWZrOTVBaWc",
      "family": "S4",
@@ -10370,34 +10385,34 @@
    "site": "https://omni.variational.io",
    "sources": {
     "api_watch": {
-     "at": 1798200533,
+     "at": 1798202315,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1798200533,
+     "at": 1798202315,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798200533,
-     "err": "수집 0건",
-     "ok": false
+     "at": 1798202315,
+     "note": "34건",
+     "ok": true
     },
     "polymarket": {
-     "at": 1798200533,
+     "at": 1798202315,
      "note": "열린 시장 12개",
      "ok": true
     },
     "telegram": {
-     "at": 1798200533,
+     "at": 1798202315,
      "note": "20건",
      "ok": true
     },
     "x:variational_io": {
-     "at": 1798200533,
-     "note": "17건",
-     "ok": true
+     "at": 1798202315,
+     "err": "X 수집 실패: https://xcancel.com/variational_io/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/variational_io/statuses → HTTP 404",
+     "ok": false
     }
    },
    "sources_all": 2,
@@ -10428,27 +10443,27 @@
    "site": "https://app.pacifica.fi",
    "sources": {
     "ann": {
-     "at": 1798200533,
+     "at": 1798202315,
      "note": "4건",
      "ok": true
     },
     "docs": {
-     "at": 1798200533,
+     "at": 1798202315,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798200533,
-     "err": "수집 0건",
-     "ok": false
+     "at": 1798202315,
+     "note": "17건",
+     "ok": true
     },
     "polymarket": {
-     "at": 1798200533,
+     "at": 1798202315,
      "note": "열린 시장 13개",
      "ok": true
     },
     "x:pacifica_fi": {
-     "at": 1798200533,
+     "at": 1798202315,
      "err": "X 수집 실패: https://xcancel.com/pacifica_fi/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/pacifica_fi/statuses → HTTP 404",
      "ok": false
     }
@@ -10472,27 +10487,27 @@
    "site": "https://app.txflow.com",
    "sources": {
     "api_watch": {
-     "at": 1798200533,
+     "at": 1798202315,
      "note": "아직 공개 전",
      "ok": true
     },
     "docs": {
-     "at": 1798200533,
+     "at": 1798202315,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798200533,
-     "err": "수집 0건",
-     "ok": false
+     "at": 1798202315,
+     "note": "13건",
+     "ok": true
     },
     "polymarket": {
-     "at": 1798200533,
+     "at": 1798202315,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:TxFlow_L1": {
-     "at": 1798200533,
+     "at": 1798202315,
      "err": "X 수집 실패: https://xcancel.com/TxFlow_L1/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/TxFlow_L1/statuses → HTTP 404",
      "ok": false
     }
@@ -10516,22 +10531,22 @@
    "site": "https://www.hello.trade",
    "sources": {
     "docs": {
-     "at": 1798200533,
+     "at": 1798202315,
      "note": "3/3 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798200533,
-     "err": "수집 0건",
-     "ok": false
+     "at": 1798202315,
+     "note": "5건",
+     "ok": true
     },
     "polymarket": {
-     "at": 1798200533,
+     "at": 1798202315,
      "note": "열린 시장 0개",
      "ok": true
     },
     "x:hellotradeapp": {
-     "at": 1798200533,
+     "at": 1798202315,
      "err": "X 수집 실패: https://xcancel.com/hellotradeapp/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/hellotradeapp/statuses → HTTP 404",
      "ok": false
     }
@@ -10555,19 +10570,19 @@
    "site": "https://titanx.cc",
    "sources": {
     "docs": {
-     "at": 1798200533,
+     "at": 1798202315,
      "note": "2/2 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798200533,
-     "err": "수집 0건",
-     "ok": false
+     "at": 1798202315,
+     "note": "4건",
+     "ok": true
     },
     "x:TitanExchange_": {
-     "at": 1798200533,
-     "note": "12건",
-     "ok": true
+     "at": 1798202315,
+     "err": "X 수집 실패: https://xcancel.com/TitanExchange_/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/TitanExchange_/statuses → HTTP 404",
+     "ok": false
     }
    },
    "sources_all": 1,
@@ -10667,29 +10682,29 @@
    "level": "WATCH",
    "links": {},
    "name": "RISEx",
-   "odds": "토큰 출시 확률 12/31까지 2% · 27년 6/30까지 22% · 27년 12/31까지 66%",
+   "odds": "토큰 출시 확률 12/31까지 2% · 27년 6/30까지 21% · 27년 12/31까지 66%",
    "rh_supply_hist": null,
    "site": "https://www.rise.trade",
    "sources": {
     "docs": {
-     "at": 1798200533,
+     "at": 1798202315,
      "note": "4/4 페이지",
      "ok": true
     },
     "news": {
-     "at": 1798200533,
-     "err": "수집 0건",
-     "ok": false
+     "at": 1798202315,
+     "note": "11건",
+     "ok": true
     },
     "polymarket": {
-     "at": 1798200533,
+     "at": 1798202315,
      "note": "열린 시장 3개",
      "ok": true
     },
     "x:risextrade": {
-     "at": 1798200533,
-     "note": "20건",
-     "ok": true
+     "at": 1798202315,
+     "err": "X 수집 실패: https://xcancel.com/risextrade/rss → HTTP 451 / fxtwitter https://api.fxtwitter.com/2/profile/risextrade/statuses → HTTP 404",
+     "ok": false
     }
    },
    "sources_all": 1,
