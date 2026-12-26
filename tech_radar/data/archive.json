@@ -7242,6 +7242,59 @@
     "what": "기계·건축·회로·PCB 등 5개 분야 전문 CAD 과제 130개로, 도면·사양·기존 프로젝트를 받아 설계를 완성하는 멀티모달 에이전트 벤치 CADFlow"
    },
    "topic": "vlm"
+  },
+  {
+   "date": "2026-12-27",
+   "item": {
+    "extra": {
+     "repo": "opendatalab/MinerU"
+    },
+    "facts": [
+     "12/27",
+     "+이전 2개"
+    ],
+    "id": "gh-rel:opendatalab/MinerU@mineru-4.5.6-released",
+    "kind": "release",
+    "score": 0,
+    "title": "opendatalab/MinerU mineru-4.5.6-released",
+    "topic": "ocr",
+    "url": "https://github.com/opendatalab/MinerU/releases/tag/mineru-4.5.6-released",
+    "when": "2026-12-26T20:15:16+00:00"
+   },
+   "s": {
+    "diff": "Middle JSON 2.1부터 시각 블록 bbox가 같은 쪽 캡션·각주까지 포함(본문만은 block.body.bbox), SDK·서버·WebUI 함께 올려야 함",
+    "for_us": "표·그림을 캡션과 한 단위로 내보내는 출력 설계는 참고할 만하나 계열사 합산 월매출 USD 20M 초과 시 별도 상업 라이선스가 필요해 도입은 계약 전제",
+    "importance": 3,
+    "perf": "릴리스 노트에 수치 없음, 기준표 계열 최고 MinerU2.5-Pro 13위 95.75 vs 1위 Uzhi-OCR Luma 3.1 97.52 (공식 리더보드)",
+    "what": "OpenDataLab 문서 파서 MinerU 4.5.6(4.5.4·4.5.5 묶음) — 그림·표·차트·코드 블록을 캡션·각주와 함께 묶어 위치를 잡도록 확장"
+   },
+   "topic": "ocr"
+  },
+  {
+   "date": "2026-12-27",
+   "item": {
+    "extra": {
+     "repo": "crewAIInc/crewAI"
+    },
+    "facts": [
+     "12/27"
+    ],
+    "id": "gh-rel:crewAIInc/crewAI@1.15.55",
+    "kind": "release",
+    "score": 0,
+    "title": "crewAIInc/crewAI 1.15.55",
+    "topic": "swarm",
+    "url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.55",
+    "when": "2026-12-26T22:01:52+00:00"
+   },
+   "s": {
+    "diff": "오래된 툴 결과를 다시 읽을 수 있는 개요로 줄여 보내고, 툴 승인 대기 뒤 같은 동작을 반복하지 않고 턴을 재개, Excel 시맨틱 검색 툴 추가",
+    "for_us": "MIT라 사내 도입 제약이 없고 OTLP span은 기존 관측 스택에 붙일 수 있으나, 자체 MCP 클라이언트 전환으로 사내 MCP 서버 호환은 재확인 필요",
+    "importance": 3,
+    "perf": "공개 벤치 수치 없음",
+    "what": "crewAI 1.15.55: MCP SDK·OTLP span 내보내기를 자체 구현으로 교체하고 SSRF 차단·트레이스 자격증명 가림 등 보안 수정 다수"
+   },
+   "topic": "swarm"
   }
  ],
  "version": 1
