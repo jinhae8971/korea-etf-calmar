@@ -1,6 +1,6 @@
 {
- "as_of": "2026-12-27",
- "as_of_kst": "2026-12-27 07:42",
+ "as_of": "2026-12-28",
+ "as_of_kst": "2026-12-28 07:42",
  "data_status": "OK",
  "failed": [],
  "thresholds_frozen_at": "2026-09-05",
@@ -9,29 +9,29 @@
    "key": "kimchi",
    "label": "김치프리미엄",
    "level": 0,
-   "value": 1.19,
-   "display": "+1.19%",
+   "value": 0.98,
+   "display": "+0.98%",
    "note": "정상 범위",
    "raw": {
-    "value": 1.19,
-    "krw": 66358000.0,
-    "usd": 49129.04,
+    "value": 0.98,
+    "krw": 66644000.0,
+    "usd": 49446.89,
     "fx": 1334.75,
     "hist": {
-     "d1": 1.19,
-     "d30": 0.6
+     "d1": 0.97,
+     "d30": 1.11
     }
    },
    "deltas": {
     "d1": {
-     "delta": 0.06,
-     "dir": "up",
-     "text": "+0.06%p"
+     "delta": -0.21,
+     "dir": "down",
+     "text": "-0.21%p"
     },
     "d30": {
-     "delta": 0.19,
-     "dir": "up",
-     "text": "+0.19%p"
+     "delta": -0.77,
+     "dir": "down",
+     "text": "-0.77%p"
     }
    },
    "extra": ""
@@ -40,38 +40,38 @@
    "key": "altseason",
    "label": "알트시즌 지수",
    "level": 2,
-   "value": 92,
-   "display": "92 / 100",
+   "value": 88,
+   "display": "88 / 100",
    "note": "알트시즌 — 자금이 알트로 광범위 확산",
    "raw": {
-    "value": 92,
+    "value": 88,
     "sample": 50,
-    "btc_30d": -19.0,
+    "btc_30d": -16.9,
     "leaders": [
      {
-      "sym": "ENA",
-      "chg": 26.3
+      "sym": "PUMP",
+      "chg": 28.8
      },
      {
       "sym": "VVV",
-      "chg": 23.5
+      "chg": 24.1
      },
      {
-      "sym": "CC",
-      "chg": 18.2
+      "sym": "ENA",
+      "chg": 23.2
      }
     ]
    },
    "deltas": {
     "d1": {
-     "delta": 2,
-     "dir": "up",
-     "text": "+2"
+     "delta": -4,
+     "dir": "down",
+     "text": "-4"
     },
     "d30": {
-     "delta": 40,
+     "delta": 34,
      "dir": "up",
-     "text": "+40"
+     "text": "+34"
     }
    },
    "extra": ""
@@ -80,22 +80,22 @@
    "key": "fng",
    "label": "공포탐욕지수",
    "level": 0,
-   "value": 15,
-   "display": "15 (Extreme Fear)",
+   "value": 16,
+   "display": "16 (Extreme Fear)",
    "note": "탐욕 임계 미만",
    "raw": {
-    "value": 15,
+    "value": 16,
     "label": "Extreme Fear",
     "hist": {
      "d1": 15,
-     "d30": 11
+     "d30": 12
     }
    },
    "deltas": {
     "d1": {
-     "delta": 0,
-     "dir": "flat",
-     "text": "+0"
+     "delta": 1,
+     "dir": "up",
+     "text": "+1"
     },
     "d30": {
      "delta": 4,
@@ -109,24 +109,24 @@
    "key": "mvrv",
    "label": "MVRV",
    "level": 0,
-   "value": 0.95,
-   "display": "0.95 · Z -0.09",
+   "value": 0.93,
+   "display": "0.93 · Z -0.11",
    "note": "평균 회귀 구간",
    "raw": {
-    "value": 0.95,
-    "as_of": "2026-12-19",
-    "zscore": -0.09
+    "value": 0.93,
+    "as_of": "2026-12-20",
+    "zscore": -0.11
    },
    "deltas": {
     "d1": {
-     "delta": 0.03,
-     "dir": "up",
-     "text": "+0.03"
+     "delta": -0.02,
+     "dir": "down",
+     "text": "-0.02"
     },
     "d30": {
-     "delta": -0.21,
+     "delta": -0.18,
      "dir": "down",
-     "text": "-0.21"
+     "text": "-0.18"
     }
    },
    "extra": ""
@@ -138,5 +138,5 @@
   "phase": "주의"
  },
  "changes": [],
- "message": "🧭 <b>크립토 고점신호</b>  2026-12-27 07:42 KST\n국면: <b>주의</b>  (과열도 2/8)\n\n🟢 <b>김치프리미엄</b> +1.19%\n     1일 🔺+0.06%p  ·  30일 🔺+0.19%p\n     <i>정상 범위</i>\n🔴 <b>알트시즌 지수</b> 92 / 100\n     1일 🔺+2  ·  30일 🔺+40\n     <i>알트시즌 — 자금이 알트로 광범위 확산</i>\n🟢 <b>공포탐욕지수</b> 15 (Extreme Fear)\n     1일 ▬+0  ·  30일 🔺+4\n     <i>탐욕 임계 미만</i>\n🟢 <b>MVRV</b> 0.95 · Z -0.09\n     1일 🔺+0.03  ·  30일 🔻-0.21\n     <i>평균 회귀 구간</i>\n\n<i>관측 리포트입니다. 각 지표는 현재 구간의 서술이며 고점 시점이나 수익률을 주장하지 않습니다.</i>"
+ "message": "🧭 <b>크립토 고점신호</b>  2026-12-28 07:42 KST\n국면: <b>주의</b>  (과열도 2/8)\n\n🟢 <b>김치프리미엄</b> +0.98%\n     1일 🔻-0.21%p  ·  30일 🔻-0.77%p\n     <i>정상 범위</i>\n🔴 <b>알트시즌 지수</b> 88 / 100\n     1일 🔻-4  ·  30일 🔺+34\n     <i>알트시즌 — 자금이 알트로 광범위 확산</i>\n🟢 <b>공포탐욕지수</b> 16 (Extreme Fear)\n     1일 🔺+1  ·  30일 🔺+4\n     <i>탐욕 임계 미만</i>\n🟢 <b>MVRV</b> 0.93 · Z -0.11\n     1일 🔻-0.02  ·  30일 🔻-0.18\n     <i>평균 회귀 구간</i>\n\n<i>관측 리포트입니다. 각 지표는 현재 구간의 서술이며 고점 시점이나 수익률을 주장하지 않습니다.</i>"
 }
