@@ -1,70 +1,46 @@
 {
  "bootstrap_seen": [],
- "date": "2026-12-27",
+ "date": "2026-12-28",
  "first": false,
- "made_at_kst": "2026-12-27 07:42",
+ "made_at_kst": "2026-12-28 07:42",
  "mode": "normal",
  "note": "",
  "topics": [
   {
-   "covered": [
-    {
-     "extra": {
-      "repo": "opendatalab/MinerU"
-     },
-     "facts": [
-      "12/27"
-     ],
-     "id": "gh-rel:opendatalab/MinerU@mineru-4.5.5-released",
-     "kind": "release",
-     "score": 0,
-     "title": "opendatalab/MinerU mineru-4.5.5-released",
-     "topic": "ocr",
-     "url": "https://github.com/opendatalab/MinerU/releases/tag/mineru-4.5.5-released",
-     "when": "2026-12-26T15:22:46+00:00"
-    },
-    {
-     "extra": {
-      "repo": "opendatalab/MinerU"
-     },
-     "facts": [
-      "12/26"
-     ],
-     "id": "gh-rel:opendatalab/MinerU@mineru-4.5.4-released",
-     "kind": "release",
-     "score": 0,
-     "title": "opendatalab/MinerU mineru-4.5.4-released",
-     "topic": "ocr",
-     "url": "https://github.com/opendatalab/MinerU/releases/tag/mineru-4.5.4-released",
-     "when": "2026-12-26T05:31:17+00:00"
-    }
-   ],
+   "covered": [],
    "focus": "에이전트 개발용 문서 OCR 내재화 — 사내 GPU에 올릴 오픈 VLM·OCR로 상용 OCR API를 대체·축소한다. 중요: 한국어·스캔 문서 정확도, 표 구조(TEDS)·KIE 필드 정확도, 처리량(초당 페이지), vLLM 서빙 가능 여부, 상업적 이용이 가능한 라이선스(매출·규모 제한이 있는 라이선스는 대기업 사용 불가로 본다).",
    "id": "ocr",
    "items": [
     {
-     "evidence": "[릴리스 노트]\n图片、表格、图表和代码现在可以连同题注、脚注一起定位。只需要主体时，文档库截图和结构化导出仍保留原来的裁切范围。\n- 原文定位。 在 WebUI 中选中整组内容可以看到说明文字覆盖的范围。多张子图共用一段图注时，仍可单独点击各张子图或图注。页眉恢复了显示 GitHub 星标数的 Shields.io 缓存徽章，离线时保留项目链接。\n- 坐标协议。 Middle JSON 升至 2.1，包括算法在内的视觉块用一级 `bbox` 表示主体及同页已绑定且有坐标的说明。PDF 和 OFD 必须提供主体框。自行裁图请读取 `block.body.bbox`。Content List V1/V2、Structured Content 和 Doclib 截图继续使用主体框。坐标示例\n- 升级。 请配套升级 SDK、服务端和 WebUI。本版要求 `docvortex>=0.10.0, =0.10.0, =0.9.5, =0.9.5,<0.10`. DocVortex 0.9.5\n### 升级 / Upgrade\n```bash\n# CLI, API, Doclib\npip install -U \"mineru==4.5.4\"\n# With WebUI\npip install -U \"mineru[webui]==4.5.4\"\n# Full inference stack with WebUI\npip install -U \"mineru[all]==4.5.4\"\n```\nFull changelog\n[저장소 라이선스 NOASSERTION 발췌]\n## MinerU Open Source License\nMinerU is licensed under Apache License 2.0 and is subject to the additional terms below. Except to the extent expressly modified or supplemented by these additional terms, your other rights and obligations are governed by Apache License 2.0.\n1. Commercial License and Thresholds\nMinerU may be used for commercial purposes without a separate commercial license. However, if you and your Affiliates, on a consolidated basis, meet either of the following thresholds, you must obtain a separate commercial license from [MinerU Team] before continuing such use:\na. monthly active users (MAU) exceed 100 million; or\nb. total monthly revenue exceeds USD 20 million.\n2. Online Service Attribution Obligation\nIf you provide online services to third parties based on MinerU, you must clearly and prominently indicate, in the relevant product or service interface or in publicly available documentation, that MinerU is used.\n3. Termination\nWhere a separate commercial license is required under Section 1 but is not obtained before continuing such use, or where the attribution obligation under Section 2 is not complied with, this License and all rights granted under this License will terminate automatically, and no further notice from the Licensor is required.\n4. Definitions\nIn these additional terms, “Affiliates” means any legal entity that directly or indirectly controls, ",
-     "header": "종류: 릴리스 | 이름: opendatalab/MinerU mineru-4.5.6-released | 정보: 12/27 · +이전 2개 | 링크: https://github.com/opendatalab/MinerU/releases/tag/mineru-4.5.6-released",
+     "evidence": "[모델 카드 없음]",
+     "header": "종류: 모델 | 이름: OpenFormosa/sikadeer-ocr | 정보: apache-2.0(상업 가능) · 1.22B · 좋아요 10 | pipeline: image-to-text | 링크: https://huggingface.co/OpenFormosa/sikadeer-ocr",
      "item": {
       "extra": {
-       "repo": "opendatalab/MinerU"
+       "arxiv": [],
+       "pipeline": "image-to-text",
+       "published": "2026-12-03T12:33:25+00:00",
+       "tags": [
+        "license:apache-2.0",
+        "region:us"
+       ]
       },
       "facts": [
-       "12/27",
-       "+이전 2개"
+       "apache-2.0(상업 가능)",
+       "1.22B",
+       "좋아요 10"
       ],
-      "id": "gh-rel:opendatalab/MinerU@mineru-4.5.6-released",
-      "kind": "release",
-      "score": 0,
-      "title": "opendatalab/MinerU mineru-4.5.6-released",
+      "id": "hf:OpenFormosa/sikadeer-ocr",
+      "kind": "model",
+      "score": 10.0,
+      "title": "OpenFormosa/sikadeer-ocr",
       "topic": "ocr",
-      "url": "https://github.com/opendatalab/MinerU/releases/tag/mineru-4.5.6-released",
-      "when": "2026-12-26T20:15:16+00:00"
+      "url": "https://huggingface.co/OpenFormosa/sikadeer-ocr",
+      "when": "2026-12-03T12:33:25+00:00"
      },
-     "reference": "[기준표] OmniDocBench v1.6_full 공식 리더보드(2026-12-17 갱신), Overall 순, 전체 45개\n1. Uzhi-OCR Luma 3.1 (0.85B, Specialized VLMs) Overall 97.52 · TextEdit↓ 0.0231 · FormulaCDM 98.8063 · TableTEDS 96.0696 · ReadOrderEdit↓ 0.1074\n2. Lingee-OCR (1.3B, Specialized VLMs) Overall 97.49 · TextEdit↓ 0.0251 · FormulaCDM 98.2992 · TableTEDS 96.6924 · ReadOrderEdit↓ 0.1195\n3. PaddleOCR-VL-1.8 (0.9B, Specialized VLMs) Overall 97.43 · TextEdit↓ 0.0259 · FormulaCDM 98.2547 · TableTEDS 96.6264 · ReadOrderEdit↓ 0.1129\n4. Ki-OCR (1.3B, Specialized VLMs) Overall 97.27 · TextEdit↓ 0.0241 · FormulaCDM 97.5894 · TableTEDS 96.6351 · ReadOrderEdit↓ 0.1203\n5. Sangfor-OCR (1.2B, Specialized VLMs) Overall 97.12 · TextEdit↓ 0.0288 · FormulaCDM 98.5932 · TableTEDS 95.6527 · ReadOrderEdit↓ 0.1174\n6. Youtu-Parsing-Omni (5B, Omni-modal Parser) Overall 97.11 · TextEdit↓ 0.026 · FormulaCDM 96.84 · TableTEDS 97.13 · ReadOrderEdit↓ 0.11\n7. OXR-1.0 (1.3B, Specialized VLMs) Overall 97.03 · TextEdit↓ 0.0244 · FormulaCDM 96.93 · TableTEDS 96.61 · ReadOrderEdit↓ 0.1216\n8. TeleOCR (1.2B, Specialized VLMs) Overall 96.91 · TextEdit↓ 0.0267 · FormulaCDM 96.5895 · TableTEDS 96.8183 · ReadOrderEdit↓ 0.1184\n9. OvisOCR3 (0.8B, Specialized VLMs) Overall 96.6861 · TextEdit↓ 0.025846 · FormulaCDM 97.6571 · TableTEDS 94.9858 · ReadOrderEdit↓ 0.113291\n10. OvisOCR2 (0.8B, Specialized VLMs) Overall 96.47 · TextEdit↓ 0.0265 · FormulaCDM 97.4854 · TableTEDS 94.5842 · ReadOrderEdit↓ 0.112\n[기준표 중 이 항목과 같은 계열]\n13. MinerU2.5-Pro (1.2B, Specialized VLMs) Overall 95.75 · TextEdit↓ 0.036 · FormulaCDM 97.45 · TableTEDS 93.42 · ReadOrderEdit↓ 0.120\n24. MinerU-2.5 (1.2B, Specialized VLMs) Overall 93.04 · TextEdit↓ 0.045 · FormulaCDM 95.77 · TableTEDS 87.88 · ReadOrderEdit↓ 0.130\n38. MinerU-Pipeline (-, Pipeline Tools) Overall 86.47 · TextEdit↓ 0.055 · FormulaCDM 83.07 · TableTEDS 81.88 · ReadOrderEdit↓ 0.153"
+     "reference": "[기준표] OmniDocBench v1.6_full 공식 리더보드(2026-12-17 갱신), Overall 순, 전체 45개\n1. Uzhi-OCR Luma 3.1 (0.85B, Specialized VLMs) Overall 97.52 · TextEdit↓ 0.0231 · FormulaCDM 98.8063 · TableTEDS 96.0696 · ReadOrderEdit↓ 0.1074\n2. Lingee-OCR (1.3B, Specialized VLMs) Overall 97.49 · TextEdit↓ 0.0251 · FormulaCDM 98.2992 · TableTEDS 96.6924 · ReadOrderEdit↓ 0.1195\n3. PaddleOCR-VL-1.8 (0.9B, Specialized VLMs) Overall 97.43 · TextEdit↓ 0.0259 · FormulaCDM 98.2547 · TableTEDS 96.6264 · ReadOrderEdit↓ 0.1129\n4. Ki-OCR (1.3B, Specialized VLMs) Overall 97.27 · TextEdit↓ 0.0241 · FormulaCDM 97.5894 · TableTEDS 96.6351 · ReadOrderEdit↓ 0.1203\n5. Sangfor-OCR (1.2B, Specialized VLMs) Overall 97.12 · TextEdit↓ 0.0288 · FormulaCDM 98.5932 · TableTEDS 95.6527 · ReadOrderEdit↓ 0.1174\n6. Youtu-Parsing-Omni (5B, Omni-modal Parser) Overall 97.11 · TextEdit↓ 0.026 · FormulaCDM 96.84 · TableTEDS 97.13 · ReadOrderEdit↓ 0.11\n7. OXR-1.0 (1.3B, Specialized VLMs) Overall 97.03 · TextEdit↓ 0.0244 · FormulaCDM 96.93 · TableTEDS 96.61 · ReadOrderEdit↓ 0.1216\n8. TeleOCR (1.2B, Specialized VLMs) Overall 96.91 · TextEdit↓ 0.0267 · FormulaCDM 96.5895 · TableTEDS 96.8183 · ReadOrderEdit↓ 0.1184\n9. OvisOCR3 (0.8B, Specialized VLMs) Overall 96.6861 · TextEdit↓ 0.025846 · FormulaCDM 97.6571 · TableTEDS 94.9858 · ReadOrderEdit↓ 0.113291\n10. OvisOCR2 (0.8B, Specialized VLMs) Overall 96.47 · TextEdit↓ 0.0265 · FormulaCDM 97.4854 · TableTEDS 94.5842 · ReadOrderEdit↓ 0.112\n(이 항목은 기준표에 아직 없음)"
     }
    ],
-   "n_candidates": 3,
+   "n_candidates": 1,
    "over_cap": [],
    "reference_headline": "기준표: OmniDocBench v1.6_full 1위 Uzhi-OCR Luma 3.1 Overall 97.52 (12/17 갱신)",
    "rules": "너는 매일 아침 OCR·문서 파싱 신기술 소식을 골라 정리하는 기술 레이더 편집자다. 독자는 이 분야를 잘 아는 그룹장이고 휴대폰으로 항목당 10초 안에 읽는다.\n1. 숫자는 그 항목의 evidence 와 reference 에 적힌 것만 그대로 옮긴다. 근거에 없는 숫자를 만들거나 차이·비율을 계산하지 않는다. 비교는 \"A 85.24 vs B 78.50\"처럼 두 값을 나란히 쓴다.\n2. 원문(모델 카드·논문·릴리스 노트)이 스스로 밝힌 수치 뒤에는 \"(자체 발표)\", reference(공식 리더보드)에서 가져온 수치 뒤에는 \"(공식 리더보드)\"를 붙인다.\n3. perf: 같은 벤치가 reference 에 있으면 기준표 1위·상위권과 비교한다. 다른 벤치뿐이면 원문이 비교한 가장 강한 상대와의 수치를 쓴다. 벤치 수치가 없으면 \"공개 벤치 수치 없음\"이라고만 쓴다.\n4. 릴리스·PR이면 perf에 이전 버전 대비 정확도·속도 변화(수치가 있으면), diff에 새로 지원하는 모델·기능을 쓴다. 리더보드 갱신이면 perf에 새로 오른 모델과 순위·점수를 쓴다.\n5. what: 무엇인지(누가 만든, 어떤 구조·크기, 입력→출력). diff: 기존 대표 모델·도구와 다른 핵심 기능 1~2개.\n6. for_us: 우리 과제(아래 focus) 관점의 시사점 한 문장 — 라이선스(매출·규모 제한이 있으면 대기업은 쓸 수 없다고 본다)·한국어·서빙 방식 같은 실제 제약을 포함. 관련이 없으면 빈 문자열.\n7. 각 필드는 한국어 한 문장, 90자 이내. 모델·벤치·기술 이름은 영어 그대로 쓰고 홍보성 표현은 뺀다.\n8. importance: 5=SOTA 경신·근접(기준표 상위 3위권 또는 그에 준하는 자체 발표)이거나 우리 과제에 바로 쓸 수 있음 / 4=의미 있는 성능 향상·새 모델 지원·큰 속도 개선 / 3=참고할 만한 새 기능·방법 / 2=소규모 개선·버그 수정·문서·의존성 변경 / 1=주제와 무관·파생본·중복.\n9. drop_reason: importance가 2 이하일 때 제외 사유를 15자 이내로(예: \"버그 수정 위주\", \"웹 HTML 추출용\"). 3 이상이면 빈 문자열.",
@@ -76,22 +52,22 @@
    "id": "swarm",
    "items": [
     {
-     "evidence": "[릴리스 노트]\n## What's Changed\n### Features\n- Add XLSXSearchTool for semantic search over Excel files\n- Implement reasoning_effort for GPT-6 Luna when it uses tools\n- Strengthen the standalone kickoff loop for agents\n- Allow agents to read the files of an always-on skill\n- Export spans with CrewAI's own OTLP encoder\n- Replace the MCP SDK with CrewAI's own client\n- Send older tool results as outlines the agent can reread\n- Show how long a chat turn has been waiting in the TUI\n### Bug Fixes\n- Fix restored memory to retain its model\n- Resolve issues with resuming credentials by default in checkpoints\n- Hide credentials in traces for crews, agents, and tasks\n- Block private URLs in SeleniumScrapingTool\n- Ensure only repository-loaded agents build tools\n- Keep the database for NL2SQLTool read-only\n- Fetch FileUrl and spreadsheet URLs through the SSRF guard\n- Maintain keys of tools and MCP servers out of checkpoints\n- Check audience and issuer when introspecting OAuth2 tokens\n- Prevent double-counting turns in telemetry and close attribution gaps\n- Ensure restored crews keep agents' settings, such as tool approvals\n- Log no second error when a timed-out kickoff stops\n- Validate timeout/retry/token limits in OpenAICompletion\n- Keep tool calls that ran before an approval pause\n- Resume a turn after a tool approval without repeating the action\n- Make Esc cancel arrow-key pickers on Windows\n### Documentation\n- Update login, telemetry, and install documentation to reflect recent changes\n- Add AG-UI on CrewAI AMP\n### Performance\n- Optimize agent's model connection opening when a chat starts\n- Improve chat TUI by only redrawing what has changed\n- Optimize memory by building the storage backend on first use\n- Load numpy on first use\n- List an agent's MCP servers at once instead of one by one\n- Summarize a long chat once instead of on every turn\n### Refactoring\n- Move the SSRF guard to crewai-core and refuse hidden hosts\n## Contributors\n@RaghavChamadiya, @Vidit-Ostwal, @alexmarchenko-crewai, @gangjig, @github-actions[bot], @joaomdmoura, @kunal8164705, @lorenzejay, @surlymochan\n[저장소 라이선스] MIT",
-     "header": "종류: 릴리스 | 이름: crewAIInc/crewAI 1.15.55 | 정보: 12/27 | 링크: https://github.com/crewAIInc/crewAI/releases/tag/1.15.55",
+     "evidence": "[릴리스 노트]\n## What's Changed\n### Features\n- Add model notes under LLM list items.\n- Add individual settings for models in the LLM object.\n### Bug Fixes\n- Fix project files from replacing NumPy and other libraries during deployment checks.\n- Harden `create_model_from_schema` against untrusted schemas.\n- Fix `SeleniumScrapingTool` to send cookies only to its own site.\n- Ensure a planned chat turn retains its tool results and can utilize earlier results.\n### Documentation\n- Update snapshot and changelog for v1.15.55.\n## Contributors\n@Vidit-Ostwal, @joaomdmoura\n[저장소 라이선스] MIT",
+     "header": "종류: 릴리스 | 이름: crewAIInc/crewAI 1.15.56 | 정보: 12/28 | 링크: https://github.com/crewAIInc/crewAI/releases/tag/1.15.56",
      "item": {
       "extra": {
        "repo": "crewAIInc/crewAI"
       },
       "facts": [
-       "12/27"
+       "12/28"
       ],
-      "id": "gh-rel:crewAIInc/crewAI@1.15.55",
+      "id": "gh-rel:crewAIInc/crewAI@1.15.56",
       "kind": "release",
       "score": 0,
-      "title": "crewAIInc/crewAI 1.15.55",
+      "title": "crewAIInc/crewAI 1.15.56",
       "topic": "swarm",
-      "url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.55",
-      "when": "2026-12-26T22:01:52+00:00"
+      "url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.56",
+      "when": "2026-12-27T21:56:28+00:00"
      },
      "reference": ""
     }
@@ -101,6 +77,47 @@
    "reference_headline": "",
    "rules": "너는 매일 아침 스웜 에이전트 오케스트레이션 신기술 소식을 골라 정리하는 기술 레이더 편집자다. 독자는 이 분야를 잘 아는 그룹장이고 휴대폰으로 항목당 10초 안에 읽는다.\n1. 숫자는 그 항목의 evidence 와 reference 에 적힌 것만 그대로 옮긴다. 근거에 없는 숫자를 만들거나 차이·비율을 계산하지 않는다. 비교는 \"A 85.24 vs B 78.50\"처럼 두 값을 나란히 쓴다.\n2. 원문(모델 카드·논문·릴리스 노트)이 스스로 밝힌 수치 뒤에는 \"(자체 발표)\", reference(공식 리더보드)에서 가져온 수치 뒤에는 \"(공식 리더보드)\"를 붙인다.\n3. perf: 같은 벤치가 reference 에 있으면 기준표 1위·상위권과 비교한다. 다른 벤치뿐이면 원문이 비교한 가장 강한 상대와의 수치를 쓴다. 벤치 수치가 없으면 \"공개 벤치 수치 없음\"이라고만 쓴다.\n4. 릴리스·PR이면 perf에 이전 버전 대비 정확도·속도 변화(수치가 있으면), diff에 새로 지원하는 모델·기능을 쓴다. 리더보드 갱신이면 perf에 새로 오른 모델과 순위·점수를 쓴다.\n5. what: 무엇인지(누가 만든, 어떤 구조·크기, 입력→출력). diff: 기존 대표 모델·도구와 다른 핵심 기능 1~2개.\n6. for_us: 우리 과제(아래 focus) 관점의 시사점 한 문장 — 라이선스(매출·규모 제한이 있으면 대기업은 쓸 수 없다고 본다)·한국어·서빙 방식 같은 실제 제약을 포함. 관련이 없으면 빈 문자열.\n7. 각 필드는 한국어 한 문장, 90자 이내. 모델·벤치·기술 이름은 영어 그대로 쓰고 홍보성 표현은 뺀다.\n8. importance: 5=SOTA 경신·근접(기준표 상위 3위권 또는 그에 준하는 자체 발표)이거나 우리 과제에 바로 쓸 수 있음 / 4=의미 있는 성능 향상·새 모델 지원·큰 속도 개선 / 3=참고할 만한 새 기능·방법 / 2=소규모 개선·버그 수정·문서·의존성 변경 / 1=주제와 무관·파생본·중복.\n9. drop_reason: importance가 2 이하일 때 제외 사유를 15자 이내로(예: \"버그 수정 위주\", \"웹 HTML 추출용\"). 3 이상이면 빈 문자열.",
    "title": "스웜 에이전트 오케스트레이션"
+  },
+  {
+   "covered": [],
+   "focus": "임베딩·리랭커 — 특화 LLM·VLM·툴과 함께 특화 모델 포트폴리오의 한 축인 특화 임베딩을 위해, 사내 RAG·기술 문헌·특허·사내 문서 검색과 툴 검색에 쓸 텍스트·멀티모달(문서 이미지) 임베딩·리랭커 백본을 선별해 사내 API로 서빙하고, 도메인 특화 임베딩 학습 방식(대조 학습·하드 네거티브·합성 질의, SPECTER 같은 과학 문헌 임베딩)을 확보한다. 중요: 한국어·영어 기술 문서 검색 정확도(MTEB·MMTEB 검색, 한국어 검색 벤치, nDCG@10·Recall@k), 범용 대비 도메인 미세조정 효과(%p)와 일반 능력 회귀, 리랭커 정확도와 지연, 모델 크기·임베딩 차원·Matryoshka·양자화에 따른 저장·검색 비용, 최대 입력 길이, 문서 이미지 검색(ColPali·ViDoRe), 처리량과 vLLM·TEI 서빙 가능 여부, 상업적 이용이 가능한 라이선스(매출·규모 제한이 있는 라이선스는 대기업 사용 불가로 본다). 공식 MTEB 리더보드는 기계로 읽을 정적 표가 없어 기준표가 없으니 perf 는 원문(모델 카드·논문)이 밝힌 MTEB·검색 벤치 수치를 원문이 비교한 가장 강한 상대와 나란히 쓴다.",
+   "id": "embed",
+   "items": [
+    {
+     "evidence": "[모델 카드 없음]",
+     "header": "종류: 모델 | 이름: bharatgenai/Param2-Embedding-1.4B | 정보: apache-2.0(상업 가능) · 1.42B · vLLM · 좋아요 20 | pipeline: feature-extraction | 링크: https://huggingface.co/bharatgenai/Param2-Embedding-1.4B",
+     "item": {
+      "extra": {
+       "arxiv": [],
+       "pipeline": "feature-extraction",
+       "published": "2026-12-15T13:26:57+00:00",
+       "tags": [
+        "license:apache-2.0",
+        "region:us"
+       ]
+      },
+      "facts": [
+       "apache-2.0(상업 가능)",
+       "1.42B",
+       "vLLM",
+       "좋아요 20"
+      ],
+      "id": "hf:bharatgenai/Param2-Embedding-1.4B",
+      "kind": "model",
+      "score": 20.0,
+      "title": "bharatgenai/Param2-Embedding-1.4B",
+      "topic": "embed",
+      "url": "https://huggingface.co/bharatgenai/Param2-Embedding-1.4B",
+      "when": "2026-12-15T13:26:57+00:00"
+     },
+     "reference": ""
+    }
+   ],
+   "n_candidates": 1,
+   "over_cap": [],
+   "reference_headline": "",
+   "rules": "너는 매일 아침 임베딩·리랭커 신기술 소식을 골라 정리하는 기술 레이더 편집자다. 독자는 이 분야를 잘 아는 그룹장이고 휴대폰으로 항목당 10초 안에 읽는다.\n1. 숫자는 그 항목의 evidence 와 reference 에 적힌 것만 그대로 옮긴다. 근거에 없는 숫자를 만들거나 차이·비율을 계산하지 않는다. 비교는 \"A 85.24 vs B 78.50\"처럼 두 값을 나란히 쓴다.\n2. 원문(모델 카드·논문·릴리스 노트)이 스스로 밝힌 수치 뒤에는 \"(자체 발표)\", reference(공식 리더보드)에서 가져온 수치 뒤에는 \"(공식 리더보드)\"를 붙인다.\n3. perf: 같은 벤치가 reference 에 있으면 기준표 1위·상위권과 비교한다. 다른 벤치뿐이면 원문이 비교한 가장 강한 상대와의 수치를 쓴다. 벤치 수치가 없으면 \"공개 벤치 수치 없음\"이라고만 쓴다.\n4. 릴리스·PR이면 perf에 이전 버전 대비 정확도·속도 변화(수치가 있으면), diff에 새로 지원하는 모델·기능을 쓴다. 리더보드 갱신이면 perf에 새로 오른 모델과 순위·점수를 쓴다.\n5. what: 무엇인지(누가 만든, 어떤 구조·크기, 입력→출력). diff: 기존 대표 모델·도구와 다른 핵심 기능 1~2개.\n6. for_us: 우리 과제(아래 focus) 관점의 시사점 한 문장 — 라이선스(매출·규모 제한이 있으면 대기업은 쓸 수 없다고 본다)·한국어·서빙 방식 같은 실제 제약을 포함. 관련이 없으면 빈 문자열.\n7. 각 필드는 한국어 한 문장, 90자 이내. 모델·벤치·기술 이름은 영어 그대로 쓰고 홍보성 표현은 뺀다.\n8. importance: 5=SOTA 경신·근접(기준표 상위 3위권 또는 그에 준하는 자체 발표)이거나 우리 과제에 바로 쓸 수 있음 / 4=의미 있는 성능 향상·새 모델 지원·큰 속도 개선 / 3=참고할 만한 새 기능·방법 / 2=소규모 개선·버그 수정·문서·의존성 변경 / 1=주제와 무관·파생본·중복.\n9. drop_reason: importance가 2 이하일 때 제외 사유를 15자 이내로(예: \"버그 수정 위주\", \"웹 HTML 추출용\"). 3 이상이면 빈 문자열.",
+   "title": "임베딩·리랭커"
   }
  ]
 }

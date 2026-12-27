@@ -1,44 +1,39 @@
 {
- "as_of_kst": "2026-12-27 07:57",
- "brief": {
-  "ocr": {
-   "dropped": [],
-   "kept": [
-    [
-     "gh-rel:opendatalab/MinerU@mineru-4.5.6-released",
-     3
-    ]
-   ],
-   "pending": []
-  },
-  "swarm": {
-   "dropped": [],
-   "kept": [
-    [
-     "gh-rel:crewAIInc/crewAI@1.15.55",
-     3
-    ]
-   ],
-   "pending": []
-  }
+ "as_of_kst": "2026-12-28 07:42",
+ "candidates": 362,
+ "inbox": {
+  "embed": [
+   "hf:bharatgenai/Param2-Embedding-1.4B"
+  ],
+  "ocr": [
+   "hf:OpenFormosa/sikadeer-ocr"
+  ],
+  "swarm": [
+   "gh-rel:crewAIInc/crewAI@1.15.56"
+  ]
  },
- "briefs_by": "claude-scheduled",
- "inbox_date": "2026-12-27",
- "messages": [
-  "<b>OCR·문서 파싱 신기술</b> · 12/27(일)\n후보 3건 중 1건 선별\n기준표: OmniDocBench v1.6_full 1위 Uzhi-OCR Luma 3.1 Overall 97.52 (12/17 갱신)\n\n<b>1. MinerU mineru-4.5.6-released</b> · 발표 12/27 · +이전 2개\n무엇 — OpenDataLab 문서 파서 MinerU 4.5.6(4.5.4·4.5.5 묶음) — 그림·표·차트·코드 블록을 캡션·각주와 함께 묶어 위치를 잡도록 확장\n성능 변화 — 릴리스 노트에 수치 없음, 기준표 계열 최고 MinerU2.5-Pro 13위 95.75 vs 1위 Uzhi-OCR Luma 3.1 97.52 (공식 리더보드)\n핵심 변경 — Middle JSON 2.1부터 시각 블록 bbox가 같은 쪽 캡션·각주까지 포함(본문만은 block.body.bbox), SDK·서버·WebUI 함께 올려야 함\n우리 과제 — 표·그림을 캡션과 한 단위로 내보내는 출력 설계는 참고할 만하나 계열사 합산 월매출 USD 20M 초과 시 별도 상업 라이선스가 필요해 도입은 계약 전제\n<a href=\"https://github.com/opendatalab/MinerU/releases/tag/mineru-4.5.6-released\">릴리스 노트</a>",
-  "<b>스웜 에이전트 오케스트레이션 신기술</b> · 12/27(일)\n후보 1건 중 1건 선별\n\n<b>1. crewAI 1.15.55</b> · 발표 12/27\n무엇 — crewAI 1.15.55: MCP SDK·OTLP span 내보내기를 자체 구현으로 교체하고 SSRF 차단·트레이스 자격증명 가림 등 보안 수정 다수\n성능 변화 — 공개 벤치 수치 없음\n핵심 변경 — 오래된 툴 결과를 다시 읽을 수 있는 개요로 줄여 보내고, 툴 승인 대기 뒤 같은 동작을 반복하지 않고 턴을 재개, Excel 시맨틱 검색 툴 추가\n우리 과제 — MIT라 사내 도입 제약이 없고 OTLP span은 기존 관측 스택에 붙일 수 있으나, 자체 MCP 클라이언트 전환으로 사내 MCP 서버 호환은 재확인 필요\n<a href=\"https://github.com/crewAIInc/crewAI/releases/tag/1.15.55\">릴리스 노트</a>"
- ],
- "sent": [
-  {
-   "at_kst": "07:58:00",
-   "message_id": 95,
-   "topic": "ocr"
+ "mode": "normal",
+ "stage": "collect",
+ "status": {
+  "arxiv": {
+   "errors": [],
+   "fail": 0,
+   "ok": 7
   },
-  {
-   "at_kst": "07:58:00",
-   "message_id": 96,
-   "topic": "swarm"
+  "github": {
+   "errors": [],
+   "fail": 0,
+   "ok": 36
+  },
+  "hf": {
+   "errors": [],
+   "fail": 0,
+   "ok": 83
+  },
+  "papers": {
+   "errors": [],
+   "fail": 0,
+   "ok": 0
   }
- ],
- "stage": "send"
+ }
 }
