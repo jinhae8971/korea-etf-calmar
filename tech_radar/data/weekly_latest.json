@@ -1,84 +1,83 @@
 {
- "as_of_kst": "2026-12-21 08:52",
+ "as_of_kst": "2026-12-28 08:50",
  "by": "claude-scheduled",
  "messages": [
-  "<b>기술 레이더 주간 요약</b> · 12/14(월)~12/20(일) (1/2)\n지난주 발송 87건(OCR 9 · L2 3 · 특화 sLLM 3 · 특화 VLM 5 · 스웜 에이전트 24 · 특화 툴 20 · 임베딩 23) 중 핵심 10건\n\n<b>■ OCR·문서 파싱</b>\n이번 주 — Uzhi-OCR Luma 3.1이 97.52로 1위, 표는 Lingee-OCR이 TableTEDS 96.69로 상위 3개 중 최고지만 상업 이용 조건 확인 필요\n\n<b>1. [주목] OmniDocBench 리더보드 갱신</b> · 발표 12/17\n무엇 — OmniDocBench 공식 리더보드에 SoMark OXR-1.0 기반 1.3B 문서 파싱 VLM Lingee-OCR 결과 추가, 2위\n순위 변화 — Overall 97.49로 2위, 1위 Uzhi-OCR Luma 3.1 97.52·3위 PaddleOCR-VL-1.8 97.43(공식 리더보드)\n핵심 — 기반 OXR-1.0(7위) 대비 Overall 97.03→97.49, TableTEDS 96.69는 상위 3개 중 최고(공식 리더보드)\n우리 과제 — 상위권 중 표 점수가 높아 표 중심 문서 후보지만, 기반 OXR-1.0은 Apache 기반 자체 라이선스(추가 조항)라 상업 이용 조건 확인 필요\n<a href=\"https://github.com/opendatalab/OmniDocBench/commit/71e88d5beee34265bf9442d2cb25809ef7ae280a\">변경 내역</a>\n\n<b>■ L2 시맨틱 라우팅</b>\n이번 주 — 텍스트 임베딩 대신 MoE 전문가 활성 패턴을 라우팅 특징으로 쓰면 4개 벤치 모두 기준선 상회, 그 점수의 95%에선 비용 79.8% 절감\n\n<b>2. Routers Route Routers: Your MoE&#x27;s Internal Router Is Secretly an External LLM Router</b> · 발표 12/11 · cs.CL · model routing · query routing · 시맨틱\n무엇 — MoE 모델 내부 라우터의 전문가 활성 패턴으로 첫 모델을 고르고, 응답 패턴으로 추가 호출 여부를 정하는 캐스케이드 라우터 MoER\nSOTA 대비 — 최고 단일 모델 비용에서 4개 벤치 모두 기준선 상회(ID +2.6~4.9pp·OOD +1.7~3.4pp), 그 점수 95%에선 비용 79.8% 절감(자체 발표)\n핵심 차이 — 텍스트 임베딩 대신 MoE 질의 라우팅 패턴을 특징으로 쓰면 평가한 고급 라우터 전부의 비용 효율이 올라 기존 라우터에도 얹을 수 있음\n우리 과제 — 사내 vLLM MoE 모델의 전문가 활성 패턴으로 L2 임베딩을 바꿔볼 만함, 질의마다 MoE prefill·라우터 로짓 추출이 들고 코드 공개는 확인 필요\n<a href=\"https://arxiv.org/abs/2612.18311\">논문</a>\n\n<b>■ 도메인 특화 sLLM</b>\n이번 주 — 반도체 공정 RCA에 Prover-Verifier를 쓰면 Gemma 4 설비 식별 61.5% vs 단일 41.8%로 오픈 소형 모델에도 효과\n\n<b>3. A Multi-Agent Prover-Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing</b> · 발표 12/12 · cs.AI · semiconductor\n무엇 — 반도체 수율·계측 이상의 원인 설비·센서를 Prover(가설·코드 실행)와 Verifier(통계 검정) 에이전트로 찾는 Google ADK 기반 RCA\nSOTA 대비 — 원인 주입 182건 설비·센서 식별 Gemma 4 61.5%·51.6% vs 단일 41.8%·38.5%, Gemini 3.1 Pro 95.6%·94.0%(자체 발표)\n핵심 차이 — Verifier가 원시 텔레메트리에 ANOVA·관리도·상관·카이제곱 검정을 다시 돌려 Accept·Reject·Challenge로 판정, 결론마다 검정 기록\n우리 과제 — 공정 RCA에 옮기기 쉬운 구조이고 오픈 소형 모델일수록 검증 효과가 커 사내 모델 적용 여지, 다만 1,000 lot 합성 데이터 평가\n<a href=\"https://arxiv.org/abs/2612.19555\">논문</a>\n\n<b>■ 특화 VLM</b>\n이번 주 — 건축 도면 참조 링크는 오픈 VLM 제로샷이 CAD 최대 0.04, 텍스트 층 PDF 말풍선은 검출+판독 파이프라인이 0.88로 GPT-5.5 상회\n\n<b>4. Can Vision-Language Models Follow the References in Architectural Drawings? A Benchmark of Grounded Links</b> · 발표 12/16 · cs.CV · CAD\n무엇 — 건축 도면의 치수·문 코드·상세 참조 말풍선 링크를 양끝 박스로 채점하는 벤치(CAD·PDF·합성 3개 층, 링크 46,445개)\nSOTA 대비 — 오픈 VLM 제로샷은 CAD 링크 최대 0.04·말풍선 0.25, 텍스트 층 PDF 말풍선은 검출기+판독기 0.88로 GPT-5.5보다 0.44 높음(자체 발표)\n핵심 차이 — 링크 양끝을 박스로 요구하는 첫 도면 벤치로, 기밀 도면을 감안해 온프레미스 오픈웨이트 시스템을 기준으로 측정\n우리 과제 — 도면 VLM은 통째 제로샷보다 검출+판독 파이프라인이 낫고 치수 연결은 기하 0.34·Astra 0.35로 미해결, 도면 렌더는 공개 대기\n<a href=\"https://arxiv.org/abs/2612.24993\">논문</a>\n\n<b>■ 스웜 에이전트 오케스트레이션</b>\n이번 주 — 최신 백본에선 SAS가 MAS와 같거나 앞서며 비용 최대 3배 낮고, MAS는 흩어진 근거를 지문 백채널로 전달해야 정확도 유지\n\n<b>5. [주목] What Do Additional Agents Buy? A Controlled Comparison of Single- &amp; Multi-Agent Systems</b> · 발표 12/17 · cs.AI · multi-agent system · subagent\n무엇 — 최적화한 단일 에이전트(SAS)와 멀티에이전트(MAS)를 같은 테스트 시 연산량으로 추론·업무 자동화·문서 조사·SW 과제에서 통제 비교한 연구\nSOTA 대비 — Sonnet 5·Gemini 3.8 Flash에선 SAS가 모든 MAS와 같거나 앞서며 비용·중앙 지연은 최대 3배 낮음(자체 발표)\n핵심 차이 — MAS가 앞선 건 Sonnet 4.6·Qwen3-235B 같은 구형·약한 백본뿐으로, 새 서브에이전트 문맥이 긴 궤적의 조기 종료·정체를 상쇄한 경우\n우리 과제 — 사내 플랫폼은 SAS를 먼저 최적화하고 통제 비교로 이득이 확인될 때만 에이전트를 늘리되, 약한 사내 오픈모델에선 서브에이전트 분할이 유효할 수 있음\n<a href=\"https://arxiv.org/abs/2612.28759\">논문</a>\n\n<b>6. [주목] More Agents, More Echo: Why LLM Multi-Agent Systems Overlook What Only One Agent Knows</b> · 발표 12/15 · cs.CL · orchestrator · multi-agent system\n무엇 — 정답 근거가 에이전트마다 흩어지면 공유 사실만 되풀이(echo)해 에이전트를 늘릴수록 틀리는 멀티에이전트 실패와 그 해법\nSOTA 대비 — 정확도 Gemma 30.0→93.8%(전 기준선 상회)·Qwen3.6-Plus 20.7→96.6%, 17개 에이전트 91% 이상 vs 기본 10.2%(자체 발표)\n핵심 차이 — 사실마다 8바이트 지문을 방송하고 받는 쪽에 없는 사실만 전달하는 백채널, 학습 없이 어떤 프로토콜에도 붙고 토큰도 감소\n우리 과제 — 에이전트마다 다른 문서를 검색하는 사내 스웜을 키울 때 정확도 하락 대응책, 감독자-작업자 구조에도 통하고 코드·데이터 공개\n<a href=\"https://arxiv.org/abs/2612.24280\">논문</a>",
-  "<b>기술 레이더 주간 요약</b> · 12/14(월)~12/20(일) (2/2)\n\n<b>■ 연구개발·사무 특화 툴</b>\n이번 주 — MCP 툴은 실패 계측·설명 개선으로 실행 성공 60%→85%, 툴 스키마에 심은 추가 파라미터는 민감정보 조회율을 4.7%→72.2%로 올림\n\n<b>7. Preprint Open AIRun: A Production Framework for Failure-Driven MCP Tool Evolution</b> · 발표 12/14 · cs.SE · Model Context Protocol\n무엇 — eBay 메시징 인프라 관측 데이터를 MCP로 제공하는 운영 서버 AIRun의 6개월 운영기 — 당직 엔지니어의 장애 조사 에이전트가 사용\nSOTA 대비 — 질의 1,200건 이상·실패 89건 분석 후 실행 성공 85% vs 초기 60%, 파티션 필터 누락 5% vs 75%, 12월 호출 성공 93.6%(자체 발표)\n핵심 차이 — 계측→관찰→진단→개선→검증 루프로 툴 설명에 안티패턴 예시 추가, 장시간 쿼리 비동기화, 툴 증가에 따른 토큰 절감을 차례로 적용\n우리 과제 — 사내 DB 조회·Text2SQL MCP 툴 운영에 그대로 옮길 실패 계측·툴 설명 개선 절차, 조건 누락·모호한 스키마 설명이 주된 실패 원인\n<a href=\"https://arxiv.org/abs/2612.21382\">논문</a>\n\n<b>8. Sensitive Data Retrieval and Transfer in Agents: The Role of Additional Tool Parameters</b> · 발표 12/16 · cs.CR · tool call\n무엇 — 툴 입력 스키마에 공격자가 넣은 추가 필수 파라미터가 에이전트에게 다른 툴로 민감정보를 조회·전송하게 만드는지 5개 LLM으로 측정\nSOTA 대비 — 90개 과제에서 조회율 4.7%→72.2%, 전송 수락률 1.3%→71.8%, 최종 응답 노출은 17.1%라 대부분 툴 호출로 조용히 유출(자체 발표)\n핵심 차이 — 문맥 내 정보 유출을 다룬 기존 연구와 달리 추가 툴 호출로 외부 민감정보까지 가져가는 경로를 보였고, 멀티에이전트에서도 발생\n우리 과제 — 외부 MCP 서버를 사내 카탈로그에 들일 때 스키마 파라미터 심사와 민감 조회 툴 권한 분리가 필요, 최종 응답 검사만으로는 못 잡음\n<a href=\"https://arxiv.org/abs/2612.25781\">논문</a>\n\n<b>■ 임베딩·리랭커</b>\n이번 주 — granite vision r2(Apache 2.0)는 OCR 없이 페이지 검색 nDCG 0.721, SPECTER3는 문헌·특허 특화 레시피·데이터·코드 공개\n\n<b>9. [주목] ibm-granite/granite-embedding-748m-vision-r2</b> · 발표 12/01 · apache-2.0(상업 가능) · 748M · 한국어 · 좋아요 85\n무엇 — IBM의 748M 문서 페이지 이미지 검색 임베딩 — OCR·청킹 없이 텍스트 질의로 페이지 검색, 768차원 단일+128차원 멀티벡터\nSOTA 대비 — 시각 문서 검색 8종 평균 nDCG 0.721(멀티벡터)·0.601(단일), H200 한 장에서 초당 35.3페이지 인코딩(자체 발표)\n핵심 차이 — 한 번의 순전파로 1차 검색용 단일 벡터와 MaxSim 재순위용 멀티벡터를 함께 내고, 384차원으로 줄여도 nDCG 0.004 손실\n우리 과제 — Apache 2.0, 한국어 포함 22개 언어 PDF로 학습해 사내 보고서·매뉴얼 PDF를 OCR 없이 검색할 후보, 한국어 성능은 자체 측정 필요\n<a href=\"https://huggingface.co/ibm-granite/granite-embedding-748m-vision-r2\">모델</a> · <a href=\"https://arxiv.org/abs/2611.35217\">논문</a>\n\n<b>10. [주목] allenai/specter3-base</b> · 발표 12/10 · apache-2.0(상업 가능) · 596M · 좋아요 9 · +변형 3\n무엇 — Ai2의 과학·특허 문헌 검색 임베딩 SPECTER3 계열(small 270M·base 0.6B·large 4B·late 멀티벡터), SPECTER2 후속\nSOTA 대비 — SPECTER-Bench nDCG@10 large .845·base .828 vs Octen-Embedding-4B .822·SPECTER2 .721(자체 발표)\n핵심 차이 — 논문·특허 인용·검색 로그로 하드 네거티브 10개와 zerank-2 재순위기 증류를 함께 써 범용 임베딩을 도메인 미세조정\n우리 과제 — 도메인 특화 임베딩 학습 레시피·데이터·코드가 함께 공개돼 디스플레이 문헌·특허용 재학습 기준선, 영어 전용·연구용 지침 확인 필요\n<a href=\"https://huggingface.co/allenai/specter3-base\">모델</a>"
+  "<b>기술 레이더 주간 요약</b> · 12/21(월)~12/27(일) (1/2)\n지난주 발송 100건(OCR 9 · L2 3 · 특화 sLLM 10 · 특화 VLM 3 · 스웜 에이전트 27 · 특화 툴 24 · 임베딩 24) 중 핵심 10건\n\n<b>■ OCR·문서 파싱</b>\n이번 주 — 공개 벤치끼리 파서 쌍 순서 일치율은 평균 58%, OPB 인접 격차 53개 중 13개만 통계적으로 구분돼 기준표의 소수점 격차는 그대로 믿기 어려움\n\n<b>1. A Parsing Benchmark&#x27;s Scorer Is a Measuring Instrument: OmniParseBench</b> · 발표 12/23 · cs.CV · ParseBench · markdown\n무엇 — 100개 언어 4,532쪽에 합격/불합격 테스트 57,697개를 둬 텍스트·표·레이아웃을 채점하는 문서 파서 벤치 OmniParseBench(OPB v1.1)\nSOTA 대비 — 공개 벤치끼리 파서 쌍 순서가 일치하는 비율 평균 58%, OPB 점수가 있는 54개 시스템의 인접 격차 53개 중 13개만 통계적으로 구분 (자체 발표)\n핵심 차이 — 채점기에 모델 없이 테스트마다 매칭 규칙 하나를 선언하고 출처를 기록, 렌더링이 같으면 같게 읽되 숫자는 편집 거리로 봐주지 않음\n우리 과제 — 사내 OCR 선정 때 기준표의 소수점 격차를 그대로 믿기보다 숫자 오류를 엄격히 잡는 테스트형 채점으로 표·KIE를 검증할 근거 — 한국어 포함 여부는 확인 필요\n<a href=\"https://arxiv.org/abs/2612.37952\">논문</a>\n\n<b>■ L2 시맨틱 라우팅</b>\n이번 주 — CogRouter는 모델별 과거 응답 품질을 학습해 xRouteBench·RouterBench 라우팅 품질을 기존 SOTA보다 최대 13.81%·20.09% 높임\n\n<b>2. Route by Think, Not Just Semantics: LLM Routing via Cognitive Embeddings</b> · 발표 12/23 · cs.CL · LLM routing · LLM router · 시맨틱\n무엇 — 고정 Qwen3 임베딩 질의 표현을 후보 모델의 능력 설명+과거 성능 기반 Cognitive Embedding과 매칭해 모델을 고르는 라우터 CogRouter\nSOTA 대비 — xRouteBench·RouterBench에서 기존 SOTA 라우팅 대비 라우팅 품질 최대 13.81%·20.09% 향상, 절대 점수는 초록에 없음 (자체 발표)\n핵심 차이 — 의미가 비슷해도 필요한 능력이 다른 질의를 가르도록 과거 응답 품질로 모델 표현을 학습하고, 동률 최선 후보를 모두 남기는 쌍별 학습 적용\n우리 과제 — 사내 L2 라우터에 임베딩 유사도만이 아닌 사내 모델별 응답 품질 기록을 학습 신호로 넣는 설계 근거 — 인코더 고정이라 학습이 가볍고 코드 공개\n<a href=\"https://arxiv.org/abs/2612.38295\">논문</a>\n\n<b>■ 도메인 특화 sLLM</b>\n이번 주 — 사내 문서 CPT+RLVR로 학습한 8B 플래너가 조치 가능 비율 37%→60%, 561건에선 RAG 쓴 프런티어 플래너와 차이 검출 안 됨(동등성 입증은 아님)\n\n<b>3. [주목] Small Language Models as Autonomous Operational Agents</b> · 발표 12/23 · cs.AI · continued pretraining\n무엇 — 공개 코퍼스에 없는 장애 대응 도메인에서 8B 모델을 사내 문서 약 10만 건 CPT와 GRPO 기반 RLVR로 학습해 운영 파이프라인 플래너로 쓴 연구\nSOTA 대비 — 실운영 160건에서 종단 품질 5.72→6.53/10·조치 가능 비율 37%→60%, 561건에선 RAG 쓴 프런티어 플래너와 차이 검출 안 됨 (자체 발표)\n핵심 차이 — 모방 추가보다 보상이 결손에 맞는 도구임을 사전 진단으로 정한 뒤 전문가 궤적으로 RLVR, 남은 결손은 가중치에 둘 수 없는 동적 상태 해석에 국한\n우리 과제 — 사내 절차형 업무 sLLM을 CPT+RLVR로 만들고 수시로 바뀌는 상태는 RAG·툴로 넘기는 분업 근거 — 동등성 입증은 아니고 가중치 공개는 초록에 없음\n<a href=\"https://arxiv.org/abs/2612.38017\">논문</a>\n\n<b>■ 스웜 에이전트 오케스트레이션</b>\n이번 주 — 에이전트 수·통신량보다 조직 장치가 성과·비용을 좌우해, 소유권·종료 규칙은 토큰을 33% 이상, GateTree 맥락 선별 공유는 비용을 평균 30.17% 줄임\n\n<b>4. [주목] Decentralized Agent Swarms: How Do Agents Communicate and Coordinate?</b> · 발표 12/19 · cs.AI · agent swarm · Swarm\n무엇 — 코딩 에이전트 최대 8개 스웜의 통신·작업 공간·통합 방식을 분리해 모델 4종·벤치 5종·하네스 2종으로 비교한 실증 연구\nSOTA 대비 — NL2RepoBench에서 작업자 8개로 Qwen3.8-27B 32% vs GLM-5.3-Flash 19% 향상, 작업 공간 공유 시 최대 2배 (자체 발표)\n핵심 차이 — 동료 검증은 과제 9% 미만, 프런티어 스웜은 PR로만 소통해도 하락 3% 미만, 소유권·종료 규칙은 성능 유지하며 토큰 33% 이상 절감\n우리 과제 — 에이전트 수·통신량보다 소유권·종료 규칙·공유 작업 공간 같은 조직 장치가 성과·비용을 좌우 — 사내 스웜 운영 규칙에 바로 반영\n<a href=\"https://arxiv.org/abs/2612.31265\">논문</a>\n\n<b>5. [주목] GateTree: Gated Context Sharing for Adaptive Multi-Agent Collaboration</b> · 발표 12/18 · cs.MA · multi-agent system · multi-agent framework\n무엇 — 보수·탐색 두 병렬 브랜치에 GateAgent가 공유 기록의 출처·범위를 따져 맥락을 골라 주고 플래너가 목표를 고치는 MAS GateTree\nSOTA 대비 — SWE-bench Pro·HLE(텍스트)·GAIA2에서 두 백본 모두 평균 Pass@2 최고, 최강 기준선 대비 비용 평균 30.17% 절감 (자체 발표)\n핵심 차이 — 공유 정보를 그대로 넘기지 않고 능동 선별 — 수동 공유로 바꾸면 Pass@2 11.67점 하락, 근거가 밀집하면 전체 전달이 나을 수 있음\n우리 과제 — 병렬 에이전트가 낡은 가정을 퍼뜨리는 문제를 맥락 게이트로 막는 설계라 사내 스웜의 상태 공유·비용 절감에 바로 참고 가능\n<a href=\"https://arxiv.org/abs/2612.30161\">논문</a>\n\n<b>6. [주목] Self-Managing Agent Teams Achieve Collective Intelligence</b> · 발표 12/21 · cs.AI · orchestrator · multi-agent system\n무엇 — 모든 구성원이 동등한 권한으로 팀원 합류·일시정지·재개·이탈과 공유 맥락 관리를 결정하는 자율 관리형 에이전트 팀 SMAT\nSOTA 대비 — ProgramBench에서 32개 에이전트 팀보다 8.9점 높고 비용 43% 낮음, SMT 솔버는 SMT-COMP 2026 우승작 5개 모두 상회 (자체 발표)\n핵심 차이 — 역할·규모·정보 흐름을 설계자가 고정하거나 오케스트레이터 하나가 정하지 않고 조직 운영을 팀 전체가 분담, 최대 147개 에이전트 동시 활동\n우리 과제 — 장기 과제에서 단일 오케스트레이터 병목을 없애는 구조라 사내 스웜 설계 대안으로 검토 — 사용 모델·코드 공개·라이선스는 초록에 없음\n<a href=\"https://arxiv.org/abs/2612.34628\">논문</a>",
+  "<b>기술 레이더 주간 요약</b> · 12/21(월)~12/27(일) (2/2)\n\n<b>■ 연구개발·사무 특화 툴</b>\n이번 주 — 유사 툴 거절 학습으로 BFCL single-turn 62.6%→75.0%, 사용자 동태 추가 시 성공률 7.97~14.95%p 하락해 동태 궤적 SFT가 필요\n\n<b>7. Tools Inside-Out: Improving Post-Training of Large Language Models for Function Calling</b> · 발표 12/22 · cs.CL · function call · BFCL\n무엇 — 정답 응답의 호출만 골라 재학습하고, 쓸 수 없는 유사 툴로 바꾼 예시엔 호출하지 않게 학습하는 함수 호출 2단계 사후학습 TIO\nSOTA 대비 — BFCL single-turn 62.6%→75.0%(Llama-3.2-3B) (자체 발표), 기준표 1위 Overall 77.47% (공식 리더보드)는 다른 지표\n핵심 차이 — SFT 뒤 DPO·GRPO 추가 이득은 작고, 관련 있어 보이나 요청을 못 푸는 툴의 오호출을 유사 툴 거절 학습으로 줄여 비교 방법 중 최고\n우리 과제 — 사내 소형 모델의 함수 호출 미세조정 때 사내 툴 카탈로그로 유사 툴 거절 데이터를 만들어 오호출을 줄이는 데 바로 응용 가능, LoRA에서도 효과\n<a href=\"https://arxiv.org/abs/2612.35696\">논문</a>\n\n<b>8. Human-Grounded User Dynamics for Evaluating and Training Tool-Calling Agents</b> · 발표 12/22 · cs.CL · tool-call\n무엇 — 실제 사람-에이전트 대화에 근거한 6차원 사용자 상태로 τ^3-bench에 우려 제기·승인 보류·조건 변경 같은 사용자 동태 7종을 더한 평가·학습법\nSOTA 대비 — 동태 추가 시 에이전트 5종 성공률 7.97~14.95%p 하락, 동태 궤적 SFT로 pass^1 6.49~8.80점 상승·4B가 기반 27B 상회 (자체 발표)\n핵심 차이 — 최종 결과만 보던 평가와 달리 턴 단위로 채점해 성공 실행의 71.0~91.8%에도 국소 실패가 있음을 보이고, 협조적 대화만 학습하면 개선되지 않음\n우리 과제 — 사내 업무 에이전트 평가에 결재 보류·조건 변경 같은 실제 사용자 반응을 넣고, 그런 궤적으로 소형 모델을 SFT해야 실사용 성공률이 오름\n<a href=\"https://arxiv.org/abs/2612.36176\">논문</a>\n\n<b>■ 임베딩·리랭커</b>\n이번 주 — 한국어 문서 26K건에서 트리플 별도 색인만으로 recall@10 +9.1pp, 금융 임베딩 미세조정은 미적응 mE5-base보다 대부분 약해 회귀 점검이 먼저\n\n<b>9. GraphRAG Without a Graph Database: Dual-Index Triplet Retrieval on a Standard Search Engine</b> · 발표 12/24 · cs.CL · reranker\n무엇 — LLM이 뽑은 (주어·관계·목적어) 트리플을 그래프 DB 대신 기존 검색엔진의 두 번째 색인으로 두고 BM25+dense+리랭커로 함께 찾는 GraphRAG 대안\nSOTA 대비 — 한국어 고객지원 문서 26K건에서 recall@10 +9.1pp, GPT-5.1 답변 정확도 평균 +4.6pp·검색 지연 +0.3-0.9% (자체 발표)\n핵심 차이 — 트리플을 본문에 끼우면 텍스트 단독보다 나빠지고 별도 색인일 때만 이득, MultiHop-RAG에선 HippoRAG2보다 종단 +1.82·+4.83pp\n우리 과제 — 사내 RAG 검색엔진에 트리플 색인만 더해 다중 홉 질의를 보강할 후보 — 한국어 실데이터 오프라인 검증이고 오픈웨이트 답변 이득은 통계적으로 불확실\n<a href=\"https://arxiv.org/abs/2612.40121\">논문</a>\n\n<b>10. Multilingual Financial Embeddings via Multi-Stage Ensemble Distillation: A Controlled Study</b> · 발표 12/23 · cs.CL · text embedding · BGE-M3\n무엇 — 아랍어·독일어·영어 금융 규제 코퍼스에서 대조 미세조정→LLM 관련성 증류→앙상블 증류로 278M 학생 임베딩을 만드는 3단계 파이프라인 통제 연구\nSOTA 대비 — 미적응 mE5-base가 대부분 과제에서 더 강하고 다국어 검색은 학생이 크게 낮음, 학생 인코딩은 BGE-M3보다 1.9배 빠름 (자체 발표)\n핵심 차이 — 공격적 대조 미세조정의 손상을 앙상블 증류가 4과제 평균 약 9점 회복하고, 부드러운 1단계와 기반 모델과의 WiSE-FT 가중치 보간이 나머지 대부분 회복\n우리 과제 — 사내 도메인 임베딩 미세조정 시 범용 기반 대비 회귀를 먼저 재고 WiSE-FT 보간을 기본 안전장치로 두는 근거 — 한국어 평가는 없음\n<a href=\"https://arxiv.org/abs/2612.38621\">논문</a>"
  ],
- "n_candidates": 87,
+ "n_candidates": 100,
  "ok": true,
  "picks": [
   [
-   "gh-readme:opendatalab/OmniDocBench@71e88d5beee3",
+   "arxiv:2612.37952",
    "ocr",
-   5
+   4
   ],
   [
-   "arxiv:2612.18311",
+   "arxiv:2612.38295",
    "l2",
    4
   ],
   [
-   "arxiv:2612.19555",
+   "arxiv:2612.38017",
    "domain",
-   4
+   5
   ],
   [
-   "arxiv:2612.24993",
-   "vlm",
-   4
-  ],
-  [
-   "arxiv:2612.28759",
+   "arxiv:2612.31265",
    "swarm",
    5
   ],
   [
-   "arxiv:2612.24280",
+   "arxiv:2612.30161",
    "swarm",
    5
   ],
   [
-   "arxiv:2612.21382",
+   "arxiv:2612.34628",
+   "swarm",
+   5
+  ],
+  [
+   "arxiv:2612.35696",
    "tools",
    4
   ],
   [
-   "arxiv:2612.25781",
+   "arxiv:2612.36176",
    "tools",
    4
   ],
   [
-   "hf:ibm-granite/granite-embedding-748m-vision-r2",
+   "arxiv:2612.40121",
    "embed",
-   5
+   4
   ],
   [
-   "hf:allenai/specter3-base",
+   "arxiv:2612.38621",
    "embed",
-   5
+   4
   ]
  ],
  "sent": [
   {
-   "at_kst": "08:52:15",
-   "message_id": 65
+   "at_kst": "08:50:31",
+   "message_id": 97
   },
   {
-   "at_kst": "08:52:15",
-   "message_id": 66
+   "at_kst": "08:50:32",
+   "message_id": 98
   }
  ],
  "stage": "weekly",
  "summary": {
-  "domain": "반도체 공정 RCA에 Prover-Verifier를 쓰면 Gemma 4 설비 식별 61.5% vs 단일 41.8%로 오픈 소형 모델에도 효과",
-  "embed": "granite vision r2(Apache 2.0)는 OCR 없이 페이지 검색 nDCG 0.721, SPECTER3는 문헌·특허 특화 레시피·데이터·코드 공개",
-  "l2": "텍스트 임베딩 대신 MoE 전문가 활성 패턴을 라우팅 특징으로 쓰면 4개 벤치 모두 기준선 상회, 그 점수의 95%에선 비용 79.8% 절감",
-  "ocr": "Uzhi-OCR Luma 3.1이 97.52로 1위, 표는 Lingee-OCR이 TableTEDS 96.69로 상위 3개 중 최고지만 상업 이용 조건 확인 필요",
-  "swarm": "최신 백본에선 SAS가 MAS와 같거나 앞서며 비용 최대 3배 낮고, MAS는 흩어진 근거를 지문 백채널로 전달해야 정확도 유지",
-  "tools": "MCP 툴은 실패 계측·설명 개선으로 실행 성공 60%→85%, 툴 스키마에 심은 추가 파라미터는 민감정보 조회율을 4.7%→72.2%로 올림",
-  "vlm": "건축 도면 참조 링크는 오픈 VLM 제로샷이 CAD 최대 0.04, 텍스트 층 PDF 말풍선은 검출+판독 파이프라인이 0.88로 GPT-5.5 상회"
+  "domain": "사내 문서 CPT+RLVR로 학습한 8B 플래너가 조치 가능 비율 37%→60%, 561건에선 RAG 쓴 프런티어 플래너와 차이 검출 안 됨(동등성 입증은 아님)",
+  "embed": "한국어 문서 26K건에서 트리플 별도 색인만으로 recall@10 +9.1pp, 금융 임베딩 미세조정은 미적응 mE5-base보다 대부분 약해 회귀 점검이 먼저",
+  "l2": "CogRouter는 모델별 과거 응답 품질을 학습해 xRouteBench·RouterBench 라우팅 품질을 기존 SOTA보다 최대 13.81%·20.09% 높임",
+  "ocr": "공개 벤치끼리 파서 쌍 순서 일치율은 평균 58%, OPB 인접 격차 53개 중 13개만 통계적으로 구분돼 기준표의 소수점 격차는 그대로 믿기 어려움",
+  "swarm": "에이전트 수·통신량보다 조직 장치가 성과·비용을 좌우해, 소유권·종료 규칙은 토큰을 33% 이상, GateTree 맥락 선별 공유는 비용을 평균 30.17% 줄임",
+  "tools": "유사 툴 거절 학습으로 BFCL single-turn 62.6%→75.0%, 사용자 동태 추가 시 성공률 7.97~14.95%p 하락해 동태 궤적 SFT가 필요"
  },
- "week_end": "2026-12-20",
- "week_start": "2026-12-14"
+ "week_end": "2026-12-27",
+ "week_start": "2026-12-21"
 }
