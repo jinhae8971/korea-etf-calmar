@@ -1,40 +1,37 @@
 {
- "as_of_kst": "2026-12-28 08:01",
- "brief": {
-  "embed": {
-   "dropped": [
-    [
-     "hf:bharatgenai/Param2-Embedding-1.4B",
-     "인도 언어 특화·카드 없음"
-    ]
-   ],
-   "kept": [],
-   "pending": []
-  },
-  "ocr": {
-   "dropped": [
-    [
-     "hf:OpenFormosa/sikadeer-ocr",
-     "번체 중국어용·카드 없음"
-    ]
-   ],
-   "kept": [],
-   "pending": []
-  },
-  "swarm": {
-   "dropped": [
-    [
-     "gh-rel:crewAIInc/crewAI@1.15.56",
-     "버그 수정 위주"
-    ]
-   ],
-   "kept": [],
-   "pending": []
-  }
+ "as_of_kst": "2026-12-29 07:42",
+ "candidates": 363,
+ "inbox": {
+  "l2": [
+   "gh-rel:aurelio-labs/semantic-router@v1.6.0"
+  ],
+  "ocr": [
+   "hf:inclusionAI/DT-OCR-1.0",
+   "gh-pr:vllm-project/vllm#78513"
+  ]
  },
- "briefs_by": "claude-scheduled",
- "inbox_date": "2026-12-28",
- "messages": [],
- "sent": [],
- "stage": "send"
+ "mode": "normal",
+ "stage": "collect",
+ "status": {
+  "arxiv": {
+   "errors": [],
+   "fail": 0,
+   "ok": 7
+  },
+  "github": {
+   "errors": [],
+   "fail": 0,
+   "ok": 36
+  },
+  "hf": {
+   "errors": [],
+   "fail": 0,
+   "ok": 83
+  },
+  "papers": {
+   "errors": [],
+   "fail": 0,
+   "ok": 0
+  }
+ }
 }

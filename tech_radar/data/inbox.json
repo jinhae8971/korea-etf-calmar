@@ -1,8 +1,8 @@
 {
  "bootstrap_seen": [],
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "first": false,
- "made_at_kst": "2026-12-28 07:42",
+ "made_at_kst": "2026-12-29 07:42",
  "mode": "normal",
  "note": "",
  "topics": [
@@ -12,13 +12,13 @@
    "id": "ocr",
    "items": [
     {
-     "evidence": "[모델 카드 없음]",
-     "header": "종류: 모델 | 이름: OpenFormosa/sikadeer-ocr | 정보: apache-2.0(상업 가능) · 1.22B · 좋아요 10 | pipeline: image-to-text | 링크: https://huggingface.co/OpenFormosa/sikadeer-ocr",
+     "evidence": "[모델 카드 발췌]\nDT-OCR-1.0\nGitHub · Hugging Face · Technical Report *(Coming Soon)*\nA lightweight 0.8B document OCR model for text, tables, and formulas. DT-OCR-1.0 is developed by Ant Digital Technologies and fine-tuned from Qwen3.5 to recognize printed text, transcribe mathematical formulas into LaTeX, and reconstruct complex table structures.\n- Direct element-level recognition: Run this 0.8B checkpoint directly on cropped `text`, `table`, or `formula` images using Hugging Face `transformers` or vLLM.\n- Full-page document parsing: Pair this checkpoint with PP-DocLayoutV4 in the companion GitHub repository to detect page regions and reading order, recognize each block, and export Markdown (HTML tables and LaTeX formulas) and structured JSON.\n## OmniDocBench v1.6\nDT-OCR-1.0 achieves 97.83 overall on OmniDocBench v1.6 (1,651 pages), ranking first in the comparison.\nModel | Overall ↑ | Text Edit ↓ | Formula CDM ↑ | Table TEDS ↑ | Table TEDS-S ↑\nDT-OCR-1.0 | 97.83 | 0.0251 | 98.90 | 97.11 | 98.75\n> Text Edit is normalized edit distance (lower is better; equivalent to a 97.49 text score in the chart); all other metrics are higher-is-better.\n## Real5-OmniDocBench\nDT-OCR-1.0 achieves 94.07 overall on Real5-OmniDocBench, ranking second among the 18 compared models.\nModel | Overall ↑ | Text ↑ | Formula CDM ↑ | Table TEDS ↑ | Table TEDS-S ↑\nDT-OCR-1.0 | 94.07 | 96.18 | 91.20 | 94.81 | 97.14\n> DT-OCR-1.0 and PaddleOCR-VL-1.8 were evaluated under our evaluation setup; scores for the other 16 models come from the Real5-OmniDocBench results in the PaddleOCR-VL-1.8 model card.\n## Throughput and Accuracy\nDT-OCR-1.0 achieves a 95.95 two-benchmark mean score (OmniDocBench v1.6 and Real5-OmniDocBench) at 4.09 pages/s (concurrency 160), leading all compared models in both accuracy and throughput. With HPS (PaddleX's High Stability Serving framework), DT-OCR-1.0 further reaches 6.77 pages/s at a 95.94 mean score. Throughput is measured on a single A800 GPU using synchronous inference (rather than asynchronous inference).\n## 1. Element-Level Inference with `transformers`\nFor single cropped regions (`text`, `table`, or `formula`) without layout detection, load the checkpoint directly with Hugging Face `transformers` (tested with `transformers==5.9.0`, `torch==2.10.0`, `torchvision==0.25.0`, and `pillow>=10.4`):\n```bash\npython -m pip install \"transformers==5.9.0\" \"torch==2.10.0\" \"torchvision==0.25.0\" \"pillow>=10.4\"\n```\n> Adjust the `torch` / `torchvision` versions if your CUDA driver or CPU-only environment requires a different PyTorch build.\n```python\nimport os\nfrom PIL import Image\nimport torch\nfrom transformers import AutoModelForImageTextToText, AutoProcessor\nmodel_path = os.environ.get(\"DTOCR_MODEL_PATH\", \"inclusionAI/DT-OCR-1.0\")\nimage_path = \"test.png\"\ntask = \"text\" # Options: text, table, formula\nimage = Image.open(image_path).convert(\"RGB\")\nif image.width > 2048 or image.height > 2048:\nimage.thumbnail((2048, 2048), Image.Resampling.LANCZOS)\ndevice = \"cuda\" if torch.cuda.is_available() else \"cpu\"\ndtype = (\ntorch.bfloat16\nif device == \"cuda\" and torch.cuda.is_bf16_supported()\nelse torch.float32\n)\nprompts = {\n\"text\": \"Extract the text in the image.\",\n\"table\": \"Parse the table in the image into OTSL.\",\n\"formula\": \"Identify the formula in the image and represent it using LATEX format.\",\n}\nmodel = AutoModelForImageTextToText.from_pretrained(\nmodel_path,\ndtype=dtype,\n).to(device).eval()\nprocessor = AutoProcessor.from_pretrained(model_path)\nmessages = [\n{\n\"role\": \"user\",\n\"content\": [\n{\"type\": \"text\", \"text\": prompts[task]},\n{\"type\": \"image\", \"image\": image},\n],\n}\n]\nprompt = processor.apply_chat_template(\nmessages,\ntokenize=False,\nadd_generation_prompt=True,\nenable_thinking=False,\n)\ninputs = processor(text=[prompt], images=[image], return_tensors=\"pt\").to(device)\nwith torch.no_grad():\noutputs = model.generate(**inputs, max_new_tokens=16384, do_sample=False)\ngenerated_ids = outputs[:, inputs[\"input_ids\"].shape[1]:]\nresult = processor.batch_decode(generated_ids, skip_special_tokens=True)[0].strip()\nprint(result)\n```\n> For `task = \"table\"`, the model emits OTSL table markup (` `, ` `, ` `, ` `, ` `, ` `). If you need HTML tables or full-page multi-region document parsing, use the `dtocr` pipeline in Section 3 (which includes `dtocr.postprocess.otsl.convert_otsl_to_html`).",
+     "header": "종류: 모델 | 이름: inclusionAI/DT-OCR-1.0 | 정보: apache-2.0(상업 가능) · 853M · 좋아요 11 | pipeline: image-text-to-text | 링크: https://huggingface.co/inclusionAI/DT-OCR-1.0",
      "item": {
       "extra": {
        "arxiv": [],
-       "pipeline": "image-to-text",
-       "published": "2026-12-03T12:33:25+00:00",
+       "pipeline": "image-text-to-text",
+       "published": "2026-12-28T06:04:19+00:00",
        "tags": [
         "license:apache-2.0",
         "region:us"
@@ -26,98 +26,93 @@
       },
       "facts": [
        "apache-2.0(상업 가능)",
-       "1.22B",
-       "좋아요 10"
+       "853M",
+       "좋아요 11"
       ],
-      "id": "hf:OpenFormosa/sikadeer-ocr",
+      "id": "hf:inclusionAI/DT-OCR-1.0",
       "kind": "model",
-      "score": 10.0,
-      "title": "OpenFormosa/sikadeer-ocr",
+      "score": 11.0,
+      "title": "inclusionAI/DT-OCR-1.0",
       "topic": "ocr",
-      "url": "https://huggingface.co/OpenFormosa/sikadeer-ocr",
-      "when": "2026-12-03T12:33:25+00:00"
+      "url": "https://huggingface.co/inclusionAI/DT-OCR-1.0",
+      "when": "2026-12-28T06:04:19+00:00"
      },
      "reference": "[기준표] OmniDocBench v1.6_full 공식 리더보드(2026-12-17 갱신), Overall 순, 전체 45개\n1. Uzhi-OCR Luma 3.1 (0.85B, Specialized VLMs) Overall 97.52 · TextEdit↓ 0.0231 · FormulaCDM 98.8063 · TableTEDS 96.0696 · ReadOrderEdit↓ 0.1074\n2. Lingee-OCR (1.3B, Specialized VLMs) Overall 97.49 · TextEdit↓ 0.0251 · FormulaCDM 98.2992 · TableTEDS 96.6924 · ReadOrderEdit↓ 0.1195\n3. PaddleOCR-VL-1.8 (0.9B, Specialized VLMs) Overall 97.43 · TextEdit↓ 0.0259 · FormulaCDM 98.2547 · TableTEDS 96.6264 · ReadOrderEdit↓ 0.1129\n4. Ki-OCR (1.3B, Specialized VLMs) Overall 97.27 · TextEdit↓ 0.0241 · FormulaCDM 97.5894 · TableTEDS 96.6351 · ReadOrderEdit↓ 0.1203\n5. Sangfor-OCR (1.2B, Specialized VLMs) Overall 97.12 · TextEdit↓ 0.0288 · FormulaCDM 98.5932 · TableTEDS 95.6527 · ReadOrderEdit↓ 0.1174\n6. Youtu-Parsing-Omni (5B, Omni-modal Parser) Overall 97.11 · TextEdit↓ 0.026 · FormulaCDM 96.84 · TableTEDS 97.13 · ReadOrderEdit↓ 0.11\n7. OXR-1.0 (1.3B, Specialized VLMs) Overall 97.03 · TextEdit↓ 0.0244 · FormulaCDM 96.93 · TableTEDS 96.61 · ReadOrderEdit↓ 0.1216\n8. TeleOCR (1.2B, Specialized VLMs) Overall 96.91 · TextEdit↓ 0.0267 · FormulaCDM 96.5895 · TableTEDS 96.8183 · ReadOrderEdit↓ 0.1184\n9. OvisOCR3 (0.8B, Specialized VLMs) Overall 96.6861 · TextEdit↓ 0.025846 · FormulaCDM 97.6571 · TableTEDS 94.9858 · ReadOrderEdit↓ 0.113291\n10. OvisOCR2 (0.8B, Specialized VLMs) Overall 96.47 · TextEdit↓ 0.0265 · FormulaCDM 97.4854 · TableTEDS 94.5842 · ReadOrderEdit↓ 0.112\n(이 항목은 기준표에 아직 없음)"
+    },
+    {
+     "evidence": "[PR 본문]\n### Motivation\nWith `cudagraph_mm_encoder` enabled, vLLM captures one encoder graph per token budget. A replay always runs every captured patch, including the padding.\ndots.ocr, ERNIE-4.5-VL, MiniMax-M3, DeepSeek-V4.1 and Inkling2 split each budget over the image slots and round every share up. With 64 image slots, the graph for 160 tokens captures 192. Every request that uses this graph pays for the extra 32 tokens.\n#78024 fixed the same rounding for Qwen-VL and GLM-4.1V, and #78451 covers the MoonViT series. This PR covers the remaining five models in the common group from that discussion.\nrelated: #38175\n### Modifications\n- Split the budget exactly with `get_capture_grid_thw()` from #78024 on all five models, including both NVIDIA and AMD for Inkling2.\n- None of these vision towers has a fixed rotary table limiting the width of a row, so the number of rows stays equal to the number of image slots.\n### Result\nThese are vision encoder times, not TTFT. They were measured on an RTX 3080 Laptop with FlashAttention 2 and random weights:\nModel | Image tokens | Captured on main | Main | This PR | Change\ndots.ocr | 160 | 192 | 87.2 ms | 68.4 ms | -21.4%\nERNIE-4.5-VL | 160 | 192 | 60.0 ms | 57.4 ms | -4.5%\nMiniMax-M3 | 160 | 192 | 53.3 ms | 51.4 ms | -2.9%\nDeepSeek-V4.1 | 160 | 192 | 73.7 ms | 57.0 ms | -22.4%\nInkling2 | 160 | 192 | 38.5 ms | 30.0 ms | -22.2%\n- Image sizes. With 64 image slots and budgets up to 5120 tokens, only 5 of the 36 graphs are too large on main (80, 96, 112, 160 and 224 tokens). At 1024 tokens, the difference in encoder time is below 1% on all five models.\n- TTFT. The full models do not fit on this GPU. A smaller dots.ocr with one decoder layer took 92.5 ms on main and 75.1 ms on this PR to generate one token offline. The difference was smaller when running the two versions in separate processes.\n- Output. All 360 graphs captured exactly their budget. With one-layer vision towers, 356 of 360 full-budget requests were bit-identical to eager. The four exceptions were DeepSeek-V4.1 at 112 and 192 tokens, with a maximum absolute difference of 0.001953125 in BF16.\nNot run: FlashAttention 3, FlashInfer vision, ROCm, XPU and full-model TTFT.\n### Details\nTests and measurement setup\n`main` is `8f66f59cca` with the test changes from this PR.\n```\npytest tests/models/multimodal/generation/test_vit_cudagraph.py -k 'test_image_capture_matches_budget or test_capture_matches_budget' --tb=short\nmain: 5 failed, 17 passed, 95 deselected, 10 warnings in 64.14s (0:01:04)\nthis PR (c5772c08d4): 22 passed, 95 deselected, 10 warnings in 64.52s (0:01:04)\npytest tests/v1/cudagraph/test_encoder_cudagraph.py -k 'TestEncoderCudaGraphCaptureReplay or TestSharedCaptureBuffers or TestSharedBufferFallback or TestFlashInferCuSeqlensPadding or TestQwen2VLEncoderCudaGraphMixin or TestReplayExceedsCapture' --tb=short\nthis PR (c5772c08d4): 61 passed, 141 deselected in 23.37s\n```\nAll five models were tested with the 36 budgets from 64 to 5120 tokens, with 1 and 64 image slots. The output comparisons used random weights and checked that the outputs were finite and nonzero.\nDeepSeek-V4.1 includes image delimiters and newlines in the budget. All 72 comparisons filling the aligner buffer itself were bit-identical to eager. The 112-token case also matched main exactly, and the 192-token graph has the same size on both versions.\nWith larger vision towers, some single-image Inkling2 and DeepSeek-V4.1 outputs differed from unpadded eager on both versions. They matched eager on the same padded inputs exactly.\nThe timings use the real graph manager. Main and this PR alternate in one process. The change is the median over 16 pairs. The vision towers have 42 layers for dots.ocr, 32 for ERNIE-4.5-VL and MiniMax-M3, and 24 for the synthetic DeepSeek-V",
+     "header": "종류: 모델 지원 PR | 이름: vllm #78513 [MM][Perf] Capture exact encoder token budgets for dots.ocr, ERNIE-4.5-VL, MiniMax-M3, DeepSeek-V… | 정보: 12/28 · 열림 | 링크: https://github.com/vllm-project/vllm/pull/78513",
+     "item": {
+      "extra": {},
+      "facts": [
+       "12/28",
+       "열림"
+      ],
+      "id": "gh-pr:vllm-project/vllm#78513",
+      "kind": "pr",
+      "score": 0,
+      "title": "vllm #78513 [MM][Perf] Capture exact encoder token budgets for dots.ocr, ERNIE-4.5-VL, MiniMax-M3, DeepSeek-V…",
+      "topic": "ocr",
+      "url": "https://github.com/vllm-project/vllm/pull/78513",
+      "when": "2026-12-28T14:22:02+00:00"
+     },
+     "reference": "[기준표] OmniDocBench v1.6_full 공식 리더보드(2026-12-17 갱신), Overall 순, 전체 45개\n1. Uzhi-OCR Luma 3.1 (0.85B, Specialized VLMs) Overall 97.52 · TextEdit↓ 0.0231 · FormulaCDM 98.8063 · TableTEDS 96.0696 · ReadOrderEdit↓ 0.1074\n2. Lingee-OCR (1.3B, Specialized VLMs) Overall 97.49 · TextEdit↓ 0.0251 · FormulaCDM 98.2992 · TableTEDS 96.6924 · ReadOrderEdit↓ 0.1195\n3. PaddleOCR-VL-1.8 (0.9B, Specialized VLMs) Overall 97.43 · TextEdit↓ 0.0259 · FormulaCDM 98.2547 · TableTEDS 96.6264 · ReadOrderEdit↓ 0.1129\n4. Ki-OCR (1.3B, Specialized VLMs) Overall 97.27 · TextEdit↓ 0.0241 · FormulaCDM 97.5894 · TableTEDS 96.6351 · ReadOrderEdit↓ 0.1203\n5. Sangfor-OCR (1.2B, Specialized VLMs) Overall 97.12 · TextEdit↓ 0.0288 · FormulaCDM 98.5932 · TableTEDS 95.6527 · ReadOrderEdit↓ 0.1174\n6. Youtu-Parsing-Omni (5B, Omni-modal Parser) Overall 97.11 · TextEdit↓ 0.026 · FormulaCDM 96.84 · TableTEDS 97.13 · ReadOrderEdit↓ 0.11\n7. OXR-1.0 (1.3B, Specialized VLMs) Overall 97.03 · TextEdit↓ 0.0244 · FormulaCDM 96.93 · TableTEDS 96.61 · ReadOrderEdit↓ 0.1216\n8. TeleOCR (1.2B, Specialized VLMs) Overall 96.91 · TextEdit↓ 0.0267 · FormulaCDM 96.5895 · TableTEDS 96.8183 · ReadOrderEdit↓ 0.1184\n9. OvisOCR3 (0.8B, Specialized VLMs) Overall 96.6861 · TextEdit↓ 0.025846 · FormulaCDM 97.6571 · TableTEDS 94.9858 · ReadOrderEdit↓ 0.113291\n10. OvisOCR2 (0.8B, Specialized VLMs) Overall 96.47 · TextEdit↓ 0.0265 · FormulaCDM 97.4854 · TableTEDS 94.5842 · ReadOrderEdit↓ 0.112\n[기준표 중 이 항목과 같은 계열]\n28. dots.ocr (3B, Specialized VLMs) Overall 90.77 · TextEdit↓ 0.048 · FormulaCDM 89.95 · TableTEDS 87.18 · ReadOrderEdit↓ 0.138\n30. DeepSeek-OCR 2 (3B, Specialized VLMs) Overall 90.25 · TextEdit↓ 0.050 · FormulaCDM 91.84 · TableTEDS 83.89 · ReadOrderEdit↓ 0.144"
     }
    ],
-   "n_candidates": 1,
+   "n_candidates": 2,
    "over_cap": [],
    "reference_headline": "기준표: OmniDocBench v1.6_full 1위 Uzhi-OCR Luma 3.1 Overall 97.52 (12/17 갱신)",
    "rules": "너는 매일 아침 OCR·문서 파싱 신기술 소식을 골라 정리하는 기술 레이더 편집자다. 독자는 이 분야를 잘 아는 그룹장이고 휴대폰으로 항목당 10초 안에 읽는다.\n1. 숫자는 그 항목의 evidence 와 reference 에 적힌 것만 그대로 옮긴다. 근거에 없는 숫자를 만들거나 차이·비율을 계산하지 않는다. 비교는 \"A 85.24 vs B 78.50\"처럼 두 값을 나란히 쓴다.\n2. 원문(모델 카드·논문·릴리스 노트)이 스스로 밝힌 수치 뒤에는 \"(자체 발표)\", reference(공식 리더보드)에서 가져온 수치 뒤에는 \"(공식 리더보드)\"를 붙인다.\n3. perf: 같은 벤치가 reference 에 있으면 기준표 1위·상위권과 비교한다. 다른 벤치뿐이면 원문이 비교한 가장 강한 상대와의 수치를 쓴다. 벤치 수치가 없으면 \"공개 벤치 수치 없음\"이라고만 쓴다.\n4. 릴리스·PR이면 perf에 이전 버전 대비 정확도·속도 변화(수치가 있으면), diff에 새로 지원하는 모델·기능을 쓴다. 리더보드 갱신이면 perf에 새로 오른 모델과 순위·점수를 쓴다.\n5. what: 무엇인지(누가 만든, 어떤 구조·크기, 입력→출력). diff: 기존 대표 모델·도구와 다른 핵심 기능 1~2개.\n6. for_us: 우리 과제(아래 focus) 관점의 시사점 한 문장 — 라이선스(매출·규모 제한이 있으면 대기업은 쓸 수 없다고 본다)·한국어·서빙 방식 같은 실제 제약을 포함. 관련이 없으면 빈 문자열.\n7. 각 필드는 한국어 한 문장, 90자 이내. 모델·벤치·기술 이름은 영어 그대로 쓰고 홍보성 표현은 뺀다.\n8. importance: 5=SOTA 경신·근접(기준표 상위 3위권 또는 그에 준하는 자체 발표)이거나 우리 과제에 바로 쓸 수 있음 / 4=의미 있는 성능 향상·새 모델 지원·큰 속도 개선 / 3=참고할 만한 새 기능·방법 / 2=소규모 개선·버그 수정·문서·의존성 변경 / 1=주제와 무관·파생본·중복.\n9. drop_reason: importance가 2 이하일 때 제외 사유를 15자 이내로(예: \"버그 수정 위주\", \"웹 HTML 추출용\"). 3 이상이면 빈 문자열.",
    "title": "OCR·문서 파싱"
   },
   {
-   "covered": [],
-   "focus": "스웜 에이전트 오케스트레이션 — 여러 전문 에이전트(특화 LLM·VLM·툴 에이전트)를 감독자·스웜·핸드오프 구조로 묶어 큰 업무를 나눠 처리하는 Agent 실행기법을 확보해 사내 에이전트 플랫폼에 적용한다. 중요: 단일 에이전트 대비 태스크 성공률(%p)·태스크당 비용(토큰·호출 수)·지연, 툴 콜링 성공률, 에이전트 수 확장성과 조정 비용, 실패 모드(루프·역할 이탈·오류 전파)와 복구, 상태·메모리 공유, 관측성(트레이싱), MCP·A2A 프로토콜 호환, 오픈소스 라이선스·자체 호스팅과 vLLM 사내 모델 연동. 공식 기준표가 없으니 perf 는 원문이 비교한 단일 에이전트·기존 멀티에이전트 프레임워크 중 가장 강한 상대와의 수치로 쓴다.",
-   "id": "swarm",
+   "covered": [
+    {
+     "extra": {
+      "repo": "aurelio-labs/semantic-router"
+     },
+     "facts": [
+      "12/28"
+     ],
+     "id": "gh-rel:aurelio-labs/semantic-router@v1.5.1",
+     "kind": "release",
+     "score": 0,
+     "title": "aurelio-labs/semantic-router v1.5.1",
+     "topic": "l2",
+     "url": "https://github.com/aurelio-labs/semantic-router/releases/tag/v1.5.1",
+     "when": "2026-12-28T05:28:00+00:00"
+    }
+   ],
+   "focus": "LLM 라우팅의 L2(시맨틱) 계층 — 질의의 의미(임베딩·분류기·의도)로 처리할 모델을 고르는 라우터를 사내에 구축한다. 중요: 비용 대비 품질(APGR·CPT·Acc-Cost), 라우팅 정확도, 라우터 지연, 오픈소스·자체 호스팅 가능 여부, vLLM 연동.",
+   "id": "l2",
    "items": [
     {
-     "evidence": "[릴리스 노트]\n## What's Changed\n### Features\n- Add model notes under LLM list items.\n- Add individual settings for models in the LLM object.\n### Bug Fixes\n- Fix project files from replacing NumPy and other libraries during deployment checks.\n- Harden `create_model_from_schema` against untrusted schemas.\n- Fix `SeleniumScrapingTool` to send cookies only to its own site.\n- Ensure a planned chat turn retains its tool results and can utilize earlier results.\n### Documentation\n- Update snapshot and changelog for v1.15.55.\n## Contributors\n@Vidit-Ostwal, @joaomdmoura\n[저장소 라이선스] MIT",
-     "header": "종류: 릴리스 | 이름: crewAIInc/crewAI 1.15.56 | 정보: 12/28 | 링크: https://github.com/crewAIInc/crewAI/releases/tag/1.15.56",
+     "evidence": "[릴리스 노트]\n`1.6.0` fixes two bugs in hybrid routing, and each can change which route you get:\n- You use a hybrid router with a dense encoder that doesn't return unit-length vectors, and `alpha` is above 0: scores change, so check your thresholds again.\n- You open an index filled by `1.5.1` or earlier with a `BM25Encoder` that has a non-default `k1` or `b`, or a custom tokenizer: the index is encoded again once.\nIf neither of these is you, there's nothing to change in code written for `1.5.1`.\n## Fix: Long embeddings no longer drown out keywords\n- A hybrid `IndexedRouter` multiplied its dense score by the length of the query's embedding. With an encoder whose vectors aren't unit length, the sparse side then hardly counted, whatever `alpha` was. The query is now made unit length first, so with a `HybridLocalIndex` the dense score is `alpha` times the cosine similarity. (#912, #913)\n- What to do: if your hybrid router uses such an encoder with `alpha` above 0, check `confidence_threshold` again on the router and its routes, and call `fit()` again if the router is calibrated. Dense-only routers score as before. Stored vectors don't change, so there's no index to rebuild. Encoders that return unit vectors score as before.\n- On a hybrid `PineconeIndex`, the length of the *stored* vectors still counts, because Pinecone scores hybrid queries by dot product. For scores that don't depend on length there, use an encoder that returns unit vectors.\n## Fix: Changed BM25 settings no longer misroute on a stored index\n- Opening a stored hybrid index with a `BM25Encoder` that has another `k1`, `b` or tokenizer kept the old sparse rows, which didn't match the new queries, so the wrong route could win. The router now encodes every stored utterance again once, dense and sparse. (#914)\n- An index filled by `1.5.1` or earlier is encoded again once, the first time a `1.6.0` router with non-default settings opens it. Opening an index that was filled with the same default settings and routes writes nothing. If several processes share an affected index, upgrade them together: `1.5.1` would encode it back.\n- What to do: if you filled an index with your own settings on `1.5.1` or earlier, and now open it with the defaults, rebuild it. Older releases didn't record the settings, so the router can't tell.\n[같은 기간 이전 릴리스 노트]\n`1.5.1` fixes five bugs in calibration, sync calls after a fork, hybrid routing with BM25, and `PineconeIndex`. There's nothing to change in code written for `1.5.0`.\n## Fixes\n- Sync calls work in a forked process, as with `gunicorn --preload` or Celery's prefork pool. After one sync call in the parent, every sync call in a child used to wait forever. Closing a `SystemOneDecisionModel` in a child also returns now, with uvloop too, and leaves the parent's connections open. (#888, #889)\n- `fit(method=\"platt\")` calibrates scores that cover a wide range. With scores spread over tens or more, as with `aggregation=\"sum\"` or dot products of vectors that aren't unit length, confidences used to end up at 0 or 1. If that's your router, call `fit()` again. (#910)\n- A calibrated router that has a route removed and added again, under the same name, gets that route's labels back when it refits. They used to count as \"no route\", which lowered the route's confidence. If the new route means something else, call `fit()` again. (#907, #908)\n- A hybrid router with a `BM25Encoder` answers an empty or whitespace-only query from its dense scores. It used to raise an `IndexError`. (#915)\n- `PineconeIndex` counts its vectors correctly when its namespace is empty or is the default one. `describe()` used to raise a `KeyError`, and `len(index)` returned 0 for the default namespace when `namespace` was `None`. (#911)\n[저장소 라이선스] MIT",
+     "header": "종류: 릴리스 | 이름: aurelio-labs/semantic-router v1.6.0 | 정보: 12/28 · +이전 1개 | 링크: https://github.com/aurelio-labs/semantic-router/releases/tag/v1.6.0",
      "item": {
       "extra": {
-       "repo": "crewAIInc/crewAI"
+       "repo": "aurelio-labs/semantic-router"
       },
       "facts": [
-       "12/28"
+       "12/28",
+       "+이전 1개"
       ],
-      "id": "gh-rel:crewAIInc/crewAI@1.15.56",
+      "id": "gh-rel:aurelio-labs/semantic-router@v1.6.0",
       "kind": "release",
       "score": 0,
-      "title": "crewAIInc/crewAI 1.15.56",
-      "topic": "swarm",
-      "url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.56",
-      "when": "2026-12-27T21:56:28+00:00"
+      "title": "aurelio-labs/semantic-router v1.6.0",
+      "topic": "l2",
+      "url": "https://github.com/aurelio-labs/semantic-router/releases/tag/v1.6.0",
+      "when": "2026-12-28T07:32:53+00:00"
      },
-     "reference": ""
+     "reference": "[기준표] RouterArena 공식 리더보드, Acc-Cost Arena 순, 전체 51개\n1. DT-Router (Ant Digital Technologies) Acc-Cost Arena 78.59 · Accuracy 82.54 · Cost/1K $0.67 · Robustness 75.00\n2. Liner Router v2 (Liner) Acc-Cost Arena 78.24 · Accuracy 81.49 · Cost/1K $0.50 · Robustness 93.57\n3. Prakani Router 1.1 (Prakani Harness) Acc-Cost Arena 78.11 · Accuracy 81.90 · Cost/1K $0.65 · Robustness 81.19\n4. OpenGateway og/auto (Sionic AI) Acc-Cost Arena 77.95 · Accuracy 82.26 · Cost/1K $0.83 · Robustness 77.14\n5. AutoModelRouter (KT) Acc-Cost Arena 77.83 · Accuracy 81.95 · Cost/1K $0.77 · Robustness 88.33\n6. Divyam (@samikd) Acc-Cost Arena 77.60 · Accuracy 81.24 · Cost/1K $0.64 · Robustness 75.71\n7. AlpRouter (@leopard627) Acc-Cost Arena 77.56 · Accuracy 82.01 · Cost/1K $0.91 · Robustness 96.67\n8. BizRouter (BizRouter) Acc-Cost Arena 77.40 · Accuracy 82.06 · Cost/1K $1.00 · Robustness 97.38\n9. subin0-router (@subin0-kim) Acc-Cost Arena 77.13 · Accuracy 81.11 · Cost/1K $0.78 · Robustness 78.33\n10. f-router-v2 (@ehanmire) Acc-Cost Arena 76.99 · Accuracy 81.66 · Cost/1K $1.05 · Robustness 98.33\n(이 항목은 기준표에 아직 없음)"
     }
    ],
-   "n_candidates": 1,
+   "n_candidates": 2,
    "over_cap": [],
-   "reference_headline": "",
-   "rules": "너는 매일 아침 스웜 에이전트 오케스트레이션 신기술 소식을 골라 정리하는 기술 레이더 편집자다. 독자는 이 분야를 잘 아는 그룹장이고 휴대폰으로 항목당 10초 안에 읽는다.\n1. 숫자는 그 항목의 evidence 와 reference 에 적힌 것만 그대로 옮긴다. 근거에 없는 숫자를 만들거나 차이·비율을 계산하지 않는다. 비교는 \"A 85.24 vs B 78.50\"처럼 두 값을 나란히 쓴다.\n2. 원문(모델 카드·논문·릴리스 노트)이 스스로 밝힌 수치 뒤에는 \"(자체 발표)\", reference(공식 리더보드)에서 가져온 수치 뒤에는 \"(공식 리더보드)\"를 붙인다.\n3. perf: 같은 벤치가 reference 에 있으면 기준표 1위·상위권과 비교한다. 다른 벤치뿐이면 원문이 비교한 가장 강한 상대와의 수치를 쓴다. 벤치 수치가 없으면 \"공개 벤치 수치 없음\"이라고만 쓴다.\n4. 릴리스·PR이면 perf에 이전 버전 대비 정확도·속도 변화(수치가 있으면), diff에 새로 지원하는 모델·기능을 쓴다. 리더보드 갱신이면 perf에 새로 오른 모델과 순위·점수를 쓴다.\n5. what: 무엇인지(누가 만든, 어떤 구조·크기, 입력→출력). diff: 기존 대표 모델·도구와 다른 핵심 기능 1~2개.\n6. for_us: 우리 과제(아래 focus) 관점의 시사점 한 문장 — 라이선스(매출·규모 제한이 있으면 대기업은 쓸 수 없다고 본다)·한국어·서빙 방식 같은 실제 제약을 포함. 관련이 없으면 빈 문자열.\n7. 각 필드는 한국어 한 문장, 90자 이내. 모델·벤치·기술 이름은 영어 그대로 쓰고 홍보성 표현은 뺀다.\n8. importance: 5=SOTA 경신·근접(기준표 상위 3위권 또는 그에 준하는 자체 발표)이거나 우리 과제에 바로 쓸 수 있음 / 4=의미 있는 성능 향상·새 모델 지원·큰 속도 개선 / 3=참고할 만한 새 기능·방법 / 2=소규모 개선·버그 수정·문서·의존성 변경 / 1=주제와 무관·파생본·중복.\n9. drop_reason: importance가 2 이하일 때 제외 사유를 15자 이내로(예: \"버그 수정 위주\", \"웹 HTML 추출용\"). 3 이상이면 빈 문자열.",
-   "title": "스웜 에이전트 오케스트레이션"
-  },
-  {
-   "covered": [],
-   "focus": "임베딩·리랭커 — 특화 LLM·VLM·툴과 함께 특화 모델 포트폴리오의 한 축인 특화 임베딩을 위해, 사내 RAG·기술 문헌·특허·사내 문서 검색과 툴 검색에 쓸 텍스트·멀티모달(문서 이미지) 임베딩·리랭커 백본을 선별해 사내 API로 서빙하고, 도메인 특화 임베딩 학습 방식(대조 학습·하드 네거티브·합성 질의, SPECTER 같은 과학 문헌 임베딩)을 확보한다. 중요: 한국어·영어 기술 문서 검색 정확도(MTEB·MMTEB 검색, 한국어 검색 벤치, nDCG@10·Recall@k), 범용 대비 도메인 미세조정 효과(%p)와 일반 능력 회귀, 리랭커 정확도와 지연, 모델 크기·임베딩 차원·Matryoshka·양자화에 따른 저장·검색 비용, 최대 입력 길이, 문서 이미지 검색(ColPali·ViDoRe), 처리량과 vLLM·TEI 서빙 가능 여부, 상업적 이용이 가능한 라이선스(매출·규모 제한이 있는 라이선스는 대기업 사용 불가로 본다). 공식 MTEB 리더보드는 기계로 읽을 정적 표가 없어 기준표가 없으니 perf 는 원문(모델 카드·논문)이 밝힌 MTEB·검색 벤치 수치를 원문이 비교한 가장 강한 상대와 나란히 쓴다.",
-   "id": "embed",
-   "items": [
-    {
-     "evidence": "[모델 카드 없음]",
-     "header": "종류: 모델 | 이름: bharatgenai/Param2-Embedding-1.4B | 정보: apache-2.0(상업 가능) · 1.42B · vLLM · 좋아요 20 | pipeline: feature-extraction | 링크: https://huggingface.co/bharatgenai/Param2-Embedding-1.4B",
-     "item": {
-      "extra": {
-       "arxiv": [],
-       "pipeline": "feature-extraction",
-       "published": "2026-12-15T13:26:57+00:00",
-       "tags": [
-        "license:apache-2.0",
-        "region:us"
-       ]
-      },
-      "facts": [
-       "apache-2.0(상업 가능)",
-       "1.42B",
-       "vLLM",
-       "좋아요 20"
-      ],
-      "id": "hf:bharatgenai/Param2-Embedding-1.4B",
-      "kind": "model",
-      "score": 20.0,
-      "title": "bharatgenai/Param2-Embedding-1.4B",
-      "topic": "embed",
-      "url": "https://huggingface.co/bharatgenai/Param2-Embedding-1.4B",
-      "when": "2026-12-15T13:26:57+00:00"
-     },
-     "reference": ""
-    }
-   ],
-   "n_candidates": 1,
-   "over_cap": [],
-   "reference_headline": "",
-   "rules": "너는 매일 아침 임베딩·리랭커 신기술 소식을 골라 정리하는 기술 레이더 편집자다. 독자는 이 분야를 잘 아는 그룹장이고 휴대폰으로 항목당 10초 안에 읽는다.\n1. 숫자는 그 항목의 evidence 와 reference 에 적힌 것만 그대로 옮긴다. 근거에 없는 숫자를 만들거나 차이·비율을 계산하지 않는다. 비교는 \"A 85.24 vs B 78.50\"처럼 두 값을 나란히 쓴다.\n2. 원문(모델 카드·논문·릴리스 노트)이 스스로 밝힌 수치 뒤에는 \"(자체 발표)\", reference(공식 리더보드)에서 가져온 수치 뒤에는 \"(공식 리더보드)\"를 붙인다.\n3. perf: 같은 벤치가 reference 에 있으면 기준표 1위·상위권과 비교한다. 다른 벤치뿐이면 원문이 비교한 가장 강한 상대와의 수치를 쓴다. 벤치 수치가 없으면 \"공개 벤치 수치 없음\"이라고만 쓴다.\n4. 릴리스·PR이면 perf에 이전 버전 대비 정확도·속도 변화(수치가 있으면), diff에 새로 지원하는 모델·기능을 쓴다. 리더보드 갱신이면 perf에 새로 오른 모델과 순위·점수를 쓴다.\n5. what: 무엇인지(누가 만든, 어떤 구조·크기, 입력→출력). diff: 기존 대표 모델·도구와 다른 핵심 기능 1~2개.\n6. for_us: 우리 과제(아래 focus) 관점의 시사점 한 문장 — 라이선스(매출·규모 제한이 있으면 대기업은 쓸 수 없다고 본다)·한국어·서빙 방식 같은 실제 제약을 포함. 관련이 없으면 빈 문자열.\n7. 각 필드는 한국어 한 문장, 90자 이내. 모델·벤치·기술 이름은 영어 그대로 쓰고 홍보성 표현은 뺀다.\n8. importance: 5=SOTA 경신·근접(기준표 상위 3위권 또는 그에 준하는 자체 발표)이거나 우리 과제에 바로 쓸 수 있음 / 4=의미 있는 성능 향상·새 모델 지원·큰 속도 개선 / 3=참고할 만한 새 기능·방법 / 2=소규모 개선·버그 수정·문서·의존성 변경 / 1=주제와 무관·파생본·중복.\n9. drop_reason: importance가 2 이하일 때 제외 사유를 15자 이내로(예: \"버그 수정 위주\", \"웹 HTML 추출용\"). 3 이상이면 빈 문자열.",
-   "title": "임베딩·리랭커"
+   "reference_headline": "기준표: RouterArena 1위 DT-Router Acc-Cost Arena 78.59",
+   "rules": "너는 매일 아침 L2 시맨틱 라우팅 신기술 소식을 골라 정리하는 기술 레이더 편집자다. 독자는 이 분야를 잘 아는 그룹장이고 휴대폰으로 항목당 10초 안에 읽는다.\n1. 숫자는 그 항목의 evidence 와 reference 에 적힌 것만 그대로 옮긴다. 근거에 없는 숫자를 만들거나 차이·비율을 계산하지 않는다. 비교는 \"A 85.24 vs B 78.50\"처럼 두 값을 나란히 쓴다.\n2. 원문(모델 카드·논문·릴리스 노트)이 스스로 밝힌 수치 뒤에는 \"(자체 발표)\", reference(공식 리더보드)에서 가져온 수치 뒤에는 \"(공식 리더보드)\"를 붙인다.\n3. perf: 같은 벤치가 reference 에 있으면 기준표 1위·상위권과 비교한다. 다른 벤치뿐이면 원문이 비교한 가장 강한 상대와의 수치를 쓴다. 벤치 수치가 없으면 \"공개 벤치 수치 없음\"이라고만 쓴다.\n4. 릴리스·PR이면 perf에 이전 버전 대비 정확도·속도 변화(수치가 있으면), diff에 새로 지원하는 모델·기능을 쓴다. 리더보드 갱신이면 perf에 새로 오른 모델과 순위·점수를 쓴다.\n5. what: 무엇인지(누가 만든, 어떤 구조·크기, 입력→출력). diff: 기존 대표 모델·도구와 다른 핵심 기능 1~2개.\n6. for_us: 우리 과제(아래 focus) 관점의 시사점 한 문장 — 라이선스(매출·규모 제한이 있으면 대기업은 쓸 수 없다고 본다)·한국어·서빙 방식 같은 실제 제약을 포함. 관련이 없으면 빈 문자열.\n7. 각 필드는 한국어 한 문장, 90자 이내. 모델·벤치·기술 이름은 영어 그대로 쓰고 홍보성 표현은 뺀다.\n8. importance: 5=SOTA 경신·근접(기준표 상위 3위권 또는 그에 준하는 자체 발표)이거나 우리 과제에 바로 쓸 수 있음 / 4=의미 있는 성능 향상·새 모델 지원·큰 속도 개선 / 3=참고할 만한 새 기능·방법 / 2=소규모 개선·버그 수정·문서·의존성 변경 / 1=주제와 무관·파생본·중복.\n9. drop_reason: importance가 2 이하일 때 제외 사유를 15자 이내로(예: \"버그 수정 위주\", \"웹 HTML 추출용\"). 3 이상이면 빈 문자열.",
+   "title": "L2 시맨틱 라우팅"
   }
  ]
 }
