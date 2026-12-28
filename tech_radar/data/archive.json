@@ -7295,6 +7295,62 @@
     "what": "crewAI 1.15.55: MCP SDK·OTLP span 내보내기를 자체 구현으로 교체하고 SSRF 차단·트레이스 자격증명 가림 등 보안 수정 다수"
    },
    "topic": "swarm"
+  },
+  {
+   "date": "2026-12-29",
+   "item": {
+    "extra": {
+     "repo": "aurelio-labs/semantic-router"
+    },
+    "facts": [
+     "12/28",
+     "+이전 1개"
+    ],
+    "id": "gh-rel:aurelio-labs/semantic-router@v1.6.0",
+    "kind": "release",
+    "score": 0,
+    "title": "aurelio-labs/semantic-router v1.6.0",
+    "topic": "l2",
+    "url": "https://github.com/aurelio-labs/semantic-router/releases/tag/v1.6.0",
+    "when": "2026-12-28T07:32:53+00:00"
+   },
+   "s": {
+    "diff": "dense 점수에 질의 임베딩 길이를 곱해 BM25가 거의 무시되던 오류를 정규화로 고치고, BM25 설정이 바뀐 저장 색인은 1회 재인코딩",
+    "for_us": "MIT라 사내 L2 라우터 후보 — 비정규화 임베딩 하이브리드는 임계값 재확인·fit() 재보정 필요, gunicorn·Celery fork 멈춤도 해결",
+    "importance": 3,
+    "perf": "공개 벤치 수치 없음",
+    "what": "시맨틱 라우터 라이브러리 semantic-router v1.6.0 — 하이브리드 라우트 선택이 바뀔 수 있는 수정 2건, 같은 날 v1.5.1 수정 5건 동반"
+   },
+   "topic": "l2"
+  },
+  {
+   "date": "2026-12-29",
+   "item": {
+    "extra": {
+     "arxiv": [],
+     "published": "2026-12-28T06:04:19+00:00"
+    },
+    "facts": [
+     "apache-2.0(상업 가능)",
+     "853M",
+     "좋아요 11"
+    ],
+    "id": "hf:inclusionAI/DT-OCR-1.0",
+    "kind": "model",
+    "score": 11.0,
+    "title": "inclusionAI/DT-OCR-1.0",
+    "topic": "ocr",
+    "url": "https://huggingface.co/inclusionAI/DT-OCR-1.0",
+    "when": "2026-12-28T06:04:19+00:00"
+   },
+   "s": {
+    "diff": "PP-DocLayoutV4와 묶어 페이지 단위 Markdown·JSON 출력, A800 1장 초당 4.09쪽·비교 모델 중 정확도·처리량 1위 (자체 발표)",
+    "for_us": "Apache-2.0·0.8B·vLLM 서빙이라 사내 OCR PoC 우선 후보, 다만 중·영 문서용으로만 표기돼 한국어 스캔·표 TEDS는 자체 측정 필요",
+    "importance": 5,
+    "perf": "OmniDocBench v1.6 97.83·Real5 94.07(18개 중 2위·자체 발표) vs 1위 Uzhi-OCR Luma 3.1 97.52(공식 리더보드)",
+    "what": "Ant Digital Technologies의 0.8B 문서 OCR(Qwen3.5 미세조정) — 텍스트·표·수식 영역 이미지→텍스트·OTSL 표·LaTeX"
+   },
+   "topic": "ocr"
   }
  ],
  "version": 1
