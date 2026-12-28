@@ -1,30 +1,30 @@
 {
-  "date": "2026-12-28",
-  "by": "claude-scheduled",
-  "items": {
-    "hf:OpenFormosa/sikadeer-ocr": {
-      "importance": 2,
-      "what": "OpenFormosa의 1.22B 번체 중국어·영어 OCR(손글씨·양식 이해, 이미지→텍스트), 승인제(gated) 저장소라 모델 카드·벤치 확인 불가",
-      "perf": "공개 벤치 수치 없음",
-      "diff": "",
-      "for_us": "",
-      "drop_reason": "번체 중국어용·카드 없음"
-    },
-    "gh-rel:crewAIInc/crewAI@1.15.56": {
-      "importance": 2,
-      "what": "crewAI 1.15.56: LLM 객체에 모델별 개별 설정 추가, 비신뢰 스키마 대응 강화·Selenium 툴 쿠키 범위 제한·계획 턴 툴 결과 유지 수정",
-      "perf": "공개 벤치 수치 없음",
-      "diff": "",
-      "for_us": "",
-      "drop_reason": "버그 수정 위주"
-    },
-    "hf:bharatgenai/Param2-Embedding-1.4B": {
-      "importance": 2,
-      "what": "BharatGen의 1.42B 다국어 텍스트 임베딩 — 영어·인도 지정 언어 검색용, vLLM 서빙, 승인제(gated)라 모델 카드·벤치 확인 불가",
-      "perf": "공개 벤치 수치 없음",
-      "diff": "",
-      "for_us": "",
-      "drop_reason": "인도 언어 특화·카드 없음"
-    }
+ "date": "2026-12-29",
+ "by": "claude-scheduled",
+ "items": {
+  "hf:inclusionAI/DT-OCR-1.0": {
+   "importance": 5,
+   "what": "Ant Digital Technologies의 0.8B 문서 OCR(Qwen3.5 미세조정) — 텍스트·표·수식 영역 이미지→텍스트·OTSL 표·LaTeX",
+   "perf": "OmniDocBench v1.6 97.83·Real5 94.07(18개 중 2위·자체 발표) vs 1위 Uzhi-OCR Luma 3.1 97.52(공식 리더보드)",
+   "diff": "PP-DocLayoutV4와 묶어 페이지 단위 Markdown·JSON 출력, A800 1장 초당 4.09쪽·비교 모델 중 정확도·처리량 1위 (자체 발표)",
+   "for_us": "Apache-2.0·0.8B·vLLM 서빙이라 사내 OCR PoC 우선 후보, 다만 중·영 문서용으로만 표기돼 한국어 스캔·표 TEDS는 자체 측정 필요",
+   "drop_reason": ""
+  },
+  "gh-pr:vllm-project/vllm#78513": {
+   "importance": 2,
+   "what": "vLLM encoder CUDA graph에서 이미지 슬롯별 토큰 예산 올림으로 생기던 패딩을 없애는 PR — dots.ocr·DeepSeek-V4.1 등 5종",
+   "perf": "160토큰 비전 인코더 시간 dots.ocr 87.2→68.4 ms·DeepSeek-V4.1 73.7→57.0 ms, 1024토큰은 1% 미만 (자체 발표)",
+   "diff": "",
+   "for_us": "",
+   "drop_reason": "일부 소형 입력만 개선"
+  },
+  "gh-rel:aurelio-labs/semantic-router@v1.6.0": {
+   "importance": 3,
+   "what": "시맨틱 라우터 라이브러리 semantic-router v1.6.0 — 하이브리드 라우트 선택이 바뀔 수 있는 수정 2건, 같은 날 v1.5.1 수정 5건 동반",
+   "perf": "공개 벤치 수치 없음",
+   "diff": "dense 점수에 질의 임베딩 길이를 곱해 BM25가 거의 무시되던 오류를 정규화로 고치고, BM25 설정이 바뀐 저장 색인은 1회 재인코딩",
+   "for_us": "MIT라 사내 L2 라우터 후보 — 비정규화 임베딩 하이브리드는 임계값 재확인·fit() 재보정 필요, gunicorn·Celery fork 멈춤도 해결",
+   "drop_reason": ""
   }
+ }
 }
