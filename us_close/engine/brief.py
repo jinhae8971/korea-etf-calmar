@@ -10,6 +10,7 @@ MACD 12/26/9) on 4H (extended hours, 04:00 ET anchored), 1D and 1W.
 Commands
   python3 brief.py                 snapshot for QQQ, SPY -> JSON on stdout, state saved
   python3 brief.py --next-run      next run time (06:30 KST after each NYSE session)
+  python3 brief.py --due           is there a closed NYSE session the dashboard does not show yet?
   python3 brief.py --record JSON   store the published probabilities for the session
   python3 brief.py --calibrate     MA / indicator candidates vs. reference chart values
 """
@@ -510,6 +511,12 @@ def main():
         print(json.dumps({"kst": n.strftime("%Y-%m-%d %H:%M (%a) KST"),
                           "utc": n.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:00Z"),
                           "us_session": str(n.date() - dt.timedelta(days=1))}))
+        return
+    if args[:1] == ["--due"]:
+        s = str(expected_session(dt.datetime.now(KST)))
+        nd = os.path.join(HERE, "narratives")
+        done = sorted(f[:10] for f in os.listdir(nd) if f.endswith(".json")) if os.path.isdir(nd) else []
+        print(json.dumps({"session": s, "last_published": done[-1] if done else None, "due": s not in done}))
         return
     if args[:1] == ["--record"]:
         payload = json.loads(args[1])

@@ -204,7 +204,7 @@ def report(d, n, imgs, img_prefix):
     return "\n".join(H)
 
 
-def main(session, narrative_path):
+def main(session, narrative_path, telegram_limit=True):
     sdir = os.path.join(HERE, "out", session)
     d = json.load(open(os.path.join(sdir, "data.json")))
     n = json.load(open(narrative_path))
@@ -215,7 +215,7 @@ def main(session, narrative_path):
     open(os.path.join(sdir, "caption.html"), "w").write(cap)
     open(os.path.join(sdir, "report.html"), "w").write(report(d, n, imgs, "img/"))
     print(f"telegram {len(tg)} chars · caption {len(cap)} chars · imgs {imgs}")
-    if len(tg) > 1500 or len(cap) > 1000:
+    if telegram_limit and (len(tg) > 1500 or len(cap) > 1000):
         sys.exit("too long: trim narrative")
 
 

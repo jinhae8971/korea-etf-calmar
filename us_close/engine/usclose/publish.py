@@ -1,10 +1,13 @@
 # -*- coding: utf-8 -*-
 """Publish a rendered US close briefing.
 
-python3 publish.py <session> <narrative.json> [--kind daily]
-  1. docs/us-close/<session>/{index.html,img/*.png}, docs/us-close/index.html (latest), archive.html
-  2. us_close/data/latest.json outbox {text, caption, photos} -> push -> Brief Hub sends album + text
-  3. waits for the hub run and confirms brief_hub/data/sent.json recorded the outbox id ("SENT OK")
+python3 publish.py <session> <narrative.json> [--send] [--kind daily]
+  default: dashboard only (2026-12-30 영길님 요청: 메시지 중지, 대시보드만 계속 갱신)
+    1. docs/us-close/<session>/{index.html,img/*.png}, docs/us-close/index.html (latest), archive.html -> push
+    2. waits until GitHub Pages serves this build ("PAGE OK")
+    us_close/data/latest.json (Brief Hub outbox) is left untouched, so nothing goes to Telegram
+  --send: also writes the outbox {text, caption, photos} -> Brief Hub sends album + text,
+    then confirms brief_hub/data/sent.json recorded the outbox id ("SENT OK")
 """
 import argparse, base64, json, os, shutil, subprocess, sys, time, urllib.request, atexit, tempfile
 from datetime import datetime, timedelta, timezone
@@ -43,12 +46,41 @@ def api(path):
         return json.load(r)
 
 
+def page_live(d, img, tries=30, wait=15):
+    """True once GitHub Pages serves this very build (session title + generated time) and its first chart."""
+    want = (f"<title>미증시 마감 브리핑 {d['session']}</title>", f"생성 {d['generated_kst']} KST")
+    for _ in range(tries):
+        time.sleep(wait)
+        try:
+            hd = {"User-Agent": "us-close", "Cache-Control": "no-cache"}
+            q = f"?v={int(time.time())}"
+            with urllib.request.urlopen(urllib.request.Request(render.REPORT_URL + q, headers=hd), timeout=20) as r:
+                body = r.read().decode("utf-8", "replace")
+            if not all(w in body for w in want):
+                continue
+            with urllib.request.urlopen(urllib.request.Request(
+                    f"{render.REPORT_URL}{d['session']}/img/{img}{q}", headers=hd), timeout=20) as r:
+                return r.status == 200
+        except Exception:  # noqa: BLE001  (deploy in progress)
+            continue
+    return False
+
+
+def keep_narrative(path, session):
+    """Local copy after a successful publish, so `brief.py --due` knows this session is done."""
+    dst = os.path.join(os.path.dirname(HERE), "narratives", f"{session}.json")
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    if os.path.abspath(path) != dst:
+        shutil.copy(path, dst)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("session"); ap.add_argument("narrative"); ap.add_argument("--kind", default="daily"); ap.add_argument("--text-only", action="store_true")
+    ap.add_argument("--send", action="store_true", help="also send to Telegram through Brief Hub (off since 2026-12-30)")
     a = ap.parse_args()
     sdir = os.path.join(HERE, "out", a.session)
-    render.main(a.session, a.narrative)
+    render.main(a.session, a.narrative, telegram_limit=a.send)
     d = json.load(open(os.path.join(sdir, "data.json")))
     n = json.load(open(a.narrative))
     imgs = sorted(os.listdir(os.path.join(sdir, "img")))
@@ -70,28 +102,38 @@ def main():
     # engine backup (this workspace can be reset): code + runbook + probability/snapshot state
     eng = os.path.join(CLONE, "us_close", "engine")
     mb = os.path.dirname(HERE)
+    # last two indicator snapshots: a fresh workspace needs the previous one for day-over-day signals
+    snaps = sorted(f for f in os.listdir(os.path.join(mb, "state")) if f.startswith("snap_"))[-2:]
+    old = os.path.join(eng, "state")
+    for f in (os.listdir(old) if os.path.isdir(old) else []):
+        if f.startswith("snap_") and f not in snaps:
+            os.remove(os.path.join(old, f))
     for src, dst in [(os.path.join(mb, "brief.py"), "brief.py"), (os.path.join(mb, "RUNBOOK.md"), "RUNBOOK.md")] + \
             [(os.path.join(HERE, f), f"usclose/{f}") for f in os.listdir(HERE) if f.endswith(".py")] + \
             [(os.path.join(HERE, "state", f), f"usclose/state/{f}") for f in os.listdir(os.path.join(HERE, "state"))] + \
-            [(os.path.join(mb, "state", f), f"state/{f}") for f in os.listdir(os.path.join(mb, "state")) if f.startswith("probs_")] + \
+            [(os.path.join(mb, "state", f), f"state/{f}") for f in os.listdir(os.path.join(mb, "state"))
+             if f.startswith("probs_") or f in snaps] + \
             [(a.narrative, f"narratives/{a.session}.json")]:
         os.makedirs(os.path.dirname(os.path.join(eng, dst)), exist_ok=True)
         shutil.copy(src, os.path.join(eng, dst))
 
     oid = f"us_close:{a.session}:{a.kind}"
-    out = {"as_of_kst": datetime.now(KST).strftime("%Y-%m-%dT%H:%M:%S+09:00"), "session": a.session,
-           "report": render.REPORT_URL + f"{a.session}/",
-           "outbox": {"id": oid, "kind": a.kind,
-                      "text": open(os.path.join(sdir, "telegram.html")).read(),
-                      "caption": open(os.path.join(sdir, "caption.html")).read(),
-                      "photos": [] if a.text_only else [f"docs/us-close/{a.session}/img/{f}" for f in imgs]}}
-    os.makedirs(os.path.join(CLONE, "us_close", "data"), exist_ok=True)
-    json.dump(out, open(os.path.join(CLONE, "us_close", "data", "latest.json"), "w"), ensure_ascii=False, indent=1)
-    sh("git", "add", "docs/us-close", "us_close/data/latest.json", "us_close/engine")
+    paths = ["docs/us-close", "us_close/engine"]
+    if a.send:
+        out = {"as_of_kst": datetime.now(KST).strftime("%Y-%m-%dT%H:%M:%S+09:00"), "session": a.session,
+               "report": render.REPORT_URL + f"{a.session}/",
+               "outbox": {"id": oid, "kind": a.kind,
+                          "text": open(os.path.join(sdir, "telegram.html")).read(),
+                          "caption": open(os.path.join(sdir, "caption.html")).read(),
+                          "photos": [] if a.text_only else [f"docs/us-close/{a.session}/img/{f}" for f in imgs]}}
+        os.makedirs(os.path.join(CLONE, "us_close", "data"), exist_ok=True)
+        json.dump(out, open(os.path.join(CLONE, "us_close", "data", "latest.json"), "w"), ensure_ascii=False, indent=1)
+        paths.append("us_close/data/latest.json")
+    sh("git", "add", "-A", *paths)
     if not sh("git", "status", "--porcelain"):
         print("nothing to publish"); return
     sh("git",
-       "commit", "-m", f"data(us-close): {a.session} {a.kind}")
+       "commit", "-m", f"data(us-close): {a.session} {a.kind if a.send else 'dashboard'}")
     for i in range(4):
         try:
             sh("git", "push", "origin", "HEAD:main"); break
@@ -100,7 +142,12 @@ def main():
                 raise
             sh("git", "pull", "--rebase", "--depth", "1", "origin", "main", check=False); time.sleep(5)
     sha = sh("git", "rev-parse", "HEAD")
-    print("pushed", sha[:7], oid)
+    print("pushed", sha[:7], oid if a.send else f"{a.session} dashboard only, no Telegram")
+    if not a.send:
+        if not page_live(d, imgs[0]):
+            sys.exit(f"pushed {sha[:7]} but the page does not show {a.session} yet: {render.REPORT_URL}")
+        keep_narrative(a.narrative, a.session)
+        print("PAGE OK", a.session, "·", render.REPORT_URL); return
     run = None
     for _ in range(40):
         time.sleep(15)
@@ -114,6 +161,7 @@ def main():
     for _ in range(12):
         st = json.loads(base64.b64decode(api("/contents/brief_hub/data/sent.json?ref=main")["content"]))
         if st.get("us_close", {}).get("last_key") == oid:
+            keep_narrative(a.narrative, a.session)
             print("SENT OK", oid, "·", render.REPORT_URL); return
         time.sleep(10)
     sys.exit(f"hub finished ({run['conclusion']}) but sent.json has no {oid}")
