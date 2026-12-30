@@ -1,6 +1,6 @@
 {
- "as_of": "2026-12-30",
- "as_of_kst": "2026-12-30 07:42",
+ "as_of": "2026-12-31",
+ "as_of_kst": "2026-12-31 07:42",
  "data_status": "OK",
  "failed": [],
  "thresholds_frozen_at": "2026-09-05",
@@ -9,29 +9,29 @@
    "key": "kimchi",
    "label": "김치프리미엄",
    "level": 0,
-   "value": 1.48,
-   "display": "+1.48%",
+   "value": 1.0,
+   "display": "+1.00%",
    "note": "정상 범위",
    "raw": {
-    "value": 1.48,
-    "krw": 64891000.0,
-    "usd": 48031.82,
-    "fx": 1331.27,
+    "value": 1.0,
+    "krw": 67010000.0,
+    "usd": 49759.01,
+    "fx": 1333.4,
     "hist": {
-     "d1": 1.48,
-     "d30": 0.59
+     "d1": 0.97,
+     "d30": 1.61
     }
    },
    "deltas": {
     "d1": {
-     "delta": 0.71,
-     "dir": "up",
-     "text": "+0.71%p"
+     "delta": -0.48,
+     "dir": "down",
+     "text": "-0.48%p"
     },
     "d30": {
-     "delta": -0.29,
+     "delta": -0.67,
      "dir": "down",
-     "text": "-0.29%p"
+     "text": "-0.67%p"
     }
    },
    "extra": ""
@@ -40,38 +40,38 @@
    "key": "altseason",
    "label": "알트시즌 지수",
    "level": 2,
-   "value": 90,
-   "display": "90 / 100",
+   "value": 78,
+   "display": "78 / 100",
    "note": "알트시즌 — 자금이 알트로 광범위 확산",
    "raw": {
-    "value": 90,
+    "value": 78,
     "sample": 50,
-    "btc_30d": -20.1,
+    "btc_30d": -16.2,
     "leaders": [
      {
       "sym": "VVV",
-      "chg": 41.5
+      "chg": 54.1
      },
      {
-      "sym": "PIEVERSE",
-      "chg": 25.9
+      "sym": "CC",
+      "chg": 31.5
      },
      {
-      "sym": "JST",
-      "chg": 18.2
+      "sym": "PUMP",
+      "chg": 28.6
      }
     ]
    },
    "deltas": {
     "d1": {
-     "delta": 2,
-     "dir": "up",
-     "text": "+2"
+     "delta": -12,
+     "dir": "down",
+     "text": "-12"
     },
     "d30": {
-     "delta": 44,
+     "delta": 22,
      "dir": "up",
-     "text": "+44"
+     "text": "+22"
     }
    },
    "extra": ""
@@ -80,27 +80,27 @@
    "key": "fng",
    "label": "공포탐욕지수",
    "level": 0,
-   "value": 12,
-   "display": "12 (Extreme Fear)",
+   "value": 10,
+   "display": "10 (Extreme Fear)",
    "note": "탐욕 임계 미만",
    "raw": {
-    "value": 12,
+    "value": 10,
     "label": "Extreme Fear",
     "hist": {
-     "d1": 13,
-     "d30": 11
+     "d1": 12,
+     "d30": 19
     }
    },
    "deltas": {
     "d1": {
-     "delta": -1,
+     "delta": -2,
      "dir": "down",
-     "text": "-1"
+     "text": "-2"
     },
     "d30": {
-     "delta": 1,
-     "dir": "up",
-     "text": "+1"
+     "delta": -9,
+     "dir": "down",
+     "text": "-9"
     }
    },
    "extra": ""
@@ -109,24 +109,24 @@
    "key": "mvrv",
    "label": "MVRV",
    "level": 0,
-   "value": 0.97,
-   "display": "0.97 · Z -0.05",
+   "value": 0.95,
+   "display": "0.95 · Z -0.08",
    "note": "평균 회귀 구간",
    "raw": {
-    "value": 0.97,
-    "as_of": "2026-12-22",
-    "zscore": -0.05
+    "value": 0.95,
+    "as_of": "2026-12-23",
+    "zscore": -0.08
    },
    "deltas": {
     "d1": {
-     "delta": 0.06,
-     "dir": "up",
-     "text": "+0.06"
+     "delta": -0.02,
+     "dir": "down",
+     "text": "-0.02"
     },
     "d30": {
-     "delta": -0.18,
+     "delta": -0.2,
      "dir": "down",
-     "text": "-0.18"
+     "text": "-0.20"
     }
    },
    "extra": ""
@@ -138,5 +138,5 @@
   "phase": "주의"
  },
  "changes": [],
- "message": "🧭 <b>크립토 고점신호</b>  2026-12-30 07:42 KST\n국면: <b>주의</b>  (과열도 2/8)\n\n🟢 <b>김치프리미엄</b> +1.48%\n     1일 🔺+0.71%p  ·  30일 🔻-0.29%p\n     <i>정상 범위</i>\n🔴 <b>알트시즌 지수</b> 90 / 100\n     1일 🔺+2  ·  30일 🔺+44\n     <i>알트시즌 — 자금이 알트로 광범위 확산</i>\n🟢 <b>공포탐욕지수</b> 12 (Extreme Fear)\n     1일 🔻-1  ·  30일 🔺+1\n     <i>탐욕 임계 미만</i>\n🟢 <b>MVRV</b> 0.97 · Z -0.05\n     1일 🔺+0.06  ·  30일 🔻-0.18\n     <i>평균 회귀 구간</i>\n\n<i>관측 리포트입니다. 각 지표는 현재 구간의 서술이며 고점 시점이나 수익률을 주장하지 않습니다.</i>"
+ "message": "🧭 <b>크립토 고점신호</b>  2026-12-31 07:42 KST\n국면: <b>주의</b>  (과열도 2/8)\n\n🟢 <b>김치프리미엄</b> +1.00%\n     1일 🔻-0.48%p  ·  30일 🔻-0.67%p\n     <i>정상 범위</i>\n🔴 <b>알트시즌 지수</b> 78 / 100\n     1일 🔻-12  ·  30일 🔺+22\n     <i>알트시즌 — 자금이 알트로 광범위 확산</i>\n🟢 <b>공포탐욕지수</b> 10 (Extreme Fear)\n     1일 🔻-2  ·  30일 🔻-9\n     <i>탐욕 임계 미만</i>\n🟢 <b>MVRV</b> 0.95 · Z -0.08\n     1일 🔻-0.02  ·  30일 🔻-0.20\n     <i>평균 회귀 구간</i>\n\n<i>관측 리포트입니다. 각 지표는 현재 구간의 서술이며 고점 시점이나 수익률을 주장하지 않습니다.</i>"
 }
