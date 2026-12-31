@@ -133,7 +133,8 @@ def main():
     if not sh("git", "status", "--porcelain"):
         print("nothing to publish"); return
     sh("git",
-       "commit", "-m", f"data(us-close): {a.session} {a.kind if a.send else 'dashboard'}")
+       "commit", "-m", f"data(us-close): {a.session} {a.kind if a.send else 'dashboard'}",
+       *(["-m", os.environ["COMMIT_TRAILER"]] if os.environ.get("COMMIT_TRAILER") else []))
     for i in range(4):
         try:
             sh("git", "push", "origin", "HEAD:main"); break

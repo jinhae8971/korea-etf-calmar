@@ -76,10 +76,15 @@ def shares_table(prices):
     today = dt.date.today().isoformat()
     stale = [s for s in LARGE if s not in tab or
              (dt.date.fromisoformat(tab[s]["asof"]) < dt.date.today() - dt.timedelta(days=14))]
+    fails = 0
     for s in stale:
         if s not in prices:
             continue
         mc = nasdaq_mcap(s)
+        fails = 0 if mc else fails + 1
+        if fails >= 2:  # Nasdaq API unreachable: keep the cached share counts, retry next session
+            print("[shares] Nasdaq API 응답 없음 → 기존 주식 수 캐시 사용", file=sys.stderr)
+            break
         if mc:
             tab[s] = {"shares": mc / prices[s], "asof": today}
         time.sleep(0.3)
