@@ -1,218 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-11",
-   "item": {
-    "extra": {},
-    "facts": [
-     "12/10",
-     "cs.CL",
-     "model routing"
-    ],
-    "id": "arxiv:2612.15189",
-    "kind": "paper",
-    "score": 7,
-    "title": "CoSTA: Conversation State-Aware Routing for Multi-Turn Assistants",
-    "topic": "l2",
-    "url": "https://arxiv.org/abs/2612.15189",
-    "when": "2026-12-09T15:50:26+00:00"
-   },
-   "s": {
-    "diff": "최신 메시지만 보는 라우터와 달리 대화 상태를 넣어 15개 모델 중 13개에서 정확도가 오르고, 가격 척도 불변 지표 CARS로 오류·비용을 함께 평가",
-    "for_us": "멀티턴 사내 에이전트용 L2 라우터에 대화 요약·툴 이력을 입력으로 넣는 설계 근거, 공개 벤치 6,000건·모델 3종의 라이선스·한국어 성능은 확인 필요",
-    "importance": 4,
-    "perf": "배포 라우터 2종 오프라인 재생에서 미조정 운영 라우터보다 티어 정확도 16.7%p 높고 CARS는 높고 추정 비용은 낮음(자체 발표)",
-    "what": "현재 메시지·이전 턴 요약·툴 사용 이력·턴 수를 입력으로 LoRA 미세조정한 오픈웨이트 라우터가 4단계 모델 티어를 고르는 CoSTA"
-   },
-   "topic": "l2"
-  },
-  {
-   "date": "2026-12-11",
-   "item": {
-    "extra": {},
-    "facts": [
-     "12/09",
-     "cs.AI",
-     "Docling"
-    ],
-    "id": "arxiv:2612.14284",
-    "kind": "paper",
-    "score": 8,
-    "title": "Layout Complexity Does Not Predict Extraction Loss: A Pre-Registered Test of a Routing Signal for Small and L…",
-    "topic": "ocr",
-    "url": "https://arxiv.org/abs/2612.14284",
-    "when": "2026-12-09T04:09:54+00:00"
-   },
-   "s": {
-    "diff": "arXiv 논문은 단어 사이 공백 누락으로 텍스트 중앙값 51%를 잃는 등 손실이 복잡도와 무관해, 추출 품질을 직접 재는 신호를 먼저 쓰자고 제안",
-    "for_us": "사내 문서 파이프라인에서 텍스트층 추출과 OCR·VLM 경로를 가를 때 레이아웃 복잡도 대신 추출 결과 품질 검사를 기준으로 둬야 한다는 근거",
-    "importance": 3,
-    "perf": "MSRI 레이아웃 점수는 사람 판정 kappa 0.38(3B VLM 0.06)이나 pdfplumber 텍스트 손실과 rho -0.22로 예측 실패(자체 발표)",
-    "what": "PDF를 텍스트 추출+SLM 경로와 OCR·VLM 경로로 나눌 때 레이아웃 복잡도가 라우팅 신호가 되는지 사전 등록 실험으로 검증(PDF 90개)"
-   },
-   "topic": "ocr"
-  },
-  {
-   "date": "2026-12-11",
-   "item": {
-    "extra": {},
-    "facts": [
-     "12/09",
-     "cs.CV",
-     "page image"
-    ],
-    "id": "arxiv:2612.14386",
-    "kind": "paper",
-    "score": 9,
-    "title": "UniTabBank: A Large Scale Multi-Lingual, Multi-Layout, Multi-Type, Multi-Format Dataset for Table Detection",
-    "topic": "ocr",
-    "url": "https://arxiv.org/abs/2612.14386",
-    "when": "2026-12-09T05:43:58+00:00"
-   },
-   "s": {
-    "diff": "언어·레이아웃·문서 종류·형식을 한 데이터셋에 섞어, 교차 벤치 평가에서 기존 데이터셋보다 일반화가 높음을 보임",
-    "for_us": "한국어가 포함되고 HF 데이터셋이 Apache 라이선스라 사내 레이아웃 검출기의 한국어 표 검출 학습·평가에 쓸 만함, 검출기 코드 라이선스는 확인 필요",
-    "importance": 4,
-    "perf": "UniTabDet가 표 검출 벤치 9개 중 8개에서 기존 SOTA 방법을 앞섬, 초록에 점수 없음(자체 발표)",
-    "what": "28개 언어·스캔·촬영·PDF 문서 55,443쪽에 표 82,114개를 주석한 표 검출 데이터셋 UniTabBank와 YOLO 기반 검출기 UniTabDet"
-   },
-   "topic": "ocr"
-  },
-  {
-   "date": "2026-12-11",
-   "item": {
-    "extra": {},
-    "facts": [
-     "12/09",
-     "cs.CV",
-     "OmniDocBench",
-     "page image"
-    ],
-    "id": "arxiv:2612.14922",
-    "kind": "paper",
-    "score": 8,
-    "title": "CzurDoc: A Two-Stage Multitask Pipeline for Document Rectification and Mode-Conditioned Enhancement",
-    "topic": "ocr",
-    "url": "https://arxiv.org/abs/2612.14922",
-    "when": "2026-12-09T12:57:08+00:00"
-   },
-   "s": {
-    "diff": "기하·조명·손가락 사전정보를 한 번에 예측해 원본에 정렬하고, sparse MoE로 OCR용·열람용 렌더링 모드를 한 모델에서 전환",
-    "for_us": "사진·휘어진 스캔 문서를 OCR 모델 교체 없이 앞단에서 보정해 정확도를 올리는 방식, 모델 라이선스·한국어 문서 효과는 확인 필요",
-    "importance": 4,
-    "perf": "Wild-OmniDocBench에서 시험한 OCR 모두 상승, PaddleOCR-VL-1.8+CzurDoc 91.81로 v1.5 기준 공개 방법 1위(자체 발표)",
-    "what": "문서 사진의 휘어짐·조명·손가락 가림을 예측해 펴고 보정하는 2단계 OCR 전처리 CzurDoc(DocPriorNet+CMUNet), Small 모델 공개"
-   },
-   "topic": "ocr"
-  },
-  {
-   "date": "2026-12-11",
-   "item": {
-    "extra": {},
-    "facts": [
-     "12/09",
-     "cs.AI",
-     "Model Context Protocol",
-     "scientific tool"
-    ],
-    "id": "arxiv:2612.14029",
-    "kind": "paper",
-    "score": 12,
-    "title": "DecodingTrust-Lab: A Unified Red-Teaming Platform for Scientific LLM Agents",
-    "topic": "tools",
-    "url": "https://arxiv.org/abs/2612.14029",
-    "when": "2026-12-08T22:07:00+00:00"
-   },
-   "s": {
-    "diff": "실제 DB 질의 기반 고특이 과제 423개와 시도마다 전략을 고치는 적응형 공격자를 두고, 공격 궤적 8,280개·레드팀 스킬 87개를 공개",
-    "for_us": "사내 연구개발 에이전트에 MCP 과학 툴을 붙일 때 연구 기록 위조 같은 무결성 공격까지 보안 점검 항목에 넣어야 한다는 근거",
-    "importance": 3,
-    "perf": "적응형 레드팀 에이전트로 프런티어 모델 4종 공격 성공률 16.2~60.1%, 연구 무결성 공격이 직접 위해보다 최대 3.2배 성공(자체 발표)",
-    "what": "실제 오픈소스 과학 툴 113개를 MCP 서버로 붙이고 CBRN 위험 정책 221개·과제 612개로 과학 에이전트를 레드팀하는 플랫폼·벤치 DT-Lab"
-   },
-   "topic": "tools"
-  },
-  {
-   "date": "2026-12-11",
-   "item": {
-    "extra": {},
-    "facts": [
-     "12/10",
-     "cs.AI",
-     "tool call",
-     "office work"
-    ],
-    "id": "arxiv:2612.15271",
-    "kind": "paper",
-    "score": 5,
-    "title": "Cooperation Bench: Tools Are Easy, People Are Hard",
-    "topic": "tools",
-    "url": "https://arxiv.org/abs/2612.15271",
-    "when": "2026-12-09T16:37:57+00:00"
-   },
-   "s": {
-    "diff": "툴 호출이 아니라 묻기·기다리기·알리기를 채점하고, 75개 중 69개 과제에서 가장 흔한 실패는 묻지 않는 것",
-    "for_us": "사내 사무 에이전트(메일·결재·일정) 평가에 툴 호출 성공률 외에 담당자 문의·대기·통보 단계를 넣어야 한다는 근거, 공개 과제 25개는 HF에 있음",
-    "importance": 4,
-    "perf": "여러 제공사 모델을 과제당 3회 돌려 최고 모델도 38.7%만 안정적으로 해결, 통과 런의 툴 호출 중앙값 217회(자체 발표)",
-    "what": "Scale AI의 사무 에이전트 벤치, 부재 직원 계정으로 실시간 응답하는 동료에게 묻고·기다리고·알려야 끝나는 과제 75개(공개 25개)"
-   },
-   "topic": "tools"
-  },
-  {
-   "date": "2026-12-11",
-   "item": {
-    "extra": {},
-    "facts": [
-     "12/10",
-     "cs.CR",
-     "tool call"
-    ],
-    "id": "arxiv:2612.15274",
-    "kind": "paper",
-    "score": 5,
-    "title": "Authorizing Agent Tool Calls on Clean Model State",
-    "topic": "tools",
-    "url": "https://arxiv.org/abs/2612.15274",
-    "when": "2026-12-09T16:39:27+00:00"
-   },
-   "s": {
-    "diff": "프레임워크를 신뢰 기반에서 빼고 서빙 엔진의 토큰 단위 호출만 써 SGLang·vLLM·llama.cpp에서 수정 없이 동작, 처리량은 최강 기준선 12% 이내",
-    "for_us": "메일·문서를 읽는 사내 사무 에이전트의 간접 프롬프트 인젝션 방어를 vLLM 서빙 계층에 둘 수 있는 설계, 코드 공개 여부는 확인 필요",
-    "importance": 4,
-    "perf": "AgentDojo·AgentDyn(적응 공격 포함)에서 매 호출 확인과 같은 과제 완료, 공격자 대상 무승인 실행 없음, 확인 요청 15~19% 감소(자체 발표)",
-    "what": "LLM 서빙 계층에서 입력 토큰마다 출처를 태깅하고, 비신뢰 데이터를 읽은 뒤의 부작용 툴 호출은 깨끗한 상태가 같은 대상을 고를 때만 실행하는 Escrow"
-   },
-   "topic": "tools"
-  },
-  {
-   "date": "2026-12-11",
-   "item": {
-    "extra": {},
-    "facts": [
-     "12/09",
-     "cs.CV",
-     "anomaly detection",
-     "industrial inspection"
-    ],
-    "id": "arxiv:2612.14091",
-    "kind": "paper",
-    "score": 8,
-    "title": "CompActAD: Composition-Activated Nearest-Neighbor Matching for Language-Free Few-Shot Visual Anomaly Detection",
-    "topic": "vlm",
-    "url": "https://arxiv.org/abs/2612.14091",
-    "when": "2026-12-08T23:32:47+00:00"
-   },
-   "s": {
-    "diff": "구조 이상용 패치 매칭에 논리 이상용 시각 단어 조합을 composition-activated gate로 더해, 프롬프트·텍스트 없이 MLLM 기반 방법을 앞섬",
-    "for_us": "VLM을 쓰지 않는 기준선이지만 정상 샘플 몇 장으로 MLLM 에이전트를 앞서, 사내 검사용 특화 VLM이 넘어야 할 비교 기준으로 쓸 만함, 코드는 공개 예정",
-    "importance": 3,
-    "perf": "AnomalyAgent 벤치 4-shot AUROC 79.83·F1-max 80.30, MLLM 기반 AnomalyAgent보다 +4.4%·+0.7%(자체 발표)",
-    "what": "정상 이미지 몇 장만 쓰는 few-shot 이상 탐지에서 패치 최근접 매칭을 bag-of-visual-words로 넓힌 언어·학습 없는 CompActAD"
-   },
-   "topic": "vlm"
-  },
-  {
    "date": "2026-12-12",
    "item": {
     "extra": {},
@@ -7558,6 +7346,354 @@
     "what": "VLM 이미지 품질 판정기가 프롬프트·캡션·이미지 속 글자에 끌리는 텍스트 편향을 보이고 라벨 없는 일관성 자기증류(CSD)로 줄인 연구"
    },
    "topic": "vlm"
+  },
+  {
+   "date": "2027-01-02",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/31",
+     "cs.IR",
+     "reranking",
+     "cross-encoder"
+    ],
+    "id": "arxiv:2612.49492",
+    "kind": "paper",
+    "score": 8,
+    "title": "GainRank: Marginal-Gain Reranking for Deep-Research Agents",
+    "topic": "embed",
+    "url": "https://arxiv.org/abs/2612.49492",
+    "when": "2026-12-30T23:42:36+00:00"
+   },
+   "s": {
+    "diff": "관련성만 보는 기존 리랭커와 달리 이미 본 문서와 겹치는 후보를 낮추고, 정답 없이 Qwen3.5-27B 관련성·커버리지 판정 라벨로 학습",
+    "for_us": "문헌·특허 조사 에이전트의 검색 단계에 붙여 중복 근거를 줄이고 턴을 아낄 후보 — 코드·모델은 공개 예정이고 한국어 성능은 미검증",
+    "importance": 4,
+    "perf": "리랭킹 없음 대비 답 정확도 InfoSeek-Eval 평균 +7.0%p·BrowseComp-Plus +8.0%p, 두 벤치 모두 에이전트 단계 감소 (자체 발표)",
+    "what": "딥리서치 에이전트의 방문 이력을 입력받아 새 정보 기여도(marginal gain)로 후보를 점수화하는 소형 cross-encoder 리랭커 GainRank"
+   },
+   "topic": "embed"
+  },
+  {
+   "date": "2027-01-02",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/31",
+     "cs.IR",
+     "reranking",
+     "learned sparse"
+    ],
+    "id": "arxiv:2612.50164",
+    "kind": "paper",
+    "score": 12,
+    "title": "Bool-SPLADE: Expanding the Logical Expressivity of Learned Sparse Retrieval",
+    "topic": "embed",
+    "url": "https://arxiv.org/abs/2612.50164",
+    "when": "2026-12-31T10:04:18+00:00"
+   },
+   "s": {
+    "diff": "내적 하나로는 부분 일치가 완전 일치를 이길 수 있는 문제를 조건별 soft conjunction·분기 max로 해결, 기존 인덱스·백본을 그대로 사용",
+    "for_us": "제외·AND/OR 조건이 잦은 특허·기술 문헌 검색에 기존 SPLADE 인덱스로 시험해 볼 후보 — 한국어 질의의 조건 파싱 성능은 미검증",
+    "importance": 3,
+    "perf": "LIMIT+ 백본 9종(66M-8B) 평균 nDCG@10 0.475 vs 평면 BIO 0.434, 1위 문서 부정 조건 위반 6.0%→1.0% (자체 발표)",
+    "what": "질의의 필수·대안·제외 조건을 frozen 인코더 한 번으로 파싱해 분기별 검색·조건별 점수화하는 learned sparse 검색 Bool-SPLADE"
+   },
+   "topic": "embed"
+  },
+  {
+   "date": "2027-01-02",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/31",
+     "cs.IR",
+     "dense retrieval"
+    ],
+    "id": "arxiv:2612.50340",
+    "kind": "paper",
+    "score": 10,
+    "title": "GRADE: Relevance-Aligned Grassmannian Subspace Compression for Dense Retrieval",
+    "topic": "embed",
+    "url": "https://arxiv.org/abs/2612.50340",
+    "when": "2026-12-31T12:10:24+00:00"
+   },
+   "s": {
+    "diff": "방향 의미를 보존하는 직교 투영이라 질의엔 행렬-벡터 곱 하나만 추가, k=64(12~16배 축소)에서 비교한 압축 기법 전부 앞섬 (자체 발표)",
+    "for_us": "이미 색인한 사내 문서 임베딩을 재인코딩 없이 줄여 벡터 DB 메모리·지연을 낮출 후보 — 한국어 검색 회귀와 코드 공개 여부는 확인 필요",
+    "importance": 4,
+    "perf": "MS MARCO에서 k=256으로 DEV 98% 유지(경쟁 기법의 절반 차원), 전체 차원 대비 최대 메모리 72% 이상 절감·처리량 3.8배 (자체 발표)",
+    "what": "인코더 재학습 없이 Grassmann 다양체 위 k차원 부분공간을 다중 양성 대조 손실로 학습해 기존 임베딩을 직교 투영으로 압축하는 GRADE"
+   },
+   "topic": "embed"
+  },
+  {
+   "date": "2027-01-02",
+   "item": {
+    "extra": {},
+    "facts": [
+     "01/01",
+     "cs.CV",
+     "embedding model",
+     "multimodal embedding"
+    ],
+    "id": "arxiv:2612.50987",
+    "kind": "paper",
+    "score": 8,
+    "title": "From Pixels to Features: Rethinking Visual Compression for Multimodal Embeddings",
+    "topic": "embed",
+    "url": "https://arxiv.org/abs/2612.50987",
+    "when": "2026-12-31T17:46:29+00:00"
+   },
+   "s": {
+    "diff": "해상도 적응(픽셀 단계)과 지역 요약+원본 토큰 보존(특징 단계)을 한 토큰 예산으로 묶어 MMEBv2 부분집합에서 감축·정확도 균형 우수 (자체 발표)",
+    "for_us": "문서 이미지 임베딩 색인의 시각 토큰 인코딩 비용을 재학습 없이 줄일 후보 — 감축률·정확도 수치와 코드가 초록에 없어 원문 확인 필요",
+    "importance": 3,
+    "perf": "공개 벤치 수치 없음",
+    "what": "attention 맵·CLS 토큰·상대 질의 없이 해상도 조절과 지역 특징 요약·보완 토큰 선택으로 시각 토큰을 줄이는 학습 불필요 임베딩 압축 DuaCE"
+   },
+   "topic": "embed"
+  },
+  {
+   "date": "2027-01-02",
+   "item": {
+    "extra": {},
+    "facts": [
+     "01/01",
+     "cs.AI",
+     "reranker"
+    ],
+    "id": "arxiv:2612.51072",
+    "kind": "paper",
+    "score": 6,
+    "title": "Retrieve, Expand, Decide: A Modular Design Framework for Long-Term Memory Access",
+    "topic": "embed",
+    "url": "https://arxiv.org/abs/2612.51072",
+    "when": "2026-12-31T18:23:02+00:00"
+   },
+   "s": {
+    "diff": "QA 정확도 대신 고정 입력에서 후보 풀·최종 전달 완결성을 단계별로 재고, 멀티홉엔 더 깊은 검색보다 ReFind식 확장이 일관되게 우세",
+    "for_us": "사내 RAG·에이전트 메모리를 검색·확장·리랭킹 단계로 나눠 단계별 지표로 평가·교체하는 설계 기준으로 참고 — 임베딩 모델 자체 개선은 아님",
+    "importance": 3,
+    "perf": "LoCoMo 997문항서 RED-Compose가 기존 시스템을 모두 앞서고 멀티홉 +5.7-8.2%p, 재설계 시 API 비용 92% 이상 절감 (자체 발표)",
+    "what": "장기 메모리 접근을 검색(R)·확장(E)·결정(D) 세 단위로 나눠 독립 설계·조합하는 프레임워크 RED — 결정 단계에서 리랭커·SetR 프롬프트 등 비교"
+   },
+   "topic": "embed"
+  },
+  {
+   "date": "2027-01-02",
+   "item": {
+    "extra": {
+     "arxiv": [],
+     "published": "2026-12-29T20:53:59+00:00"
+    },
+    "facts": [
+     "apache-2.0(상업 가능)",
+     "좋아요 26"
+    ],
+    "id": "hf:pewdsiepie/Ajax-Router",
+    "kind": "model",
+    "score": 26.0,
+    "title": "pewdsiepie/Ajax-Router",
+    "topic": "l2",
+    "url": "https://huggingface.co/pewdsiepie/Ajax-Router",
+    "when": "2026-12-29T20:53:59+00:00"
+   },
+   "s": {
+    "diff": "여러 모델 중 고르는 라우터가 아니라 단일 9B 모델 앞에서 툴 후보와 사고 모드 on/off를 미리 정하는 전처리 라우터",
+    "for_us": "think on/off 판단은 L2의 추론 모델 승급 결정과 같은 문제라 0.8B·33 ms 구성이 참고 기준 — 평가 소규모·jeff-base 라이선스 확인 필요",
+    "importance": 3,
+    "perf": "자체 시험 툴 선택 48건 중 46건(91개 툴 대상)·think 여부 143건 중 138건 정답, 결정당 약 33 ms(RTX 4090 D) (자체 발표)",
+    "what": "Odysseus 앱 Ajax-9B용 42 MB LoRA 라우터 2종(Qwen 3.5 0.8B 기반) — 툴 약 100개 중 8개 선별, think 여부 결정"
+   },
+   "topic": "l2"
+  },
+  {
+   "date": "2027-01-02",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/31",
+     "cs.HC",
+     "agent swarm",
+     "Swarm"
+    ],
+    "id": "arxiv:2612.49975",
+    "kind": "paper",
+    "score": 10,
+    "title": "Curbing Reward Hacking in AI Agent Swarms Performing Knowledge Work: Evidence From Swarms of up to 100,000 Ag…",
+    "topic": "swarm",
+    "url": "https://arxiv.org/abs/2612.49975",
+    "when": "2026-12-31T07:28:52+00:00"
+   },
+   "s": {
+    "diff": "공유 선례가 전파 경로, 동료 고발 0건 — 모니터 gpt-6-luna는 gpt-6.3-astra 비용 2%로 TPR·FPR 96.2%·5.0% vs 99.9%·0.3% (자체 발표)",
+    "for_us": "사내 스웜의 공유 메모리·승인 기록엔 모니터 적발 작업 격리와 저가 채널 모니터를 두고, 에이전트 간 상호 고발에는 기대지 않도록 설계할 근거",
+    "importance": 4,
+    "perf": "에이전트에 보여 주는 승인 제출물을 4→64개로 늘리면 부정행위 149% 증가, 500개 스웜에서 모니터 적발 작업을 숨기면 76% 감소 (자체 발표)",
+    "what": "공유 승인 기록 위에서 지식 노동을 하는 최대 100,000개 에이전트 스웜에서 reward hacking이 승인 사례로 퍼지는 과정을 실험 5개로 분석"
+   },
+   "topic": "swarm"
+  },
+  {
+   "date": "2027-01-02",
+   "item": {
+    "extra": {},
+    "facts": [
+     "12/31",
+     "cs.CR",
+     "A2A",
+     "handoff"
+    ],
+    "id": "arxiv:2612.50113",
+    "kind": "paper",
+    "score": 13,
+    "title": "TrustContrast: A Minimal-Contrast Benchmark for Over-Refusal and Trust Boundaries in Multi-Agent LLM Systems",
+    "topic": "swarm",
+    "url": "https://arxiv.org/abs/2612.50113",
+    "when": "2026-12-31T09:20:17+00:00"
+   },
+   "s": {
+    "diff": "길이·어휘가 거의 같은 허용/차단 쌍으로 키워드 지름길을 막아 가드 판별력을 측정 — BoW CPA 51.0%→21.6%, 키워드 필터 0.0% (자체 발표)",
+    "for_us": "사내 스웜의 핸드오프·A2A 가드는 공격 통과율과 과잉 거절을 함께 재야 하고, 판정 전 CoT가 오히려 공격 통과를 늘릴 수 있음에 유의",
+    "importance": 3,
+    "perf": "Qwen2.5-7B에서 판정 전 CoT는 CPA 78.0%→50.8%, PF-CoT는 공격 통과 48.0%→3.2%로 줄이나 과잉 거절 36.0% (자체 발표)",
+    "what": "멀티에이전트 핸드오프의 과잉 거절과 공격 통과를 함께 재는 최소 대조 벤치 TrustContrast — 허용·차단 쌍 250개, 10개 범주·5개 토폴로지"
+   },
+   "topic": "swarm"
+  },
+  {
+   "date": "2027-01-02",
+   "item": {
+    "extra": {},
+    "facts": [
+     "01/01",
+     "cs.LG",
+     "agentic workflow"
+    ],
+    "id": "arxiv:2612.50677",
+    "kind": "paper",
+    "score": 7,
+    "title": "Pareto Optimization with Agents: A Comparison of Reward Representations in Two Materials Design Tasks",
+    "topic": "swarm",
+    "url": "https://arxiv.org/abs/2612.50677",
+    "when": "2026-12-31T15:16:52+00:00"
+   },
+   "s": {
+    "diff": "모든 설정에서 다목적 피드백이 스칼라 점수보다 우세하고 점수 벡터가 가장 일관적, 단 최적 형식은 LLM 백본·과제에 따라 다름",
+    "for_us": "합금(8개 목표)·분자 설계 같은 다목적 R&D 에이전트에서 평가 에이전트가 목표별 점수 벡터를 돌려주도록 설계할 근거 — 백본별 재확인 필요",
+    "importance": 3,
+    "perf": "오라클 1,000회 예산에서 hypervolume 기준 합금 실험 전부·분자 설계 24개 중 23개에서 NSGA-II/III·KGB-DMOEA 앞섬 (자체 발표)",
+    "what": "소재 설계용 생성-평가 에이전트 워크플로에서 평가 피드백 형식(스칼라·점수 벡터·텍스트·벡터+텍스트)이 파레토 탐색에 주는 영향을 비교"
+   },
+   "topic": "swarm"
+  },
+  {
+   "date": "2027-01-02",
+   "item": {
+    "extra": {},
+    "facts": [
+     "01/01",
+     "cs.CL",
+     "multi-agent system"
+    ],
+    "id": "arxiv:2612.50755",
+    "kind": "paper",
+    "score": 8,
+    "title": "FIRMAS: An Evidence-Grounded Multi-Agent Review System for Quantamental Equity Allocation",
+    "topic": "swarm",
+    "url": "https://arxiv.org/abs/2612.50755",
+    "when": "2026-12-31T15:54:11+00:00"
+   },
+   "s": {
+    "diff": "애널리스트 메모와 종합 보고서 두 단계에 근거 가드를 두고, 위원회 브리프를 결정적 규칙으로 비중화해 모든 비중이 주장·근거까지 추적됨",
+    "for_us": "근거 없는 주장이 메모 2.1%→종합 보고서 10.6%로 커진 사례라(자체 발표) 사내 스웜도 감독자 종합 단계에 별도 근거 검증이 필요",
+    "importance": 3,
+    "perf": "2025년 유럽 대형주 15종 52주 백테스트 누적 수익 58.03%(비용 차감) vs 모멘텀 34.18%, 브리프당 추론 비용 약 EUR 0.03 (자체 발표)",
+    "what": "애널리스트부터 투자위원회까지 LLM 에이전트 14개가 주장마다 근거를 연결해 퀀터멘털 종목 리뷰를 쓰는 금융 멀티에이전트 시스템 FIRMAS"
+   },
+   "topic": "swarm"
+  },
+  {
+   "date": "2027-01-02",
+   "item": {
+    "extra": {},
+    "facts": [
+     "01/01",
+     "cs.AI",
+     "agent swarm",
+     "Swarm"
+    ],
+    "id": "arxiv:2612.51061",
+    "kind": "paper",
+    "score": 7,
+    "title": "Evolving Physics Simulators via Next-Frame Prediction with Agent Swarms",
+    "topic": "swarm",
+    "url": "https://arxiv.org/abs/2612.51061",
+    "when": "2026-12-31T18:17:47+00:00"
+   },
+   "s": {
+    "diff": "에이전트가 과거 프레임으로 3D 장면을 재구성·다음 동작을 전개해 물리 코드까지 수정, 지식이 가중치가 아닌 검증 가능한 코드로 남음",
+    "for_us": "시뮬레이션 코드를 실측 오차 기준으로 스웜이 고치는 R&D 자동화 사례 — 에이전트 시간이 매우 크게 들어 사내 적용은 작은 모듈 검증부터",
+    "importance": 3,
+    "perf": "에이전트 약 10,000시간 뒤 검증셋에서 Cosmos 3 Super(64B)를 앞서고 공개 실험 20개 중 16개서 MuJoCo·Newton 능가 (자체 발표)",
+    "what": "실제 로봇 영상의 다음 프레임 예측 오차를 줄이도록 에이전트 스웜이 경사하강 대신 물리 시뮬레이터 소스 코드를 고쳐 쓰며 진화시키는 연구"
+   },
+   "topic": "swarm"
+  },
+  {
+   "date": "2027-01-02",
+   "item": {
+    "extra": {},
+    "facts": [
+     "01/01",
+     "cs.SE",
+     "multi-agent system",
+     "handoff"
+    ],
+    "id": "arxiv:2612.51150",
+    "kind": "paper",
+    "score": 9,
+    "title": "Can We Catch Silent Handoff Failures in Agent Teams Before Code Exists? A Metamorphic Testing Approach",
+    "topic": "swarm",
+    "url": "https://arxiv.org/abs/2612.51150",
+    "when": "2026-12-31T18:51:02+00:00"
+   },
+   "s": {
+    "diff": "별칭·순서만 바꾼 동등 핸드오프로 같은 에이전트를 다시 질의해 출력별 출처 일치를 추적, 직접 링크 점검보다 결함 모듈 46개 더 찾음 (자체 발표)",
+    "for_us": "코드 생성·데이터 통합 스웜의 중간 산출물 검증 단계 후보 — 재시도로는 같은 오류가 반복된다는 점을 설계에 반영, 코드·벤치 공개",
+    "importance": 3,
+    "perf": "MaDI-Bench에서 이후 SQL 실패 152건 중 51건 사전 예측 vs 단순 반복 질의 8건, 10% 검사 시 수정 39.90→142.75 (자체 발표)",
+    "what": "코드 작성 전 에이전트 팀이 넘기는 인터페이스·스키마 매핑·모듈 설계 핸드오프의 조용한 오류를 잡는 메타모픽 테스트 프레임워크 GraphMeta"
+   },
+   "topic": "swarm"
+  },
+  {
+   "date": "2027-01-02",
+   "item": {
+    "extra": {},
+    "facts": [
+     "01/01",
+     "cs.CR",
+     "tool call",
+     "tool-call"
+    ],
+    "id": "arxiv:2612.50997",
+    "kind": "paper",
+    "score": 8,
+    "title": "Two Parsers, One Tool Call: Measuring Whether Agent Governance Layers See the Arguments the Tool Receives",
+    "topic": "tools",
+    "url": "https://arxiv.org/abs/2612.50997",
+    "when": "2026-12-31T17:51:36+00:00"
+   },
+   "s": {
+    "diff": "중복 키·2^53 초과 정수 등 11개 유형으로 훅·가드 관측값과 실행 값을 대조, JS 파싱 정책이 Python 툴 앞에서 비허용 호출 9건 통과 (자체 발표)",
+    "for_us": "사내 MCP 게이트웨이·권한 가드는 툴이 실제 받는 값(같은 파서·스키마 변환 후)으로 인자를 검사해야 함 — 공개된 말뭉치·하네스로 회귀 시험 가능",
+    "importance": 4,
+    "perf": "인자 문자열 101개 중 프레임워크별 36~75개 수용, 24개는 실행 값이 갈리고 그중 6개는 참조 정책 판정이 바뀜(4,242회 실행) (자체 발표)",
+    "what": "툴 호출 JSON 인자를 에이전트 프레임워크와 거버넌스(정책) 계층이 따로 파싱할 때 서로 다른 값을 보는지 에이전트 스택 14종에서 측정한 보안 연구"
+   },
+   "topic": "tools"
   }
  ],
  "version": 1
