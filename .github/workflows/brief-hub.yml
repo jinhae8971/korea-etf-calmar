@@ -14,6 +14,8 @@ name: Brief Hub
 # Contents API로 받아 ai_credit/data/ 에 두고(커밋 안 함) 화~토 08:10 이후 발송. 받기 실패 시 빈 스텁 → 4시간 뒤 지연 알림.
 # 주간 마감 리포트(2026-11-15): 매주 일요일 아침 Claude 예약작업이 weekly_close/data/stock.json·crypto.json outbox를 커밋하면
 # push로 허브가 깨어나 주식·크립토 2건(각각 차트 앨범 + 본문)을 보낸다. 전체 글은 docs/weekly-close/<week>/ (블로그형).
+# AI 보안 수혜주 주간(2027-01-02): 매주 토요일 아침 Claude 예약작업이 ai_security/data/latest.json outbox를 커밋하면
+# push로 허브가 깨어나 차트 1장 + 본문을 보낸다. 종목별 표는 docs/ai-security/<week>/.
 # 베어랠리 레이더(2026-11-24): bear-rally.yml이 크립토 일봉 마감(09:00 KST) 뒤 계산해 bear_rally/data/latest.json을 커밋하면
 # workflow_run으로 허브가 깨어나 매일 발송. 신선도 기준 hub_date(= 마지막 크립토 봉 + 1일) — 09시 전 계산은 보내지 않는다.
 # 아침 시각 지휘(2026-11-26): 이 계정의 cron 이 5~10시간씩 밀리고 슬롯 대부분이 빠져 아침 브리프의 시각은 Brief Conductor
@@ -27,7 +29,7 @@ on:
     types: [completed]
   push:
     branches: [main]
-    paths: [".github/workflows/brief-hub.yml", "us_close/data/latest.json", "weekly_close/data/stock.json", "weekly_close/data/crypto.json"]
+    paths: [".github/workflows/brief-hub.yml", "us_close/data/latest.json", "weekly_close/data/stock.json", "weekly_close/data/crypto.json", "ai_security/data/latest.json"]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -202,6 +204,13 @@ jobs:
                 "path": "weekly_close/data/crypto.json",
                 "mode": "outbox",
                 "why": "한 주 마감 리포트(크립토): 주요 코인·상위 100·심리·자금 흐름·인사이트·다음 주 · 일요일 아침 · 주식 메시지 다음 (2026-11-15)"
+              },
+              {
+                "id": "ai_security",
+                "name": "AI 보안 수혜주 주간",
+                "path": "ai_security/data/latest.json",
+                "mode": "outbox",
+                "why": "AI 보안 위협 수혜주(대장주·네트워크 겸업·2선·ETF) 한 주 등락·소식·판단 지표(50일선·RSI·52주 고점)·다음 주 확인 · 토요일 아침 · 차트 1장 + 본문 (2027-01-02 영길님 요청)"
               }
             ]
           }
