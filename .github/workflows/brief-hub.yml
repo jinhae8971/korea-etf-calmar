@@ -484,12 +484,18 @@ jobs:
                           print(f"\n----- [{src['name']}] {why} -----\n{card['caption'] if card else text}" + (f"\n[사진] {card['photos']}" if card else ""))
                           sent = True
                       elif card:
-                          try:
-                              tg_media(token, chat, card["photos"], card["caption"])
-                              sent = True
-                          except Exception as e:
-                              failed = True
-                              print(f"[error] {src['id']}: {e}")
+                          for attempt in range(3):                    # 연결 끊김(Connection reset) 대비 재시도
+                              try:
+                                  tg_media(token, chat, card["photos"], card["caption"])
+                                  sent = True
+                                  break
+                              except Exception as e:
+                                  print(f"[error] {src['id']} 시도 {attempt + 1}: {e}")
+                                  if attempt == 2:
+                                      failed = True
+                                  else:
+                                      import time as _t
+                                      _t.sleep(4)
                       else:
                           try:
                               ob = d.get("outbox") if (src["mode"] == "outbox" and isinstance(d, dict)) else None
