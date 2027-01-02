@@ -17,7 +17,7 @@ REPO = "jinhae8971/korea-etf-calmar"
 CLONE = tempfile.mkdtemp(prefix="kec_aisec_")
 atexit.register(shutil.rmtree, CLONE, True)
 KST = timezone(timedelta(hours=9))
-LIMIT = 2400
+LIMIT = 3300
 
 
 def sh(*cmd, check=True):
@@ -31,6 +31,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("week"); ap.add_argument("narrative")
     ap.add_argument("--resend", action="store_true"); ap.add_argument("--no-send", action="store_true")
+    ap.add_argument("--maps-only", action="store_true", help="send only the valuation and SMH maps (implies a new outbox id)")
     a = ap.parse_args()
     d, n, text, caption = render.main(a.week, a.narrative)
     if d.get("stale"):
@@ -43,8 +44,13 @@ def main():
         sys.exit(f"clone failed (add_repo {REPO} push first?): {r.stderr.strip()[:300]}")
     base = os.path.join(CLONE, "docs", "ai-security")
     os.makedirs(os.path.join(base, a.week), exist_ok=True)
-    for f in ("index.html", "chart.png"):
+    imgs = [f for f in ("chart.png", "valmap.png", "rs_smh.png") if os.path.exists(os.path.join(odir, f)) and (f == "chart.png" or d.get("_" + {"valmap.png": "valmap", "rs_smh.png": "rsmap"}[f]))]
+    for f in ["index.html"] + imgs:
         shutil.copy(os.path.join(odir, f), os.path.join(base, a.week, f))
+    if a.maps_only:                                        # one-off: send only the valuation / SMH maps with their text sections
+        imgs = [f for f in imgs if f != "chart.png"]
+        text = f"<b>AI 보안 수혜주 주간</b> {render.md(d['week'])} 종가 · 추가 지표" + "\n".join(render.val_lines(d) + render.rs_lines(d)) + f"\n\n<a href=\"{render.PAGE}{a.week}/\">종목별 표·출처</a> · 매수·매도 추천이 아닌 참고 자료"
+        caption = "<b>AI 보안 수혜주</b> 이익 대비 주가 맵 · SMH 대비 강도"
     open(os.path.join(base, "index.html"), "w").write(
         f"<!doctype html><meta charset='utf-8'><meta http-equiv='refresh' content='0; url={a.week}/'><a href='{a.week}/'>최신 AI 보안 수혜주 주간</a>")
     eng = os.path.join(CLONE, "ai_security", "engine")
@@ -54,11 +60,11 @@ def main():
             shutil.copy(os.path.join(HERE, f), os.path.join(eng, f))
     shutil.copy(a.narrative, os.path.join(eng, "narratives", f"{a.week}.json"))
     shutil.copy(os.path.join(odir, "data.json"), os.path.join(eng, "narratives", f"{a.week}.data.json"))
-    oid = f"ai_security:{a.week}" + (f":r{datetime.now(KST):%H%M}" if a.resend else "")
+    oid = f"ai_security:{a.week}" + (f":r{datetime.now(KST):%H%M}" if (a.resend or a.maps_only) else "")
     if not a.no_send:
         os.makedirs(os.path.join(CLONE, "ai_security", "data"), exist_ok=True)
         json.dump({"as_of_kst": datetime.now(KST).strftime("%Y-%m-%dT%H:%M:%S+09:00"), "week": a.week, "report": f"{render.PAGE}{a.week}/",
-                   "outbox": {"id": oid, "kind": "weekly", "text": text, "caption": caption, "photos": [f"docs/ai-security/{a.week}/chart.png"]}},
+                   "outbox": {"id": oid, "kind": "weekly", "text": text, "caption": caption, "photos": [f"docs/ai-security/{a.week}/{f}" for f in imgs]}},
                   open(os.path.join(CLONE, "ai_security", "data", "latest.json"), "w"), ensure_ascii=False, indent=1)
     sh("git", "add", "docs/ai-security", "ai_security")
     if sh("git", "status", "--porcelain"):
