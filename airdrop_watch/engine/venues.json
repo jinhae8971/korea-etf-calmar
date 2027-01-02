@@ -1,0 +1,215 @@
+{
+ "_comment": "퍼프 에어드랍 감시 — 거래소별 확정 사실(facts)과 가치 추정 가정(scenarios). 사실은 공식 발표·보도로 확인된 것만, 가정은 가정이라고 적는다. 시나리오 FDV는 swing-rebalancer/airdrop-radar/backend/config/venues.yaml(일일 리포트)과 같은 값에서 출발하고, 공식 사실이 바뀐 항목만 근거와 함께 고친다. ref = 합계에 쓰는 기준 시나리오.",
+ "order": [
+  "variational",
+  "arcus",
+  "lighter",
+  "pacifica"
+ ],
+ "venues": {
+  "variational": {
+   "name": "Variational",
+   "token": "VAR",
+   "holding_key": "variational",
+   "status": "confirmed",
+   "tge_date": "2027-01-20",
+   "status_text": "TGE 확정",
+   "facts": [
+    "TGE 2027-01-20, Arc 네트워크 (12/25 공식 발표)",
+    "에어드랍 32% = 3.2억 VAR, TGE에 전량 언락",
+    "1차 등록·약관 서명 마감 1/7 00:00 UTC (영길님 서명 완료로 기록)",
+    "포인트 마지막 배분 1/15 00:00 UTC"
+   ],
+   "key_dates": [
+    [
+     "2027-01-07",
+     "VAR 등록 마감"
+    ],
+    [
+     "2027-01-15",
+     "VAR 포인트 종료"
+    ],
+    [
+     "2027-01-20",
+     "VAR TGE"
+    ]
+   ],
+   "type": "fdv",
+   "total_points": 11550000,
+   "total_points_note": "마지막 배분까지 약 1,155만 pt 추정(보도, 추천 보상·시빌 심사 전) · 1pt ≈ 27.7 VAR",
+   "token_prob": 1.0,
+   "ref": "기본",
+   "scenarios": [
+    {
+     "name": "약세",
+     "fdv_usd": 700000000,
+     "share": 0.32
+    },
+    {
+     "name": "기본",
+     "fdv_usd": 1300000000,
+     "share": 0.32
+    },
+    {
+     "name": "강세",
+     "fdv_usd": 2800000000,
+     "share": 0.32
+    }
+   ],
+   "sources": [
+    [
+     "KuCoin/BlockBeats 12/25: TGE 1/20 · 32% 에어드랍",
+     "https://www.kucoin.com/news/flash/variational-s-var-token-to-tge-on-arc-network-on-jan-20-2027-with-32-genesis-airdrop"
+    ],
+    [
+     "airdrops.io: 등록 마감·마지막 배분",
+     "https://airdrops.io/variational/"
+    ],
+    [
+     "Binance Square: 최종 약 1,155만 pt · 1pt ≈ 27.7 VAR",
+     "https://www.binance.com/en/square/post/402950343648843"
+    ]
+   ]
+  },
+  "arcus": {
+   "name": "Arcus",
+   "token": "미정",
+   "holding_key": "arcus",
+   "status": "target",
+   "tge_date": "2027-07-01",
+   "status_text": "토큰 확정 · 날짜 미정",
+   "facts": [
+    "dYdX Labs가 Arcus 자체 토큰 발행 확인, Arcus Foundation 제안서상 출시 목표 2027-07-01 이전 (날짜 미확정)",
+    "시즌1: 주 25만 pt, 늦어도 2027 상반기 종료",
+    "커뮤니티 몫 25% 이상·TGE 전량 언락은 2차 출처 보도 — 공식 토크노믹스 미공개라 기본 가정은 15% 유지"
+   ],
+   "key_dates": [
+    [
+     "2027-07-01",
+     "Arcus 토큰 목표 시한"
+    ]
+   ],
+   "type": "fdv",
+   "total_points": 13000000,
+   "total_points_note": "시즌1 최대 39주 × 25만 = 975만 + 시즌0 추정 325만(비공개)",
+   "token_prob": 0.75,
+   "ref": "기본",
+   "scenarios": [
+    {
+     "name": "약세",
+     "fdv_usd": 500000000,
+     "share": 0.1
+    },
+    {
+     "name": "기본",
+     "fdv_usd": 1200000000,
+     "share": 0.15
+    },
+    {
+     "name": "강세",
+     "fdv_usd": 2500000000,
+     "share": 0.25
+    }
+   ],
+   "sources": [
+    [
+     "airdrops.io: 토큰 출시 목표 2027-07-01 · 커뮤니티 25%+",
+     "https://airdrops.io/arcus/"
+    ],
+    [
+     "airdrops.com: 시즌1 2027 상반기 종료",
+     "https://airdrops.com/reviews/arcus-airdrop"
+    ]
+   ]
+  },
+  "lighter": {
+   "name": "Lighter RH",
+   "token": "LIT",
+   "holding_key": "lighter",
+   "status": "pending",
+   "tge_date": null,
+   "status_text": "전환 일정 미정",
+   "facts": [
+    "LIT는 2025-12-30 출시됨 — RH 포인트는 1,100만 LIT 풀에서 전환(전환 비율·시점·청구 기한 미공개)",
+    "포인트 총량 미공개(10월 주간 배분 9~11.5만 pt 보도)"
+   ],
+   "key_dates": [],
+   "type": "pool",
+   "pool_tokens": 11000000,
+   "price_key": "LIT",
+   "token_prob": 0.9,
+   "ref": "2M",
+   "scenarios": [
+    {
+     "name": "4M",
+     "total_points": 4000000
+    },
+    {
+     "name": "2M",
+     "total_points": 2000000
+    },
+    {
+     "name": "1M",
+     "total_points": 1000000
+    }
+   ],
+   "total_points_note": "전환 시점 총 포인트 가정 100만·200만·400만 (공식 수치 없음)",
+   "sources": [
+    [
+     "The Blockverse: 전환 비율·청구일 미공개",
+     "https://theblockverse.co/lighter-robinhood-airdrop/"
+    ],
+    [
+     "MEXC: 1,100만 LIT · 전환 시점 미정",
+     "https://blog.mexc.com/crypto-knowledge/robinhood-lighter-airdrop-earn-wallet-trading-points/"
+    ]
+   ]
+  },
+  "pacifica": {
+   "name": "Pacifica",
+   "token": "미발표",
+   "holding_key": "pacifica",
+   "status": "none",
+   "tge_date": null,
+   "status_text": "토큰·TGE 미발표",
+   "facts": [
+    "토큰, TGE 날짜, 전환 비율 모두 공식 발표 없음",
+    "포인트 주 1,000만 pt 계속 배분 — 누적 약 6.6억 pt(BasisPoint 추정)"
+   ],
+   "key_dates": [],
+   "type": "fdv",
+   "total_points": 857000000,
+   "total_points_note": "2027-05 말 TGE 가정 시 약 8.6억 pt(주 1,000만 지속 가정) — 늦어질수록 희석",
+   "token_prob": 0.7,
+   "ref": "강세",
+   "ref_note": "영길님 11/22 지시: Pacifica는 강세 시나리오로 평가",
+   "scenarios": [
+    {
+     "name": "약세",
+     "fdv_usd": 150000000,
+     "share": 0.15
+    },
+    {
+     "name": "기본",
+     "fdv_usd": 400000000,
+     "share": 0.25
+    },
+    {
+     "name": "강세",
+     "fdv_usd": 1200000000,
+     "share": 0.3
+    }
+   ],
+   "sources": [
+    [
+     "The Blockverse: 토큰·TGE·청구일 미확정",
+     "https://theblockverse.co/pacifica-airdrop/"
+    ],
+    [
+     "BasisPoint: 포인트 누적 추정",
+     "https://app.basispoint.xyz/points/pacifica"
+    ]
+   ]
+  }
+ }
+}

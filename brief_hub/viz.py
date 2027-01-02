@@ -617,6 +617,7 @@ TOPICS = [  # (id, 이름, 대시보드 경로(docs 기준), latest.json, 주기
     ("btc_wave", "BTC 엘리어트 파동", "btc-wave/", "btc_wave/data/latest.json", "매일 09:05"),
     ("hood_chainrev", "체인 수익 순위", "hood-chainrev/", "hood_chainrev/data/latest.json", "월요일 + 큰 변화 시"),
     ("ai_security", "AI 보안 수혜주 주간", "ai-security/", "ai_security/data/latest.json", "토요일"),
+    ("airdrop_watch", "퍼프 에어드랍 감시", "airdrop-watch/", "airdrop_watch/data/latest.json", "토요일"),
     ("weekly_stock", "주간 마감 (주식·크립토)", "weekly-close/", "weekly_close/data/stock.json", "일요일"),
     ("us_close", "미증시 마감 대시보드", "us-close/", "us_close/data/latest.json", "미국 거래일 다음날"),
 ]

@@ -32,7 +32,7 @@ on:
     types: [completed]
   push:
     branches: [main]
-    paths: [".github/workflows/brief-hub.yml", "brief_hub/viz.py", "us_close/data/latest.json", "weekly_close/data/stock.json", "weekly_close/data/crypto.json", "ai_security/data/latest.json"]
+    paths: [".github/workflows/brief-hub.yml", "brief_hub/viz.py", "us_close/data/latest.json", "weekly_close/data/stock.json", "weekly_close/data/crypto.json", "ai_security/data/latest.json", "airdrop_watch/data/latest.json"]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -226,6 +226,13 @@ jobs:
                 "path": "ai_security/data/latest.json",
                 "mode": "outbox",
                 "why": "AI 보안 위협 수혜주(대장주·네트워크 겸업·2선·ETF) 한 주 등락·소식·판단 지표(50일선·RSI·52주 고점)·다음 주 확인 · 토요일 아침 · 차트 1장 + 본문 (2027-01-02 영길님 요청)"
+              },
+              {
+                "id": "airdrop_watch",
+                "name": "퍼프 에어드랍 감시",
+                "path": "airdrop_watch/data/latest.json",
+                "mode": "outbox",
+                "why": "Pacifica·Variational·Arcus·Lighter RH 에어드랍 확정 시점과 보유 포인트 예상 가치 · 토요일 아침 · 카드 1장 + 본문 (2027-01-02 영길님 요청)"
               }
             ]
           }
