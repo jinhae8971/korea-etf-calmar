@@ -222,11 +222,11 @@ def kospi_levels(d, root):
     return {"photos": [card], "caption": "\n".join(cap)}
 
 
-def kospi_wave(d, root):
+def _wave(d, root, sid, title, sub, page, note):
     p = plt()
     imp, abc = d.get("impulse") or {}, d.get("abc") or {}
     pts = [(k, imp[k]) for k in "012345" if k in imp] + [(k, abc[k]) for k in "ABC" if k in abc]
-    fig = canvas("KOSPI 엘리어트 파동", f"{day_label(d.get('close_date'))} 종가 · 주봉 · 5파 상승 → ABC 조정", 8, 7.6)
+    fig = canvas(title, f"{day_label(d.get('close_date'))} {sub}", 8, 7.6)
     ax = fig.add_axes([0.09, 0.40, 0.86, 0.48])
     xs = [dt.date.fromisoformat(v["date"]) for _, v in pts]
     ys = [v["p"] for _, v in pts]
@@ -239,7 +239,7 @@ def kospi_wave(d, root):
     ax.plot([xs[-1], today], [ys[-1], d["price"]], color=ORANGE, lw=2)
     ax.scatter([today], [d["price"]], color=ORANGE, s=40, zorder=4)
     ax.annotate(f"현재 {num(d['price'])}", (today, d["price"]), xytext=(6, 4), textcoords="offset points", fontsize=9, color=ORANGE, weight="bold")
-    x0, x1 = xs[0], today + dt.timedelta(days=75)
+    x0, x1 = xs[0], today + dt.timedelta(days=120)
     for lab, v, c in [("되돌림 61.8%", (d.get("fib") or {}).get("0.618"), GREY), ("C=A×0.618", (d.get("c_targets") or {}).get("0.618"), GREY),
                       ("EMA50", d.get("ema50"), NAVY), ("EMA200", d.get("ema200"), NAVY)]:
         if v:
@@ -274,17 +274,60 @@ def kospi_wave(d, root):
     for g, i, pts_, mx in groups:
         gx.text(0, i + 0.5, g, fontsize=9, weight="bold", color=INK, va="center")
         gx.text(0.98, i + 0.5, f"{pts_:.0f}/{mx}", fontsize=9, color="#556", va="center", ha="right")
-    card = save(fig, root, "kospi_wave")
-    cap = [f"<b>KOSPI 엘리어트 파동</b> {day_label(d.get('close_date'))} 종가",
+    card = save(fig, root, sid)
+    cap = [f"<b>{title}</b> {day_label(d.get('close_date'))} {sub.split(' · ')[0]}",
            f"{num(d['price'])} ({sg(d.get('chg_pct'), 2)}) · {html.escape(d.get('phase_label', ''))}",
            f"C파 완성도 {d.get('score')}/100"]
     if d.get("ema50"):
         cap.append(f"C 종료 확인: 주봉 종가 EMA50 {num(d['ema50'])} 회복")
     if abc.get("B"):
         cap.append(f"조정 종료 확정: B 고점 {num(abc['B']['p'])} 돌파")
-    cap.append(f'<a href="{PAGES}kospi-wave/">대시보드(유사 사례·전문)</a> · 파동 카운트는 참고용')
+    cap.append(f'<a href="{PAGES}{page}">대시보드({note})</a> · 파동 카운트는 참고용')
     photos = [card] + [ph for ph in (d.get("photos") or []) if os.path.exists(os.path.join(root, ph))]
     return {"photos": photos, "caption": "\n".join(cap)}
+
+
+def kospi_wave(d, root):
+    return _wave(d, root, "kospi_wave", "KOSPI 엘리어트 파동", "종가 · 주봉 · 5파 상승 → ABC 조정", "kospi-wave/", "유사 사례·전문")
+
+
+def btc_wave(d, root):
+    """코스피 파동과 같은 카드 + 지난 사이클(고점 이후 경로) 비교 카드."""
+    out = _wave(d, root, "btc_wave", "BTC 엘리어트 파동", "UTC 종가 · 주봉 · 5파 상승 → ABC 조정", "btc-wave/", "지난 사이클·전문")
+    cy = d.get("cycles") or {}
+    if cy.get("past") and cy.get("cur_path"):
+        fig = canvas("BTC 고점 이후 경로와 지난 사이클", f"주봉 종가 · 고점 = 100 · 현재 {cy['weeks_since']}주차", 8, 5.6)
+        ax = fig.add_axes([0.09, 0.10, 0.86, 0.74])
+        for c, ls in zip(cy["past"], ("-", "--", ":")):
+            ax.plot(range(len(c["path"])), c["path"], color=GREY, lw=1.5, ls=ls, label=f"{c['label']} 고점 (바닥 {c['weeks_to_low']}주 · {c['dd_low']:+.0f}%)")
+            lo = min(range(len(c["path"])), key=lambda i: c["path"][i] if i <= 80 else 1e9)
+            ax.scatter([lo], [c["path"][lo]], color=GREY, s=22, zorder=3)
+        cur = cy["cur_path"]
+        ax.plot(range(len(cur)), cur, color=NAVY, lw=2.6, label=f"이번 (고점 {cy.get('cur_peak_date', '')[:7]})")
+        ax.scatter([len(cur) - 1], [cur[-1]], color=ORANGE, s=46, zorder=5)
+        ax.annotate(f"현재 {cur[-1]:.0f}\n({cy['dd_now']:+.0f}%)", (len(cur) - 1, cur[-1]), xytext=(8, 6), textcoords="offset points", fontsize=9.5, color=ORANGE, weight="bold")
+        if cy.get("weeks_to_low_range"):
+            w0, w1 = cy["weeks_to_low_range"]
+            ax.axvspan(w0, w1, color=NAVY, alpha=0.07, lw=0)
+            ax.text((w0 + w1) / 2, 96, f"지난 3회 바닥\n{w0}~{w1}주", fontsize=8.5, color=NAVY, ha="center", va="top")
+        ax.set_yscale("log")
+        ticks = [10, 15, 20, 30, 40, 60, 80, 100]
+        ax.set_yticks(ticks); ax.set_yticklabels([str(t) for t in ticks]); ax.minorticks_off()
+        ax.set_ylim(min(12, min(min(c["path"]) for c in cy["past"]) * 0.9), 108); ax.set_xlim(0, 110)
+        ax.set_xlabel("고점 이후 주", fontsize=9, color="#556")
+        ax.tick_params(labelsize=8, colors="#667")
+        ax.legend(fontsize=8.5, frameon=False, loc="upper right")
+        ax.grid(True, color="#eef0f4", lw=0.6)
+        for sp in ("top", "right"):
+            ax.spines[sp].set_visible(False)
+        fig.text(0.965, 0.012, "지난 사이클은 관측 기록이며 이번 사이클의 예측이 아님", fontsize=7.3, color="#889", ha="right")
+        os.makedirs(os.path.join(root, "docs", "cards"), exist_ok=True)
+        fig.savefig(os.path.join(root, "docs/cards/btc_wave_cycles.png"), facecolor="white"); plt().close(fig)
+        out["photos"].append("docs/cards/btc_wave_cycles.png")
+        cap = out["caption"].split("\n")
+        cap.insert(-1, f"고점 후 {cy['weeks_since']}주차 · 고점 대비 {cy['dd_now']:+.0f}% (지난 3회 바닥 {cy['weeks_to_low_range'][0]}~{cy['weeks_to_low_range'][1]}주 · {cy['dd_low_range'][0]:+.0f}~{cy['dd_low_range'][1]:+.0f}%)")
+        out["caption"] = "\n".join(cap)
+    return out
 
 
 def _signals_card(d, root, sid, title, hist_rel, score_label, good_low, cols, refs=None, extra_tile=None):
@@ -542,7 +585,7 @@ def ai_credit(d, root):
 
 
 ADAPTERS = {"ai_credit": ai_credit, "kospi_levels": kospi_levels, "kospi_wave": kospi_wave, "topsignal": topsignal, "btc_macro": btc_macro,
-            "onchain_liquidity": onchain_liquidity, "bear_rally": bear_rally, "hood_chainrev": hood_chainrev}
+            "onchain_liquidity": onchain_liquidity, "bear_rally": bear_rally, "btc_wave": btc_wave, "hood_chainrev": hood_chainrev}
 
 
 def build(src_id, d, root):
@@ -571,6 +614,7 @@ TOPICS = [  # (id, 이름, 대시보드 경로(docs 기준), latest.json, 주기
     ("btc_macro", "BTC 매크로 레이더", "btc-macro/", "btc_macro/data/latest.json", "화~토 08:40"),
     ("onchain_liquidity", "온체인 유동성", "onchain-liquidity/", "onchain_liquidity/data/latest.json", "월요일 + 변화 시"),
     ("bear_rally", "베어랠리 레이더", "bear-rally/", "bear_rally/data/latest.json", "매일 09:05"),
+    ("btc_wave", "BTC 엘리어트 파동", "btc-wave/", "btc_wave/data/latest.json", "매일 09:05"),
     ("hood_chainrev", "체인 수익 순위", "hood-chainrev/", "hood_chainrev/data/latest.json", "월요일 + 큰 변화 시"),
     ("ai_security", "AI 보안 수혜주 주간", "ai-security/", "ai_security/data/latest.json", "토요일"),
     ("weekly_stock", "주간 마감 (주식·크립토)", "weekly-close/", "weekly_close/data/stock.json", "일요일"),
@@ -589,8 +633,8 @@ def _tg_to_html(msg):
 def pages(root):
     """주제별 대시보드 모음(docs/hub/) + 대시보드가 없던 주제(코스피 기준점·파동) 페이지."""
     now = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%Y-%m-%d %H:%M")
-    for sid, name, path, _, _ in TOPICS[:2]:
-        d = load(os.path.join(root, TOPICS[[t[0] for t in TOPICS].index(sid)][3]))
+    for sid, name, path, rel_, _ in [t for t in TOPICS if t[0] in ("kospi_levels", "kospi_wave", "btc_wave")]:
+        d = load(os.path.join(root, rel_))
         if not d or not os.path.exists(os.path.join(root, "docs", "cards", f"{sid}.png")):
             continue
         os.makedirs(os.path.join(root, "docs", path), exist_ok=True)
@@ -599,7 +643,8 @@ def pages(root):
         with open(os.path.join(root, "docs", path, "index.html"), "w", encoding="utf-8") as f:
             f.write(f"<!doctype html><html lang='ko'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>{name}</title><style>{CSS}</style>"
                     f"<h1>{name}</h1><div class='m'>기준 {html.escape(str(d.get('close_date') or d.get('as_of_kst') or ''))} · 갱신 {now} KST · <a href='../hub/'>전체 대시보드</a></div>"
-                    f"<h2>한눈에 보기</h2><img src='../cards/{sid}.png' alt='{name}'>{extra}"
+                    f"<h2>한눈에 보기</h2><img src='../cards/{sid}.png' alt='{name}'>"
+                    + (f"<h2>지난 사이클 비교</h2><img src='../cards/{sid}_cycles.png' alt='지난 사이클'>" if os.path.exists(os.path.join(root, "docs", "cards", f"{sid}_cycles.png")) else "") + f"{extra}"
                     f"<h2>상세</h2><div class='t'>{_tg_to_html(d.get('message'))}</div></html>")
     cards = []
     for sid, name, path, rel, when in TOPICS:

@@ -44,6 +44,7 @@ COLLECTORS = {
     "samsung_op_cycle": {"workflow": "samsung-op-cycle.yml"},           # 2026-12-13 추가 (on_change, 08:20 · 월요일 정기)
     "physical_ai": {"workflow": "physical-ai-cycle.yml"},               # 2026-12-25 추가 (월요일만, 08:20)
     "bear_rally": {"workflow": "bear-rally.yml", "at": "09:01", "attempts": 4},   # 일봉 반영이 늦으면 5분 간격 재시도
+    "btc_wave": {"workflow": "btc-wave.yml", "at": "09:01", "attempts": 4},       # 2027-01-02 추가 (BTC 엘리어트 파동, 베어랠리와 같은 시각)
 }
 SAME_JOB = {"kospi_wave": "kospi_levels"}
 # 다른 레포에서 수집하고 허브가 실행마다 받아 가는 소스 — 여기선 신선도만 본다(수집 깨우기는 Claude 예약작업 몫).

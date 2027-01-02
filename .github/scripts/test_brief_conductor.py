@@ -112,7 +112,7 @@ class ScheduleTest(unittest.TestCase):
 
     def test_plan_thursday(self):
         p = bc.build_plan(CFG, datetime(2026, 11, 26, 7, 41, tzinfo=KST))
-        self.assertEqual(set(p.must_send), {"kospi_levels", "kospi_wave", "ai_credit", "topsignal", "btc_macro", "bear_rally"})
+        self.assertEqual(set(p.must_send), {"kospi_levels", "kospi_wave", "ai_credit", "topsignal", "btc_macro", "bear_rally", "btc_wave"})
         self.assertEqual([c.strftime("%H:%M:%S") for c in p.checkpoints],
                          ["08:00:30", "08:10:30", "08:20:30", "08:30:30", "08:40:30", "08:50:30", "09:05:30"])
         self.assertIn("hood-chainrev.yml", [j.workflow for j in p.jobs])        # 수집은 매일
@@ -122,7 +122,7 @@ class ScheduleTest(unittest.TestCase):
 
     def test_plan_sunday_monday(self):
         sun = bc.build_plan(CFG, datetime(2026, 11, 29, 7, 41, tzinfo=KST))
-        self.assertEqual(set(sun.must_send), {"topsignal", "bear_rally"})
+        self.assertEqual(set(sun.must_send), {"topsignal", "bear_rally", "btc_wave"})
         mon = bc.build_plan(CFG, datetime(2026, 11, 30, 7, 41, tzinfo=KST))
         self.assertEqual(mon.checkpoints[-1].strftime("%H:%M:%S"), "10:00:30")   # 체인 수익 순위 월요일 정기
         self.assertIn("physical_ai", mon.must_send)

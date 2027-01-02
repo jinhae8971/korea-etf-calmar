@@ -1,0 +1,82 @@
+name: BTC Wave
+
+# BTC 엘리어트 파동 — 코스피 엘리어트 파동(kospi_wave)과 같은 규칙을 비트코인 주봉에 적용. 2027-01-02 영길님 요청.
+# 계산만 하고 btc_wave/data/latest.json 을 커밋한다. 발송은 Brief Hub(@spytltgld_strategy_bot, 카드 그림 brief_hub/viz.py).
+# 타이밍: 크립토 일봉이 09:00 KST에 닫힌 뒤 계산. 크론이 밀리므로 슬롯 4개 + 멱등(새 확정 일봉이 없으면 쓰기 생략).
+#   아침에는 Brief Conductor가 09:01에 깨운다. 잡이 끝나면 Brief Hub가 workflow_run으로 깨어나 발송(hub_date = 마지막 일봉 + 1일).
+on:
+  schedule:
+    - cron: "9 0 * * *"      # KST 09:09
+    - cron: "43 0 * * *"     # 09:43
+    - cron: "27 1 * * *"     # 10:27
+    - cron: "19 2 * * *"     # 11:19
+  push:
+    branches: [main]
+    paths:
+      - "btc_wave/*.py"
+      - ".github/workflows/btc-wave.yml"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "새 확정 일봉이 없어도 다시 계산"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: btc-wave
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install deps
+        run: pip install -q pandas numpy
+
+      - name: Test gate
+        run: python -m unittest discover -s btc_wave/tests
+
+      - name: Collect & judge
+        env:
+          TZ: "Asia/Seoul"
+          FORCE: ${{ github.event_name == 'push' || inputs.force == true }}
+        run: |
+          set -euo pipefail
+          if [ "$FORCE" = "true" ]; then
+            python btc_wave/btc_wave.py --force
+          else
+            python btc_wave/btc_wave.py
+          fi
+
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add btc_wave/data
+          if git diff --cached --quiet; then
+            echo "변경 없음 — 커밋 생략"
+            exit 0
+          fi
+          AS_OF=$(python -c "import json;print(json.load(open('btc_wave/data/latest.json'))['as_of_kst'])" 2>/dev/null || date +%FT%T)
+          git commit -m "data(btc-wave): ${AS_OF} KST"
+          for i in 1 2 3; do
+            if python3 "$GITHUB_WORKSPACE/.github/scripts/verified_push.py"; then exit 0; fi
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            sleep $((i * 5))
+          done
+          echo "::error::3회 시도 후에도 푸시 실패"; exit 1
