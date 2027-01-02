@@ -57,6 +57,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main      # 대기 중이던 실행이 이벤트 시점 커밋(옛 sent.json)을 받아 같은 브리프를 두 번 보내지 않게 (2027-01-02 BTC 파동 중복 발송)
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
