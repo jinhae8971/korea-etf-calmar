@@ -16,23 +16,12 @@ def md(s):
 
 
 def text(d, n):
-    m, b = d["m"], d["basket"]
-    bm = " · ".join(f"{name} {sg(m[s]['w1'])}%" for s, name in d["benchmarks"] if s in m)
-    L = [f"<b>AI 보안 수혜주 주간</b> {md(d['week_start'])}~{md(d['week'])} 종가", e(n["headline"]), "",
-         f"<b>한 주 등락</b> (5거래일, 괄호는 4주)",
-         f"바스켓 {b['n']}종목 평균 {sg(b['w1'])}% ({sg(b['w4'])}%) / {bm}"]
-    for g in d["groups"]:
-        ts = sorted([t for t in g["tickers"] if t in m], key=lambda t: -(m[t]["w1"] or 0))
-        L.append(f"{g['name']}: " + " · ".join(f"{t} {sg(m[t]['w1'])} ({sg(m[t]['w4'])})" for t in ts))
-    L += ["", "<b>이번 주 소식</b>"] + [f"- {e(x)}" for x in n["news"]]
-    L += ["", "<b>판단 지표</b>",
-          f"- 50일선 위 {b['above50']}/{b['n']}, 200일선 위 {b['above200']}/{b['n']}",
-          f"- RSI 70 이상(과열권): {', '.join(f'{t} {m[t]['rsi']:.0f}' for t in sorted(b['overbought'], key=lambda t: -m[t]['rsi'])) or '없음'}",
-          f"- 52주 고점 5% 이내: {len(b['near_high'])}/{b['n']}",
-          f"- 50일선 아래: {', '.join(b['below50']) or '없음'}"]
-    L += [f"- {e(x)}" for x in n.get("read", [])]
-    L += val_lines(d) + rs_lines(d)
-    L += ["", "<b>다음 주 확인</b>"] + [f"- {e(x)}" for x in n["next"]]
+    """Short text only: what happened and what to watch. Numbers and indicators are carried by the charts (2027-01-02 rule)."""
+    L = [f"<b>AI 보안 수혜주 주간</b> {md(d['week_start'])}~{md(d['week'])} 종가", e(n["headline"]), "", "<b>소식</b>"]
+    L += [f"- {e(x)}" for x in n["news"][:4]]
+    if n.get("read"):
+        L += ["", "<b>해석</b>"] + [f"- {e(x)}" for x in n["read"][:2]]
+    L += ["", "<b>다음 주 확인</b>"] + [f"- {e(x)}" for x in n["next"][:3]]
     L += ["", f"<a href=\"{PAGE}{d['week']}/\">종목별 표·출처</a> · 매수·매도 추천이 아닌 참고 자료"]
     return "\n".join(L)
 
@@ -86,6 +75,53 @@ def _font():
 
 
 NAVY, ORANGE, GREY = "#1D2B4F", "#E8590C", "#9AA3B2"
+
+
+def scorecard(d, path):
+    """One-glance signal board: rows = tickers, columns = indicators, cell shade = strength (navy) or caution (orange)."""
+    plt = _font()
+    m, v = d["m"], d.get("val") or {}
+    ex = (d.get("rs") or {}).get("excess", {})
+    rows = [(g["name"], t) for g in d["groups"] for t in g["tickers"] if t in m]
+    cols = ["1주 %", "4주 %", "SMH 대비\n4주 %p", "RSI", "52주 고점\n대비 %", "50일선\n대비 %", "PEG", "목표가\n대비 %"]
+    fig, ax = plt.subplots(figsize=(8, 0.42 * len(rows) + 1.6), dpi=150)
+    ax.set_xlim(-1.9, len(cols)); ax.set_ylim(len(rows), -1.2); ax.axis("off")
+    for j, c in enumerate(cols):
+        ax.text(j + 0.5, -0.55, c, ha="center", va="center", fontsize=8.5, color="#333", weight="bold")
+    def shade(kind, x):
+        if x is None:
+            return "#f2f3f6", "#889"
+        if kind == "ret":                      # stronger = deeper navy, negative = orange
+            a = min(abs(x) / 40, 1)
+            return ((29/255, 43/255, 79/255, 0.12 + 0.75 * a) if x >= 0 else (232/255, 89/255, 12/255, 0.15 + 0.7 * min(abs(x) / 15, 1))), ("white" if a > 0.45 and x >= 0 else "#1b2233")
+        if kind == "rsi":
+            return ((232/255, 89/255, 12/255, 0.25 + 0.6 * min((x - 70) / 15, 1)), "#1b2233") if x >= 70 else (((29/255, 43/255, 79/255, 0.55), "white") if x <= 30 else ("#f2f3f6", "#1b2233"))
+        if kind == "peg":
+            return ((232/255, 89/255, 12/255, 0.2 + 0.6 * min((x - 3) / 5, 1)), "#1b2233") if x >= 3 else (((29/255, 43/255, 79/255, 0.55), "white") if x < 2 else ("#f2f3f6", "#1b2233"))
+        if kind == "tgt":                      # price above mean target = caution
+            return ((232/255, 89/255, 12/255, 0.15 + 0.6 * min(abs(x) / 30, 1)), "#1b2233") if x < 0 else ((29/255, 43/255, 79/255, 0.45), "white")
+        if kind == "hi":
+            return ((29/255, 43/255, 79/255, 0.55), "white") if x >= -5 else ("#f2f3f6", "#1b2233")
+        return "#f2f3f6", "#1b2233"
+    last = None
+    for i, (g, t) in enumerate(rows):
+        if g != last:
+            ax.text(-1.85, i + 0.5, g, fontsize=8, color="#667", va="center"); last = g
+            if i:
+                ax.plot([-1.9, len(cols)], [i, i], color="#c9ced8", lw=0.8)
+        ax.text(-0.12, i + 0.5, t, fontsize=9.5, weight="bold", ha="right", va="center", color="#1b2233")
+        x, vv = m[t], v.get(t, {})
+        cells = [("ret", x["w1"], "{:+.1f}"), ("ret", x["w4"], "{:+.1f}"), ("ret", ex.get(t, {}).get("w4"), "{:+.1f}"), ("rsi", x["rsi"], "{:.0f}"),
+                 ("hi", x["from_high"], "{:+.1f}"), ("ret", x["vs50"], "{:+.1f}"), ("peg", vv.get("peg"), "{:.1f}"), ("tgt", vv.get("target_gap"), "{:+.1f}")]
+        for j, (k, val, f) in enumerate(cells):
+            bg, fg = shade(k, val)
+            ax.add_patch(plt.Rectangle((j + 0.04, i + 0.06), 0.92, 0.88, color=bg, lw=0))
+            lab = f.format(val) if val is not None else ("제외" if k == "peg" and t in v else "n/a")
+            ax.text(j + 0.5, i + 0.5, lab, ha="center", va="center", fontsize=8.8, color=fg)
+    ax.set_title(f"AI 보안 수혜주 신호판 ({d['week']} 종가): 남색 = 강세·이익 대비 쌈, 주황 = 과열·이익 대비 비쌈", fontsize=10, loc="left")
+    fig.text(0.01, 0.005, "RSI 70 이상 주황, PEG 3 이상 주황·2 미만 남색, 목표가 대비 음수 = 현재가가 컨센서스 평균 목표가보다 높음", fontsize=7.3, color="#556")
+    fig.tight_layout(rect=(0, 0.025, 1, 1)); fig.savefig(path); plt.close(fig)
+    return True
 
 
 def valmap(d, path):
@@ -220,7 +256,7 @@ def page(d, n):
             f"<title>AI 보안 수혜주 주간 {d['week']}</title><style>body{{font-family:'Noto Sans KR',sans-serif;max-width:860px;margin:24px auto;padding:0 14px;color:#1b2233;line-height:1.6}}"
             "table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid #dde1e8;padding:5px 6px;text-align:right}td:nth-child(-n+2),th:nth-child(-n+2){text-align:left}"
             "h1{font-size:22px}h2{font-size:16px;margin-top:26px;color:#1D2B4F}img{max-width:100%}.tw{overflow-x:auto}small{color:#667}</style>"
-            f"<h1>AI 보안 수혜주 주간 · {d['week']} 종가</h1><p>{e(n['headline'])}</p><img src='chart.png' alt='4주·1주 등락'>"
+            f"<h1>AI 보안 수혜주 주간 · {d['week']} 종가</h1><p>{e(n['headline'])}</p><img src='scorecard.png' alt='신호판'><img src='chart.png' alt='4주·1주 등락'>"
             + ("<h2>이익 대비 주가 맵</h2><img src='valmap.png' alt='선행 PER과 EPS 성장률'>" + valtable(d) if d.get("_valmap") else "")
             + ("<h2>반도체(SMH) 대비 강도</h2><img src='rs_smh.png' alt='SMH 대비 상대 강도'>" if d.get("_rsmap") else "") +
             "<h2>종목별 지표</h2><div class='tw'><table><tr><th>구분</th><th>종목</th><th>종가</th><th>1주%</th><th>4주%</th><th>1년%</th><th>52주 고점 대비%</th><th>50일선 대비%</th><th>200일선 대비%</th><th>RSI14</th><th>거래량 배수</th></tr>"
@@ -235,11 +271,12 @@ def main(week, narrative_path):
     n = json.load(open(narrative_path, encoding="utf-8"))
     t = text(d, n)
     chart(d, os.path.join(odir, "chart.png"))
+    scorecard(d, os.path.join(odir, "scorecard.png"))
     d["_valmap"] = valmap(d, os.path.join(odir, "valmap.png"))
     d["_rsmap"] = rsmap(d, os.path.join(odir, "rs_smh.png"))
     open(os.path.join(odir, "telegram.html"), "w", encoding="utf-8").write(t)
     open(os.path.join(odir, "index.html"), "w", encoding="utf-8").write(page(d, n))
-    return d, n, t, f"<b>AI 보안 수혜주 주간</b> {md(d['week_start'])}~{md(d['week'])} · 등락, 이익 대비 주가 맵, SMH 대비 강도"
+    return d, n, t, f"<b>AI 보안 수혜주 주간</b> {md(d['week_start'])}~{md(d['week'])} · 신호판, 이익 대비 주가 맵, SMH 대비 강도, 등락"
 
 
 if __name__ == "__main__":

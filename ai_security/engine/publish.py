@@ -17,7 +17,7 @@ REPO = "jinhae8971/korea-etf-calmar"
 CLONE = tempfile.mkdtemp(prefix="kec_aisec_")
 atexit.register(shutil.rmtree, CLONE, True)
 KST = timezone(timedelta(hours=9))
-LIMIT = 3300
+LIMIT = 1300
 
 
 def sh(*cmd, check=True):
@@ -44,11 +44,11 @@ def main():
         sys.exit(f"clone failed (add_repo {REPO} push first?): {r.stderr.strip()[:300]}")
     base = os.path.join(CLONE, "docs", "ai-security")
     os.makedirs(os.path.join(base, a.week), exist_ok=True)
-    imgs = [f for f in ("chart.png", "valmap.png", "rs_smh.png") if os.path.exists(os.path.join(odir, f)) and (f == "chart.png" or d.get("_" + {"valmap.png": "valmap", "rs_smh.png": "rsmap"}[f]))]
+    imgs = [f for f in ("scorecard.png", "valmap.png", "rs_smh.png", "chart.png") if os.path.exists(os.path.join(odir, f)) and (f in ("chart.png", "scorecard.png") or d.get("_" + {"valmap.png": "valmap", "rs_smh.png": "rsmap"}[f]))]
     for f in ["index.html"] + imgs:
         shutil.copy(os.path.join(odir, f), os.path.join(base, a.week, f))
     if a.maps_only:                                        # one-off: send only the valuation / SMH maps with their text sections
-        imgs = [f for f in imgs if f != "chart.png"]
+        imgs = [f for f in imgs if f in ("valmap.png", "rs_smh.png")]
         text = f"<b>AI 보안 수혜주 주간</b> {render.md(d['week'])} 종가 · 추가 지표" + "\n".join(render.val_lines(d) + render.rs_lines(d)) + f"\n\n<a href=\"{render.PAGE}{a.week}/\">종목별 표·출처</a> · 매수·매도 추천이 아닌 참고 자료"
         caption = "<b>AI 보안 수혜주</b> 이익 대비 주가 맵 · SMH 대비 강도"
     open(os.path.join(base, "index.html"), "w").write(
