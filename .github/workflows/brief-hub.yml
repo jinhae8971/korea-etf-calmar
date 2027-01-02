@@ -547,6 +547,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p ai_credit/data
+          # 카드 그림용 구조화 데이터(2027-01-02): 받지 못하면 viz 가 실패해 기존 글로 발송된다
+          curl -fsSL --retry 3 --retry-delay 3 -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github.raw" \
+               "https://api.github.com/repos/jinhae8971/ai-credit-radar/contents/docs/data.json?ref=main" -o ai_credit/data/data.json \
+            || { echo "::warning::ai-credit-radar data.json 수신 실패"; rm -f ai_credit/data/data.json; }
           for f in latest.json cds_measured.png; do
             if ! curl -fsSL --retry 3 --retry-delay 3 -H "Authorization: Bearer ${GH_TOKEN}" \
                  -H "Accept: application/vnd.github.raw" \

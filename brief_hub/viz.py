@@ -113,7 +113,7 @@ def bare(ax):
         s.set_visible(False)
 
 
-def tile(fig, rect, label, value, note, level, series=None, ref=None):
+def tile(fig, rect, label, value, note, level, series=None, ref=None, wn=27):
     """지표 한 칸: 왼쪽 색 띠(수준) + 이름 + 큰 값 + 설명 + 추이선."""
     x, y, w, h = rect
     ax = fig.add_axes(rect); bare(ax)
@@ -122,7 +122,7 @@ def tile(fig, rect, label, value, note, level, series=None, ref=None):
     ax.add_patch(plt().Rectangle((0, 0), 0.022, 1, color=LV.get(level, GREY), lw=0))
     ax.text(0.06, 0.86, label, fontsize=9.5, color="#556", va="center")
     ax.text(0.06, 0.60, value, fontsize=15 if len(str(value)) <= 11 else 12, weight="bold", color=ORANGE if level == 2 else INK, va="center")
-    ax.text(0.06, 0.40, wrap(note, 27), fontsize=8, color="#556", va="top", linespacing=1.35)
+    ax.text(0.06, 0.40, wrap(note, wn), fontsize=8, color="#556", va="top", linespacing=1.35)
     if series and len(series) >= 3:
         sx = fig.add_axes([x + w * 0.60, y + h * 0.52, w * 0.36, h * 0.38]); bare(sx)
         sx.patch.set_alpha(0)
@@ -472,7 +472,76 @@ def hood_chainrev(d, root):
     return {"photos": [card], "caption": "\n".join(cap)}
 
 
-ADAPTERS = {"kospi_levels": kospi_levels, "kospi_wave": kospi_wave, "topsignal": topsignal, "btc_macro": btc_macro,
+def ai_credit(d, root):
+    """AI 크레딧 레이더: 수집은 별도 레포(ai-credit-radar). 허브가 받아 둔 docs/data.json 으로 그린다."""
+    p = plt()
+    x = load(os.path.join(root, "ai_credit/data/data.json"))
+    if not x or not x.get("entities"):
+        raise RuntimeError("ai_credit data.json 없음")
+    msg = d.get("message") or ""
+    mm = re.search(r"<b>판단</b>\s*(.+)", msg)
+    verdict = clean(mm.group(1)) if mm else ""
+    fig = canvas("AI 크레딧 레이더", f"기준 {x.get('asof', '')} 종가 · 지수는 주가 기반 대리지표", 8, 8.4)
+    fig.text(0.035, 0.905, f"판단: {verdict}" if verdict else "", fontsize=11.5, weight="bold", color=ORANGE if d.get("alert") else INK)
+    band = lambda v: ("과열", 2) if v >= 75 else ("확대", 1) if v >= 60 else ("관망", 0) if v >= 40 else ("안정", 0)  # noqa: E731
+    ents = x["entities"][:4]
+    tw = (0.93 - 0.02 * 3) / 4
+    for i, e in enumerate(ents):
+        lab, lv = band(e.get("csi") or 0)
+        ch = None if e.get("csi_prev") is None else e["csi"] - e["csi_prev"]
+        cds = e.get("cds") or {}
+        note = f"직전 대비 {sg(ch, 1, '')}" + (f" · CDS {num(cds.get('last'))}bp ({str(cds.get('last_date', ''))[5:].replace('-', '/')})" if cds.get("last") else "")
+        tile(fig, [0.035 + i * (tw + 0.02), 0.70, tw, 0.175], e["name"] + ("*" if e.get("type") == "proxy" else ""), f"{e['csi']:.0f} {lab}", note, lv,
+             [v for _, v in (e.get("csi_hist") or [])[-120:]], None, 13)
+    fig.text(0.035, 0.885, "크레딧 스트레스 지수 (0~100, 75 이상 과열)", fontsize=9, color="#667")
+    for i, m in enumerate((x.get("measured") or [])[:2]):
+        ax = fig.add_axes([0.075 + i * 0.49, 0.345, 0.40, 0.27])
+        ser = [(dt.date.fromisoformat(r[0]), r[1]) for r in (m.get("series") or [])]
+        ax.plot([a for a, _ in ser], [b for _, b in ser], color=NAVY, lw=1.8, marker="o", ms=3.5)
+        ax.scatter([ser[-1][0]], [ser[-1][1]], color=ORANGE, s=34, zorder=4)
+        if m.get("alert_bp"):
+            ax.axhline(m["alert_bp"], color=ORANGE, lw=1, ls="--")
+            ax.text(ser[0][0], m["alert_bp"], f"경보선 {num(m['alert_bp'])}", fontsize=7.8, color=ORANGE, va="bottom")
+        for b in (m.get("baselines") or []):
+            if b.get("kind") == "ref":
+                ax.axhline(b["bp"], color=GREY, lw=0.8, ls=":")
+                ax.text(ser[0][0], b["bp"], f"{b['label']} {num(b['bp'])}", fontsize=7.3, color="#667", va="bottom")
+        ax.set_title(f"{m['name']} 5Y CDS {num(m['last'])}bp ({sg(m.get('chg'), 0, '')}) · {str(m.get('last_date', ''))[5:].replace('-', '/')} 보도", fontsize=9.5, loc="left", color=INK)
+        ax.tick_params(labelsize=7.5, colors="#667")
+        import matplotlib.dates as mdates
+        ax.xaxis.set_major_formatter(mdates.DateFormatter("%y/%m")); ax.xaxis.set_major_locator(mdates.MonthLocator(interval=3))
+        for sp in ("top", "right"):
+            ax.spines[sp].set_visible(False)
+        ax.grid(True, color="#eef0f4", lw=0.6)
+    mac = x.get("macro") or {}
+    if mac.get("series"):
+        ax = fig.add_axes([0.075, 0.055, 0.89, 0.20])
+        ms = [(dt.date.fromisoformat(a), b) for a, b in mac["series"]]
+        ax.plot([a for a, _ in ms], [b for _, b in ms], color=NAVY, lw=1.6)
+        ax.fill_between([a for a, _ in ms], [b for _, b in ms], min(b for _, b in ms) * 0.97, color=NAVY, alpha=0.06)
+        ax.scatter([ms[-1][0]], [ms[-1][1]], color=ORANGE, s=30, zorder=4)
+        ax.set_title(f"시장 전체: BBB 회사채 스프레드(OAS) {num(mac.get('bbb_oas_bp'))}bp · 2년 백분위 {(mac.get('percentile_2y') or 0) * 100:.0f}%", fontsize=9.5, loc="left", color=INK)
+        ax.tick_params(labelsize=7.5, colors="#667")
+        for sp in ("top", "right"):
+            ax.spines[sp].set_visible(False)
+        ax.grid(True, color="#eef0f4", lw=0.6)
+    fig.text(0.965, 0.012, "* 단일종목 CDS 없음: 보증·컴퓨트 제공자 크레딧 대리치 · 실측 CDS는 보도 기준 값", fontsize=7, color="#889", ha="right")
+    card = save(fig, root, "ai_credit")
+    cap = [f"<b>AI 크레딧 레이더</b> 기준 {x.get('asof', '')} 종가"]
+    if verdict:
+        cap.append(f"판단: {html.escape(verdict)}")
+    ms_ = (x.get("measured") or [])[:2]
+    if ms_:
+        cap.append("실측 CDS: " + " · ".join(f"{m['name']} {num(m['last'])}bp (경보선까지 {num(m.get('to_alert'))}bp)" for m in ms_))
+    hot = [e["name"] for e in ents if (e.get("csi") or 0) >= 75]
+    cap.append("과열(75 이상): " + (", ".join(hot) if hot else "없음"))
+    if mac.get("bbb_oas_bp"):
+        cap.append(f"BBB OAS {num(mac['bbb_oas_bp'])}bp · 2년 백분위 {(mac.get('percentile_2y') or 0) * 100:.0f}%")
+    cap.append(f'<a href="{d.get("dashboard") or "https://jinhae8971.github.io/ai-credit-radar"}">대시보드(실측 트렌드)</a> · 지수는 CDS 호가가 아닌 대리지표')
+    return {"photos": [card], "caption": "\n".join(cap)}
+
+
+ADAPTERS = {"ai_credit": ai_credit, "kospi_levels": kospi_levels, "kospi_wave": kospi_wave, "topsignal": topsignal, "btc_macro": btc_macro,
             "onchain_liquidity": onchain_liquidity, "bear_rally": bear_rally, "hood_chainrev": hood_chainrev}
 
 
